@@ -33,12 +33,18 @@ export const COLLECTIONS: Collection[] = Object.entries(metas).map(([path, meta]
   return { id, ...Meta.parse(meta), entries: z.array(Entry).parse(indexes[`../collections/${id}/index.json`] ?? []) }
 })
 
-/** Load one diagram of a collection. A diagram without own tags gets the tags of its index entry. */
-export async function loadDiagram(c: Collection, e: Entry): Promise<Diagram> {
-  const load = files[`../collections/${c.id}/${e.file}`]
-  if (!load) throw new Error(`Missing file ${e.file}`)
-  const d = Diagram.parse(await load())
-  return d.tags.length ? d : { ...d, tags: e.tags }
+const loaded = new Map<string, Promise<Diagram>>()
+
+/** Load one diagram of a collection, once. A diagram without own tags gets the tags of its index entry. */
+export function loadDiagram(c: Collection, e: Entry): Promise<Diagram> {
+  const path = `../collections/${c.id}/${e.file}`
+  let p = loaded.get(path)
+  if (!p) {
+    const load = files[path]
+    p = load ? load().then((raw) => Diagram.parse(raw)).then((d) => (d.tags.length ? d : { ...d, tags: e.tags })) : Promise.reject(new Error(`Missing file ${e.file}`))
+    loaded.set(path, p)
+  }
+  return p
 }
 
 const values = (e: Entry, key: string) => {
