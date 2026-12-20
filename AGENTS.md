@@ -37,6 +37,7 @@ Run lint, typecheck, test and build before you open a pull request. CI runs the 
 | `src/app.css` | All styles. Colours use `light-dark()`, so light and dark mode follow the system. |
 | `src/diagram/schema.ts` | zod schema of the diagram document |
 | `src/diagram/geometry.ts` | Pipe path helpers |
+| `src/diagram/focus.ts` | Which elements stay bright when something is selected |
 | `src/diagram/share.ts` | Share links: the compressed diagram in the URL fragment |
 | `src/examples/heat-pump.json` | Example diagram and acceptance test |
 | `public/diagram.schema.json` | Generated JSON Schema. Run `npm run schema` after a schema change. |
