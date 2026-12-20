@@ -32,8 +32,9 @@ Run lint, typecheck, test and build before you open a pull request. CI runs the 
 | `src/Panel.tsx` | Explanation panel in view mode |
 | `src/Editor.tsx` | Edit panel and symbol picker |
 | `src/history.ts` | Undo and redo |
-| `src/symbols.tsx` | Symbol drawings, sizes and ports |
+| `src/symbols.ts` | Symbol names, sizes and ports |
 | `src/i18n.ts` | UI texts in English and German |
+| `src/app.css` | All styles. Colours use `light-dark()`, so light and dark mode follow the system. |
 | `src/diagram/schema.ts` | zod schema of the diagram document |
 | `src/diagram/geometry.ts` | Pipe path helpers |
 | `src/diagram/share.ts` | Share links: the compressed diagram in the URL fragment |
@@ -49,7 +50,7 @@ Run lint, typecheck, test and build before you open a pull request. CI runs the 
 2. Use what exists first: code in this repo, then the platform, then an installed dependency. Add a dependency only when it replaces much more code than a few lines.
 3. Do not add options, abstractions or configuration that no task needs.
 4. Validate all data from outside the app (shared links, imported files) with the zod schema.
-5. Put a new symbol in `src/symbols.tsx` and `SYMBOL_IDS`. Then run `npm run schema` and update `docs/diagram-format.md`.
+5. Put a new symbol in `src/symbols.ts` and `SYMBOL_IDS`. Then run `npm run schema` and update `docs/diagram-format.md`.
 6. Add a small test for new logic: a branch, a loop, a parser or a codec.
 7. Mark a known limit with a comment in this form: `shortcut: <the limit>, <when to upgrade>`.
 8. Write comments only to explain why. The code shows what.
