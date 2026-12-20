@@ -1,0 +1,341 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "number",
+      "const": 1
+    },
+    "title": {
+      "default": {},
+      "type": "object",
+      "properties": {
+        "en": {
+          "type": "string"
+        },
+        "de": {
+          "type": "string"
+        }
+      },
+      "description": "Text in English and German. A missing language falls back to the other one."
+    },
+    "modes": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name": {
+            "type": "object",
+            "properties": {
+              "en": {
+                "type": "string"
+              },
+              "de": {
+                "type": "string"
+              }
+            },
+            "description": "Text in English and German. A missing language falls back to the other one."
+          },
+          "description": {
+            "default": {},
+            "type": "object",
+            "properties": {
+              "en": {
+                "type": "string"
+              },
+              "de": {
+                "type": "string"
+              }
+            },
+            "description": "Text in English and German. A missing language falls back to the other one."
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ]
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "type": {
+            "default": "component",
+            "type": "string",
+            "const": "component"
+          },
+          "position": {
+            "type": "object",
+            "properties": {
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "x",
+              "y"
+            ]
+          },
+          "width": {
+            "description": "Only for resizable symbols: frame and box.",
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "height": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "symbol": {
+                "type": "string",
+                "enum": [
+                  "frame",
+                  "box",
+                  "heat_pump",
+                  "pump",
+                  "heater",
+                  "valve_3way",
+                  "buffer_tank",
+                  "dhw_tank",
+                  "radiator",
+                  "floor_heating",
+                  "expansion_vessel",
+                  "tap",
+                  "sensor"
+                ]
+              },
+              "label": {
+                "default": {},
+                "type": "object",
+                "properties": {
+                  "en": {
+                    "type": "string"
+                  },
+                  "de": {
+                    "type": "string"
+                  }
+                },
+                "description": "Text in English and German. A missing language falls back to the other one."
+              },
+              "explanation": {
+                "default": {},
+                "type": "object",
+                "properties": {
+                  "en": {
+                    "type": "string"
+                  },
+                  "de": {
+                    "type": "string"
+                  }
+                },
+                "description": "Text in English and German. A missing language falls back to the other one."
+              }
+            },
+            "required": [
+              "symbol"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "position",
+          "data"
+        ]
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "type": {
+            "default": "pipe",
+            "type": "string",
+            "const": "pipe"
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1
+          },
+          "target": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sourceHandle": {
+            "description": "Port id on the source symbol.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "targetHandle": {
+            "description": "Port id on the target symbol.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "data": {
+            "default": {},
+            "type": "object",
+            "properties": {
+              "kind": {
+                "default": "flow",
+                "type": "string",
+                "enum": [
+                  "flow",
+                  "return",
+                  "dhw",
+                  "cold",
+                  "circulation",
+                  "refrigerant",
+                  "other"
+                ]
+              },
+              "modes": {
+                "default": [],
+                "description": "Ids of the modes in which this pipe carries flow.",
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "points": {
+                "default": [],
+                "description": "Bends between source and target, in diagram coordinates.",
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "items": false,
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              },
+              "label": {
+                "default": {},
+                "type": "object",
+                "properties": {
+                  "en": {
+                    "type": "string"
+                  },
+                  "de": {
+                    "type": "string"
+                  }
+                },
+                "description": "Text in English and German. A missing language falls back to the other one."
+              },
+              "explanation": {
+                "default": {},
+                "type": "object",
+                "properties": {
+                  "en": {
+                    "type": "string"
+                  },
+                  "de": {
+                    "type": "string"
+                  }
+                },
+                "description": "Text in English and German. A missing language falls back to the other one."
+              },
+              "markers": {
+                "default": [],
+                "description": "Fittings on the pipe, for example valves.",
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "t": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1,
+                      "description": "Position along the pipe, from 0 (source) to 1 (target)."
+                    },
+                    "label": {
+                      "type": "string",
+                      "maxLength": 4,
+                      "description": "Short text in the circle, usually a number."
+                    },
+                    "name": {
+                      "default": {},
+                      "type": "object",
+                      "properties": {
+                        "en": {
+                          "type": "string"
+                        },
+                        "de": {
+                          "type": "string"
+                        }
+                      },
+                      "description": "Text in English and German. A missing language falls back to the other one."
+                    },
+                    "explanation": {
+                      "default": {},
+                      "type": "object",
+                      "properties": {
+                        "en": {
+                          "type": "string"
+                        },
+                        "de": {
+                          "type": "string"
+                        }
+                      },
+                      "description": "Text in English and German. A missing language falls back to the other one."
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "t",
+                    "label"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "required": [
+          "id",
+          "source",
+          "target"
+        ]
+      }
+    }
+  },
+  "required": [
+    "version",
+    "nodes",
+    "edges"
+  ]
+}

@@ -1,0 +1,104 @@
+import { z } from 'zod'
+
+export const SYMBOL_IDS = [
+  'frame',
+  'box',
+  'heat_pump',
+  'pump',
+  'heater',
+  'valve_3way',
+  'buffer_tank',
+  'dhw_tank',
+  'radiator',
+  'floor_heating',
+  'expansion_vessel',
+  'tap',
+  'sensor',
+] as const
+
+export const PIPE_KINDS = ['flow', 'return', 'dhw', 'cold', 'circulation', 'refrigerant', 'other'] as const
+
+const Text = z
+  .object({ en: z.string().optional(), de: z.string().optional() })
+  .describe('Text in English and German. A missing language falls back to the other one.')
+const Id = z.string().min(1)
+
+const DiagramNode = z.object({
+  id: Id,
+  type: z.literal('component').default('component'),
+  position: z.object({ x: z.number(), y: z.number() }),
+  width: z.number().positive().optional().describe('Only for resizable symbols: frame and box.'),
+  height: z.number().positive().optional(),
+  data: z.object({
+    symbol: z.enum(SYMBOL_IDS),
+    label: Text.default({}),
+    explanation: Text.default({}),
+  }),
+})
+
+const Marker = z.object({
+  id: Id,
+  t: z.number().min(0).max(1).describe('Position along the pipe, from 0 (source) to 1 (target).'),
+  label: z.string().max(4).describe('Short text in the circle, usually a number.'),
+  name: Text.default({}),
+  explanation: Text.default({}),
+})
+
+const DiagramEdge = z.object({
+  id: Id,
+  type: z.literal('pipe').default('pipe'),
+  source: Id,
+  target: Id,
+  sourceHandle: z.string().nullish().describe('Port id on the source symbol.'),
+  targetHandle: z.string().nullish().describe('Port id on the target symbol.'),
+  data: z
+    .object({
+      kind: z.enum(PIPE_KINDS).default('flow'),
+      modes: z.array(Id).default([]).describe('Ids of the modes in which this pipe carries flow.'),
+      points: z
+        .array(z.tuple([z.number(), z.number()]))
+        .default([])
+        .describe('Bends between source and target, in diagram coordinates.'),
+      label: Text.default({}),
+      explanation: Text.default({}),
+      markers: z.array(Marker).default([]).describe('Fittings on the pipe, for example valves.'),
+    })
+    .prefault({}),
+})
+
+const Mode = z.object({ id: Id, name: Text, description: Text.default({}) })
+
+export const Diagram = z
+  .object({
+    version: z.literal(1),
+    title: Text.default({}),
+    modes: z.array(Mode).default([]),
+    nodes: z.array(DiagramNode),
+    edges: z.array(DiagramEdge),
+  })
+  .superRefine((d, ctx) => {
+    const ids = new Set<string>()
+    for (const { id } of [...d.nodes, ...d.edges, ...d.modes]) {
+      if (ids.has(id)) ctx.addIssue({ code: 'custom', message: `Duplicate id: ${id}` })
+      ids.add(id)
+    }
+    const modes = new Set(d.modes.map((m) => m.id))
+    for (const e of d.edges) {
+      for (const end of [e.source, e.target]) {
+        if (!d.nodes.some((n) => n.id === end)) ctx.addIssue({ code: 'custom', message: `Pipe ${e.id}: unknown node ${end}` })
+      }
+      for (const m of e.data.modes) {
+        if (!modes.has(m)) ctx.addIssue({ code: 'custom', message: `Pipe ${e.id}: unknown mode ${m}` })
+      }
+    }
+  })
+
+export type Diagram = z.infer<typeof Diagram>
+export type DiagramNode = Diagram['nodes'][number]
+export type DiagramEdge = Diagram['edges'][number]
+export type Text = z.infer<typeof Text>
+export type SymbolId = (typeof SYMBOL_IDS)[number]
+export type PipeKind = (typeof PIPE_KINDS)[number]
+
+/** JSON Schema for people and language models that write diagrams by hand. */
+export const jsonSchema = () => z.toJSONSchema(Diagram, { io: 'input' })
