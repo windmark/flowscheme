@@ -29,6 +29,18 @@ CI runs lint, typecheck, test and build on each pull request. A push to `main` d
 
 Open the app. Tap a part, pipe or fitting to read its explanation. Tap a mode, for example Heating, to dim the pipes that carry no flow in that mode. The `DE`/`EN` button changes the language.
 
+Tap **Edit** to change the diagram. In edit mode you can:
+
+1. Add a part with **+ Part**.
+2. Drag a part to move it.
+3. Draw a pipe: tap a port, then tap a second port.
+4. Tap a pipe and then **+** to add a bend. Drag a bend to move it. Double-tap a bend to remove it.
+5. Edit labels, explanations, pipe types, modes and fittings in the panel.
+
+Texts exist in English and German. The panel edits the texts of the current language.
+
+The app saves the diagram in your browser. The **⋯** menu can start a new diagram, load the example, and import or export JSON.
+
 ## Documentation
 
 - [AGENTS.md](AGENTS.md): project map and rules for contributors and coding agents.

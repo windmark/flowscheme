@@ -27,9 +27,11 @@ Run lint, typecheck, test and build before you open a pull request. CI runs the 
 | Path | Contents |
 |---|---|
 | `src/main.tsx` | Entry point |
-| `src/App.tsx` | App shell and state |
+| `src/App.tsx` | App shell, state, autosave, import and export |
 | `src/flow.tsx` | React Flow node and edge components |
-| `src/Panel.tsx` | Explanation panel |
+| `src/Panel.tsx` | Explanation panel in view mode |
+| `src/Editor.tsx` | Edit panel and symbol picker |
+| `src/history.ts` | Undo and redo |
 | `src/symbols.tsx` | Symbol drawings, sizes and ports |
 | `src/i18n.ts` | UI texts in English and German |
 | `src/diagram/schema.ts` | zod schema of the diagram document |
