@@ -1,0 +1,572 @@
+{
+  "version": 1,
+  "title": {
+    "en": "Gas boiler with heating pump and tank charging pump",
+    "de": "Gaskessel mit Heizkreispumpe und Speicherladepumpe"
+  },
+  "modes": [
+    {
+      "id": "heat",
+      "name": {
+        "en": "Heating",
+        "de": "Heizen"
+      },
+      "description": {
+        "en": "The boiler heats the rooms.",
+        "de": "Der Kessel heizt die Räume."
+      }
+    },
+    {
+      "id": "dhw",
+      "name": {
+        "en": "Hot water",
+        "de": "Warmwasser"
+      },
+      "description": {
+        "en": "The boiler heats the hot water. Heating pauses for this time.",
+        "de": "Der Kessel bereitet Warmwasser. Die Heizung pausiert so lange."
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "id": "boiler",
+      "position": {
+        "x": 0,
+        "y": 110
+      },
+      "data": {
+        "symbol": "box",
+        "label": {
+          "en": "Gas boiler",
+          "de": "Gaskessel"
+        },
+        "detail": {
+          "en": "Condensing",
+          "de": "Brennwert"
+        },
+        "explanation": {
+          "en": "The gas boiler burns gas and heats the water. A condensing boiler is most efficient when the return water is cool, below about 55 °C.",
+          "de": "Der Gaskessel verbrennt Gas und erwärmt das Wasser. Ein Brennwertkessel arbeitet am effizientesten, wenn das Rücklaufwasser kühl ist, unter etwa 55 °C."
+        }
+      },
+      "width": 140,
+      "height": 60
+    },
+    {
+      "id": "js",
+      "position": {
+        "x": 194,
+        "y": 134
+      },
+      "data": {
+        "symbol": "junction"
+      }
+    },
+    {
+      "id": "pch",
+      "position": {
+        "x": 240,
+        "y": 124
+      },
+      "data": {
+        "symbol": "pump",
+        "label": {
+          "en": "Heating pump",
+          "de": "Heizkreispumpe"
+        },
+        "explanation": {
+          "en": "The heating pump moves water to the radiators.",
+          "de": "Die Heizkreispumpe fördert Wasser zu den Heizkörpern."
+        }
+      }
+    },
+    {
+      "id": "pcl",
+      "position": {
+        "x": 240,
+        "y": 404
+      },
+      "data": {
+        "symbol": "pump",
+        "label": {
+          "en": "Tank pump",
+          "de": "Speicherladepumpe"
+        },
+        "explanation": {
+          "en": "The tank charging pump runs only when the tank needs heat. The controller usually gives hot water priority.",
+          "de": "Die Speicherladepumpe läuft nur, wenn der Speicher Wärme braucht. Die Regelung gibt meist dem Warmwasser Vorrang."
+        }
+      }
+    },
+    {
+      "id": "radiators",
+      "position": {
+        "x": 400,
+        "y": 112
+      },
+      "data": {
+        "symbol": "radiator",
+        "label": {
+          "en": "Radiators",
+          "de": "Heizkörper"
+        },
+        "explanation": {
+          "en": "The radiators give heat to the rooms. Larger radiators need a lower flow temperature for the same heat. That saves energy with every heat source.",
+          "de": "Die Heizkörper geben Wärme an die Räume ab. Größere Heizkörper brauchen für dieselbe Wärme eine niedrigere Vorlauftemperatur. Das spart Energie bei jedem Wärmeerzeuger."
+        }
+      }
+    },
+    {
+      "id": "jret",
+      "position": {
+        "x": 64,
+        "y": 294
+      },
+      "data": {
+        "symbol": "junction"
+      }
+    },
+    {
+      "id": "jv",
+      "position": {
+        "x": 294,
+        "y": 294
+      },
+      "data": {
+        "symbol": "junction"
+      }
+    },
+    {
+      "id": "vessel",
+      "position": {
+        "x": 240,
+        "y": 330
+      },
+      "data": {
+        "symbol": "expansion_vessel",
+        "label": {
+          "en": "Expansion vessel",
+          "de": "Ausdehnungsgefäß"
+        },
+        "explanation": {
+          "en": "Water expands when it warms up. The vessel takes up the extra volume and keeps the pressure stable.",
+          "de": "Wasser dehnt sich beim Erwärmen aus. Das Gefäß nimmt das zusätzliche Volumen auf und hält den Druck stabil."
+        }
+      }
+    },
+    {
+      "id": "tank",
+      "position": {
+        "x": 360,
+        "y": 440
+      },
+      "data": {
+        "symbol": "dhw_tank",
+        "label": {
+          "en": "Hot-water tank",
+          "de": "Warmwasserspeicher"
+        },
+        "detail": {
+          "en": "Indirect, with coil",
+          "de": "Indirekt, mit Heizwendel"
+        },
+        "explanation": {
+          "en": "The tank stores drinking water. Heating water flows through a coil inside and heats it. Drinking water and heating water never mix.",
+          "de": "Der Speicher bevorratet Trinkwasser. Heizwasser fließt durch eine Wendel im Inneren und erwärmt es. Trinkwasser und Heizwasser mischen sich nie."
+        }
+      }
+    },
+    {
+      "id": "taps",
+      "position": {
+        "x": 600,
+        "y": 432
+      },
+      "data": {
+        "symbol": "tap",
+        "label": {
+          "en": "Taps",
+          "de": "Zapfstellen"
+        },
+        "explanation": {
+          "en": "Kitchen, bathroom and shower.",
+          "de": "Küche, Bad und Dusche."
+        }
+      }
+    },
+    {
+      "id": "main",
+      "position": {
+        "x": 600,
+        "y": 488
+      },
+      "data": {
+        "symbol": "box",
+        "label": {
+          "en": "Cold water main",
+          "de": "Kaltwasseranschluss"
+        },
+        "explanation": {
+          "en": "The mains water supply of the house.",
+          "de": "Der Trinkwasseranschluss des Hauses."
+        }
+      },
+      "width": 120,
+      "height": 48
+    }
+  ],
+  "edges": [
+    {
+      "id": "prim",
+      "source": "boiler",
+      "sourceHandle": "r",
+      "target": "js",
+      "targetHandle": "l",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "heat",
+          "dhw"
+        ],
+        "points": [],
+        "markers": [],
+        "explanation": {
+          "en": "Hot water from the boiler.",
+          "de": "Heißes Wasser vom Kessel."
+        }
+      }
+    },
+    {
+      "id": "hflow",
+      "source": "js",
+      "sourceHandle": "r",
+      "target": "pch",
+      "targetHandle": "in",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "heat"
+        ],
+        "points": [],
+        "markers": []
+      }
+    },
+    {
+      "id": "hflow2",
+      "source": "pch",
+      "sourceHandle": "out",
+      "target": "radiators",
+      "targetHandle": "in",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "heat"
+        ],
+        "points": [],
+        "markers": [
+          {
+            "id": "m1",
+            "t": 0.3,
+            "label": "1",
+            "name": {
+              "en": "Check valve",
+              "de": "Rückschlagventil"
+            },
+            "explanation": {
+              "en": "The check valve lets water flow in one direction only. It stops water flowing backwards through an idle branch.",
+              "de": "Das Rückschlagventil lässt Wasser nur in eine Richtung fließen. Es verhindert, dass Wasser rückwärts durch einen stillstehenden Zweig fließt."
+            }
+          },
+          {
+            "id": "m2",
+            "t": 0.8,
+            "label": "2",
+            "name": {
+              "en": "Thermostatic valves",
+              "de": "Thermostatventile"
+            },
+            "explanation": {
+              "en": "Thermostatic valves on each radiator limit the room temperature.",
+              "de": "Thermostatventile an jedem Heizkörper begrenzen die Raumtemperatur."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "lflow",
+      "source": "js",
+      "sourceHandle": "b",
+      "target": "pcl",
+      "targetHandle": "in",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "dhw"
+        ],
+        "points": [
+          [
+            200.0,
+            420.0
+          ]
+        ],
+        "markers": []
+      }
+    },
+    {
+      "id": "ret",
+      "source": "jret",
+      "sourceHandle": "t",
+      "target": "boiler",
+      "targetHandle": "b",
+      "data": {
+        "kind": "return",
+        "modes": [
+          "heat",
+          "dhw"
+        ],
+        "points": [],
+        "markers": [
+          {
+            "id": "m3",
+            "t": 0.5,
+            "label": "3",
+            "name": {
+              "en": "Filter and magnet",
+              "de": "Filter mit Magnet"
+            },
+            "explanation": {
+              "en": "A dirt filter with a magnet catches sludge and rust before they reach the heat source.",
+              "de": "Ein Schmutzfilter mit Magnet fängt Schlamm und Rost ab, bevor sie den Wärmeerzeuger erreichen."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Cool water back to the heat source.",
+          "de": "Abgekühltes Wasser zurück zum Wärmeerzeuger."
+        }
+      }
+    },
+    {
+      "id": "ret2",
+      "source": "jv",
+      "sourceHandle": "l",
+      "target": "jret",
+      "targetHandle": "r",
+      "data": {
+        "kind": "return",
+        "modes": [
+          "heat"
+        ],
+        "points": [],
+        "markers": [
+          {
+            "id": "m4",
+            "t": 0.5,
+            "label": "4",
+            "name": {
+              "en": "Safety valve and air vent",
+              "de": "Sicherheitsventil und Entlüfter"
+            },
+            "explanation": {
+              "en": "The safety valve releases water above about 3 bar. A pressure gauge shows the pressure, and an air vent lets trapped air out.",
+              "de": "Das Sicherheitsventil lässt ab etwa 3 bar Wasser ab. Ein Manometer zeigt den Druck, ein Entlüfter lässt eingeschlossene Luft heraus."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "exp",
+      "source": "vessel",
+      "sourceHandle": "p",
+      "target": "jv",
+      "targetHandle": "b",
+      "data": {
+        "kind": "other",
+        "modes": [],
+        "points": [],
+        "markers": []
+      }
+    },
+    {
+      "id": "hret",
+      "source": "radiators",
+      "sourceHandle": "out",
+      "target": "jv",
+      "targetHandle": "r",
+      "data": {
+        "kind": "return",
+        "modes": [
+          "heat"
+        ],
+        "points": [
+          [
+            470.0,
+            300.0
+          ]
+        ],
+        "markers": []
+      }
+    },
+    {
+      "id": "hot",
+      "source": "tank",
+      "sourceHandle": "hot",
+      "target": "taps",
+      "targetHandle": "in",
+      "data": {
+        "kind": "dhw",
+        "modes": [
+          "heat",
+          "dhw"
+        ],
+        "points": [],
+        "markers": [],
+        "explanation": {
+          "en": "Hot drinking water to the taps.",
+          "de": "Warmes Trinkwasser zu den Zapfstellen."
+        }
+      }
+    },
+    {
+      "id": "cold",
+      "source": "main",
+      "sourceHandle": "l",
+      "target": "tank",
+      "targetHandle": "cold",
+      "data": {
+        "kind": "cold",
+        "modes": [
+          "heat",
+          "dhw"
+        ],
+        "points": [],
+        "markers": [
+          {
+            "id": "m6",
+            "t": 0.5,
+            "label": "6",
+            "name": {
+              "en": "Safety group",
+              "de": "Sicherheitsgruppe"
+            },
+            "explanation": {
+              "en": "Safety valve, check valve and shut-off for the cold water inlet of the tank.",
+              "de": "Sicherheitsventil, Rückflussverhinderer und Absperrung im Kaltwasserzulauf des Speichers."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Cold water flows into the bottom of the tank.",
+          "de": "Kaltwasser fließt unten in den Speicher."
+        }
+      }
+    },
+    {
+      "id": "charge",
+      "source": "pcl",
+      "sourceHandle": "out",
+      "target": "tank",
+      "targetHandle": "coil_in",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "dhw"
+        ],
+        "points": [
+          [
+            335,
+            420.0
+          ],
+          [
+            335,
+            484.0
+          ]
+        ],
+        "markers": [
+          {
+            "id": "m5",
+            "t": 0.3,
+            "label": "5",
+            "name": {
+              "en": "Check valve",
+              "de": "Rückschlagventil"
+            },
+            "explanation": {
+              "en": "The check valve lets water flow in one direction only. It stops water flowing backwards through an idle branch.",
+              "de": "Das Rückschlagventil lässt Wasser nur in eine Richtung fließen. Es verhindert, dass Wasser rückwärts durch einen stillstehenden Zweig fließt."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Hot heating water to the coil in the tank.",
+          "de": "Heißes Heizwasser zur Wendel im Speicher."
+        }
+      }
+    },
+    {
+      "id": "chargeret",
+      "source": "tank",
+      "sourceHandle": "coil_out",
+      "target": "jret",
+      "targetHandle": "b",
+      "data": {
+        "kind": "return",
+        "modes": [
+          "dhw"
+        ],
+        "points": [
+          [
+            70,
+            508
+          ]
+        ],
+        "markers": [],
+        "explanation": {
+          "en": "Cooled water from the coil back to the heat source.",
+          "de": "Abgekühltes Wasser von der Wendel zurück zum Wärmeerzeuger."
+        }
+      }
+    }
+  ],
+  "walkthrough": [
+    {
+      "text": {
+        "en": "The boiler heats the water. The flow splits into two branches: one to the radiators, one to the tank.",
+        "de": "Der Kessel erwärmt das Wasser. Der Vorlauf teilt sich: ein Zweig zu den Heizkörpern, einer zum Speicher."
+      },
+      "focus": [
+        "boiler",
+        "js"
+      ],
+      "mode": "heat"
+    },
+    {
+      "text": {
+        "en": "The heating pump sends water to the radiators. A check valve stops water flowing backwards through the idle branch.",
+        "de": "Die Heizkreispumpe schickt Wasser zu den Heizkörpern. Ein Rückschlagventil verhindert, dass Wasser rückwärts durch den stillstehenden Zweig fließt."
+      },
+      "focus": [
+        "pch",
+        "radiators"
+      ],
+      "mode": "heat"
+    },
+    {
+      "text": {
+        "en": "When the tank needs heat, the charging pump runs and the heating pump stops.",
+        "de": "Braucht der Speicher Wärme, läuft die Speicherladepumpe und die Heizkreispumpe steht."
+      },
+      "focus": [
+        "js",
+        "pcl",
+        "tank",
+        "jret",
+        "boiler"
+      ],
+      "mode": "dhw"
+    }
+  ]
+}

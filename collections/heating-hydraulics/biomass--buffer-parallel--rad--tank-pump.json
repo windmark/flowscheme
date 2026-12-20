@@ -1,0 +1,779 @@
+{
+  "version": 1,
+  "title": {
+    "en": "Pellet or log boiler with buffer",
+    "de": "Pellet- oder Scheitholzkessel mit Pufferspeicher"
+  },
+  "modes": [
+    {
+      "id": "heat",
+      "name": {
+        "en": "Heating",
+        "de": "Heizen"
+      },
+      "description": {
+        "en": "The boiler loads the buffer. The radiators draw from the buffer.",
+        "de": "Der Kessel lädt den Puffer. Die Heizkörper entnehmen aus dem Puffer."
+      }
+    },
+    {
+      "id": "dhw",
+      "name": {
+        "en": "Hot water",
+        "de": "Warmwasser"
+      },
+      "description": {
+        "en": "The tank pump loads the hot-water tank from the buffer.",
+        "de": "Die Speicherladepumpe lädt den Warmwasserspeicher aus dem Puffer."
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "id": "boiler",
+      "position": {
+        "x": 0,
+        "y": 110
+      },
+      "data": {
+        "symbol": "box",
+        "label": {
+          "en": "Pellet boiler",
+          "de": "Pelletkessel"
+        },
+        "detail": {
+          "en": "or log boiler",
+          "de": "oder Scheitholzkessel"
+        },
+        "explanation": {
+          "en": "The boiler burns pellets or logs. It works best at full power in long cycles, so it loads a buffer. Log boilers also need a thermal discharge safety valve that cools the boiler with mains water if it overheats.",
+          "de": "Der Kessel verbrennt Pellets oder Holzscheite. Er arbeitet am besten mit voller Leistung in langen Zyklen und lädt deshalb einen Puffer. Scheitholzkessel brauchen außerdem eine thermische Ablaufsicherung, die den Kessel bei Überhitzung mit Leitungswasser kühlt."
+        }
+      },
+      "width": 140,
+      "height": 60
+    },
+    {
+      "id": "pk",
+      "position": {
+        "x": 170,
+        "y": 124
+      },
+      "data": {
+        "symbol": "pump",
+        "label": {
+          "en": "Boiler pump",
+          "de": "Kesselpumpe"
+        },
+        "explanation": {
+          "en": "Moves water through the boiler loop and into the buffer.",
+          "de": "Fördert Wasser durch den Kesselkreis und in den Puffer."
+        }
+      }
+    },
+    {
+      "id": "jf",
+      "position": {
+        "x": 264,
+        "y": 134
+      },
+      "data": {
+        "symbol": "junction"
+      }
+    },
+    {
+      "id": "buffer",
+      "position": {
+        "x": 360,
+        "y": 116
+      },
+      "data": {
+        "symbol": "buffer_tank",
+        "label": {
+          "en": "Buffer",
+          "de": "Pufferspeicher"
+        },
+        "detail": {
+          "en": "Large",
+          "de": "Groß"
+        },
+        "explanation": {
+          "en": "Pellet boilers need about 20 to 30 litres per kW, log boilers 50 litres or more. The buffer stores the heat of a whole burn and gives it to the house over hours.",
+          "de": "Pelletkessel brauchen etwa 20 bis 30 Liter pro kW, Scheitholzkessel 50 Liter oder mehr. Der Puffer speichert die Wärme eines ganzen Abbrands und gibt sie über Stunden an das Haus ab."
+        }
+      }
+    },
+    {
+      "id": "jrr",
+      "position": {
+        "x": 264,
+        "y": 206
+      },
+      "data": {
+        "symbol": "junction"
+      }
+    },
+    {
+      "id": "vessel",
+      "position": {
+        "x": 210,
+        "y": 250
+      },
+      "data": {
+        "symbol": "expansion_vessel",
+        "label": {
+          "en": "Expansion vessel",
+          "de": "Ausdehnungsgefäß"
+        },
+        "explanation": {
+          "en": "Water expands when it warms up. The vessel takes up the extra volume and keeps the pressure stable.",
+          "de": "Wasser dehnt sich beim Erwärmen aus. Das Gefäß nimmt das zusätzliche Volumen auf und hält den Druck stabil."
+        }
+      }
+    },
+    {
+      "id": "jh",
+      "position": {
+        "x": 460,
+        "y": 134
+      },
+      "data": {
+        "symbol": "junction"
+      }
+    },
+    {
+      "id": "jmix",
+      "position": {
+        "x": 494,
+        "y": 134
+      },
+      "data": {
+        "symbol": "junction"
+      }
+    },
+    {
+      "id": "jby",
+      "position": {
+        "x": 494,
+        "y": 206
+      },
+      "data": {
+        "symbol": "junction"
+      }
+    },
+    {
+      "id": "pc1",
+      "position": {
+        "x": 530,
+        "y": 124
+      },
+      "data": {
+        "symbol": "pump",
+        "label": {
+          "en": "PC1",
+          "de": "PC1"
+        },
+        "explanation": {
+          "en": "The heating pump moves mixed water from the buffer to the radiators.",
+          "de": "Die Heizkreispumpe fördert gemischtes Wasser aus dem Puffer zu den Heizkörpern."
+        }
+      }
+    },
+    {
+      "id": "radiators",
+      "position": {
+        "x": 650,
+        "y": 112
+      },
+      "data": {
+        "symbol": "radiator",
+        "label": {
+          "en": "Radiators",
+          "de": "Heizkörper"
+        },
+        "explanation": {
+          "en": "The radiators give heat to the rooms. The mixing valve sets their flow temperature.",
+          "de": "Die Heizkörper geben Wärme an die Räume ab. Der Mischer regelt ihre Vorlauftemperatur."
+        }
+      }
+    },
+    {
+      "id": "pcl",
+      "position": {
+        "x": 500,
+        "y": 284
+      },
+      "data": {
+        "symbol": "pump",
+        "label": {
+          "en": "Tank pump",
+          "de": "Ladepumpe"
+        },
+        "explanation": {
+          "en": "The tank charging pump loads the hot-water tank with hot water from the top of the buffer.",
+          "de": "Die Speicherladepumpe lädt den Warmwasserspeicher mit heißem Wasser aus dem oberen Teil des Puffers."
+        }
+      }
+    },
+    {
+      "id": "tank",
+      "position": {
+        "x": 600,
+        "y": 440
+      },
+      "data": {
+        "symbol": "dhw_tank",
+        "label": {
+          "en": "Hot-water tank",
+          "de": "Warmwasserspeicher"
+        },
+        "detail": {
+          "en": "Indirect, with coil",
+          "de": "Indirekt, mit Heizwendel"
+        },
+        "explanation": {
+          "en": "The tank stores drinking water. Heating water flows through a coil inside and heats it. Drinking water and heating water never mix.",
+          "de": "Der Speicher bevorratet Trinkwasser. Heizwasser fließt durch eine Wendel im Inneren und erwärmt es. Trinkwasser und Heizwasser mischen sich nie."
+        }
+      }
+    },
+    {
+      "id": "taps",
+      "position": {
+        "x": 840,
+        "y": 432
+      },
+      "data": {
+        "symbol": "tap",
+        "label": {
+          "en": "Taps",
+          "de": "Zapfstellen"
+        },
+        "explanation": {
+          "en": "Kitchen, bathroom and shower.",
+          "de": "Küche, Bad und Dusche."
+        }
+      }
+    },
+    {
+      "id": "main",
+      "position": {
+        "x": 840,
+        "y": 488
+      },
+      "data": {
+        "symbol": "box",
+        "label": {
+          "en": "Cold water main",
+          "de": "Kaltwasseranschluss"
+        },
+        "explanation": {
+          "en": "The mains water supply of the house.",
+          "de": "Der Trinkwasseranschluss des Hauses."
+        }
+      },
+      "width": 120,
+      "height": 48
+    }
+  ],
+  "edges": [
+    {
+      "id": "bflow",
+      "source": "boiler",
+      "sourceHandle": "r",
+      "target": "pk",
+      "targetHandle": "in",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "heat",
+          "dhw"
+        ],
+        "points": [],
+        "markers": [
+          {
+            "id": "m1",
+            "t": 0.5,
+            "label": "1",
+            "name": {
+              "en": "Safety valve and air vent",
+              "de": "Sicherheitsventil und Entlüfter"
+            },
+            "explanation": {
+              "en": "The safety valve releases water above about 3 bar. A pressure gauge shows the pressure, and an air vent lets trapped air out.",
+              "de": "Das Sicherheitsventil lässt ab etwa 3 bar Wasser ab. Ein Manometer zeigt den Druck, ein Entlüfter lässt eingeschlossene Luft heraus."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "bflow2",
+      "source": "pk",
+      "sourceHandle": "out",
+      "target": "jf",
+      "targetHandle": "l",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "heat",
+          "dhw"
+        ],
+        "points": [],
+        "markers": []
+      }
+    },
+    {
+      "id": "bflow3",
+      "source": "jf",
+      "sourceHandle": "r",
+      "target": "buffer",
+      "targetHandle": "l1",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "heat",
+          "dhw"
+        ],
+        "points": [],
+        "markers": []
+      }
+    },
+    {
+      "id": "bret",
+      "source": "buffer",
+      "sourceHandle": "l2",
+      "target": "jrr",
+      "targetHandle": "r",
+      "data": {
+        "kind": "return",
+        "modes": [
+          "heat",
+          "dhw"
+        ],
+        "points": [],
+        "markers": []
+      }
+    },
+    {
+      "id": "bret2",
+      "source": "jrr",
+      "sourceHandle": "l",
+      "target": "boiler",
+      "targetHandle": "b",
+      "data": {
+        "kind": "return",
+        "modes": [
+          "heat",
+          "dhw"
+        ],
+        "points": [
+          [
+            70.0,
+            212.0
+          ]
+        ],
+        "markers": [
+          {
+            "id": "m2",
+            "t": 0.1,
+            "label": "2",
+            "name": {
+              "en": "Return temperature raise",
+              "de": "Rücklaufanhebung"
+            },
+            "explanation": {
+              "en": "A thermostatic 3-way valve where the bypass joins. It keeps the boiler return above about 55 °C. This prevents condensation and tar in the boiler.",
+              "de": "Ein thermostatisches 3-Wege-Ventil an der Einmündung des Bypasses. Es hält den Kesselrücklauf über etwa 55 °C. Das verhindert Kondensat und Teer im Kessel."
+            }
+          },
+          {
+            "id": "m3",
+            "t": 0.7,
+            "label": "3",
+            "name": {
+              "en": "Filter and magnet",
+              "de": "Filter mit Magnet"
+            },
+            "explanation": {
+              "en": "A dirt filter with a magnet catches sludge and rust before they reach the heat source.",
+              "de": "Ein Schmutzfilter mit Magnet fängt Schlamm und Rost ab, bevor sie den Wärmeerzeuger erreichen."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "raise",
+      "source": "jf",
+      "sourceHandle": "b",
+      "target": "jrr",
+      "targetHandle": "t",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "heat",
+          "dhw"
+        ],
+        "points": [],
+        "markers": [],
+        "explanation": {
+          "en": "While the buffer return is cold, hot flow water is mixed into the boiler return through this bypass.",
+          "de": "Solange der Pufferrücklauf kalt ist, wird über diesen Bypass heißes Vorlaufwasser in den Kesselrücklauf gemischt."
+        }
+      }
+    },
+    {
+      "id": "exp",
+      "source": "vessel",
+      "sourceHandle": "p",
+      "target": "jrr",
+      "targetHandle": "b",
+      "data": {
+        "kind": "other",
+        "modes": [],
+        "points": [],
+        "markers": []
+      }
+    },
+    {
+      "id": "sec1",
+      "source": "buffer",
+      "sourceHandle": "r1",
+      "target": "jh",
+      "targetHandle": "l",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "heat",
+          "dhw"
+        ],
+        "points": [],
+        "markers": []
+      }
+    },
+    {
+      "id": "sec2",
+      "source": "jh",
+      "sourceHandle": "r",
+      "target": "jmix",
+      "targetHandle": "l",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "heat"
+        ],
+        "points": [],
+        "markers": [
+          {
+            "id": "m4",
+            "t": 0.8,
+            "label": "4",
+            "name": {
+              "en": "Mixing valve",
+              "de": "Mischer"
+            },
+            "explanation": {
+              "en": "The buffer top can be 70 to 90 °C. The 3-way mixing valve blends in return water, so the radiators get only the temperature they need.",
+              "de": "Oben im Puffer können 70 bis 90 °C sein. Der 3-Wege-Mischer mischt Rücklaufwasser bei, so bekommen die Heizkörper nur die nötige Temperatur."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec3",
+      "source": "jmix",
+      "sourceHandle": "r",
+      "target": "pc1",
+      "targetHandle": "in",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "heat"
+        ],
+        "points": [],
+        "markers": []
+      }
+    },
+    {
+      "id": "sec4",
+      "source": "pc1",
+      "sourceHandle": "out",
+      "target": "radiators",
+      "targetHandle": "in",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "heat"
+        ],
+        "points": [],
+        "markers": [
+          {
+            "id": "m5",
+            "t": 0.5,
+            "label": "5",
+            "name": {
+              "en": "Thermostatic valves",
+              "de": "Thermostatventile"
+            },
+            "explanation": {
+              "en": "Thermostatic valves on each radiator limit the room temperature.",
+              "de": "Thermostatventile an jedem Heizkörper begrenzen die Raumtemperatur."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "secret",
+      "source": "radiators",
+      "sourceHandle": "out",
+      "target": "jby",
+      "targetHandle": "r",
+      "data": {
+        "kind": "return",
+        "modes": [
+          "heat"
+        ],
+        "points": [
+          [
+            720.0,
+            212.0
+          ]
+        ],
+        "markers": []
+      }
+    },
+    {
+      "id": "secret2",
+      "source": "jby",
+      "sourceHandle": "l",
+      "target": "buffer",
+      "targetHandle": "r2",
+      "data": {
+        "kind": "return",
+        "modes": [
+          "heat"
+        ],
+        "points": [],
+        "markers": []
+      }
+    },
+    {
+      "id": "bypass",
+      "source": "jby",
+      "sourceHandle": "t",
+      "target": "jmix",
+      "targetHandle": "b",
+      "data": {
+        "kind": "return",
+        "modes": [
+          "heat"
+        ],
+        "points": [],
+        "markers": [],
+        "explanation": {
+          "en": "Return water for the mixing valve.",
+          "de": "Rücklaufwasser für den Mischer."
+        }
+      }
+    },
+    {
+      "id": "lflow",
+      "source": "jh",
+      "sourceHandle": "b",
+      "target": "pcl",
+      "targetHandle": "in",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "dhw"
+        ],
+        "points": [
+          [
+            466.0,
+            300.0
+          ]
+        ],
+        "markers": []
+      }
+    },
+    {
+      "id": "hot",
+      "source": "tank",
+      "sourceHandle": "hot",
+      "target": "taps",
+      "targetHandle": "in",
+      "data": {
+        "kind": "dhw",
+        "modes": [
+          "heat",
+          "dhw"
+        ],
+        "points": [],
+        "markers": [],
+        "explanation": {
+          "en": "Hot drinking water to the taps.",
+          "de": "Warmes Trinkwasser zu den Zapfstellen."
+        }
+      }
+    },
+    {
+      "id": "cold",
+      "source": "main",
+      "sourceHandle": "l",
+      "target": "tank",
+      "targetHandle": "cold",
+      "data": {
+        "kind": "cold",
+        "modes": [
+          "heat",
+          "dhw"
+        ],
+        "points": [],
+        "markers": [
+          {
+            "id": "m7",
+            "t": 0.5,
+            "label": "7",
+            "name": {
+              "en": "Safety group",
+              "de": "Sicherheitsgruppe"
+            },
+            "explanation": {
+              "en": "Safety valve, check valve and shut-off for the cold water inlet of the tank.",
+              "de": "Sicherheitsventil, Rückflussverhinderer und Absperrung im Kaltwasserzulauf des Speichers."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Cold water flows into the bottom of the tank.",
+          "de": "Kaltwasser fließt unten in den Speicher."
+        }
+      }
+    },
+    {
+      "id": "charge",
+      "source": "pcl",
+      "sourceHandle": "out",
+      "target": "tank",
+      "targetHandle": "coil_in",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "dhw"
+        ],
+        "points": [
+          [
+            585,
+            300.0
+          ],
+          [
+            585,
+            484.0
+          ]
+        ],
+        "markers": [
+          {
+            "id": "m6",
+            "t": 0.3,
+            "label": "6",
+            "name": {
+              "en": "Check valve",
+              "de": "Rückschlagventil"
+            },
+            "explanation": {
+              "en": "The check valve lets water flow in one direction only. It stops water flowing backwards through an idle branch.",
+              "de": "Das Rückschlagventil lässt Wasser nur in eine Richtung fließen. Es verhindert, dass Wasser rückwärts durch einen stillstehenden Zweig fließt."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Hot heating water to the coil in the tank.",
+          "de": "Heißes Heizwasser zur Wendel im Speicher."
+        }
+      }
+    },
+    {
+      "id": "chargeret",
+      "source": "tank",
+      "sourceHandle": "coil_out",
+      "target": "buffer",
+      "targetHandle": "b",
+      "data": {
+        "kind": "return",
+        "modes": [
+          "dhw"
+        ],
+        "points": [
+          [
+            395,
+            508
+          ]
+        ],
+        "markers": [],
+        "explanation": {
+          "en": "Cooled water from the coil back into the bottom of the buffer.",
+          "de": "Abgekühltes Wasser von der Wendel zurück unten in den Puffer."
+        }
+      }
+    }
+  ],
+  "walkthrough": [
+    {
+      "text": {
+        "en": "The boiler burns at full power. The boiler pump loads the buffer.",
+        "de": "Der Kessel brennt mit voller Leistung. Die Kesselpumpe lädt den Puffer."
+      },
+      "focus": [
+        "boiler",
+        "pk",
+        "buffer"
+      ],
+      "mode": "heat"
+    },
+    {
+      "text": {
+        "en": "While the return is cold, the return temperature raise mixes hot water into it.",
+        "de": "Solange der Rücklauf kalt ist, mischt die Rücklaufanhebung heißes Wasser bei."
+      },
+      "focus": [
+        "boiler",
+        "pk",
+        "jf",
+        "jrr",
+        "raise"
+      ],
+      "mode": "heat"
+    },
+    {
+      "text": {
+        "en": "PC1 takes water from the buffer to the radiators, also when the fire is out. The mixing valve sets the temperature.",
+        "de": "PC1 holt Wasser aus dem Puffer zu den Heizkörpern, auch wenn das Feuer aus ist. Der Mischer regelt die Temperatur."
+      },
+      "focus": [
+        "buffer",
+        "jh",
+        "jmix",
+        "jby",
+        "pc1",
+        "radiators"
+      ],
+      "mode": "heat"
+    },
+    {
+      "text": {
+        "en": "The tank pump loads the hot-water tank from the top of the buffer.",
+        "de": "Die Ladepumpe lädt den Warmwasserspeicher aus dem oberen Teil des Puffers."
+      },
+      "focus": [
+        "jh",
+        "pcl",
+        "tank",
+        "buffer"
+      ],
+      "mode": "dhw"
+    }
+  ]
+}

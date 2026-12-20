@@ -1,0 +1,291 @@
+{
+  "version": 1,
+  "title": {
+    "en": "Gas combi boiler, radiators, instant hot water",
+    "de": "Gas-Kombitherme, Heizkörper, Warmwasser im Durchlauf"
+  },
+  "modes": [
+    {
+      "id": "heat",
+      "name": {
+        "en": "Heating",
+        "de": "Heizen"
+      },
+      "description": {
+        "en": "The boiler heats the rooms.",
+        "de": "Der Kessel heizt die Räume."
+      }
+    },
+    {
+      "id": "dhw",
+      "name": {
+        "en": "Hot water",
+        "de": "Warmwasser"
+      },
+      "description": {
+        "en": "The combi boiler heats drinking water on demand. Heating pauses for this time.",
+        "de": "Die Kombitherme erwärmt das Trinkwasser bei Bedarf. Die Heizung pausiert so lange."
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "id": "boiler",
+      "position": {
+        "x": 0,
+        "y": 110
+      },
+      "data": {
+        "symbol": "box",
+        "label": {
+          "en": "Combi boiler",
+          "de": "Kombitherme"
+        },
+        "detail": {
+          "en": "Gas",
+          "de": "Gas"
+        },
+        "explanation": {
+          "en": "A gas boiler with a built-in pump, expansion vessel, diverter valve and a plate heat exchanger for hot water. When a tap opens, it stops heating and heats the drinking water.",
+          "de": "Ein Gaskessel mit eingebauter Pumpe, Ausdehnungsgefäß, Umschaltventil und Plattenwärmetauscher für Warmwasser. Wenn ein Warmwasserhahn geöffnet wird, unterbricht er die Heizung und erwärmt das Trinkwasser."
+        }
+      },
+      "width": 140,
+      "height": 80
+    },
+    {
+      "id": "radiators",
+      "position": {
+        "x": 300,
+        "y": 122
+      },
+      "data": {
+        "symbol": "radiator",
+        "label": {
+          "en": "Radiators",
+          "de": "Heizkörper"
+        },
+        "explanation": {
+          "en": "The radiators give heat to the rooms. Larger radiators need a lower flow temperature for the same heat. That saves energy with every heat source.",
+          "de": "Die Heizkörper geben Wärme an die Räume ab. Größere Heizkörper brauchen für dieselbe Wärme eine niedrigere Vorlauftemperatur. Das spart Energie bei jedem Wärmeerzeuger."
+        }
+      }
+    },
+    {
+      "id": "jret",
+      "position": {
+        "x": 64,
+        "y": 294
+      },
+      "data": {
+        "symbol": "junction"
+      }
+    },
+    {
+      "id": "main",
+      "position": {
+        "x": -220,
+        "y": 126
+      },
+      "data": {
+        "symbol": "box",
+        "label": {
+          "en": "Cold water main",
+          "de": "Kaltwasseranschluss"
+        },
+        "explanation": {
+          "en": "The mains water supply of the house.",
+          "de": "Der Trinkwasseranschluss des Hauses."
+        }
+      },
+      "width": 120,
+      "height": 48
+    },
+    {
+      "id": "taps",
+      "position": {
+        "x": 200,
+        "y": 20
+      },
+      "data": {
+        "symbol": "tap",
+        "label": {
+          "en": "Taps",
+          "de": "Zapfstellen"
+        },
+        "explanation": {
+          "en": "Kitchen, bathroom and shower.",
+          "de": "Küche, Bad und Dusche."
+        }
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "hflow",
+      "source": "boiler",
+      "sourceHandle": "r",
+      "target": "radiators",
+      "targetHandle": "in",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "heat"
+        ],
+        "points": [],
+        "markers": [
+          {
+            "id": "m1",
+            "t": 0.6,
+            "label": "1",
+            "name": {
+              "en": "Thermostatic valves",
+              "de": "Thermostatventile"
+            },
+            "explanation": {
+              "en": "Thermostatic valves on each radiator limit the room temperature.",
+              "de": "Thermostatventile an jedem Heizkörper begrenzen die Raumtemperatur."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Hot water to the radiators.",
+          "de": "Heißes Wasser zu den Heizkörpern."
+        }
+      }
+    },
+    {
+      "id": "hret",
+      "source": "radiators",
+      "sourceHandle": "out",
+      "target": "jret",
+      "targetHandle": "r",
+      "data": {
+        "kind": "return",
+        "modes": [
+          "heat"
+        ],
+        "points": [
+          [
+            370.0,
+            300.0
+          ]
+        ],
+        "markers": []
+      }
+    },
+    {
+      "id": "ret",
+      "source": "jret",
+      "sourceHandle": "t",
+      "target": "boiler",
+      "targetHandle": "b",
+      "data": {
+        "kind": "return",
+        "modes": [
+          "heat"
+        ],
+        "points": [],
+        "markers": [
+          {
+            "id": "m2",
+            "t": 0.5,
+            "label": "2",
+            "name": {
+              "en": "Filter and magnet",
+              "de": "Filter mit Magnet"
+            },
+            "explanation": {
+              "en": "A dirt filter with a magnet catches sludge and rust before they reach the heat source.",
+              "de": "Ein Schmutzfilter mit Magnet fängt Schlamm und Rost ab, bevor sie den Wärmeerzeuger erreichen."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Cool water back to the boiler. A cool return lets the boiler condense and saves gas.",
+          "de": "Kühles Wasser zurück zum Kessel. Ein kühler Rücklauf lässt den Kessel kondensieren und spart Gas."
+        }
+      }
+    },
+    {
+      "id": "cold",
+      "source": "main",
+      "sourceHandle": "r",
+      "target": "boiler",
+      "targetHandle": "l",
+      "data": {
+        "kind": "cold",
+        "modes": [
+          "dhw"
+        ],
+        "points": [],
+        "markers": [],
+        "explanation": {
+          "en": "Cold drinking water into the boiler.",
+          "de": "Kaltes Trinkwasser in den Kessel."
+        }
+      }
+    },
+    {
+      "id": "hot",
+      "source": "boiler",
+      "sourceHandle": "t",
+      "target": "taps",
+      "targetHandle": "in",
+      "data": {
+        "kind": "dhw",
+        "modes": [
+          "dhw"
+        ],
+        "points": [
+          [
+            70.0,
+            40.0
+          ]
+        ],
+        "markers": [],
+        "explanation": {
+          "en": "Hot water straight to the taps. The boiler's output limits how many taps can run at once.",
+          "de": "Warmwasser direkt zu den Zapfstellen. Die Leistung des Geräts begrenzt, wie viele Hähne gleichzeitig laufen können."
+        }
+      }
+    }
+  ],
+  "walkthrough": [
+    {
+      "text": {
+        "en": "The combi boiler heats the heating water with gas. Its internal pump moves it to the radiators.",
+        "de": "Die Kombitherme erwärmt das Heizwasser mit Gas. Ihre interne Pumpe fördert es zu den Heizkörpern."
+      },
+      "focus": [
+        "boiler",
+        "radiators"
+      ],
+      "mode": "heat"
+    },
+    {
+      "text": {
+        "en": "The water cools in the radiators and flows back. The cooler the return, the more the boiler condenses.",
+        "de": "Das Wasser kühlt in den Heizkörpern ab und fließt zurück. Je kühler der Rücklauf, desto mehr kondensiert der Kessel."
+      },
+      "focus": [
+        "radiators",
+        "jret",
+        "boiler"
+      ],
+      "mode": "heat"
+    },
+    {
+      "text": {
+        "en": "When a hot tap opens, the boiler switches to hot water and heats the drinking water on the fly.",
+        "de": "Wenn ein Warmwasserhahn geöffnet wird, schaltet die Kombitherme auf Warmwasser und erwärmt das Trinkwasser im Durchlauf."
+      },
+      "focus": [
+        "main",
+        "boiler",
+        "taps"
+      ],
+      "mode": "dhw"
+    }
+  ]
+}
