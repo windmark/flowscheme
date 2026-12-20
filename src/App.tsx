@@ -1,6 +1,6 @@
 import { Background, ConnectionMode, Controls, ReactFlow, type OnEdgesChange, type OnNodesChange, type ReactFlowInstance } from '@xyflow/react'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Diagram, type SymbolId } from './diagram/schema'
+import { Diagram, PIPE_KINDS, type SymbolId } from './diagram/schema'
 import { EditPanel, SymbolSheet, uid } from './Editor'
 import example from './examples/heat-pump.json'
 import { ArrowDefs, ComponentNode, PipeEdge, ViewContext, type FsEdge, type FsNode, type Selection } from './flow'
@@ -122,7 +122,7 @@ export default function App() {
     const c = document.querySelector('.canvas')!.getBoundingClientRect()
     const p = rf.current!.screenToFlowPosition({ x: c.x + c.width / 2, y: c.y + c.height / 2 })
     const id = uid(symbol)
-    setDoc((d) => ({ ...d, nodes: [...d.nodes, { id, type: 'component', position: p, data: { symbol, label: {}, explanation: {} } }] }))
+    setDoc((d) => ({ ...d, nodes: [...d.nodes, { id, type: 'component', position: p, data: { symbol, label: {}, detail: {}, explanation: {} } }] }))
     select({ kind: 'node', id })
     setAdding(false)
   }
@@ -233,10 +233,19 @@ export default function App() {
                 snapGrid={[5, 5]}
                 minZoom={0.2}
                 fitView
+                fitViewOptions={{ padding: 0.05 }}
               >
                 <Background />
                 <Controls showInteractive={false} />
               </ReactFlow>
+              {!editing && <div className="legend">
+                {PIPE_KINDS.filter((k) => k !== 'other' && doc.edges.some((e) => e.data.kind === k)).map((k) => (
+                  <span key={k}>
+                    <i className={`swatch pipe-${k}`} style={{ borderColor: `var(--${k})` }} />
+                    {t(`kind_${k}`)}
+                  </span>
+                ))}
+              </div>}
               {adding && <SymbolSheet onPick={addNode} onClose={() => setAdding(false)} />}
             </main>
             {editing ? (

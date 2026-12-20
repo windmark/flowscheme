@@ -43,7 +43,7 @@
     {
       "id": "indoor",
       "position": {
-        "x": 200,
+        "x": 210,
         "y": 20
       },
       "data": {
@@ -57,14 +57,14 @@
           "de": "Die Inneneinheit enthält die Pumpen, den Heizstab, das 3-Wege-Ventil und den Pufferspeicher in einem Gehäuse."
         }
       },
-      "width": 480,
-      "height": 320
+      "width": 530,
+      "height": 300
     },
     {
       "id": "outdoor",
       "position": {
-        "x": 20,
-        "y": 136
+        "x": 0,
+        "y": 122
       },
       "data": {
         "symbol": "heat_pump",
@@ -75,14 +75,18 @@
         "explanation": {
           "en": "The outdoor unit takes heat from the outside air and transfers it to the heating water. Its compressor makes the water warmer than the air. It works best with low flow temperatures.",
           "de": "Die Außeneinheit nimmt Wärme aus der Außenluft auf und gibt sie an das Heizwasser ab. Der Verdichter macht das Wasser wärmer als die Luft. Sie arbeitet am besten mit niedrigen Vorlauftemperaturen."
+        },
+        "detail": {
+          "en": "Air to water",
+          "de": "Luft/Wasser"
         }
       }
     },
     {
       "id": "pc0",
       "position": {
-        "x": 220,
-        "y": 140
+        "x": 230,
+        "y": 124
       },
       "data": {
         "symbol": "pump",
@@ -99,8 +103,8 @@
     {
       "id": "heater",
       "position": {
-        "x": 300,
-        "y": 140
+        "x": 320,
+        "y": 124
       },
       "data": {
         "symbol": "heater",
@@ -117,8 +121,8 @@
     {
       "id": "vw1",
       "position": {
-        "x": 390,
-        "y": 138
+        "x": 430,
+        "y": 124
       },
       "data": {
         "symbol": "valve_3way",
@@ -135,26 +139,30 @@
     {
       "id": "buffer",
       "position": {
-        "x": 480,
-        "y": 60
+        "x": 550,
+        "y": 40
       },
       "data": {
         "symbol": "buffer_tank",
         "label": {
-          "en": "Buffer 70 l",
-          "de": "Puffer 70 l"
+          "en": "Buffer",
+          "de": "Puffer"
         },
         "explanation": {
           "en": "The buffer tank is where the two loops meet. The heat pump loads it, and the heating pump PC1 takes water from it. This parallel layout lets both pumps run at their own flow rates. The buffer also supplies heat for defrost.",
           "de": "Im Pufferspeicher treffen sich die zwei Kreise. Die Wärmepumpe lädt ihn, und die Heizungspumpe PC1 nimmt Wasser aus ihm. Durch diese Parallelschaltung kann jede Pumpe mit ihrem eigenen Volumenstrom laufen. Der Puffer liefert auch die Wärme zum Abtauen."
+        },
+        "detail": {
+          "en": "70 l",
+          "de": "70 l"
         }
       }
     },
     {
       "id": "pc1",
       "position": {
-        "x": 590,
-        "y": 62
+        "x": 650,
+        "y": 48
       },
       "data": {
         "symbol": "pump",
@@ -171,8 +179,8 @@
     {
       "id": "vessel",
       "position": {
-        "x": 490,
-        "y": 230
+        "x": 550,
+        "y": 200
       },
       "data": {
         "symbol": "expansion_vessel",
@@ -189,8 +197,8 @@
     {
       "id": "radiators",
       "position": {
-        "x": 760,
-        "y": 42
+        "x": 800,
+        "y": 36
       },
       "data": {
         "symbol": "radiator",
@@ -201,14 +209,18 @@
         "explanation": {
           "en": "The radiators give the heat to the rooms. Large radiators need a lower flow temperature, and a lower flow temperature makes the heat pump more efficient.",
           "de": "Die Heizkörper geben die Wärme an die Räume ab. Große Heizkörper brauchen eine niedrigere Vorlauftemperatur, und das macht die Wärmepumpe effizienter."
+        },
+        "detail": {
+          "en": "Existing",
+          "de": "Bestand"
         }
       }
     },
     {
       "id": "tank",
       "position": {
-        "x": 360,
-        "y": 400
+        "x": 300,
+        "y": 380
       },
       "data": {
         "symbol": "dhw_tank",
@@ -219,14 +231,18 @@
         "explanation": {
           "en": "The hot-water tank stores drinking water. A coil inside it carries heating water from the heat pump and warms the drinking water. The two waters never mix.",
           "de": "Der Warmwasserspeicher speichert Trinkwasser. Eine Heizschlange im Speicher führt Heizwasser von der Wärmepumpe und erwärmt das Trinkwasser. Die beiden Wässer mischen sich nie."
+        },
+        "detail": {
+          "en": "Drinking water",
+          "de": "Trinkwasser"
         }
       }
     },
     {
       "id": "taps",
       "position": {
-        "x": 600,
-        "y": 401.5
+        "x": 540,
+        "y": 372
       },
       "data": {
         "symbol": "tap",
@@ -243,8 +259,8 @@
     {
       "id": "main",
       "position": {
-        "x": 560,
-        "y": 492
+        "x": 540,
+        "y": 428
       },
       "data": {
         "symbol": "box",
@@ -257,8 +273,8 @@
           "de": "Der Hausanschluss liefert kaltes Trinkwasser mit Netzdruck."
         }
       },
-      "width": 100,
-      "height": 50
+      "width": 120,
+      "height": 48
     }
   ],
   "edges": [
@@ -352,12 +368,12 @@
         },
         "points": [
           [
-            455,
-            160
+            520,
+            140
           ],
           [
-            455,
-            82
+            520,
+            64
           ]
         ]
       }
@@ -378,24 +394,6 @@
           "en": "Cooler water from the bottom of the buffer goes back to the outdoor unit.",
           "de": "Kühleres Wasser unten aus dem Puffer fließt zurück zur Außeneinheit."
         },
-        "points": [
-          [
-            460,
-            148
-          ],
-          [
-            460,
-            320
-          ],
-          [
-            175,
-            320
-          ],
-          [
-            175,
-            192
-          ]
-        ],
         "markers": [
           {
             "id": "m2",
@@ -410,6 +408,24 @@
               "de": "Der Abscheider fängt Schmutz und Magnetit im Wasser auf. Das schützt den Wärmetauscher der Außeneinheit und die Pumpen."
             }
           }
+        ],
+        "points": [
+          [
+            535,
+            136
+          ],
+          [
+            535,
+            300
+          ],
+          [
+            170,
+            300
+          ],
+          [
+            170,
+            164
+          ]
         ]
       }
     },
@@ -430,16 +446,16 @@
         },
         "points": [
           [
-            412,
-            380
+            465,
+            360
           ],
           [
-            330,
-            380
+            280,
+            360
           ],
           [
-            330,
-            471.5
+            280,
+            424
           ]
         ]
       }
@@ -461,12 +477,12 @@
         },
         "points": [
           [
-            150,
-            510.5
+            160,
+            448
           ],
           [
-            150,
-            192
+            160,
+            164
           ]
         ]
       }
@@ -526,16 +542,6 @@
           "en": "The heating return goes back into the bottom of the buffer.",
           "de": "Der Heizungsrücklauf fließt unten zurück in den Puffer."
         },
-        "points": [
-          [
-            890,
-            82
-          ],
-          [
-            890,
-            148
-          ]
-        ],
         "markers": [
           {
             "id": "m3",
@@ -550,6 +556,12 @@
               "de": "Mit Kugelhähnen kann ein Fachbetrieb den Heizkreis für Wartung schließen, ohne die ganze Anlage zu entleeren."
             }
           }
+        ],
+        "points": [
+          [
+            870,
+            136
+          ]
         ]
       }
     },
@@ -565,7 +577,17 @@
         "explanation": {
           "en": "The expansion vessel connects to the heating water. Water only moves here when the pressure changes.",
           "de": "Das Ausdehnungsgefäß ist mit dem Heizwasser verbunden. Hier bewegt sich nur Wasser, wenn sich der Druck ändert."
-        }
+        },
+        "points": [
+          [
+            610,
+            180
+          ],
+          [
+            585,
+            180
+          ]
+        ]
       }
     },
     {

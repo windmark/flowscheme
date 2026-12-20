@@ -1,106 +1,133 @@
+/* One palette for light and dark. light-dark() follows the system setting, like React Flow does. */
 :root {
-  --ink: #343a40;
-  --muted: #868e96;
-  --paper: #fff;
-  --accent: #7048e8;
-  --flow: #e03131;
-  --return: #1c7ed6;
-  --dhw: #f08c00;
-  --cold: #2f9e44;
-  --circulation: #f08c00;
-  --refrigerant: #0c8599;
-  --other: #868e96;
+  color-scheme: light dark;
+  --bg: light-dark(#f7f7f8, #161616);
+  --surface: light-dark(#ffffff, #222222);
+  --line: light-dark(#d9dbe0, #3a3a3a);
+  --ink: light-dark(#1f2328, #e8e8e8);
+  --muted: light-dark(#6b7280, #9a9a9a);
+  --accent: light-dark(#5b4fc7, #6c5fe0);
+  --accent-soft: light-dark(#eeecfb, #2b2750);
+  --tank: light-dark(#fff4dc, #5a3d12);
+  --tank-line: light-dark(#e0a33b, #c98a2b);
+  --tank-ink: light-dark(#8a5a00, #f2b34c);
+  --flow: light-dark(#d9483f, #e5594f);
+  --return: light-dark(#3b7fd9, #4f93e6);
+  --dhw: light-dark(#e0952b, #e8a645);
+  --cold: light-dark(#4f9a3c, #74b257);
+  --circulation: var(--dhw);
+  --refrigerant: light-dark(#0f8c99, #3bb3bf);
+  --other: var(--muted);
+  --xy-background-color: var(--bg);
+  --xy-background-pattern-dots-color: var(--line);
+  background: var(--bg);
   color: var(--ink);
-  font-family: system-ui, sans-serif;
+  font-family: system-ui, -apple-system, sans-serif;
 }
 
 html, body, #root { height: 100%; margin: 0; }
-.bar button, .panel button, .sheet button { font: inherit; min-height: 36px; padding: 0 12px; border: 1px solid #ced4da; border-radius: 8px; background: var(--paper); color: inherit; }
-.bar button.on, .panel button.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+button, input, textarea, select { font: inherit; color: inherit; }
 
 .app { height: 100dvh; display: flex; flex-direction: column; }
 .body { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
-.bar { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 1px solid #e9ecef; }
-.bar h1 { flex: 1; min-width: 0; margin: 0; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .canvas { position: relative; min-height: 0; }
-.modes, .tools { display: flex; gap: 6px; padding: 8px 12px; overflow-x: auto; border-bottom: 1px solid #e9ecef; }
-.modes button, .tools button { flex: none; font: inherit; min-height: 36px; padding: 0 14px; border: 1px solid #ced4da; border-radius: 18px; background: var(--paper); color: inherit; }
-.modes button.on, .tools button.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 
-.panel { max-height: 38dvh; overflow-y: auto; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid #e9ecef; }
-.panel h2 { margin: 0 0 6px; font-size: 17px; }
+/* Bars and buttons */
+.bar { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--line); background: var(--surface); }
+.bar h1 { flex: 1; min-width: 0; margin: 0; font-size: 16px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.modes, .tools { display: flex; gap: 8px; padding: 8px 12px; overflow-x: auto; border-bottom: 1px solid var(--line); }
+.tools { background: var(--surface); }
+.bar button, .modes button, .tools button, .panel button, .sheet button, .menu summary {
+  flex: none; min-height: 36px; padding: 0 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); cursor: pointer;
+}
+.bar button.on, .modes button.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.tools button:disabled { opacity: 0.4; }
+
+/* Panel */
+.panel { max-height: 38dvh; overflow-y: auto; padding: 14px 16px calc(14px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--surface); }
+.panel h2 { margin: 0 0 6px; font-size: 17px; font-weight: 600; }
+.panel h3 { margin: 16px 0 6px; font-size: 15px; }
 .panel p { margin: 0 0 8px; line-height: 1.45; }
 .hint { color: var(--muted); }
-.notice { padding: 8px 10px; border-radius: 8px; background: #f3f0ff; font-size: 14px; }
 .disclaimer { font-size: 12px; color: var(--muted); }
-
+.notice { padding: 8px 10px; border-radius: 8px; background: var(--accent-soft); font-size: 14px; }
 @media (min-width: 900px) {
   .body { grid-template-columns: minmax(0, 1fr) 360px; grid-template-rows: minmax(0, 1fr); }
-  .panel { max-height: none; border-top: 0; border-left: 1px solid #e9ecef; }
+  .panel { max-height: none; border-top: 0; border-left: 1px solid var(--line); }
 }
 
-/* Symbols */
-.sym { position: relative; }
-.sym svg { display: block; overflow: visible; fill: var(--paper); stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
-.sym text { fill: var(--ink); stroke: none; font-weight: 600; }
-.sym .accent { stroke: var(--accent); fill: #f3f0ff; }
-.sym .frame { fill: none; stroke: var(--muted); stroke-dasharray: 6 4; }
+/* Parts: plain rounded boxes with a label and an optional second line */
+.sym {
+  box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  padding: 4px 6px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); text-align: center;
+}
+.sym .label { font-size: 13px; font-weight: 500; line-height: 1.2; hyphens: auto; overflow-wrap: anywhere; }
+.sym .detail { font-size: 11px; color: var(--muted); line-height: 1.2; }
+.sym.accent { background: var(--tank); border-color: var(--tank-line); color: var(--tank-ink); }
+.sym.accent .detail { color: var(--tank-ink); }
+.sym-frame { align-items: flex-start; justify-content: flex-start; border: 1.5px dashed var(--muted); border-radius: 12px; background: transparent; opacity: 0.8; }
+.sym-frame .label { font-size: 12px; font-weight: 400; color: var(--muted); }
+.react-flow__node.selected .sym { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+
 /* A frame takes taps only on its label, so pipes and parts inside it stay tappable. */
 .react-flow__node:has(.sym-frame) { pointer-events: none; }
-.sym-frame .react-flow__resize-control { pointer-events: all; }
-.sym-frame .label-in { inset: 0 auto auto 0; padding: 6px 10px; pointer-events: auto; cursor: pointer; }
-.label { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 3px; font-size: 12px; white-space: nowrap; }
-.label-in { position: absolute; inset: 0; display: grid; place-items: center; padding: 4px; font-size: 12px; text-align: center; hyphens: auto; overflow-wrap: anywhere; }
-.sym-frame .label-in { color: var(--muted); }
-.sym-dhw_tank .label-in { bottom: 50%; }
-.react-flow__node.selected .sym svg { stroke-width: 3.5; }
-.react-flow__node.selected .sym-frame svg { stroke-width: 2; }
+.sym-frame .label, .sym-frame .react-flow__resize-control { pointer-events: all; cursor: pointer; }
 
-/* Ports stay invisible in the viewer. The editor shows them. */
-.react-flow__handle { width: 8px; height: 8px; min-width: 0; min-height: 0; background: var(--ink); border: 0; opacity: 0; }
+/* Ports are hidden in view mode and shown in edit mode. */
+.react-flow__handle { width: 8px; height: 8px; min-width: 0; min-height: 0; border: 0; background: transparent; opacity: 0; }
+.is-editing .react-flow__handle { opacity: 1; width: 12px; height: 12px; background: var(--surface); border: 2px solid var(--accent); }
+/* A larger invisible area makes ports easy to hit with a finger. */
+.is-editing .react-flow__handle::after { content: ''; position: absolute; inset: -12px; }
 
 /* Pipes */
-.pipe { stroke-width: 2.5; fill: none; }
-.pipe.selected { stroke-width: 5; }
-.pipe-circulation { stroke-dasharray: 6 4; }
-.fitting { position: absolute; width: 20px; height: 20px; padding: 0; border: 2px solid var(--paper); border-radius: 50%; background: var(--accent); color: var(--paper); font-size: 11px; font-weight: 700; cursor: pointer; pointer-events: all; }
-.fitting.selected { outline: 3px solid var(--ink); }
-
-/* Modes */
+.pipe { stroke-width: 2; fill: none; stroke-linejoin: round; }
+.pipe.selected { stroke-width: 4; }
+.pipe-circulation { stroke-dasharray: 6 5; }
 .pipe.dim, .fitting.dim { opacity: 0.15; }
-.pipe.flowing { stroke-dasharray: 10 6; animation: flow 0.8s linear infinite; }
-@keyframes flow { to { stroke-dashoffset: -16; } }
+.pipe.flowing { stroke-dasharray: 8 6; animation: flow 0.8s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -14; } }
 @media (prefers-reduced-motion: reduce) { .pipe.flowing { animation: none; } }
+
+/* Fittings and bend handles stay above raised pipe layers. */
+.react-flow__edgelabel-renderer { z-index: 1001; }
+.fitting {
+  position: absolute; width: 22px; height: 22px; padding: 0; border: 1.5px solid light-dark(#8e84e8, #8e84e8); border-radius: 50%;
+  background: var(--accent); color: #fff; font-size: 11px; font-weight: 600; cursor: pointer; pointer-events: all;
+}
+.fitting.selected { box-shadow: 0 0 0 3px var(--ink); }
+.bend, .add-bend { position: absolute; pointer-events: all; touch-action: none; }
+.bend { width: 16px; height: 16px; border-radius: 50%; background: var(--surface); border: 3px solid var(--ink); cursor: grab; }
+.add-bend { width: 22px; height: 22px; padding: 0; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); font-size: 15px; line-height: 1; }
+
+/* Legend */
+.legend { position: absolute; left: 56px; right: 80px; bottom: 8px; z-index: 5; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: var(--muted); pointer-events: none; }
+.legend span { display: flex; align-items: center; gap: 6px; }
+.swatch { width: 18px; border-top: 2px solid; }
+.swatch.pipe-circulation { border-top-style: dashed; }
+
+/* React Flow controls in the palette */
+.react-flow__controls { box-shadow: none; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.react-flow__controls-button { background: var(--surface); border-color: var(--line); color: var(--ink); fill: var(--ink); }
+.react-flow__attribution { background: transparent; opacity: 0.5; }
 
 /* Menu */
 .menu { position: relative; }
-.menu summary { list-style: none; cursor: pointer; min-width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid #ced4da; border-radius: 8px; font-size: 20px; }
+.menu summary { list-style: none; display: grid; place-items: center; padding: 0 10px; font-size: 18px; }
 .menu summary::-webkit-details-marker { display: none; }
-.menu div { position: absolute; right: 0; top: 42px; z-index: 20; display: flex; flex-direction: column; min-width: 190px; padding: 4px; background: var(--paper); border: 1px solid #ced4da; border-radius: 10px; box-shadow: 0 6px 20px rgb(0 0 0 / 0.12); }
-.menu div button { border: 0; text-align: left; min-height: 44px; }
+.menu div { position: absolute; right: 0; top: 42px; z-index: 20; display: flex; flex-direction: column; min-width: 190px; padding: 4px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 24px rgb(0 0 0 / 0.18); }
+.menu div button { border: 0; text-align: left; min-height: 44px; background: transparent; }
 
-/* Editor */
-.tools { background: #f8f9fa; }
-.tools button:disabled { opacity: 0.4; }
-.is-editing .react-flow__handle { opacity: 1; width: 12px; height: 12px; background: var(--paper); border: 2px solid var(--accent); }
-/* A larger invisible area makes ports easy to hit with a finger. */
-.is-editing .react-flow__handle::after { content: ''; position: absolute; inset: -12px; }
-.bend, .add-bend { position: absolute; pointer-events: all; touch-action: none; }
-.bend { width: 18px; height: 18px; border-radius: 50%; background: var(--paper); border: 3px solid var(--ink); cursor: grab; }
-.add-bend { width: 22px; height: 22px; padding: 0; border-radius: 50%; border: 1px solid var(--muted); background: var(--paper); color: var(--ink); font-size: 15px; line-height: 1; opacity: 0.85; }
-.panel h3 { margin: 16px 0 6px; font-size: 15px; }
-.field { display: flex; flex-direction: column; gap: 4px; margin: 0 0 10px; font-size: 13px; color: var(--muted); border: 0; padding: 0; }
-.field input:not([type]), .field textarea, .field select { font: inherit; font-size: 16px; color: var(--ink); padding: 8px; border: 1px solid #ced4da; border-radius: 8px; }
-.field input[type='range'] { width: 100%; }
+/* Edit panel */
+.field { display: flex; flex-direction: column; gap: 4px; margin: 0 0 10px; padding: 0; border: 0; font-size: 13px; color: var(--muted); }
+.field input:not([type]), .field textarea, .field select { font-size: 16px; color: var(--ink); background: var(--bg); padding: 8px; border: 1px solid var(--line); border-radius: 8px; }
+.field input[type='range'] { width: 100%; accent-color: var(--accent); }
 .check { display: flex; align-items: center; gap: 8px; min-height: 36px; color: var(--ink); font-size: 15px; }
+.check input { accent-color: var(--accent); }
 .row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
-.mode-edit { padding: 8px 0 12px; border-bottom: 1px solid #e9ecef; margin-bottom: 8px; }
+.mode-edit { padding: 8px 0 12px; border-bottom: 1px solid var(--line); margin-bottom: 8px; }
 .panel.editing { max-height: 36dvh; }
 
 /* Symbol picker */
-.sheet { position: absolute; inset: auto 0 0 0; z-index: 10; max-height: 70%; overflow-y: auto; padding: 12px; background: var(--paper); border-top: 1px solid #ced4da; box-shadow: 0 -6px 20px rgb(0 0 0 / 0.08); display: flex; flex-direction: column; gap: 10px; }
-.sheet-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
-.sheet-grid button { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 4px; font-size: 12px; min-height: 84px; }
-.sym-icon { width: 48px; height: 40px; fill: var(--paper); stroke: var(--ink); stroke-width: 2; }
-/* Fittings and bend handles stay above raised pipe layers. */
-.react-flow__edgelabel-renderer { z-index: 1001; }
+.sheet { position: absolute; inset: auto 0 0 0; z-index: 10; max-height: 70%; overflow-y: auto; padding: 12px; background: var(--surface); border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; }
+.sheet-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; }
+.sheet-grid button { min-height: 52px; font-size: 13px; }

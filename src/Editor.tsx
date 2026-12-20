@@ -49,6 +49,7 @@ export function EditPanel({ doc, sel, update, select }: Props) {
       <>
         <h2>{t(SYMBOLS[node.data.symbol].name)}</h2>
         <TextField label={t('label')} value={node.data.label} onChange={(label) => setNode({ label })} />
+        <TextField label={t('detail')} value={node.data.detail} onChange={(detail) => setNode({ detail })} />
         <TextField label={t('explanation')} value={node.data.explanation} onChange={(explanation) => setNode({ explanation })} long />
       </>
     )
@@ -145,13 +146,9 @@ export function SymbolSheet({ onPick, onClose }: { onPick: (s: SymbolId) => void
     <div className="sheet">
       <div className="sheet-grid">
         {SYMBOL_IDS.map((id) => {
-          const def = SYMBOLS[id]
           return (
             <button key={id} onClick={() => onPick(id)}>
-              <svg className="sym-icon" viewBox={`-2 -2 ${def.w + 4} ${def.h + 4}`}>
-                {def.draw(def.w, def.h)}
-              </svg>
-              {t(def.name)}
+              {t(SYMBOLS[id].name)}
             </button>
           )
         })}

@@ -47,14 +47,13 @@ export function ComponentNode({ data, width, height, selected }: NodeProps<FsNod
   const def = SYMBOLS[data.symbol]
   const w = (def.resizable && width) || def.w
   const h = (def.resizable && height) || def.h
-  const label = t(data.label)
+  const label = t(data.label) || (editing ? t(def.name) : '')
+  const detail = t(data.detail)
   return (
-    <div className={`sym sym-${data.symbol}`} style={{ width: w, height: h }}>
+    <div className={`sym sym-${data.symbol}${def.accent ? ' accent' : ''}`} style={{ width: w, height: h }}>
       {def.resizable && editing && <NodeResizer isVisible={selected} minWidth={40} minHeight={30} />}
-      <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`}>
-        {def.draw(w, h)}
-      </svg>
-      {label && <div className={def.labelInside ? 'label-in' : 'label'}>{label}</div>}
+      {label && <span className="label">{label}</span>}
+      {detail && <span className="detail">{detail}</span>}
       {def.ports.map((port) => (
         <Handle
           key={port.id}
@@ -141,8 +140,8 @@ export function ArrowDefs() {
     <svg width={0} height={0} style={{ position: 'absolute' }}>
       <defs>
         {PIPE_KINDS.map((k) => (
-          <marker key={k} id={`arrow-${k}`} viewBox="0 0 10 10" refX={9} refY={5} markerWidth={6} markerHeight={6} orient="auto-start-reverse">
-            <path d="M0,0 L10,5 L0,10 Z" fill={`var(--${k})`} />
+          <marker key={k} id={`arrow-${k}`} viewBox="0 0 10 10" refX={9} refY={5} markerWidth={7} markerHeight={7} orient="auto-start-reverse">
+            <path d="M2,1 L9,5 L2,9" fill="none" stroke={`var(--${k})`} strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" />
           </marker>
         ))}
       </defs>
