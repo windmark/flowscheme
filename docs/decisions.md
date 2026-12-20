@@ -1,0 +1,33 @@
+# Decisions
+
+This file records the product and technical decisions for flowscheme. Add a line when a decision changes.
+
+## Product
+
+- flowscheme is an open-source community tool under the MIT license.
+- The first target users are forum helpers. They explain heating systems of other people in forums.
+- The symbol library and examples are for heating systems. The data format and the code do not depend on heating.
+- Symbols are friendly and look similar to DIN symbols. There is no strict DIN symbol set.
+- The UI and diagram texts are in English and German.
+- There are no accounts and no public gallery. Only people with the link can see a shared diagram.
+- Each diagram shows a disclaimer: a user made it and nobody checked it.
+
+## First version
+
+The first version contains:
+
+1. A viewer: pan, zoom, tap a part, pipe or fitting to read its explanation.
+2. Operating modes: inactive pipes are dim, active pipes show animated flow.
+3. An editor that works on a phone: add symbols, connect pipes, add bends, edit texts and modes.
+4. Sharing: a link that contains the full diagram.
+
+Walkthroughs, more symbols, templates and a forum embed come later.
+
+## Technical
+
+- The app is static and runs on GitHub Pages. All editing happens in the browser.
+- React Flow renders the diagram. The diagram document uses React Flow nodes and edges. Our own fields are in `data`.
+- A zod schema defines the diagram document. The same schema validates shared links and imported files.
+- A share link contains the compressed diagram in the URL fragment. The server never receives the diagram. A link can be some thousand characters long.
+- The fragment starts with a format prefix (`#d=1.`). A later short-link store can use a different prefix, and old links continue to work.
+- AI import is not in the app. A published JSON Schema lets any language model write a diagram.
