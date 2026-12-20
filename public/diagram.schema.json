@@ -344,6 +344,45 @@
           "target"
         ]
       }
+    },
+    "walkthrough": {
+      "default": [],
+      "description": "Steps of a guided tour through the diagram.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "object",
+            "properties": {
+              "en": {
+                "type": "string"
+              },
+              "de": {
+                "type": "string"
+              }
+            },
+            "description": "Text in English and German. A missing language falls back to the other one."
+          },
+          "mode": {
+            "description": "Mode to show during the step.",
+            "type": "string",
+            "minLength": 1
+          },
+          "focus": {
+            "default": [],
+            "description": "Ids of parts, pipes or fittings to highlight. Pipes between two listed parts highlight too.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": [
+          "text"
+        ]
+      }
     }
   },
   "required": [

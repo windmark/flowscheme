@@ -69,6 +69,15 @@ const DiagramEdge = z.object({
 
 const Mode = z.object({ id: Id, name: Text, description: Text.default({}) })
 
+const Step = z.object({
+  text: Text,
+  mode: Id.optional().describe('Mode to show during the step.'),
+  focus: z
+    .array(Id)
+    .default([])
+    .describe('Ids of parts, pipes or fittings to highlight. Pipes between two listed parts highlight too.'),
+})
+
 export const Diagram = z
   .object({
     version: z.literal(1),
@@ -76,6 +85,7 @@ export const Diagram = z
     modes: z.array(Mode).default([]),
     nodes: z.array(DiagramNode),
     edges: z.array(DiagramEdge),
+    walkthrough: z.array(Step).default([]).describe('Steps of a guided tour through the diagram.'),
   })
   .superRefine((d, ctx) => {
     const ids = new Set<string>()
@@ -92,12 +102,20 @@ export const Diagram = z
         if (!modes.has(m)) ctx.addIssue({ code: 'custom', message: `Pipe ${e.id}: unknown mode ${m}` })
       }
     }
+    const markers = d.edges.flatMap((e) => e.data.markers.map((m) => m.id))
+    d.walkthrough.forEach((s, i) => {
+      if (s.mode && !modes.has(s.mode)) ctx.addIssue({ code: 'custom', message: `Step ${i + 1}: unknown mode ${s.mode}` })
+      for (const f of s.focus) {
+        if (!ids.has(f) && !markers.includes(f)) ctx.addIssue({ code: 'custom', message: `Step ${i + 1}: unknown id ${f}` })
+      }
+    })
   })
 
 export type Diagram = z.infer<typeof Diagram>
 export type DiagramNode = Diagram['nodes'][number]
 export type DiagramEdge = Diagram['edges'][number]
 export type Text = z.infer<typeof Text>
+export type Step = Diagram['walkthrough'][number]
 export type SymbolId = (typeof SYMBOL_IDS)[number]
 export type PipeKind = (typeof PIPE_KINDS)[number]
 
