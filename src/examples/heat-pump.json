@@ -275,6 +275,20 @@
       },
       "width": 120,
       "height": 48
+    },
+    {
+      "id": "jret",
+      "position": {
+        "x": 164,
+        "y": 294
+      },
+      "data": {
+        "symbol": "junction",
+        "explanation": {
+          "en": "Here the return from the buffer and the return from the hot-water coil join. One pipe takes the cool water back to the outdoor unit.",
+          "de": "Hier treffen sich der Rücklauf aus dem Puffer und der Rücklauf aus der Heizschlange. Ein Rohr bringt das kühle Wasser zurück zur Außeneinheit."
+        }
+      }
     }
   ],
   "edges": [
@@ -382,8 +396,8 @@
       "id": "bufret",
       "source": "buffer",
       "sourceHandle": "l2",
-      "target": "outdoor",
-      "targetHandle": "in",
+      "target": "jret",
+      "targetHandle": "r",
       "data": {
         "kind": "return",
         "modes": [
@@ -394,21 +408,6 @@
           "en": "Cooler water from the bottom of the buffer goes back to the outdoor unit.",
           "de": "Kühleres Wasser unten aus dem Puffer fließt zurück zur Außeneinheit."
         },
-        "markers": [
-          {
-            "id": "m2",
-            "t": 0.55,
-            "label": "2",
-            "name": {
-              "en": "Dirt and magnetite separator",
-              "de": "Schlamm- und Magnetitabscheider"
-            },
-            "explanation": {
-              "en": "The separator catches dirt and magnetite in the water. This protects the heat exchanger in the outdoor unit and the pumps.",
-              "de": "Der Abscheider fängt Schmutz und Magnetit im Wasser auf. Das schützt den Wärmetauscher der Außeneinheit und die Pumpen."
-            }
-          }
-        ],
         "points": [
           [
             535,
@@ -417,14 +416,6 @@
           [
             535,
             300
-          ],
-          [
-            170,
-            300
-          ],
-          [
-            170,
-            164
           ]
         ]
       }
@@ -464,8 +455,8 @@
       "id": "dhwret",
       "source": "tank",
       "sourceHandle": "coil_out",
-      "target": "outdoor",
-      "targetHandle": "in",
+      "target": "jret",
+      "targetHandle": "b",
       "data": {
         "kind": "return",
         "modes": [
@@ -477,13 +468,49 @@
         },
         "points": [
           [
-            160,
+            170,
             448
-          ],
+          ]
+        ]
+      }
+    },
+    {
+      "id": "ret",
+      "source": "jret",
+      "sourceHandle": "t",
+      "target": "outdoor",
+      "targetHandle": "in",
+      "data": {
+        "kind": "return",
+        "modes": [
+          "heat",
+          "dhw",
+          "defrost"
+        ],
+        "points": [
           [
-            160,
+            170,
             164
           ]
+        ],
+        "explanation": {
+          "en": "The common return takes the cooled water back to the outdoor unit, where it picks up heat again.",
+          "de": "Der gemeinsame Rücklauf bringt das abgekühlte Wasser zurück zur Außeneinheit. Dort nimmt es wieder Wärme auf."
+        },
+        "markers": [
+          {
+            "id": "m2",
+            "t": 0.35,
+            "label": "2",
+            "name": {
+              "en": "Dirt and magnetite separator",
+              "de": "Schlamm- und Magnetitabscheider"
+            },
+            "explanation": {
+              "en": "The separator catches dirt and magnetite in the water. This protects the heat exchanger in the outdoor unit and the pumps.",
+              "de": "Der Abscheider fängt Schmutz und Magnetit im Wasser auf. Das schützt den Wärmetauscher der Außeneinheit und die Pumpen."
+            }
+          }
         ]
       }
     },

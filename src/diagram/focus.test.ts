@@ -19,9 +19,19 @@ test('a pipe focuses its ends and fittings', () => {
 })
 
 test('a fitting focuses itself, its pipe and the pipe ends', () => {
-  expect([...focusOf(doc, { kind: 'marker', id: 'm2', edgeId: 'bufret' })!].sort()).toEqual(['buffer', 'bufret', 'm2', 'outdoor'])
+  expect([...focusOf(doc, { kind: 'marker', id: 'm4', edgeId: 'cold' })!].sort()).toEqual(['cold', 'm4', 'main', 'tank'])
 })
 
 test('a step highlights pipes between listed parts and the ends of listed pipes', () => {
   expect([...stepFocus(doc, ['pc1', 'radiators', 'cold'])].sort()).toEqual(['cold', 'heat2', 'm4', 'main', 'pc1', 'radiators', 'tank'])
+})
+
+test('highlighting passes through a junction', () => {
+  expect([...focusOf(doc, { kind: 'edge', id: 'dhwret' })!].sort()).toEqual(['buffer', 'bufret', 'dhwret', 'jret', 'm2', 'outdoor', 'ret', 'tank'])
+})
+
+test('a step treats a junction between two listed parts as listed', () => {
+  const f = stepFocus(doc, ['buffer', 'outdoor'])
+  expect(['bufret', 'jret', 'ret'].every((id) => f.has(id))).toBe(true)
+  expect(f.has('dhwret')).toBe(false)
 })
