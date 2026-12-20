@@ -27,7 +27,7 @@ CI runs lint, typecheck, test and build on each pull request. A push to `main` d
 
 ## Use
 
-Open the app. Tap a part, pipe or fitting to read its explanation. The `DE`/`EN` button changes the language.
+Open the app. Tap a part, pipe or fitting to read its explanation. Tap a mode, for example Heating, to dim the pipes that carry no flow in that mode. The `DE`/`EN` button changes the language.
 
 ## Documentation
 
