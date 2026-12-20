@@ -1,4 +1,4 @@
-import { useContext } from 'react'
+import { useContext, useState } from 'react'
 import { PIPE_KINDS, SYMBOL_IDS, type Diagram, type Step, type SymbolId, type Text } from './diagram/schema'
 import { updateEdge, type Selection } from './flow'
 import { LangContext, UI, useTr } from './i18n'
@@ -18,6 +18,39 @@ function TextField({ label, value, onChange, long }: { label: string; value: Tex
       {label}
       {long ? <textarea rows={4} {...props} /> : <input {...props} />}
     </label>
+  )
+}
+
+function TagField({ tags, onChange }: { tags: string[]; onChange: (tags: string[]) => void }) {
+  const t = useTr()
+  const [draft, setDraft] = useState('')
+  const add = () => {
+    const tag = draft.trim()
+    if (tag && !tags.includes(tag)) onChange([...tags, tag])
+    setDraft('')
+  }
+  return (
+    <div className="field">
+      <label htmlFor="tag-input">{t('tags')}</label>
+      {tags.length > 0 && (
+        <div className="chips">
+          {tags.map((tag) => (
+            <button key={tag} className="on" aria-label={`${t('removeTag')}: ${tag}`} onClick={() => onChange(tags.filter((x) => x !== tag))}>
+              {tag} ×
+            </button>
+          ))}
+        </div>
+      )}
+      <input
+        id="tag-input"
+        value={draft}
+        placeholder={t('addTag')}
+        enterKeyHint="done"
+        onChange={(e) => setDraft(e.target.value.replace(',', ''))}
+        onKeyDown={(e) => (e.key === 'Enter' || e.key === ',') && (e.preventDefault(), add())}
+        onBlur={add}
+      />
+    </div>
   )
 }
 
@@ -114,6 +147,7 @@ export function EditPanel({ doc, sel, update, select }: Props) {
       <>
         <p className="hint">{t('editHint')}</p>
         <TextField label={t('title')} value={doc.title} onChange={(title) => update((d) => ({ ...d, title }))} />
+        <TagField tags={doc.tags} onChange={(tags) => update((d) => ({ ...d, tags }))} />
         <h3>{t('modes')}</h3>
         {doc.modes.map((m) => (
           <div key={m.id} className="mode-edit">

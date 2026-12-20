@@ -57,6 +57,8 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .panel p { margin: 0 0 8px; line-height: 1.45; }
 .hint { color: var(--muted); }
 .disclaimer { font-size: 12px; color: var(--muted); }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tags span { padding: 3px 8px; border-radius: 6px; background: var(--accent-soft); font-size: 12px; }
 .notice { margin-bottom: 10px; padding: 8px 10px; border-radius: 8px; background: var(--accent-soft); font-size: 14px; line-height: 1.4; }
 .notice .row { margin: 8px 0 0; }
 @media (min-width: 900px) {
