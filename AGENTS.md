@@ -43,6 +43,7 @@ Run lint, typecheck, test and build before you open a pull request. CI runs the 
 | `src/diagram/route.ts` | Port positions and right-angle bends for new pipes |
 | `src/diagram/share.ts` | Share links: the compressed diagram in the URL fragment |
 | `src/examples/heat-pump.json` | Example diagram and acceptance test |
+| `src/examples/index.ts` | Parsed example and its version, to offer updates of saved copies |
 | `public/diagram.schema.json` | Generated JSON Schema. Run `npm run schema` after a schema change. |
 | `docs/diagram-format.md` | Diagram format reference |
 | `docs/decisions.md` | Product and technical decisions |
