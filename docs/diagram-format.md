@@ -35,7 +35,8 @@ The full example is [`src/examples/heat-pump.json`](../src/examples/heat-pump.js
 | `version` | Always `1`. |
 | `title` | Diagram title. |
 | `modes[]` | Operating modes. Each mode has an `id`, a `name` and a `description`. |
-| `nodes[]` | Parts of the system. `data.symbol` selects the drawing. `position` is the top-left corner. |
+| `nodes[]` | Parts of the system. `data.symbol` sets the size and the ports. `position` is the top-left corner. |
+| `nodes[].data.label`, `detail` | First and second line of text in the box. |
 | `nodes[].width`, `height` | Size. Only the `frame` and `box` symbols use it. |
 | `edges[]` | Pipes between two ports. `sourceHandle` and `targetHandle` are port ids. |
 | `edges[].data.kind` | Pipe type. It sets the colour. |
@@ -65,7 +66,7 @@ Ids must be unique across nodes, edges and modes. An edge must refer to existing
 | `tap` | `in` |
 | `sensor` | `p` |
 
-`src/symbols.tsx` defines the size of each symbol and the position of each port.
+`src/symbols.ts` defines the size of each symbol and the position of each port. All symbols show as a rounded box with a label. The buffer tank uses an accent colour.
 
 ## Pipe kinds
 
