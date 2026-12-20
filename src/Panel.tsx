@@ -20,9 +20,9 @@ export function describe(doc: Diagram, sel: Selection): { title: Text; text: Tex
   return e && { title: has(e.data.label) ? e.data.label : UI[`kind_${e.data.kind}`], text: e.data.explanation }
 }
 
-export function Panel({ doc, sel }: { doc: Diagram; sel: Selection }) {
+export function Panel({ doc, sel, mode }: { doc: Diagram; sel: Selection; mode?: Diagram['modes'][number] }) {
   const t = useTr()
-  const d = describe(doc, sel)
+  const d = describe(doc, sel) ?? (mode && { title: mode.name, text: mode.description })
   return (
     <aside className="panel">
       {d ? (
