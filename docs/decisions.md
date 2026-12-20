@@ -23,6 +23,7 @@ The first version contains:
 
 Later additions: walkthroughs (added), image export (added), more symbols, templates and a forum embed.
 
+- A frame does not use React Flow parent nodes. When a frame moves, the parts and pipe bends inside it at the start of the drag move with it. Positions stay absolute, so the file format does not change.
 - A diagram has one walkthrough. A step lists parts, and the app highlights the pipes between them. This keeps step editing simple on a phone.
 
 ## Technical
