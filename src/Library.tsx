@@ -3,6 +3,7 @@ import { COLLECTIONS, facetLabels, filterEntries, loadDiagram, type Collection, 
 import type { Diagram } from './diagram/schema'
 import { THUMB_H, THUMB_W, thumbPaths } from './diagram/thumb'
 import { useTr } from './i18n'
+import { LETTERS, MAX_COMPARE } from './Compare'
 
 const KINDS = ['flow', 'return', 'dhw', 'cold', 'circulation', 'refrigerant', 'other'] as const
 
@@ -48,23 +49,29 @@ type Props = {
   onOpenMine: () => void
   onOpen: (c: Collection, list: Entry[], i: number) => void
   onClose: () => void
+  onCompare: (c: Collection, entries: Entry[]) => void
 }
 
 /** The library: all collections, the diagram saved on this device, and each collection with search and filters. */
-export function Library({ mine, onOpenMine, onOpen, onClose }: Props) {
+export function Library({ mine, onOpenMine, onOpen, onClose, onCompare }: Props) {
   const t = useTr()
   const [openId, setOpenId] = useState<string | null>(null)
   const [query, setQuery] = useState('')
   const [filters, setFilters] = useState<Filters>({})
   const [sheet, setSheet] = useState(false)
   const [picked, setPicked] = useState<string | null>(null)
+  // Diagrams picked for a comparison, in the order of their letters.
+  const [compare, setCompare] = useState<Entry[]>([])
   const c = COLLECTIONS.find((x) => x.id === openId)
 
   const openCollection = (id: string | null) => {
     setOpenId(id)
     setFilters({})
     setPicked(null)
+    setCompare([])
   }
+  const toggleCompare = (e: Entry) =>
+    setCompare((cs) => (cs.includes(e) ? cs.filter((x) => x !== e) : cs.length < MAX_COMPARE ? [...cs, e] : cs))
 
   if (!c) {
     const q = query.trim().toLowerCase()
@@ -181,16 +188,31 @@ export function Library({ mine, onOpenMine, onOpen, onClose }: Props) {
             </div>
           </div>
           <div className="lib-scroll">
-            {list.map((e, i) => (
-              <button key={e.id} className={`card${sel?.id === e.id ? ' picked' : ''}`} onClick={() => tap(e, i)} onDoubleClick={() => onOpen(c, list, i)}>
-                <EntryThumb c={c} e={e} />
-                <span className="card-text">
-                  {first && <span className="eyebrow">{facetLabels(first, e).map(t).join(', ')}</span>}
-                  <span className="card-title">{t(e.title)}</span>
-                  <span className="card-sub">{rest.flatMap((f) => facetLabels(f, e)).map(t).join(' · ')}</span>
-                </span>
-              </button>
-            ))}
+            {list.map((e, i) => {
+              const k = compare.indexOf(e)
+              return (
+                <div key={e.id} className="card-row">
+                  <button className={`card${sel?.id === e.id ? ' picked' : ''}`} onClick={() => tap(e, i)} onDoubleClick={() => onOpen(c, list, i)}>
+                    <EntryThumb c={c} e={e} />
+                    <span className="card-text">
+                      {first && <span className="eyebrow">{facetLabels(first, e).map(t).join(', ')}</span>}
+                      <span className="card-title">{t(e.title)}</span>
+                      <span className="card-sub">{rest.flatMap((f) => facetLabels(f, e)).map(t).join(' · ')}</span>
+                    </span>
+                  </button>
+                  <button
+                    className={`pick${k >= 0 ? ' on' : ''}`}
+                    aria-pressed={k >= 0}
+                    aria-label={t('compare')}
+                    title={t(k >= 0 ? 'inCompare' : compare.length >= MAX_COMPARE ? 'compareFull' : 'compare')}
+                    disabled={k < 0 && compare.length >= MAX_COMPARE}
+                    onClick={() => toggleCompare(e)}
+                  >
+                    {k >= 0 ? LETTERS[k] : '+'}
+                  </button>
+                </div>
+              )
+            })}
             {!list.length && (
               <div className="empty">
                 <p>{t('noMatch')}</p>
@@ -225,6 +247,24 @@ export function Library({ mine, onOpenMine, onOpen, onClose }: Props) {
           </aside>
         )}
       </div>
+      {compare.length > 0 && (
+        <div className="tray" role="region" aria-label={t('compare')}>
+          {Array.from({ length: MAX_COMPARE }, (_, i) => (
+            <span key={i} className={`slot${compare[i] ? ' on' : ''}`} title={compare[i] && t(compare[i].title)}>
+              {LETTERS[i]}
+            </span>
+          ))}
+          <span className="tray-text">
+            {compare.length} {t('of')} {MAX_COMPARE} · {t(compare.length < 2 ? 'pickOneMore' : 'readyToCompare')}
+          </span>
+          <button className="link" onClick={() => setCompare([])}>
+            {t('clearAll')}
+          </button>
+          <button className="on" disabled={compare.length < 2} onClick={() => onCompare(c, compare)}>
+            {t('compare')}
+          </button>
+        </div>
+      )}
       {sheet && (
         <div className="scrim" onClick={(e) => e.target === e.currentTarget && setSheet(false)}>
           <div className="filter-sheet" role="dialog" aria-label={t('filters')}>

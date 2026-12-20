@@ -62,6 +62,16 @@ Tap the library button at the top left. The library shows:
 
 Open a collection to search it in English or German and to filter it. Tap a diagram to open it. Use **‹ ›** to go to the next diagram of the list. A diagram from a collection is read only. Tap **Edit a copy** to make it your own.
 
+### Compare layouts
+
+1. In a collection, tap **+** on 2 or 3 diagrams. Each one gets a letter: A, B or C.
+2. Tap **Compare** in the bar at the bottom.
+3. Read the overlay. Shared parts show once. Dotted lines and letters mark what only some layouts have.
+4. Tap **Layout A**, **B** or **C** to fade out what that layout does not have.
+5. Tap **Side by side** to see each layout on its own, at the same scale.
+
+The panel lists what differs. Tap an item to highlight it.
+
 [docs/collections.md](docs/collections.md) tells how to add a collection.
 
 ## Documentation
