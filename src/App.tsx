@@ -5,6 +5,7 @@ import { EditPanel, SymbolSheet, uid } from './Editor'
 import example from './examples/heat-pump.json'
 import { ArrowDefs, ComponentNode, PipeEdge, ViewContext, type FsEdge, type FsNode, type Selection } from './flow'
 import { focusOf, stepFocus } from './diagram/focus'
+import { frameMembers, moveMembers, type Members } from './diagram/frames'
 import { fromFragment, toFragment } from './diagram/share'
 import { exportPng, cssColor } from './exportImage'
 import { History, snapshot } from './history'
@@ -185,8 +186,22 @@ export default function App() {
 
   // Frames sit behind all other symbols.
   const nodes = useMemo(() => doc.nodes.map((n) => (n.data.symbol === 'frame' ? { ...n, zIndex: -1 } : n)), [doc.nodes])
+  // Contents of each frame being dragged, taken when the drag starts, so a frame does not pick up what it passes over.
+  const frameDrags = useRef(new Map<string, Members>())
   const onNodesChange: OnNodesChange<FsNode> = (changes) =>
-    setDoc((d) => ({ ...d, nodes: changes.applyTo(d.nodes as FsNode[]) as Diagram['nodes'] }))
+    setDoc((d) => {
+      const moves = changes.getByType('position')
+      let next = d
+      for (const c of moves) {
+        const f = d.nodes.find((n) => n.id === c.id)
+        if (f?.data.symbol !== 'frame' || !c.position) continue
+        let m = frameDrags.current.get(c.id)
+        if (!m) frameDrags.current.set(c.id, (m = frameMembers(d, c.id, new Set(moves.map((x) => x.id)))))
+        next = moveMembers(next, m, [c.position.x - f.position.x, c.position.y - f.position.y])
+        if (!c.dragging) frameDrags.current.delete(c.id)
+      }
+      return { ...next, nodes: changes.applyTo(next.nodes as FsNode[]) as Diagram['nodes'] }
+    })
   const onEdgesChange: OnEdgesChange<FsEdge> = (changes) =>
     setDoc((d) => ({ ...d, edges: changes.applyTo(d.edges as FsEdge[]) as Diagram['edges'] }))
 
