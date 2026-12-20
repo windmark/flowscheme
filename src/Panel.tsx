@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import type { Diagram, Text } from './diagram/schema'
 import type { Selection } from './flow'
 import { UI, useTr } from './i18n'
@@ -24,7 +25,7 @@ type Props = {
   doc: Diagram
   sel: Selection
   mode?: Diagram['modes'][number]
-  notice?: string
+  notice?: ReactNode
   tour?: { step: number; goTo: (i: number | null) => void }
 }
 
@@ -33,7 +34,7 @@ export function Panel({ doc, sel, mode, notice, tour }: Props) {
   const d = describe(doc, sel) ?? (mode && { title: mode.name, text: mode.description })
   return (
     <aside className="panel">
-      {notice && <p className="notice">{notice}</p>}
+      {notice && <div className="notice">{notice}</div>}
       {tour ? (
         <>
           <p className="hint">

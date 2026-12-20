@@ -2,12 +2,12 @@ import { Background, ConnectionMode, Controls, ReactFlow, ViewportPortal, type O
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Diagram, PIPE_KINDS, type SymbolId } from './diagram/schema'
 import { EditPanel, SymbolSheet, uid } from './Editor'
-import example from './examples/heat-pump.json'
+import { EXAMPLE, EXAMPLE_VERSION, isOldExample } from './examples'
 import { ArrowDefs, ComponentNode, PipeEdge, ViewContext, type FsEdge, type FsNode, type Selection } from './flow'
 import { focusOf, stepFocus } from './diagram/focus'
 import { frameMembers, moveMembers, type Members } from './diagram/frames'
 import { portAt, route } from './diagram/route'
-import { fromFragment, toFragment } from './diagram/share'
+import { fromFragment, LinkError, toFragment } from './diagram/share'
 import { exportPng, cssColor } from './exportImage'
 import { History, snapshot } from './history'
 import { initialLang, LangContext, tr, UI, type Lang } from './i18n'
@@ -16,6 +16,8 @@ import { describe, Panel } from './Panel'
 const nodeTypes = { component: ComponentNode }
 const edgeTypes = { pipe: PipeEdge }
 const STORAGE_KEY = 'flowscheme.diagram'
+// Version of the example the user last loaded or chose to skip.
+const EXAMPLE_KEY = 'flowscheme.exampleVersion'
 const EMPTY: Diagram = { version: 1, title: {}, modes: [], nodes: [], edges: [], walkthrough: [] }
 
 function loadSaved(): Diagram {
@@ -25,11 +27,17 @@ function loadSaved(): Diagram {
   } catch {
     // Unreadable storage falls back to the example.
   }
-  return Diagram.parse(example)
+  localStorage.setItem(EXAMPLE_KEY, EXAMPLE_VERSION)
+  return EXAMPLE
 }
 
 export default function App() {
   const [doc, setDoc] = useState(loadSaved)
+  const [oldExample, setOldExample] = useState(() => isOldExample(doc, localStorage.getItem(EXAMPLE_KEY)))
+  const exampleSeen = () => {
+    localStorage.setItem(EXAMPLE_KEY, EXAMPLE_VERSION)
+    setOldExample(false)
+  }
   const [lang, setLang] = useState<Lang>(initialLang)
   const [sel, setSel] = useState<Selection>(null)
   // On a phone the panel can collapse to one line. A new selection opens it again.
@@ -66,7 +74,9 @@ export default function App() {
           select(null)
           setTimeout(() => rf.current?.fitView())
         })
-        .catch((e) => alert(`${tr(UI.invalidLink, lang)} ${e.message ?? e}`))
+        .catch((e) =>
+          alert(e instanceof LinkError && e.message !== 'broken' ? `${tr(UI.invalidLink, lang)} ${e.message}` : tr(UI.brokenLink, lang)),
+        )
     open()
     addEventListener('hashchange', open)
     return () => removeEventListener('hashchange', open)
@@ -88,8 +98,9 @@ export default function App() {
     history.current = null
     window.history.replaceState(null, '', location.pathname)
   }
-  const replace = (d: Diagram) => {
-    if (!confirm(t('confirmReplace'))) return
+  const replace = (d: Diagram, ask = true) => {
+    if (ask && !confirm(t('confirmReplace'))) return
+    if (d === EXAMPLE) exampleSeen()
     leaveShared()
     setStep(null)
     setDoc(d)
@@ -102,8 +113,8 @@ export default function App() {
     let data: unknown
     try {
       data = JSON.parse(await file.text())
-    } catch (e) {
-      return alert(`${t('invalidFile')} ${e}`)
+    } catch {
+      return alert(t('notJson'))
     }
     const r = Diagram.safeParse(data)
     if (r.success) replace(r.data)
@@ -224,7 +235,7 @@ export default function App() {
               <summary aria-label="Menu">⋯</summary>
               <div onClick={(e) => (e.currentTarget.parentElement as HTMLDetailsElement).removeAttribute('open')}>
                 <button onClick={() => replace(EMPTY)}>{t('newDiagram')}</button>
-                <button onClick={() => replace(Diagram.parse(example))}>{t('loadExample')}</button>
+                <button onClick={() => replace(EXAMPLE)}>{t('loadExample')}</button>
                 <button onClick={() => fileInput.current?.click()}>{t('importJson')}</button>
                 <button onClick={exportImage}>{t('exportImage')}</button>
                 <button onClick={exportFile}>{t('exportJson')}</button>
@@ -339,7 +350,21 @@ export default function App() {
                   doc={doc}
                   sel={sel}
                   mode={doc.modes.find((m) => m.id === mode)}
-                  notice={shared ? t('sharedView') : undefined}
+                  notice={
+                    shared ? (
+                      t('sharedView')
+                    ) : oldExample ? (
+                      <>
+                        {t('newExample')}
+                        <span className="row">
+                          <button className="on" onClick={() => replace(EXAMPLE, false)}>
+                            {t('loadNewExample')}
+                          </button>
+                          <button onClick={exampleSeen}>{t('keepMine')}</button>
+                        </span>
+                      </>
+                    ) : undefined
+                  }
                   tour={step === null ? undefined : { step, goTo }}
                 />
               )}

@@ -74,6 +74,17 @@ export const UI = {
   noMode: { en: 'No mode', de: 'Keine Betriebsart' },
   addStep: { en: 'Add step', de: 'Schritt hinzufügen' },
   moveUp: { en: 'Move up', de: 'Nach oben' },
+  brokenLink: {
+    en: 'This link is cut off or changed. Copy the whole link again, or ask for a new one.',
+    de: 'Dieser Link ist abgeschnitten oder verändert. Kopiere den ganzen Link noch einmal oder bitte um einen neuen.',
+  },
+  notJson: { en: 'This file is not a JSON file.', de: 'Diese Datei ist keine JSON-Datei.' },
+  newExample: {
+    en: 'There is a newer version of the example. Your saved copy has the old layout.',
+    de: 'Es gibt eine neuere Version des Beispiels. Deine gespeicherte Kopie hat das alte Layout.',
+  },
+  loadNewExample: { en: 'Load the new example', de: 'Neues Beispiel laden' },
+  keepMine: { en: 'Keep my copy', de: 'Meine Kopie behalten' },
   untitled: { en: 'Untitled diagram', de: 'Unbenanntes Schema' },
   kind_flow: { en: 'Flow', de: 'Vorlauf' },
   kind_return: { en: 'Return', de: 'Rücklauf' },
