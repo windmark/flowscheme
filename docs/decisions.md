@@ -35,4 +35,6 @@ Later additions: walkthroughs (added), image export (added), more symbols, templ
 - A share link contains the compressed diagram in the URL fragment. The server never receives the diagram. A link can be some thousand characters long.
 - The fragment starts with a format prefix (`#d=1.`). A later short-link store can use a different prefix, and old links continue to work.
 - The app routes pipes with its own code in `src/diagram/avoid.ts`. It finds the shortest right-angle path with few bends on a grid around the parts. Then it moves apart pipes that share a line. libavoid does the same and more, but it is LGPL and a 500 KB WASM file. Our diagrams have fewer than 50 parts, so a simple grid search is fast enough.
+- A comparison merges the layouts into one diagram. Each shared part gets one place, so it stays still when the view changes between layouts. Parts that only some layouts have keep their offset from the nearest shared part. Pipes whose ends moved get `route: "auto"`.
+- "What differs" lists parts and pipes by the layouts that have them. It uses no language model, so it only names the differences and does not explain them.
 - AI import is not in the app. A published JSON Schema lets any language model write a diagram.

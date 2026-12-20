@@ -43,7 +43,9 @@ Run lint, typecheck, test and build before you open a pull request. CI runs the 
 | `src/diagram/route.ts` | Port positions and simple right-angle bends |
 | `src/diagram/avoid.ts` | Pipe routing around parts, for pipes with `route: "auto"` |
 | `src/diagram/share.ts` | Share links: the compressed diagram in the URL fragment |
-| `src/Library.tsx` | Library screens: collections, search, filters, previews |
+| `src/Library.tsx` | Library screens: collections, search, filters, previews, compare picks |
+| `src/Compare.tsx` | Compare helpers and the list of what differs |
+| `src/diagram/merge.ts` | Merges 2 or 3 layouts into one diagram: matching, places, pipes to route again |
 | `src/collections.ts` | Loads collections from `collections/`, with search and filters |
 | `src/diagram/thumb.ts` | Small preview paths of a diagram |
 | `collections/` | Collections of diagrams. See `docs/collections.md`. |
