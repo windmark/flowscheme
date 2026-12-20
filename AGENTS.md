@@ -6,7 +6,7 @@ Rules and a project map for coding agents and human contributors. Read this file
 
 flowscheme is a static web app. It draws interactive system diagrams, explains each part, shows operating modes and shares diagrams as links. There is no backend.
 
-Stack: TypeScript, React, [React Flow](https://reactflow.dev) (`@xyflow/react`), zod, Vite, Vitest, ESLint.
+Stack: TypeScript, React, [React Flow](https://reactflow.dev) (`@xyflow/react`), zod, html-to-image, Vite, Vitest, ESLint.
 
 ## Commands
 
@@ -32,6 +32,7 @@ Run lint, typecheck, test and build before you open a pull request. CI runs the 
 | `src/Panel.tsx` | Explanation panel in view mode |
 | `src/Editor.tsx` | Edit panel and symbol picker |
 | `src/history.ts` | Undo and redo |
+| `src/exportImage.ts` | PNG export with title and legend |
 | `src/symbols.ts` | Symbol names, sizes and ports |
 | `src/i18n.ts` | UI texts in English and German |
 | `src/app.css` | All styles. Colours use `light-dark()`, so light and dark mode follow the system. |
@@ -55,6 +56,7 @@ Run lint, typecheck, test and build before you open a pull request. CI runs the 
 6. Add a small test for new logic: a branch, a loop, a parser or a codec.
 7. Mark a known limit with a comment in this form: `shortcut: <the limit>, <when to upgrade>`.
 8. Write comments only to explain why. The code shows what.
+9. Put pipe styles that must appear in the PNG export inline. html-to-image does not copy CSS class styles of SVG paths.
 
 ## Writing rules
 
