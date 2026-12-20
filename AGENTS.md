@@ -18,6 +18,7 @@ Stack: TypeScript, React, [React Flow](https://reactflow.dev) (`@xyflow/react`),
 | Typecheck | `npm run typecheck` |
 | Test | `npm test` |
 | Build | `npm run build` |
+| Update JSON Schema | `npm run schema` |
 
 Run lint, typecheck, test and build before you open a pull request. CI runs the same four steps.
 
@@ -26,7 +27,16 @@ Run lint, typecheck, test and build before you open a pull request. CI runs the 
 | Path | Contents |
 |---|---|
 | `src/main.tsx` | Entry point |
-| `src/App.tsx` | App shell |
+| `src/App.tsx` | App shell and state |
+| `src/flow.tsx` | React Flow node and edge components |
+| `src/Panel.tsx` | Explanation panel |
+| `src/symbols.tsx` | Symbol drawings, sizes and ports |
+| `src/i18n.ts` | UI texts in English and German |
+| `src/diagram/schema.ts` | zod schema of the diagram document |
+| `src/diagram/geometry.ts` | Pipe path helpers |
+| `src/examples/heat-pump.json` | Example diagram and acceptance test |
+| `public/diagram.schema.json` | Generated JSON Schema. Run `npm run schema` after a schema change. |
+| `docs/diagram-format.md` | Diagram format reference |
 | `docs/decisions.md` | Product and technical decisions |
 | `.github/workflows/ci.yml` | CI and GitHub Pages deploy |
 
@@ -36,9 +46,10 @@ Run lint, typecheck, test and build before you open a pull request. CI runs the 
 2. Use what exists first: code in this repo, then the platform, then an installed dependency. Add a dependency only when it replaces much more code than a few lines.
 3. Do not add options, abstractions or configuration that no task needs.
 4. Validate all data from outside the app (shared links, imported files) with the zod schema.
-5. Add a small test for new logic: a branch, a loop, a parser or a codec.
-6. Mark a known limit with a comment in this form: `shortcut: <the limit>, <when to upgrade>`.
-7. Write comments only to explain why. The code shows what.
+5. Put a new symbol in `src/symbols.tsx` and `SYMBOL_IDS`. Then run `npm run schema` and update `docs/diagram-format.md`.
+6. Add a small test for new logic: a branch, a loop, a parser or a codec.
+7. Mark a known limit with a comment in this form: `shortcut: <the limit>, <when to upgrade>`.
+8. Write comments only to explain why. The code shows what.
 
 ## Writing rules
 
