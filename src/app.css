@@ -31,6 +31,7 @@ html, body, #root { height: 100%; margin: 0; }
 .panel h2 { margin: 0 0 6px; font-size: 17px; }
 .panel p { margin: 0 0 8px; line-height: 1.45; }
 .hint { color: var(--muted); }
+.notice { padding: 8px 10px; border-radius: 8px; background: #f3f0ff; font-size: 14px; }
 .disclaimer { font-size: 12px; color: var(--muted); }
 
 @media (min-width: 900px) {
