@@ -44,7 +44,14 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .tools button:disabled { opacity: 0.4; }
 
 /* Panel */
-.panel { max-height: 38dvh; overflow-y: auto; padding: 14px 16px calc(14px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--surface); }
+.sheet-panel { display: flex; flex-direction: column; min-height: 0; border-top: 1px solid var(--line); background: var(--surface); }
+.sheet-toggle { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 4px 16px; border: 0; background: transparent; color: var(--muted); font-size: 14px; text-align: left; cursor: pointer; }
+.sheet-title { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.collapsed .sheet-title { color: var(--ink); font-weight: 500; }
+.grip { width: 28px; height: 4px; border-radius: 2px; background: var(--line); }
+.collapsed { padding-bottom: env(safe-area-inset-bottom); }
+.collapsed .panel { display: none; }
+.panel { max-height: 38dvh; overflow-y: auto; padding: 0 16px calc(14px + env(safe-area-inset-bottom)); }
 .panel h2 { margin: 0 0 6px; font-size: 17px; font-weight: 600; }
 .panel h3 { margin: 16px 0 6px; font-size: 15px; }
 .panel p { margin: 0 0 8px; line-height: 1.45; }
@@ -53,7 +60,10 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .notice { padding: 8px 10px; border-radius: 8px; background: var(--accent-soft); font-size: 14px; }
 @media (min-width: 900px) {
   .body { grid-template-columns: minmax(0, 1fr) 360px; grid-template-rows: minmax(0, 1fr); }
-  .panel { max-height: none; border-top: 0; border-left: 1px solid var(--line); }
+  .sheet-panel { border-top: 0; border-left: 1px solid var(--line); }
+  .sheet-toggle { display: none; }
+  .collapsed .panel { display: block; }
+  .panel { max-height: none; padding-top: 14px; }
 }
 
 /* Parts: plain rounded boxes with a label and an optional second line */
@@ -128,6 +138,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
 .mode-edit { padding: 8px 0 12px; border-bottom: 1px solid var(--line); margin-bottom: 8px; }
 .panel.editing { max-height: 36dvh; }
+@media (min-width: 900px) { .panel.editing { max-height: none; } }
 
 /* Symbol picker */
 .sheet { position: absolute; inset: auto 0 0 0; z-index: 10; max-height: 70%; overflow-y: auto; padding: 12px; background: var(--surface); border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; }
