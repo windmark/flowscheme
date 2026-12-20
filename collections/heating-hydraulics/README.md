@@ -1,0 +1,62 @@
+# Hydraulic catalog
+
+This folder holds 22 example diagrams of common heating setups. Each file follows [`docs/diagram-format.md`](../../docs/diagram-format.md). `index.json` lists all diagrams with metadata for a lookup feature.
+
+## Ids
+
+Each id has four parts, joined by `--`:
+
+```text
+<source>--<hydraulics>--<emitters>--<dhw>
+```
+
+| Part | Values |
+|---|---|
+| `source` | `hp-air` (air to water, monoblock), `hp-air-split` (air to water, split), `hp-ground` (brine to water), `hybrid` (heat pump and gas boiler), `gas-combi`, `gas-boiler`, `biomass`, `district` |
+| `hydraulics` | `direct`, `direct-overflow`, `buffer-series-return`, `buffer-series-flow`, `buffer-2pipe`, `buffer-parallel`, `separator`, `boiler-series`, `indirect` |
+| `emitters` | `rad` (radiators), `ufh` (floor heating), `rad-ufh` (both, floor heating mixed) |
+| `dhw` | `tank-3way` (tank, diverter valve), `tank-pump` (tank, charging pump), `instant` (combi boiler), `fresh-water-station`, `dhw-heat-pump` (separate hot-water heat pump) |
+
+The file name is `<id>.json`.
+
+## index.json
+
+Each entry has these fields:
+
+| Field | Meaning |
+|---|---|
+| `id`, `file` | Id and file name |
+| `title`, `summary` | Texts in English and German |
+| `source`, `hydraulics`, `emitters`, `dhw` | The four id parts as separate fields. `emitters` is a list. |
+| `tags` | Search words in English and German, for example `Trennpuffer` or `Kombitherme` |
+
+## Conventions in the diagrams
+
+- Modes: heat pumps use `heat`, `dhw`, `defrost`, and `cool` where cooling applies. Gas, biomass and district heating use `heat` and `dhw`. Hybrids add `gas`.
+- Drinking water pipes (`hot`, `cold`) carry flow in every mode, because a tap can open at any time.
+- The app has no mixing valve symbol. A mixed circuit uses a junction `jmix` with a "Mixing valve" marker just before it, and a bypass pipe from the return junction `jby`.
+- Oil boilers use the same piping as the `gas-boiler` diagrams. Their tags say `oil (same piping)`.
+
+## Known gaps
+
+These setups are common but need symbols that the app does not have yet:
+
+| Setup | Missing symbol |
+|---|---|
+| Solar thermal for hot water or heating support | Solar collector, tank with two coils |
+| Combi store (tank in tank, or buffer with a hot-water coil) | Tank with zones or an internal coil |
+| PV surplus heater in the tank | Heating rod on a tank |
+| Mixed circuits drawn as real 3-way mixers | Mixing valve with a free port orientation |
+| Wood stove with a water jacket | Stove |
+
+## Regenerate
+
+A Python script writes these files. Run it, then check the result:
+
+```sh
+python3 scripts/catalog/build.py collections/heating-hydraulics
+python3 scripts/catalog/check.py collections/heating-hydraulics
+node scripts/catalog/validate.mjs . collections/heating-hydraulics
+```
+
+`check.py` finds overlapping parts and pipes that cross a part. `validate.mjs` checks each file against the zod schema and the port ids.

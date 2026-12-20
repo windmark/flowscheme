@@ -1,0 +1,717 @@
+{
+  "version": 1,
+  "title": {
+    "en": "Heat pump with buffer and fresh-water station",
+    "de": "Wärmepumpe mit Puffer und Frischwasserstation"
+  },
+  "modes": [
+    {
+      "id": "heat",
+      "name": {
+        "en": "Heating",
+        "de": "Heizen"
+      },
+      "description": {
+        "en": "The heat pump heats the rooms.",
+        "de": "Die Wärmepumpe heizt die Räume."
+      }
+    },
+    {
+      "id": "dhw",
+      "name": {
+        "en": "Hot water",
+        "de": "Warmwasser"
+      },
+      "description": {
+        "en": "Someone opens a hot tap. The station heats the drinking water on the fly with buffer water.",
+        "de": "Jemand öffnet einen Warmwasserhahn. Die Station erwärmt das Trinkwasser im Durchlauf mit Pufferwasser."
+      }
+    },
+    {
+      "id": "defrost",
+      "name": {
+        "en": "Defrost",
+        "de": "Abtauen"
+      },
+      "description": {
+        "en": "Ice on the outdoor unit melts. The heat pump takes heat from the water for a few minutes.",
+        "de": "Das Eis an der Außeneinheit taut ab. Die Wärmepumpe nimmt dafür einige Minuten Wärme aus dem Wasser."
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "id": "outdoor",
+      "position": {
+        "x": 0,
+        "y": 122
+      },
+      "data": {
+        "symbol": "heat_pump",
+        "label": {
+          "en": "Outdoor unit",
+          "de": "Außeneinheit"
+        },
+        "detail": {
+          "en": "Air to water, monoblock",
+          "de": "Luft/Wasser, Monoblock"
+        },
+        "explanation": {
+          "en": "The outdoor unit takes heat from the outside air and gives it to the heating water. It works best with low flow temperatures.",
+          "de": "Die Außeneinheit nimmt Wärme aus der Außenluft auf und gibt sie an das Heizwasser ab. Sie arbeitet am besten mit niedrigen Vorlauftemperaturen."
+        }
+      }
+    },
+    {
+      "id": "indoor",
+      "position": {
+        "x": 210,
+        "y": 90
+      },
+      "data": {
+        "symbol": "frame",
+        "label": {
+          "en": "Indoor unit",
+          "de": "Inneneinheit"
+        }
+      },
+      "width": 220,
+      "height": 100
+    },
+    {
+      "id": "pc0",
+      "position": {
+        "x": 230,
+        "y": 124
+      },
+      "data": {
+        "symbol": "pump",
+        "label": {
+          "en": "PC0",
+          "de": "PC0"
+        },
+        "explanation": {
+          "en": "PC0 moves water through the heat pump. It must keep a minimum flow, especially during defrost.",
+          "de": "PC0 bewegt das Wasser durch die Wärmepumpe. Sie muss einen Mindestvolumenstrom halten, besonders beim Abtauen."
+        }
+      }
+    },
+    {
+      "id": "heater",
+      "position": {
+        "x": 320,
+        "y": 124
+      },
+      "data": {
+        "symbol": "heater",
+        "label": {
+          "en": "Backup heater",
+          "de": "Heizstab"
+        },
+        "explanation": {
+          "en": "An electric heater in the flow pipe. It helps on very cold days and for hot-water disinfection. Its heat costs three to four times as much as heat pump heat.",
+          "de": "Ein Elektro-Heizstab im Vorlauf. Er hilft an sehr kalten Tagen und bei der thermischen Desinfektion. Seine Wärme kostet drei- bis viermal so viel wie Wärmepumpenwärme."
+        }
+      }
+    },
+    {
+      "id": "jret",
+      "position": {
+        "x": 164,
+        "y": 294
+      },
+      "data": {
+        "symbol": "junction"
+      }
+    },
+    {
+      "id": "jv",
+      "position": {
+        "x": 394,
+        "y": 294
+      },
+      "data": {
+        "symbol": "junction"
+      }
+    },
+    {
+      "id": "vessel",
+      "position": {
+        "x": 340,
+        "y": 330
+      },
+      "data": {
+        "symbol": "expansion_vessel",
+        "label": {
+          "en": "Expansion vessel",
+          "de": "Ausdehnungsgefäß"
+        },
+        "explanation": {
+          "en": "Water expands when it warms up. The vessel takes up the extra volume and keeps the pressure stable.",
+          "de": "Wasser dehnt sich beim Erwärmen aus. Das Gefäß nimmt das zusätzliche Volumen auf und hält den Druck stabil."
+        }
+      }
+    },
+    {
+      "id": "buffer",
+      "position": {
+        "x": 480,
+        "y": 116
+      },
+      "data": {
+        "symbol": "buffer_tank",
+        "label": {
+          "en": "Buffer",
+          "de": "Puffer"
+        },
+        "detail": {
+          "en": "Heating buffer",
+          "de": "Heizungspuffer"
+        },
+        "explanation": {
+          "en": "The buffer stores heating water for the radiators and for hot water. The top must stay hot enough for showers, usually 50 °C or more.",
+          "de": "Der Puffer speichert Heizwasser für die Heizkörper und für Warmwasser. Oben muss er heiß genug zum Duschen bleiben, meist 50 °C oder mehr."
+        }
+      }
+    },
+    {
+      "id": "jh",
+      "position": {
+        "x": 580,
+        "y": 134
+      },
+      "data": {
+        "symbol": "junction"
+      }
+    },
+    {
+      "id": "pc1",
+      "position": {
+        "x": 640,
+        "y": 124
+      },
+      "data": {
+        "symbol": "pump",
+        "label": {
+          "en": "PC1",
+          "de": "PC1"
+        },
+        "explanation": {
+          "en": "PC1 pumps water from the buffer to the radiators.",
+          "de": "PC1 pumpt Wasser vom Puffer zu den Heizkörpern."
+        }
+      }
+    },
+    {
+      "id": "radiators",
+      "position": {
+        "x": 750,
+        "y": 112
+      },
+      "data": {
+        "symbol": "radiator",
+        "label": {
+          "en": "Radiators",
+          "de": "Heizkörper"
+        },
+        "explanation": {
+          "en": "The radiators give heat to the rooms. Larger radiators need a lower flow temperature for the same heat. That saves energy with every heat source.",
+          "de": "Die Heizkörper geben Wärme an die Räume ab. Größere Heizkörper brauchen für dieselbe Wärme eine niedrigere Vorlauftemperatur. Das spart Energie bei jedem Wärmeerzeuger."
+        }
+      }
+    },
+    {
+      "id": "fws",
+      "position": {
+        "x": 620,
+        "y": 300
+      },
+      "data": {
+        "symbol": "box",
+        "label": {
+          "en": "Fresh-water station",
+          "de": "Frischwasserstation"
+        },
+        "detail": {
+          "en": "Plate heat exchanger",
+          "de": "Plattenwärmetauscher"
+        },
+        "explanation": {
+          "en": "A plate heat exchanger with its own small pump. It heats drinking water only when a tap is open, so no warm drinking water is stored. This is good against legionella.",
+          "de": "Ein Plattenwärmetauscher mit eigener kleiner Pumpe. Er erwärmt Trinkwasser nur, wenn ein Hahn offen ist. So wird kein warmes Trinkwasser gespeichert, das ist gut gegen Legionellen."
+        }
+      },
+      "width": 140,
+      "height": 60
+    },
+    {
+      "id": "taps",
+      "position": {
+        "x": 820,
+        "y": 310
+      },
+      "data": {
+        "symbol": "tap",
+        "label": {
+          "en": "Taps",
+          "de": "Zapfstellen"
+        },
+        "explanation": {
+          "en": "Kitchen, bathroom and shower.",
+          "de": "Küche, Bad und Dusche."
+        }
+      }
+    },
+    {
+      "id": "main",
+      "position": {
+        "x": 820,
+        "y": 232
+      },
+      "data": {
+        "symbol": "box",
+        "label": {
+          "en": "Cold water main",
+          "de": "Kaltwasseranschluss"
+        },
+        "explanation": {
+          "en": "The mains water supply of the house.",
+          "de": "Der Trinkwasseranschluss des Hauses."
+        }
+      },
+      "width": 120,
+      "height": 48
+    }
+  ],
+  "edges": [
+    {
+      "id": "prim",
+      "source": "outdoor",
+      "sourceHandle": "out",
+      "target": "pc0",
+      "targetHandle": "in",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "heat",
+          "dhw",
+          "defrost"
+        ],
+        "points": [],
+        "markers": [
+          {
+            "id": "m1",
+            "t": 0.4,
+            "label": "1",
+            "name": {
+              "en": "Flexible hoses",
+              "de": "Flexschläuche"
+            },
+            "explanation": {
+              "en": "Flexible hoses stop compressor vibration from going into the house pipes.",
+              "de": "Flexschläuche verhindern, dass Vibrationen des Verdichters in die Hausleitungen gehen."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Water from the outdoor unit.",
+          "de": "Wasser von der Außeneinheit."
+        }
+      }
+    },
+    {
+      "id": "prim2",
+      "source": "pc0",
+      "sourceHandle": "out",
+      "target": "heater",
+      "targetHandle": "in",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "heat",
+          "dhw",
+          "defrost"
+        ],
+        "points": [],
+        "markers": []
+      }
+    },
+    {
+      "id": "ret",
+      "source": "jret",
+      "sourceHandle": "t",
+      "target": "outdoor",
+      "targetHandle": "in",
+      "data": {
+        "kind": "return",
+        "modes": [
+          "heat",
+          "dhw",
+          "defrost"
+        ],
+        "points": [
+          [
+            170.0,
+            164.0
+          ]
+        ],
+        "markers": [
+          {
+            "id": "m2",
+            "t": 0.5,
+            "label": "2",
+            "name": {
+              "en": "Filter and magnet",
+              "de": "Filter mit Magnet"
+            },
+            "explanation": {
+              "en": "A dirt filter with a magnet catches sludge and rust before they reach the heat source.",
+              "de": "Ein Schmutzfilter mit Magnet fängt Schlamm und Rost ab, bevor sie den Wärmeerzeuger erreichen."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Cool water back to the heat source.",
+          "de": "Abgekühltes Wasser zurück zum Wärmeerzeuger."
+        }
+      }
+    },
+    {
+      "id": "ret2",
+      "source": "jv",
+      "sourceHandle": "l",
+      "target": "jret",
+      "targetHandle": "r",
+      "data": {
+        "kind": "return",
+        "modes": [
+          "heat",
+          "dhw",
+          "defrost"
+        ],
+        "points": [],
+        "markers": [
+          {
+            "id": "m3",
+            "t": 0.5,
+            "label": "3",
+            "name": {
+              "en": "Safety valve and air vent",
+              "de": "Sicherheitsventil und Entlüfter"
+            },
+            "explanation": {
+              "en": "The safety valve releases water above about 3 bar. A pressure gauge shows the pressure, and an air vent lets trapped air out.",
+              "de": "Das Sicherheitsventil lässt ab etwa 3 bar Wasser ab. Ein Manometer zeigt den Druck, ein Entlüfter lässt eingeschlossene Luft heraus."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "exp",
+      "source": "vessel",
+      "sourceHandle": "p",
+      "target": "jv",
+      "targetHandle": "b",
+      "data": {
+        "kind": "other",
+        "modes": [],
+        "points": [],
+        "markers": []
+      }
+    },
+    {
+      "id": "charge1",
+      "source": "heater",
+      "sourceHandle": "out",
+      "target": "buffer",
+      "targetHandle": "l1",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "heat",
+          "dhw",
+          "defrost"
+        ],
+        "points": [],
+        "markers": [],
+        "explanation": {
+          "en": "The heat pump loads the buffer from the top.",
+          "de": "Die Wärmepumpe lädt den Puffer von oben."
+        }
+      }
+    },
+    {
+      "id": "charge2",
+      "source": "buffer",
+      "sourceHandle": "l2",
+      "target": "jv",
+      "targetHandle": "r",
+      "data": {
+        "kind": "return",
+        "modes": [
+          "heat",
+          "dhw",
+          "defrost"
+        ],
+        "points": [
+          [
+            440,
+            212.0
+          ],
+          [
+            440,
+            300.0
+          ]
+        ],
+        "markers": []
+      }
+    },
+    {
+      "id": "sec1",
+      "source": "buffer",
+      "sourceHandle": "r1",
+      "target": "jh",
+      "targetHandle": "l",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "heat",
+          "dhw",
+          "defrost"
+        ],
+        "points": [],
+        "markers": []
+      }
+    },
+    {
+      "id": "sec2",
+      "source": "jh",
+      "sourceHandle": "r",
+      "target": "pc1",
+      "targetHandle": "in",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "heat",
+          "dhw",
+          "defrost"
+        ],
+        "points": [],
+        "markers": []
+      }
+    },
+    {
+      "id": "sec3",
+      "source": "pc1",
+      "sourceHandle": "out",
+      "target": "radiators",
+      "targetHandle": "in",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "heat",
+          "dhw",
+          "defrost"
+        ],
+        "points": [],
+        "markers": [
+          {
+            "id": "m4",
+            "t": 0.5,
+            "label": "4",
+            "name": {
+              "en": "Thermostatic valves",
+              "de": "Thermostatventile"
+            },
+            "explanation": {
+              "en": "Thermostatic valves on each radiator. With a heat pump, keep them mostly open and set the flow temperature with the heating curve.",
+              "de": "Thermostatventile an jedem Heizkörper. Bei einer Wärmepumpe bleiben sie am besten weit offen. Die Vorlauftemperatur regelt die Heizkurve."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "secret",
+      "source": "radiators",
+      "sourceHandle": "out",
+      "target": "buffer",
+      "targetHandle": "r2",
+      "data": {
+        "kind": "return",
+        "modes": [
+          "heat",
+          "dhw",
+          "defrost"
+        ],
+        "points": [
+          [
+            820.0,
+            212.0
+          ]
+        ],
+        "markers": []
+      }
+    },
+    {
+      "id": "fws1",
+      "source": "jh",
+      "sourceHandle": "b",
+      "target": "fws",
+      "targetHandle": "l",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "dhw"
+        ],
+        "points": [
+          [
+            586.0,
+            330.0
+          ]
+        ],
+        "markers": [],
+        "explanation": {
+          "en": "Hot buffer water to the station.",
+          "de": "Heißes Pufferwasser zur Station."
+        }
+      }
+    },
+    {
+      "id": "fws2",
+      "source": "fws",
+      "sourceHandle": "b",
+      "target": "buffer",
+      "targetHandle": "b",
+      "data": {
+        "kind": "return",
+        "modes": [
+          "dhw"
+        ],
+        "points": [
+          [
+            690,
+            390
+          ],
+          [
+            515,
+            390
+          ]
+        ],
+        "markers": [],
+        "explanation": {
+          "en": "Cooled water goes back into the bottom of the buffer. A cold return keeps the buffer well layered.",
+          "de": "Abgekühltes Wasser geht unten in den Puffer zurück. Ein kalter Rücklauf hält die Schichtung im Puffer gut."
+        }
+      }
+    },
+    {
+      "id": "hot",
+      "source": "fws",
+      "sourceHandle": "r",
+      "target": "taps",
+      "targetHandle": "in",
+      "data": {
+        "kind": "dhw",
+        "modes": [
+          "dhw"
+        ],
+        "points": [],
+        "markers": [],
+        "explanation": {
+          "en": "Freshly heated drinking water to the taps.",
+          "de": "Frisch erwärmtes Trinkwasser zu den Zapfstellen."
+        }
+      }
+    },
+    {
+      "id": "cold",
+      "source": "main",
+      "sourceHandle": "l",
+      "target": "fws",
+      "targetHandle": "t",
+      "data": {
+        "kind": "cold",
+        "modes": [
+          "dhw"
+        ],
+        "points": [
+          [
+            690,
+            256
+          ]
+        ],
+        "markers": [
+          {
+            "id": "m5",
+            "t": 0.5,
+            "label": "5",
+            "name": {
+              "en": "Shut-off, check valve and filter",
+              "de": "Absperrung, Rückflussverhinderer, Filter"
+            },
+            "explanation": {
+              "en": "Protects the station and the house pipes. No safety group is needed, because no drinking water is stored.",
+              "de": "Schützt Station und Hausleitungen. Eine Sicherheitsgruppe ist nicht nötig, weil kein Trinkwasser gespeichert wird."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Cold drinking water into the station.",
+          "de": "Kaltes Trinkwasser in die Station."
+        }
+      }
+    }
+  ],
+  "walkthrough": [
+    {
+      "text": {
+        "en": "The heat pump loads the buffer. There is no 3-way valve. The buffer stores heat for both heating and hot water.",
+        "de": "Die Wärmepumpe lädt den Puffer. Es gibt kein 3-Wege-Ventil. Der Puffer speichert Wärme für Heizung und Warmwasser."
+      },
+      "focus": [
+        "outdoor",
+        "pc0",
+        "buffer"
+      ],
+      "mode": "heat"
+    },
+    {
+      "text": {
+        "en": "PC1 takes water from the buffer to the radiators.",
+        "de": "PC1 holt Wasser aus dem Puffer zu den Heizkörpern."
+      },
+      "focus": [
+        "buffer",
+        "pc1",
+        "radiators"
+      ],
+      "mode": "heat"
+    },
+    {
+      "text": {
+        "en": "When a tap opens, the station heats drinking water with hot buffer water. Nothing warm is stored in the drinking water.",
+        "de": "Wenn ein Hahn aufgeht, erwärmt die Station das Trinkwasser mit heißem Pufferwasser. Es wird kein warmes Trinkwasser gespeichert."
+      },
+      "focus": [
+        "fws",
+        "taps",
+        "main",
+        "buffer"
+      ],
+      "mode": "dhw"
+    },
+    {
+      "text": {
+        "en": "The upper part of the buffer must stay hot enough for showers. That makes the heat pump run hotter than for heating alone.",
+        "de": "Der obere Teil des Puffers muss heiß genug zum Duschen bleiben. Dadurch läuft die Wärmepumpe heißer als für die Heizung allein."
+      },
+      "focus": [
+        "buffer",
+        "outdoor"
+      ],
+      "mode": "dhw"
+    }
+  ]
+}
