@@ -635,5 +635,90 @@
         ]
       }
     }
+  ],
+  "walkthrough": [
+    {
+      "text": {
+        "en": "This is an air-to-water heat pump. The outdoor unit takes heat from the outside air and gives it to the heating water.",
+        "de": "Das ist eine Luft-Wasser-Wärmepumpe. Die Außeneinheit nimmt Wärme aus der Außenluft auf und gibt sie an das Heizwasser ab."
+      },
+      "focus": [
+        "outdoor"
+      ]
+    },
+    {
+      "text": {
+        "en": "PC0 pumps the warm water into the house. The backup heater switches on only when the heat pump alone is not enough.",
+        "de": "PC0 pumpt das warme Wasser ins Haus. Der Heizstab schaltet sich nur ein, wenn die Wärmepumpe allein nicht reicht."
+      },
+      "mode": "heat",
+      "focus": [
+        "outdoor",
+        "pc0",
+        "heater",
+        "vw1"
+      ]
+    },
+    {
+      "text": {
+        "en": "In heating mode, VW1 sends the water into the buffer. Cooler water from the bottom of the buffer goes back to the outdoor unit.",
+        "de": "Im Heizbetrieb schickt VW1 das Wasser in den Puffer. Kühleres Wasser unten aus dem Puffer fließt zurück zur Außeneinheit."
+      },
+      "mode": "heat",
+      "focus": [
+        "vw1",
+        "buffer",
+        "outdoor"
+      ]
+    },
+    {
+      "text": {
+        "en": "PC1 takes heat from the buffer to the radiators. This loop runs on its own, with its own flow rate.",
+        "de": "PC1 bringt Wärme aus dem Puffer zu den Heizkörpern. Dieser Kreis läuft eigenständig, mit seinem eigenen Volumenstrom."
+      },
+      "mode": "heat",
+      "focus": [
+        "buffer",
+        "pc1",
+        "radiators"
+      ]
+    },
+    {
+      "text": {
+        "en": "For hot water, VW1 switches to the coil in the hot-water tank. The radiators continue to get heat from the buffer.",
+        "de": "Für Warmwasser schaltet VW1 auf die Heizschlange im Warmwasserspeicher um. Die Heizkörper bekommen weiter Wärme aus dem Puffer."
+      },
+      "mode": "dhw",
+      "focus": [
+        "vw1",
+        "tank",
+        "outdoor"
+      ]
+    },
+    {
+      "text": {
+        "en": "In cold, damp weather, ice forms on the outdoor unit. The heat pump runs in reverse for a few minutes and takes heat from the buffer.",
+        "de": "Bei kaltem, feuchtem Wetter bildet sich Eis auf der Außeneinheit. Die Wärmepumpe läuft einige Minuten rückwärts und nimmt Wärme aus dem Puffer."
+      },
+      "mode": "defrost",
+      "focus": [
+        "outdoor",
+        "pc0",
+        "heater",
+        "vw1",
+        "buffer"
+      ]
+    },
+    {
+      "text": {
+        "en": "Cold drinking water enters the tank at the bottom through the safety group. Hot water leaves at the top to the taps.",
+        "de": "Kaltes Trinkwasser fließt unten über die Sicherheitsgruppe in den Speicher. Warmwasser verlässt ihn oben zu den Zapfstellen."
+      },
+      "focus": [
+        "main",
+        "tank",
+        "taps"
+      ]
+    }
   ]
 }

@@ -20,15 +20,42 @@ export function describe(doc: Diagram, sel: Selection): { title: Text; text: Tex
   return e && { title: has(e.data.label) ? e.data.label : UI[`kind_${e.data.kind}`], text: e.data.explanation }
 }
 
-type Props = { doc: Diagram; sel: Selection; mode?: Diagram['modes'][number]; notice?: string }
+type Props = {
+  doc: Diagram
+  sel: Selection
+  mode?: Diagram['modes'][number]
+  notice?: string
+  tour?: { step: number; goTo: (i: number | null) => void }
+}
 
-export function Panel({ doc, sel, mode, notice }: Props) {
+export function Panel({ doc, sel, mode, notice, tour }: Props) {
   const t = useTr()
   const d = describe(doc, sel) ?? (mode && { title: mode.name, text: mode.description })
   return (
     <aside className="panel">
       {notice && <p className="notice">{notice}</p>}
-      {d ? (
+      {tour ? (
+        <>
+          <p className="hint">
+            {t('step')} {tour.step + 1} {t('of')} {doc.walkthrough.length}
+          </p>
+          <p>{t(doc.walkthrough[tour.step].text)}</p>
+          <div className="row">
+            <button disabled={tour.step === 0} onClick={() => tour.goTo(tour.step - 1)}>
+              {t('back')}
+            </button>
+            {tour.step < doc.walkthrough.length - 1 ? (
+              <button className="on" onClick={() => tour.goTo(tour.step + 1)}>
+                {t('next')}
+              </button>
+            ) : (
+              <button className="on" onClick={() => tour.goTo(null)}>
+                {t('finish')}
+              </button>
+            )}
+          </div>
+        </>
+      ) : d ? (
         <>
           <h2>{t(d.title)}</h2>
           <p>{t(d.text)}</p>

@@ -4,7 +4,7 @@ import { Diagram, PIPE_KINDS, type SymbolId } from './diagram/schema'
 import { EditPanel, SymbolSheet, uid } from './Editor'
 import example from './examples/heat-pump.json'
 import { ArrowDefs, ComponentNode, PipeEdge, ViewContext, type FsEdge, type FsNode, type Selection } from './flow'
-import { focusOf } from './diagram/focus'
+import { focusOf, stepFocus } from './diagram/focus'
 import { fromFragment, toFragment } from './diagram/share'
 import { exportPng, cssColor } from './exportImage'
 import { History, snapshot } from './history'
@@ -14,7 +14,7 @@ import { describe, Panel } from './Panel'
 const nodeTypes = { component: ComponentNode }
 const edgeTypes = { pipe: PipeEdge }
 const STORAGE_KEY = 'flowscheme.diagram'
-const EMPTY: Diagram = { version: 1, title: {}, modes: [], nodes: [], edges: [] }
+const EMPTY: Diagram = { version: 1, title: {}, modes: [], nodes: [], edges: [], walkthrough: [] }
 
 function loadSaved(): Diagram {
   try {
@@ -32,8 +32,11 @@ export default function App() {
   const [sel, setSel] = useState<Selection>(null)
   // On a phone the panel can collapse to one line. A new selection opens it again.
   const [panelOpen, setPanelOpen] = useState(true)
+  // Index of the walkthrough step on screen, or null outside the walkthrough.
+  const [step, setStep] = useState<number | null>(null)
   const select = (s: Selection) => {
     setSel(s)
+    setStep(null)
     if (s) setPanelOpen(true)
   }
   const [mode, setMode] = useState<string | null>(null)
@@ -86,6 +89,7 @@ export default function App() {
   const replace = (d: Diagram) => {
     if (!confirm(t('confirmReplace'))) return
     leaveShared()
+    setStep(null)
     setDoc(d)
     select(null)
     setMode(null)
@@ -162,8 +166,21 @@ export default function App() {
     select(null)
   }
 
-  const focus = useMemo(() => focusOf(doc, sel), [doc, sel])
+  const steps = doc.walkthrough
+  const focus = useMemo(
+    () => (step !== null && steps[step]?.focus.length ? stepFocus(doc, steps[step].focus) : focusOf(doc, sel)),
+    [doc, sel, step, steps],
+  )
+  const goTo = (i: number | null) => {
+    setStep(i)
+    setSel(null)
+    setMode(i === null ? null : (steps[i].mode ?? null))
+    setPanelOpen(true)
+    const ids = i === null ? [] : [...stepFocus(doc, steps[i].focus)].filter((id) => doc.nodes.some((n) => n.id === id))
+    setTimeout(() => rf.current?.fitView({ nodes: ids.length ? ids.map((id) => ({ id })) : undefined, padding: '12%', maxZoom: 1.5, duration: 300 }))
+  }
   const panelSummary =
+    (step !== null && `${t('step')} ${step + 1} ${t('of')} ${steps.length}`) ||
     tr(describe(doc, sel)?.title, lang) || tr(doc.modes.find((m) => m.id === mode)?.name, lang) || t(editing ? 'showPanel' : 'hint')
 
   // Frames sit behind all other symbols.
@@ -182,7 +199,7 @@ export default function App() {
             {shared ? (
               <button onClick={editCopy}>{t('editCopy')}</button>
             ) : (
-              <button className={editing ? 'on' : ''} onClick={() => (setEditing(!editing), setAdding(false))}>
+              <button className={editing ? 'on' : ''} onClick={() => (setEditing(!editing), setAdding(false), setStep(null))}>
                 {editing ? t('done') : t('edit')}
               </button>
             )}
@@ -216,13 +233,18 @@ export default function App() {
               </button>
             </nav>
           )}
-          {doc.modes.length > 0 && (
+          {(doc.modes.length > 0 || steps.length > 0) && (
             <nav className="modes">
-              <button className={mode === null ? 'on' : ''} onClick={() => setMode(null)}>
+              {steps.length > 0 && !editing && (
+                <button className={step !== null ? 'on' : ''} onClick={() => goTo(step === null ? 0 : null)}>
+                  ▶ {t('walkthrough')}
+                </button>
+              )}
+              <button className={mode === null && step === null ? 'on' : ''} onClick={() => (setMode(null), setStep(null))}>
                 {t('all')}
               </button>
               {doc.modes.map((m) => (
-                <button key={m.id} className={mode === m.id ? 'on' : ''} onClick={() => (setMode(m.id), setPanelOpen(true))}>
+                <button key={m.id} className={mode === m.id && step === null ? 'on' : ''} onClick={() => (setMode(m.id), setStep(null), setPanelOpen(true))}>
                   {tr(m.name, lang)}
                 </button>
               ))}
@@ -261,7 +283,7 @@ export default function App() {
                 snapGrid={[5, 5]}
                 minZoom={0.2}
                 fitView
-                fitViewOptions={{ padding: 0.05 }}
+                fitViewOptions={{ padding: '4%' }}
               >
                 <Background />
                 <Controls showInteractive={false} />
@@ -281,7 +303,7 @@ export default function App() {
               {adding && <SymbolSheet onPick={addNode} onClose={() => setAdding(false)} />}
             </main>
             <section className={`sheet-panel${panelOpen ? '' : ' collapsed'}`}>
-              <button className="sheet-toggle" aria-expanded={panelOpen} onClick={() => (setPanelOpen(!panelOpen), setTimeout(() => rf.current?.fitView({ padding: 0.05, duration: 200 })))}>
+              <button className="sheet-toggle" aria-expanded={panelOpen} onClick={() => (setPanelOpen(!panelOpen), setTimeout(() => rf.current?.fitView({ padding: '4%', duration: 200 })))}>
                 <span className="grip" aria-hidden="true" />
                 <span className="sheet-title">{panelOpen ? t('hidePanel') : panelSummary}</span>
                 <span aria-hidden="true">{panelOpen ? '⌄' : '⌃'}</span>
@@ -289,7 +311,13 @@ export default function App() {
               {editing ? (
                 <EditPanel doc={doc} sel={sel} update={setDoc} select={select} />
               ) : (
-                <Panel doc={doc} sel={sel} mode={doc.modes.find((m) => m.id === mode)} notice={shared ? t('sharedView') : undefined} />
+                <Panel
+                  doc={doc}
+                  sel={sel}
+                  mode={doc.modes.find((m) => m.id === mode)}
+                  notice={shared ? t('sharedView') : undefined}
+                  tour={step === null ? undefined : { step, goTo }}
+                />
               )}
             </section>
           </div>

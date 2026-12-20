@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 import example from '../examples/heat-pump.json'
-import { focusOf } from './focus'
+import { focusOf, stepFocus } from './focus'
 import { Diagram } from './schema'
 
 const doc = Diagram.parse(example)
@@ -20,4 +20,8 @@ test('a pipe focuses its ends and fittings', () => {
 
 test('a fitting focuses itself, its pipe and the pipe ends', () => {
   expect([...focusOf(doc, { kind: 'marker', id: 'm2', edgeId: 'bufret' })!].sort()).toEqual(['buffer', 'bufret', 'm2', 'outdoor'])
+})
+
+test('a step highlights pipes between listed parts and the ends of listed pipes', () => {
+  expect([...stepFocus(doc, ['pc1', 'radiators', 'cold'])].sort()).toEqual(['cold', 'heat2', 'm4', 'main', 'pc1', 'radiators', 'tank'])
 })

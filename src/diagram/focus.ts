@@ -17,3 +17,15 @@ export function focusOf(doc: Diagram, sel: Sel): Set<string> | null {
   if (sel.kind === 'marker') addEdge(sel.edgeId, false)
   return ids
 }
+
+/** Ids that a walkthrough step highlights: the listed ids, pipes between two listed parts, and the ends and fittings of highlighted pipes. */
+export function stepFocus(doc: Diagram, focus: string[]): Set<string> {
+  const ids = new Set(focus)
+  for (const e of doc.edges) {
+    if (ids.has(e.id) || (ids.has(e.source) && ids.has(e.target))) {
+      ids.add(e.id).add(e.source).add(e.target)
+      e.data.markers.forEach((m) => ids.add(m.id))
+    }
+  }
+  return ids
+}
