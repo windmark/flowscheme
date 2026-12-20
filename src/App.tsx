@@ -4,6 +4,7 @@ import { Diagram, PIPE_KINDS, type SymbolId } from './diagram/schema'
 import { EditPanel, SymbolSheet, uid } from './Editor'
 import example from './examples/heat-pump.json'
 import { ArrowDefs, ComponentNode, PipeEdge, ViewContext, type FsEdge, type FsNode, type Selection } from './flow'
+import { focusOf } from './diagram/focus'
 import { fromFragment, toFragment } from './diagram/share'
 import { History, snapshot } from './history'
 import { initialLang, LangContext, tr, UI, type Lang } from './i18n'
@@ -138,6 +139,8 @@ export default function App() {
     select(null)
   }
 
+  const focus = useMemo(() => focusOf(doc, sel), [doc, sel])
+
   // Frames sit behind all other symbols.
   const nodes = useMemo(() => doc.nodes.map((n) => (n.data.symbol === 'frame' ? { ...n, zIndex: -1 } : n)), [doc.nodes])
   const onNodesChange: OnNodesChange<FsNode> = (changes) =>
@@ -147,7 +150,7 @@ export default function App() {
 
   return (
     <LangContext value={lang}>
-      <ViewContext value={{ sel, select, mode, editing, update: setDoc }}>
+      <ViewContext value={{ sel, select, mode, editing, focus: editing ? null : focus, update: setDoc }}>
         <div className={`app${editing ? ' is-editing' : ''}`}>
           <header className="bar">
             <h1>{tr(doc.title, lang) || t('untitled')}</h1>
