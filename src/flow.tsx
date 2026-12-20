@@ -88,7 +88,9 @@ export function PipeEdge({ id, target, sourceX, sourceY, targetX, targetY, data 
   const inMode = mode === null ? null : Boolean(data?.modes.includes(mode))
   const state = (focus && !focus.has(id)) || inMode === false ? ' dim' : inMode ? ' flowing' : ''
   const pts: Pt[] = [[sourceX, sourceY], ...(data?.points ?? []), [targetX, targetY]]
-  const setPoints = (f: (p: Pt[]) => Pt[]) => update(updateEdge(id, (e) => ({ ...e, data: { ...e.data, points: f(e.data.points) } })))
+  // A change to the bends of an auto pipe starts from the bends on screen, and makes the pipe a manual pipe.
+  const setPoints = (f: (p: Pt[]) => Pt[]) =>
+    update(updateEdge(id, (e) => ({ ...e, data: { ...e.data, route: undefined, points: f(e.data.route === 'auto' ? (data?.points ?? []) : e.data.points) } })))
 
   const drag = (i: number) => (e: PointerEvent) => {
     if (!e.currentTarget.hasPointerCapture(e.pointerId)) return

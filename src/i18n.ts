@@ -46,6 +46,12 @@ export const UI = {
   newMode: { en: 'New mode', de: 'Neue Betriebsart' },
   addFitting: { en: 'Add fitting', de: 'Armatur hinzufügen' },
   removeBends: { en: 'Remove bends', de: 'Knicke entfernen' },
+  autoRoute: { en: 'Route around parts automatically', de: 'Automatisch um Bauteile führen' },
+  tidy: { en: 'Tidy pipes', de: 'Rohre ordnen' },
+  confirmTidy: {
+    en: 'Route all pipes around the parts? Your own bends go away. Undo brings them back.',
+    de: 'Alle Rohre um die Bauteile führen? Deine eigenen Knicke gehen verloren. Rückgängig holt sie zurück.',
+  },
   position: { en: 'Position on the pipe', de: 'Position auf dem Rohr' },
   close: { en: 'Close', de: 'Schließen' },
   textLang: {
