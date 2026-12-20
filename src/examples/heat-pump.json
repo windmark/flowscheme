@@ -523,9 +523,7 @@
       "data": {
         "kind": "flow",
         "modes": [
-          "heat",
-          "dhw",
-          "defrost"
+          "heat"
         ],
         "explanation": {
           "en": "PC1 takes hot water from the top of the buffer.",
@@ -542,9 +540,7 @@
       "data": {
         "kind": "flow",
         "modes": [
-          "heat",
-          "dhw",
-          "defrost"
+          "heat"
         ],
         "explanation": {
           "en": "The heating flow goes to the radiators. It keeps running while the heat pump makes hot water, because the buffer still holds heat.",
@@ -561,9 +557,7 @@
       "data": {
         "kind": "return",
         "modes": [
-          "heat",
-          "dhw",
-          "defrost"
+          "heat"
         ],
         "explanation": {
           "en": "The heating return goes back into the bottom of the buffer.",
