@@ -61,6 +61,10 @@ const DiagramEdge = z.object({
         .array(z.tuple([z.number(), z.number()]))
         .default([])
         .describe('Bends between source and target, in diagram coordinates.'),
+      route: z
+        .enum(['auto'])
+        .optional()
+        .describe('auto: the app draws the bends around all parts and ignores points. Leave out to keep the points.'),
       label: Text.default({}),
       explanation: Text.default({}),
       markers: z.array(Marker).default([]).describe('Fittings on the pipe, for example valves.'),

@@ -1,5 +1,6 @@
 import { SYMBOLS } from '../symbols'
 import type { Pt } from './geometry'
+import { withAutoRoutes } from './avoid'
 import { portAt } from './route'
 import type { Diagram, PipeKind } from './schema'
 
@@ -9,7 +10,8 @@ export const THUMB_H = 100
 export type Thumb = { frames: string; boxes: string; accent: string; pipes: Partial<Record<PipeKind, string>> }
 
 /** SVG paths of a small preview: parts as plain boxes, pipes as lines, scaled into THUMB_W × THUMB_H. */
-export function thumbPaths(d: Diagram): Thumb {
+export function thumbPaths(doc: Diagram): Thumb {
+  const d = withAutoRoutes(doc)
   const boxes = d.nodes
     .filter((n) => n.data.symbol !== 'junction')
     .map((n) => {

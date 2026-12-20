@@ -254,6 +254,13 @@
                   "maxItems": 2
                 }
               },
+              "route": {
+                "description": "auto: the app draws the bends around all parts and ignores points. Leave out to keep the points.",
+                "type": "string",
+                "enum": [
+                  "auto"
+                ]
+              },
               "label": {
                 "default": {},
                 "type": "object",
