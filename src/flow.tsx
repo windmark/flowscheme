@@ -31,6 +31,8 @@ type View = {
   /** Ids that stay bright while something is selected. Everything else dims. */
   focus: Set<string> | null
   update: (f: (d: Diagram) => Diagram) => void
+  /** In a comparison: the letters of the layouts for each part and pipe that only some layouts have. */
+  badges?: Record<string, string>
 }
 
 export const ViewContext = createContext<View>({ sel: null, select: () => {}, mode: null, editing: false, focus: null, update: () => {} })
@@ -48,17 +50,19 @@ const at = ([x, y]: Pt) => ({ transform: `translate(-50%, -50%) translate(${x}px
 
 export function ComponentNode({ id, data, width, height, selected }: NodeProps<FsNode>) {
   const t = useTr()
-  const { editing, focus } = useContext(ViewContext)
+  const { editing, focus, badges } = useContext(ViewContext)
+  const badge = badges?.[id]
   const def = SYMBOLS[data.symbol]
   const w = (def.resizable && width) || def.w
   const h = (def.resizable && height) || def.h
   const label = def.dot ? '' : t(data.label) || (editing ? t(def.name) : '')
   const detail = def.dot ? '' : t(data.detail)
   return (
-    <div className={`sym sym-${data.symbol}${def.accent ? ' accent' : ''}${focus && !focus.has(id) && data.symbol !== 'frame' ? ' dim' : ''}`} style={{ width: w, height: h }}>
+    <div className={`sym sym-${data.symbol}${def.accent ? ' accent' : ''}${badge ? ' partial' : ''}${focus && !focus.has(id) && data.symbol !== 'frame' ? ' dim' : ''}`} style={{ width: w, height: h }}>
       {def.resizable && editing && <NodeResizer isVisible={selected} minWidth={40} minHeight={30} />}
       {label && <span className="label">{label}</span>}
       {detail && <span className="detail">{detail}</span>}
+      {badge && <span className="badge">{badge}</span>}
       {def.ports.map((port) => (
         <Handle
           key={port.id}
@@ -79,7 +83,8 @@ export function ComponentNode({ id, data, width, height, selected }: NodeProps<F
 }
 
 export function PipeEdge({ id, target, sourceX, sourceY, targetX, targetY, data }: EdgeProps<FsEdge>) {
-  const { sel, select, mode, editing, focus, update } = useContext(ViewContext)
+  const { sel, select, mode, editing, focus, update, badges } = useContext(ViewContext)
+  const badge = badges?.[id]
   const selected = sel?.kind === 'edge' && sel.id === id
   const { screenToFlowPosition } = useReactFlow()
   // A pipe into a junction continues on the other side, so it gets no arrowhead.
@@ -108,12 +113,17 @@ export function PipeEdge({ id, target, sourceX, sourceY, targetX, targetY, data 
         style={{
           stroke: `var(--${kind})`,
           opacity: state === ' dim' ? 0.15 : undefined,
-          strokeDasharray: state === ' flowing' ? '8 6' : kind === 'circulation' ? '6 5' : undefined,
+          strokeDasharray: state === ' flowing' ? '8 6' : kind === 'circulation' ? '6 5' : badge ? '2 5' : undefined,
         }}
         markerEnd={intoJunction ? undefined : `url(#arrow-${kind})`}
         interactionWidth={24}
       />
       <EdgeLabelRenderer>
+        {badge && (
+          <span className={`badge pipe-badge${state}`} style={at(pointAt(pts, 0.5))}>
+            {badge}
+          </span>
+        )}
         {data?.markers.map((m) => (
           <button
             key={m.id}

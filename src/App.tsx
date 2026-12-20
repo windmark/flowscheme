@@ -14,6 +14,8 @@ import { initialLang, LangContext, tr, UI, type Lang } from './i18n'
 import { describe, Panel } from './Panel'
 import { loadDiagram, type Collection, type Entry } from './collections'
 import { Library } from './Library'
+import { mergeLayouts, type Merged } from './diagram/merge'
+import { badgesOf, CompareInfo, layoutIds, LETTERS } from './Compare'
 
 const nodeTypes = { component: ComponentNode }
 const edgeTypes = { pipe: PipeEdge }
@@ -58,6 +60,11 @@ export default function App() {
   const [shared, setShared] = useState(false)
   // The collection list a diagram was opened from, and its place in that list. Such a diagram is not saved either.
   const [browse, setBrowse] = useState<{ c: Collection; list: Entry[]; i: number } | null>(null)
+  // The layouts under comparison and their merged diagram. Such a diagram is not saved either.
+  const [compare, setCompare] = useState<{ c: Collection; entries: Entry[]; merged: Merged } | null>(null)
+  // Index of the one layout to show in a comparison, or null for all.
+  const [layout, setLayout] = useState<number | null>(null)
+  const [sideBySide, setSideBySide] = useState(false)
   // The library mounts on first use and then stays, so its search and filters survive a look at a diagram.
   const [library, setLibrary] = useState<'closed' | 'open' | 'hidden'>('closed')
   const rf = useRef<ReactFlowInstance<Diagram['nodes'][number], Diagram['edges'][number]>>(null)
@@ -91,17 +98,18 @@ export default function App() {
   // Save each change, and record it for undo once the user pauses.
   useEffect(() => {
     const s = snapshot(doc)
-    if (shared || browse) return
+    if (shared || browse || compare) return
     localStorage.setItem(STORAGE_KEY, s)
     history.current ??= new History(s)
     const timer = setTimeout(() => history.current!.push(s), 400)
     return () => clearTimeout(timer)
-  }, [doc, shared, browse])
+  }, [doc, shared, browse, compare])
 
   const restore = (s: string | undefined) => s && setDoc(JSON.parse(s))
   const leaveShared = () => {
     setShared(false)
     setBrowse(null)
+    setCompare(null)
     history.current = null
     window.history.replaceState(null, '', location.pathname)
   }
@@ -119,6 +127,17 @@ export default function App() {
       setBrowse({ c, list, i })
       setLibrary('hidden')
       show(d)
+    })
+  const openCompare = (c: Collection, entries: Entry[]) =>
+    Promise.all(entries.map((e) => loadDiagram(c, e))).then((ds) => {
+      const merged = mergeLayouts(ds)
+      merged.doc.title = UI.comparison
+      leaveShared()
+      setCompare({ c, entries, merged })
+      setLayout(null)
+      setSideBySide(false)
+      setLibrary('hidden')
+      show(merged.doc)
     })
   const openMine = () => {
     leaveShared()
@@ -208,8 +227,17 @@ export default function App() {
 
   const steps = doc.walkthrough
   const focus = useMemo(
-    () => (step !== null && steps[step]?.focus.length ? stepFocus(doc, steps[step].focus) : focusOf(doc, sel)),
-    [doc, sel, step, steps],
+    () =>
+      step !== null && steps[step]?.focus.length
+        ? stepFocus(doc, steps[step].focus)
+        : compare && layout !== null && !sel
+          ? layoutIds(compare.merged, layout)
+          : focusOf(doc, sel),
+    [doc, sel, step, steps, compare, layout],
+  )
+  const badges = useMemo(
+    () => (compare && layout === null && !sideBySide ? badgesOf(compare.merged, compare.entries.length) : undefined),
+    [compare, layout, sideBySide],
   )
   const goTo = (i: number | null) => {
     setStep(i)
@@ -248,7 +276,7 @@ export default function App() {
 
   return (
     <LangContext value={lang}>
-      <ViewContext value={{ sel, select, mode, editing, focus: editing ? null : focus, update: setDoc }}>
+      <ViewContext value={{ sel, select, mode, editing, focus: editing ? null : focus, update: setDoc, badges }}>
         <div className={`app${editing ? ' is-editing' : ''}`}>
           <header className="bar">
             <button className="icon" aria-label={t('openLibrary')} onClick={() => (setEditing(false), setLibrary('open'))}>
@@ -257,7 +285,7 @@ export default function App() {
               </svg>
             </button>
             <h1>{tr(doc.title, lang) || t('untitled')}</h1>
-            {shared || browse ? (
+            {compare ? null : shared || browse ? (
               <button onClick={editCopy}>{t('editCopy')}</button>
             ) : (
               <button className={editing ? 'on' : ''} onClick={() => (setEditing(!editing), setAdding(false), setStep(null))}>
@@ -301,6 +329,34 @@ export default function App() {
               </button>
             </nav>
           )}
+          {compare && (
+            <nav className="tools browse">
+              <button className="link" onClick={() => setLibrary('open')}>
+                ‹ {tr(compare.c.title, lang)}
+              </button>
+              <span className="spacer" />
+              <span className="segmented">
+                <button className={sideBySide ? '' : 'on'} aria-pressed={!sideBySide} onClick={() => setSideBySide(false)}>
+                  {t('overlay')}
+                </button>
+                <button className={sideBySide ? 'on' : ''} aria-pressed={sideBySide} onClick={() => setSideBySide(true)}>
+                  {t('sideBySide')}
+                </button>
+              </span>
+            </nav>
+          )}
+          {compare && !sideBySide && (
+            <nav className="modes">
+              <button className={layout === null ? 'on' : ''} onClick={() => (setLayout(null), select(null))}>
+                {t('all')}
+              </button>
+              {compare.entries.map((e, i) => (
+                <button key={e.id} className={layout === i ? 'on' : ''} title={tr(e.title, lang)} onClick={() => (setLayout(i), select(null))}>
+                  {t('layout')} {LETTERS[i]}
+                </button>
+              ))}
+            </nav>
+          )}
           {editing && (
             <nav className="tools">
               <button onClick={() => setAdding(true)}>{t('add')}</button>
@@ -338,6 +394,41 @@ export default function App() {
           )}
           <div className="body">
             <main className="canvas">
+              {compare && sideBySide ? (
+                <div className="side-by-side">
+                  {compare.entries.map((e, i) => {
+                    const ids = layoutIds(compare.merged, i)
+                    return (
+                      <figure key={e.id}>
+                        <figcaption>
+                          <b className="letter">{LETTERS[i]}</b> {tr(e.title, lang)}
+                        </figcaption>
+                        <ReactFlow
+                          nodes={nodes.map((n) => (ids.has(n.id) ? n : { ...n, className: 'absent' }))}
+                          edges={routed.filter((x) => ids.has(x.id))}
+                          nodeTypes={nodeTypes}
+                          edgeTypes={edgeTypes}
+                          onNodeClick={(_, n) => select({ kind: 'node', id: n.id })}
+                          onEdgeClick={(_, x) => select({ kind: 'edge', id: x.id })}
+                          onPaneClick={() => select(null)}
+                          connectionMode={ConnectionMode.Loose}
+                          nodesDraggable={false}
+                          nodesConnectable={false}
+                          minZoom={0.1}
+                          fitView
+                          // All panes frame all parts, so they show the same scale and the same place for each part.
+                          fitViewOptions={{ padding: '4%' }}
+                          proOptions={{ hideAttribution: true }}
+                        >
+                          <ViewportPortal>
+                            <ArrowDefs />
+                          </ViewportPortal>
+                        </ReactFlow>
+                      </figure>
+                    )
+                  })}
+                </div>
+              ) : (
               <ReactFlow
                 nodes={nodes}
                 edges={routed}
@@ -378,6 +469,7 @@ export default function App() {
                   <ArrowDefs />
                 </ViewportPortal>
               </ReactFlow>
+              )}
               {!editing && <div className="legend">
                 {legendKinds.map((k) => (
                   <span key={k}>
@@ -402,7 +494,9 @@ export default function App() {
                   sel={sel}
                   mode={doc.modes.find((m) => m.id === mode)}
                   notice={
-                    shared ? (
+                    compare ? (
+                      sideBySide ? undefined : layout === null ? t('compareHint') : t('compareLayoutHint')
+                    ) : shared ? (
                       t('sharedView')
                     ) : browse ? (
                       t('fromCollection')
@@ -419,7 +513,9 @@ export default function App() {
                     ) : undefined
                   }
                   tour={step === null ? undefined : { step, goTo }}
-                />
+                >
+                  {compare && <CompareInfo merged={compare.merged} entries={compare.entries} select={select} />}
+                </Panel>
               )}
             </section>
           </div>
@@ -427,7 +523,8 @@ export default function App() {
         {library !== 'closed' && (
           <div className="library-layer" hidden={library === 'hidden'}>
             <Library
-              mine={shared || browse ? loadSaved() : doc}
+              mine={shared || browse || compare ? loadSaved() : doc}
+              onCompare={openCompare}
               onOpenMine={openMine}
               onOpen={openEntry}
               onClose={() => setLibrary('hidden')}

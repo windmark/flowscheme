@@ -27,9 +27,10 @@ type Props = {
   mode?: Diagram['modes'][number]
   notice?: ReactNode
   tour?: { step: number; goTo: (i: number | null) => void }
+  children?: ReactNode
 }
 
-export function Panel({ doc, sel, mode, notice, tour }: Props) {
+export function Panel({ doc, sel, mode, notice, tour, children }: Props) {
   const t = useTr()
   const d = describe(doc, sel) ?? (mode && { title: mode.name, text: mode.description })
   return (
@@ -73,6 +74,7 @@ export function Panel({ doc, sel, mode, notice, tour }: Props) {
           )}
         </>
       )}
+      {children}
       <p className="disclaimer">{t('disclaimer')}</p>
     </aside>
   )
