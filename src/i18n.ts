@@ -18,6 +18,7 @@ export const UI = {
     en: 'A user made this diagram. Nobody checked it. It does not replace advice from an installer.',
     de: 'Ein Nutzer hat dieses Schema erstellt. Niemand hat es geprüft. Es ersetzt keine Beratung durch einen Fachbetrieb.',
   },
+  all: { en: 'All', de: 'Alle' },
   untitled: { en: 'Untitled diagram', de: 'Unbenanntes Schema' },
   kind_flow: { en: 'Flow pipe', de: 'Vorlauf' },
   kind_return: { en: 'Return pipe', de: 'Rücklauf' },

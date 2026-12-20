@@ -10,9 +10,11 @@ export type FsEdge = Edge<DiagramEdge['data'], 'pipe'>
 
 export type Selection = { kind: 'node' | 'edge'; id: string } | { kind: 'marker'; id: string; edgeId: string } | null
 
-export const SelectionContext = createContext<{ sel: Selection; select: (s: Selection) => void }>({
+/** Selection and active mode. `mode` is null when the diagram shows all pipes. */
+export const ViewContext = createContext<{ sel: Selection; select: (s: Selection) => void; mode: string | null }>({
   sel: null,
   select: () => {},
+  mode: null,
 })
 
 const POS = { top: Position.Top, right: Position.Right, bottom: Position.Bottom, left: Position.Left }
@@ -43,15 +45,16 @@ export function ComponentNode({ data, width, height }: NodeProps<FsNode>) {
 }
 
 export function PipeEdge({ id, sourceX, sourceY, targetX, targetY, data, selected }: EdgeProps<FsEdge>) {
-  const { sel, select } = useContext(SelectionContext)
+  const { sel, select, mode } = useContext(ViewContext)
   const kind = data?.kind ?? 'flow'
+  const state = mode === null ? '' : data?.modes.includes(mode) ? ' flowing' : ' dim'
   const pts: Pt[] = [[sourceX, sourceY], ...(data?.points ?? []), [targetX, targetY]]
   return (
     <>
       <BaseEdge
         id={id}
         path={toPath(pts)}
-        className={`pipe pipe-${kind}${selected ? ' selected' : ''}`}
+        className={`pipe pipe-${kind}${state}${selected ? ' selected' : ''}`}
         style={{ stroke: `var(--${kind})` }}
         markerEnd={`url(#arrow-${kind})`}
         interactionWidth={24}
@@ -63,7 +66,7 @@ export function PipeEdge({ id, sourceX, sourceY, targetX, targetY, data, selecte
           return (
             <button
               key={m.id}
-              className={`fitting nodrag nopan${active ? ' selected' : ''}`}
+              className={`fitting nodrag nopan${state}${active ? ' selected' : ''}`}
               style={{ transform: `translate(-50%, -50%) translate(${x}px, ${y}px)` }}
               onClick={() => select({ kind: 'marker', id: m.id, edgeId: id })}
             >

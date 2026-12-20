@@ -2,7 +2,7 @@ import { Background, ConnectionMode, Controls, ReactFlow, type OnNodesChange } f
 import { useEffect, useMemo, useState } from 'react'
 import { Diagram } from './diagram/schema'
 import example from './examples/heat-pump.json'
-import { ArrowDefs, ComponentNode, PipeEdge, SelectionContext, type FsNode, type Selection } from './flow'
+import { ArrowDefs, ComponentNode, PipeEdge, ViewContext, type FsNode, type Selection } from './flow'
 import { initialLang, LangContext, tr, UI, type Lang } from './i18n'
 import { Panel } from './Panel'
 
@@ -13,6 +13,7 @@ export default function App() {
   const [doc, setDoc] = useState(() => Diagram.parse(example))
   const [lang, setLang] = useState<Lang>(initialLang)
   const [sel, select] = useState<Selection>(null)
+  const [mode, setMode] = useState<string | null>(null)
   useEffect(() => {
     document.documentElement.lang = lang
   }, [lang])
@@ -24,12 +25,25 @@ export default function App() {
 
   return (
     <LangContext value={lang}>
-      <SelectionContext value={{ sel, select }}>
+      <ViewContext value={{ sel, select, mode }}>
         <div className="app">
           <header className="bar">
             <h1>{tr(doc.title, lang) || tr(UI.untitled, lang)}</h1>
             <button onClick={() => setLang(lang === 'de' ? 'en' : 'de')}>{lang === 'de' ? 'EN' : 'DE'}</button>
           </header>
+          {doc.modes.length > 0 && (
+            <nav className="modes">
+              <button className={mode === null ? 'on' : ''} onClick={() => setMode(null)}>
+                {tr(UI.all, lang)}
+              </button>
+              {doc.modes.map((m) => (
+                <button key={m.id} className={mode === m.id ? 'on' : ''} onClick={() => setMode(m.id)}>
+                  {tr(m.name, lang)}
+                </button>
+              ))}
+            </nav>
+          )}
+          <div className="body">
           <main className="canvas">
             <ArrowDefs />
             <ReactFlow
@@ -54,9 +68,10 @@ export default function App() {
               <Controls showInteractive={false} />
             </ReactFlow>
           </main>
-          <Panel doc={doc} sel={sel} />
+          <Panel doc={doc} sel={sel} mode={doc.modes.find((m) => m.id === mode)} />
+          </div>
         </div>
-      </SelectionContext>
+      </ViewContext>
     </LangContext>
   )
 }
