@@ -241,7 +241,7 @@ export default function App() {
           {editing && (
             <nav className="tools">
               <button onClick={() => setAdding(true)}>{t('add')}</button>
-              <button onClick={() => restore(history.current?.undo())}>{t('undo')}</button>
+              <button onClick={() => (history.current?.push(snapshot(doc)), restore(history.current?.undo()))}>{t('undo')}</button>
               <button onClick={() => restore(history.current?.redo())}>{t('redo')}</button>
               <button disabled={!sel} onClick={deleteSelected}>
                 {t('delete')}
