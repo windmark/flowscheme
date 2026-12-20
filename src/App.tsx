@@ -18,7 +18,7 @@ const edgeTypes = { pipe: PipeEdge }
 const STORAGE_KEY = 'flowscheme.diagram'
 // Version of the example the user last loaded or chose to skip.
 const EXAMPLE_KEY = 'flowscheme.exampleVersion'
-const EMPTY: Diagram = { version: 1, title: {}, modes: [], nodes: [], edges: [], walkthrough: [] }
+const EMPTY: Diagram = { version: 1, title: {}, modes: [], nodes: [], edges: [], walkthrough: [], tags: [] }
 
 function loadSaved(): Diagram {
   try {

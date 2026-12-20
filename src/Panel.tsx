@@ -62,7 +62,16 @@ export function Panel({ doc, sel, mode, notice, tour }: Props) {
           <p>{t(d.text)}</p>
         </>
       ) : (
-        <p className="hint">{t('hint')}</p>
+        <>
+          <p className="hint">{t('hint')}</p>
+          {doc.tags.length > 0 && (
+            <p className="tags">
+              {doc.tags.map((tag) => (
+                <span key={tag}>{tag}</span>
+              ))}
+            </p>
+          )}
+        </>
       )}
       <p className="disclaimer">{t('disclaimer')}</p>
     </aside>
