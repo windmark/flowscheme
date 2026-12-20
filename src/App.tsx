@@ -6,7 +6,7 @@ import { EXAMPLE, EXAMPLE_VERSION, isOldExample } from './examples'
 import { ArrowDefs, ComponentNode, PipeEdge, ViewContext, type FsEdge, type FsNode, type Selection } from './flow'
 import { focusOf, stepFocus } from './diagram/focus'
 import { frameMembers, moveMembers, type Members } from './diagram/frames'
-import { portAt, route } from './diagram/route'
+import { withAutoRoutes } from './diagram/avoid'
 import { fromFragment, LinkError, toFragment } from './diagram/share'
 import { exportPng, cssColor } from './exportImage'
 import { History, snapshot } from './history'
@@ -223,6 +223,8 @@ export default function App() {
     (step !== null && `${t('step')} ${step + 1} ${t('of')} ${steps.length}`) ||
     tr(describe(doc, sel)?.title, lang) || tr(doc.modes.find((m) => m.id === mode)?.name, lang) || t(editing ? 'showPanel' : 'hint')
 
+  // Pipes marked auto get their bends here, on each change. So they follow parts while someone drags them.
+  const routed = useMemo(() => withAutoRoutes(doc).edges, [doc])
   // Frames sit behind all other symbols.
   const nodes = useMemo(() => doc.nodes.map((n) => (n.data.symbol === 'frame' ? { ...n, zIndex: -1 } : n)), [doc.nodes])
   // Contents of each frame being dragged, taken when the drag starts, so a frame does not pick up what it passes over.
@@ -304,6 +306,14 @@ export default function App() {
               <button onClick={() => setAdding(true)}>{t('add')}</button>
               <button onClick={() => (history.current?.push(snapshot(doc)), restore(history.current?.undo()))}>{t('undo')}</button>
               <button onClick={() => restore(history.current?.redo())}>{t('redo')}</button>
+              <button
+                onClick={() =>
+                  confirm(t('confirmTidy')) &&
+                  setDoc((d) => ({ ...d, edges: d.edges.map((e) => ({ ...e, data: { ...e.data, route: 'auto', points: [] } })) }))
+                }
+              >
+                {t('tidy')}
+              </button>
               <button disabled={!sel} onClick={deleteSelected}>
                 {t('delete')}
               </button>
@@ -330,7 +340,7 @@ export default function App() {
             <main className="canvas">
               <ReactFlow
                 nodes={nodes}
-                edges={doc.edges}
+                edges={routed}
                 nodeTypes={nodeTypes}
                 edgeTypes={edgeTypes}
                 onInit={(i) => (rf.current = i)}
@@ -338,16 +348,8 @@ export default function App() {
                 onEdgesChange={onEdgesChange}
                 onConnect={(c) => {
                   const id = uid('pipe')
-                  setDoc((d) => {
-                    const end = (nodeId: string, port: string | null) => {
-                      const n = d.nodes.find((n) => n.id === nodeId)
-                      return n && portAt(n, port)
-                    }
-                    const [s, e] = [end(c.source, c.sourceHandle), end(c.target, c.targetHandle)]
-                    const points = s && e ? route(s, e) : []
-                    const data = { kind: 'flow' as const, modes: [], points, label: {}, explanation: {}, markers: [] }
-                    return { ...d, edges: [...d.edges, { ...c, id, type: 'pipe', data }] }
-                  })
+                  const data = { kind: 'flow' as const, modes: [], points: [], route: 'auto' as const, label: {}, explanation: {}, markers: [] }
+                  setDoc((d) => ({ ...d, edges: [...d.edges, { ...c, id, type: 'pipe', data }] }))
                   select({ kind: 'edge', id })
                 }}
                 onNodeClick={(ev, n) => {

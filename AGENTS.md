@@ -40,7 +40,8 @@ Run lint, typecheck, test and build before you open a pull request. CI runs the 
 | `src/diagram/geometry.ts` | Pipe path helpers |
 | `src/diagram/focus.ts` | Which elements stay bright when something is selected |
 | `src/diagram/frames.ts` | What a frame carries when it moves |
-| `src/diagram/route.ts` | Port positions and right-angle bends for new pipes |
+| `src/diagram/route.ts` | Port positions and simple right-angle bends |
+| `src/diagram/avoid.ts` | Pipe routing around parts, for pipes with `route: "auto"` |
 | `src/diagram/share.ts` | Share links: the compressed diagram in the URL fragment |
 | `src/Library.tsx` | Library screens: collections, search, filters, previews |
 | `src/collections.ts` | Loads collections from `collections/`, with search and filters |

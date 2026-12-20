@@ -129,9 +129,13 @@ export function EditPanel({ doc, sel, update, select }: Props) {
         )}
         <TextField label={t('label')} value={edge.data.label} onChange={(label) => setEdge({ label })} />
         <TextField label={t('explanation')} value={edge.data.explanation} onChange={(explanation) => setEdge({ explanation })} long />
+        <label className="check">
+          <input type="checkbox" checked={edge.data.route === 'auto'} onChange={(e) => setEdge({ route: e.target.checked ? 'auto' : undefined, points: [] })} />{' '}
+          {t('autoRoute')}
+        </label>
         <div className="row">
           <button onClick={addFitting}>{t('addFitting')}</button>
-          <button onClick={() => setEdge({ points: [] })}>{t('removeBends')}</button>
+          {edge.data.route !== 'auto' && <button onClick={() => setEdge({ points: [] })}>{t('removeBends')}</button>}
         </div>
       </>
     )

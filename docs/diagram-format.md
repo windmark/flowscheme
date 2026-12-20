@@ -42,6 +42,7 @@ The full example is [`src/examples/heat-pump.json`](../src/examples/heat-pump.js
 | `edges[].data.kind` | Pipe type. It sets the colour. |
 | `edges[].data.modes` | Ids of the modes in which the pipe carries flow. An empty list shows the pipe as inactive in every mode. |
 | `edges[].data.points` | Bends as `[x, y]` pairs, in order from source to target. |
+| `edges[].data.route` | `auto` makes the app draw the bends around all parts. The app then ignores `points`. Leave it out to keep `points`. |
 | `edges[].data.markers[]` | Fittings on the pipe, for example valves. `t` is the position from 0 (source) to 1 (target). |
 | `tags[]` | Search words for the library, in any language. |
 | `walkthrough[]` | Steps of a guided tour. Each step has a `text`, an optional `mode` and a `focus` list of ids to highlight. |
