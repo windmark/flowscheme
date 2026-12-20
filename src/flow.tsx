@@ -27,10 +27,12 @@ type View = {
   /** Active mode id, or null when the diagram shows all pipes. */
   mode: string | null
   editing: boolean
+  /** Ids that stay bright while something is selected. Everything else dims. */
+  focus: Set<string> | null
   update: (f: (d: Diagram) => Diagram) => void
 }
 
-export const ViewContext = createContext<View>({ sel: null, select: () => {}, mode: null, editing: false, update: () => {} })
+export const ViewContext = createContext<View>({ sel: null, select: () => {}, mode: null, editing: false, focus: null, update: () => {} })
 
 export const updateEdge = (id: string, f: (e: DiagramEdge) => DiagramEdge) => (d: Diagram) => ({
   ...d,
@@ -41,16 +43,16 @@ const POS = { top: Position.Top, right: Position.Right, bottom: Position.Bottom,
 const snap = (v: number) => Math.round(v / 5) * 5
 const at = ([x, y]: Pt) => ({ transform: `translate(-50%, -50%) translate(${x}px, ${y}px)` })
 
-export function ComponentNode({ data, width, height, selected }: NodeProps<FsNode>) {
+export function ComponentNode({ id, data, width, height, selected }: NodeProps<FsNode>) {
   const t = useTr()
-  const { editing } = useContext(ViewContext)
+  const { editing, focus } = useContext(ViewContext)
   const def = SYMBOLS[data.symbol]
   const w = (def.resizable && width) || def.w
   const h = (def.resizable && height) || def.h
   const label = t(data.label) || (editing ? t(def.name) : '')
   const detail = t(data.detail)
   return (
-    <div className={`sym sym-${data.symbol}${def.accent ? ' accent' : ''}`} style={{ width: w, height: h }}>
+    <div className={`sym sym-${data.symbol}${def.accent ? ' accent' : ''}${focus && !focus.has(id) && data.symbol !== 'frame' ? ' dim' : ''}`} style={{ width: w, height: h }}>
       {def.resizable && editing && <NodeResizer isVisible={selected} minWidth={40} minHeight={30} />}
       {label && <span className="label">{label}</span>}
       {detail && <span className="detail">{detail}</span>}
@@ -68,11 +70,12 @@ export function ComponentNode({ data, width, height, selected }: NodeProps<FsNod
 }
 
 export function PipeEdge({ id, sourceX, sourceY, targetX, targetY, data }: EdgeProps<FsEdge>) {
-  const { sel, select, mode, editing, update } = useContext(ViewContext)
+  const { sel, select, mode, editing, focus, update } = useContext(ViewContext)
   const selected = sel?.kind === 'edge' && sel.id === id
   const { screenToFlowPosition } = useReactFlow()
   const kind = data?.kind ?? 'flow'
-  const state = mode === null ? '' : data?.modes.includes(mode) ? ' flowing' : ' dim'
+  const inMode = mode === null ? null : Boolean(data?.modes.includes(mode))
+  const state = (focus && !focus.has(id)) || inMode === false ? ' dim' : inMode ? ' flowing' : ''
   const pts: Pt[] = [[sourceX, sourceY], ...(data?.points ?? []), [targetX, targetY]]
   const setPoints = (f: (p: Pt[]) => Pt[]) => update(updateEdge(id, (e) => ({ ...e, data: { ...e.data, points: f(e.data.points) } })))
 
@@ -96,7 +99,7 @@ export function PipeEdge({ id, sourceX, sourceY, targetX, targetY, data }: EdgeP
         {data?.markers.map((m) => (
           <button
             key={m.id}
-            className={`fitting nodrag nopan${state}${sel?.kind === 'marker' && sel.id === m.id ? ' selected' : ''}`}
+            className={`fitting nodrag nopan${state || (focus && !focus.has(m.id) ? ' dim' : '')}${sel?.kind === 'marker' && sel.id === m.id ? ' selected' : ''}`}
             style={at(pointAt(pts, m.t))}
             onClick={() => select({ kind: 'marker', id: m.id, edgeId: id })}
           >

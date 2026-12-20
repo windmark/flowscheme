@@ -84,6 +84,8 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .pipe.selected { stroke-width: 4; }
 .pipe-circulation { stroke-dasharray: 6 5; }
 .pipe.dim, .fitting.dim { opacity: 0.15; }
+.sym.dim { opacity: 0.35; }
+.pipe, .fitting, .sym { transition: opacity 0.15s; }
 .pipe.flowing { stroke-dasharray: 8 6; animation: flow 0.8s linear infinite; }
 @keyframes flow { to { stroke-dashoffset: -14; } }
 @media (prefers-reduced-motion: reduce) { .pipe.flowing { animation: none; } }
