@@ -1,4 +1,4 @@
-import { Background, ConnectionMode, Controls, ReactFlow, type OnEdgesChange, type OnNodesChange, type ReactFlowInstance } from '@xyflow/react'
+import { Background, ConnectionMode, Controls, ReactFlow, ViewportPortal, type OnEdgesChange, type OnNodesChange, type ReactFlowInstance } from '@xyflow/react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Diagram, PIPE_KINDS, type SymbolId } from './diagram/schema'
 import { EditPanel, SymbolSheet, uid } from './Editor'
@@ -6,6 +6,7 @@ import example from './examples/heat-pump.json'
 import { ArrowDefs, ComponentNode, PipeEdge, ViewContext, type FsEdge, type FsNode, type Selection } from './flow'
 import { focusOf } from './diagram/focus'
 import { fromFragment, toFragment } from './diagram/share'
+import { exportPng, cssColor } from './exportImage'
 import { History, snapshot } from './history'
 import { initialLang, LangContext, tr, UI, type Lang } from './i18n'
 import { describe, Panel } from './Panel'
@@ -103,13 +104,29 @@ export default function App() {
     else alert(`${t('invalidFile')} ${r.error.issues[0].message}`)
   }
 
+  const legendKinds = PIPE_KINDS.filter((k) => k !== 'other' && doc.edges.some((e) => e.data.kind === k))
+  const fileName = tr(doc.title, lang).replace(/[^\p{L}\p{N}]+/gu, '-') || 'diagram'
+
   const exportFile = () => {
     const blob = new Blob([JSON.stringify(Diagram.parse(JSON.parse(snapshot(doc))), null, 2)], { type: 'application/json' })
     const a = document.createElement('a')
     a.href = URL.createObjectURL(blob)
-    a.download = `${tr(doc.title, lang).replace(/[^\p{L}\p{N}]+/gu, '-') || 'diagram'}.json`
+    a.download = `${fileName}.json`
     a.click()
     URL.revokeObjectURL(a.href)
+  }
+
+  const exportImage = async () => {
+    // Show the plain diagram: no ports, no selection. The active mode stays, so a mode can be exported.
+    setEditing(false)
+    setSel(null)
+    setDoc((d) => ({ ...d, nodes: d.nodes.map((n) => ({ ...n, selected: false })), edges: d.edges.map((e) => ({ ...e, selected: false })) }))
+    // Wait for the opacity transition of dimmed elements to end.
+    await new Promise((r) => setTimeout(r, 300))
+    const modeName = tr(doc.modes.find((m) => m.id === mode)?.name, lang)
+    const title = [tr(doc.title, lang) || t('untitled'), modeName].filter(Boolean).join(' – ')
+    const legend = legendKinds.map((k) => ({ label: t(`kind_${k}`), color: cssColor(`--${k}`), dashed: k === 'circulation' }))
+    await exportPng(doc.nodes, title, legend, `${fileName}${modeName ? `-${modeName}` : ''}.png`)
   }
 
   const share = async () => {
@@ -176,6 +193,7 @@ export default function App() {
                 <button onClick={() => replace(EMPTY)}>{t('newDiagram')}</button>
                 <button onClick={() => replace(Diagram.parse(example))}>{t('loadExample')}</button>
                 <button onClick={() => fileInput.current?.click()}>{t('importJson')}</button>
+                <button onClick={exportImage}>{t('exportImage')}</button>
                 <button onClick={exportFile}>{t('exportJson')}</button>
                 <button onClick={share}>{t('shareLink')}</button>
               </div>
@@ -212,7 +230,6 @@ export default function App() {
           )}
           <div className="body">
             <main className="canvas">
-              <ArrowDefs />
               <ReactFlow
                 nodes={nodes}
                 edges={doc.edges}
@@ -248,9 +265,13 @@ export default function App() {
               >
                 <Background />
                 <Controls showInteractive={false} />
+                {/* Inside the viewport, so image export copies the arrowheads too. */}
+                <ViewportPortal>
+                  <ArrowDefs />
+                </ViewportPortal>
               </ReactFlow>
               {!editing && <div className="legend">
-                {PIPE_KINDS.filter((k) => k !== 'other' && doc.edges.some((e) => e.data.kind === k)).map((k) => (
+                {legendKinds.map((k) => (
                   <span key={k}>
                     <i className={`swatch pipe-${k}`} style={{ borderColor: `var(--${k})` }} />
                     {t(`kind_${k}`)}
