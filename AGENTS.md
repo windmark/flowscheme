@@ -42,6 +42,7 @@ Run lint, typecheck, test and build before you open a pull request. CI runs the 
 | `src/diagram/frames.ts` | What a frame carries when it moves |
 | `src/diagram/route.ts` | Port positions and right-angle bends for new pipes |
 | `src/diagram/share.ts` | Share links: the compressed diagram in the URL fragment |
+| `src/Library.tsx` | Library screens: collections, search, filters, previews |
 | `src/collections.ts` | Loads collections from `collections/`, with search and filters |
 | `src/diagram/thumb.ts` | Small preview paths of a diagram |
 | `collections/` | Collections of diagrams. See `docs/collections.md`. |

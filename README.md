@@ -52,6 +52,17 @@ The app saves the diagram in your browser. When a saved copy of the example is o
 
 **Share link** in the **⋯** menu makes a link that contains the full diagram. The diagram does not go to a server. A person who opens the link sees the diagram and can tap **Edit a copy**.
 
+## Library
+
+Tap the library button at the top left. The library shows:
+
+- The collections in the repository, for example 22 heating setups.
+- The diagram saved in your browser.
+
+Open a collection to search it in English or German and to filter it. Tap a diagram to open it. Use **‹ ›** to go to the next diagram of the list. A diagram from a collection is read only. Tap **Edit a copy** to make it your own.
+
+[docs/collections.md](docs/collections.md) tells how to add a collection.
+
 ## Documentation
 
 - [AGENTS.md](AGENTS.md): project map and rules for contributors and coding agents.

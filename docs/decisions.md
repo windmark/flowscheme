@@ -24,6 +24,7 @@ The first version contains:
 Later additions: walkthroughs (added), image export (added), more symbols, templates and a forum embed.
 
 - A frame does not use React Flow parent nodes. When a frame moves, the parts and pipe bends inside it at the start of the drag move with it. Positions stay absolute, so the file format does not change.
+- Collections are folders in the repository. The app bundles their index and loads each diagram file when it opens. A diagram from a collection is read only, like a shared diagram. Edit a copy makes it the saved diagram. Shared collections and user-made collections come later.
 - A diagram has one walkthrough. A step lists parts, and the app highlights the pipes between them. This keeps step editing simple on a phone.
 
 ## Technical
