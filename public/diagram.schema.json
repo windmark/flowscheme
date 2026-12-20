@@ -384,6 +384,15 @@
           "text"
         ]
       }
+    },
+    "tags": {
+      "default": [],
+      "description": "Search words, for example \"parallel buffer\" or \"Fußbodenheizung\".",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
     }
   },
   "required": [

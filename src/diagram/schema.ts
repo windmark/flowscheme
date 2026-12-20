@@ -87,6 +87,7 @@ export const Diagram = z
     nodes: z.array(DiagramNode),
     edges: z.array(DiagramEdge),
     walkthrough: z.array(Step).default([]).describe('Steps of a guided tour through the diagram.'),
+    tags: z.array(z.string().min(1)).default([]).describe('Search words, for example "parallel buffer" or "Fußbodenheizung".'),
   })
   .superRefine((d, ctx) => {
     const ids = new Set<string>()
