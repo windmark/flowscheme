@@ -6,6 +6,7 @@ import example from './examples/heat-pump.json'
 import { ArrowDefs, ComponentNode, PipeEdge, ViewContext, type FsEdge, type FsNode, type Selection } from './flow'
 import { focusOf, stepFocus } from './diagram/focus'
 import { frameMembers, moveMembers, type Members } from './diagram/frames'
+import { portAt, route } from './diagram/route'
 import { fromFragment, toFragment } from './diagram/share'
 import { exportPng, cssColor } from './exportImage'
 import { History, snapshot } from './history'
@@ -277,8 +278,16 @@ export default function App() {
                 onEdgesChange={onEdgesChange}
                 onConnect={(c) => {
                   const id = uid('pipe')
-                  const data = { kind: 'flow' as const, modes: [], points: [], label: {}, explanation: {}, markers: [] }
-                  setDoc((d) => ({ ...d, edges: [...d.edges, { ...c, id, type: 'pipe', data }] }))
+                  setDoc((d) => {
+                    const end = (nodeId: string, port: string | null) => {
+                      const n = d.nodes.find((n) => n.id === nodeId)
+                      return n && portAt(n, port)
+                    }
+                    const [s, e] = [end(c.source, c.sourceHandle), end(c.target, c.targetHandle)]
+                    const points = s && e ? route(s, e) : []
+                    const data = { kind: 'flow' as const, modes: [], points, label: {}, explanation: {}, markers: [] }
+                    return { ...d, edges: [...d.edges, { ...c, id, type: 'pipe', data }] }
+                  })
                   select({ kind: 'edge', id })
                 }}
                 onNodeClick={(ev, n) => {
