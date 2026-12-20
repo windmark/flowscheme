@@ -1,5 +1,5 @@
 import { useContext } from 'react'
-import { PIPE_KINDS, SYMBOL_IDS, type Diagram, type SymbolId, type Text } from './diagram/schema'
+import { PIPE_KINDS, SYMBOL_IDS, type Diagram, type Step, type SymbolId, type Text } from './diagram/schema'
 import { updateEdge, type Selection } from './flow'
 import { LangContext, UI, useTr } from './i18n'
 import { SYMBOLS } from './symbols'
@@ -128,6 +128,7 @@ export function EditPanel({ doc, sel, update, select }: Props) {
           </div>
         ))}
         <button onClick={() => setModes((ms) => [...ms, { id: uid('mode'), name: UI.newMode, description: {} }])}>{t('addMode')}</button>
+        <Walkthrough doc={doc} update={update} />
       </>
     )
   }
@@ -137,6 +138,57 @@ export function EditPanel({ doc, sel, update, select }: Props) {
       {body}
       <p className="disclaimer">{t('textLang')}</p>
     </aside>
+  )
+}
+
+function Walkthrough({ doc, update }: Pick<Props, 'doc' | 'update'>) {
+  const t = useTr()
+  const parts = doc.nodes.filter((n) => n.data.symbol !== 'frame')
+  const setSteps = (f: (s: Step[]) => Step[]) => update((d) => ({ ...d, walkthrough: f(d.walkthrough) }))
+  const setStep = (i: number, p: Partial<Step>) => setSteps((ss) => ss.map((x, j) => (j === i ? { ...x, ...p } : x)))
+  return (
+    <>
+      <h3>{t('walkthrough')}</h3>
+      {doc.walkthrough.map((step, i) => (
+        <div key={i} className="mode-edit">
+          <TextField label={`${t('step')} ${i + 1}`} value={step.text} onChange={(text) => setStep(i, { text })} long />
+          <label className="field">
+            {t('modes')}
+            <select value={step.mode ?? ''} onChange={(e) => setStep(i, { mode: e.target.value || undefined })}>
+              <option value="">{t('noMode')}</option>
+              {doc.modes.map((m) => (
+                <option key={m.id} value={m.id}>
+                  {t(m.name)}
+                </option>
+              ))}
+            </select>
+          </label>
+          <fieldset className="field">
+            <legend>{t('highlight')}</legend>
+            <div className="chips">
+              {parts.map((n) => {
+                const on = step.focus.includes(n.id)
+                return (
+                  <button
+                    key={n.id}
+                    className={on ? 'on' : ''}
+                    aria-pressed={on}
+                    onClick={() => setStep(i, { focus: on ? step.focus.filter((f) => f !== n.id) : [...step.focus, n.id] })}
+                  >
+                    {t(n.data.label) || t(SYMBOLS[n.data.symbol].name)}
+                  </button>
+                )
+              })}
+            </div>
+          </fieldset>
+          <div className="row">
+            {i > 0 && <button onClick={() => setSteps((ss) => [...ss.slice(0, i - 1), ss[i], ss[i - 1], ...ss.slice(i + 1)])}>{t('moveUp')}</button>}
+            <button onClick={() => setSteps((ss) => ss.filter((_, j) => j !== i))}>{t('delete')}</button>
+          </div>
+        </div>
+      ))}
+      <button onClick={() => setSteps((ss) => [...ss, { text: {}, focus: [] }])}>{t('addStep')}</button>
+    </>
   )
 }
 
