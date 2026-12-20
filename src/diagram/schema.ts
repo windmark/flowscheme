@@ -32,6 +32,7 @@ const DiagramNode = z.object({
   data: z.object({
     symbol: z.enum(SYMBOL_IDS),
     label: Text.default({}),
+    detail: Text.default({}).describe('Second line in the box, for example a model or a volume.'),
     explanation: Text.default({}),
   }),
 })

@@ -133,6 +133,19 @@
                 },
                 "description": "Text in English and German. A missing language falls back to the other one."
               },
+              "detail": {
+                "default": {},
+                "description": "Second line in the box, for example a model or a volume.",
+                "type": "object",
+                "properties": {
+                  "en": {
+                    "type": "string"
+                  },
+                  "de": {
+                    "type": "string"
+                  }
+                }
+              },
               "explanation": {
                 "default": {},
                 "type": "object",
