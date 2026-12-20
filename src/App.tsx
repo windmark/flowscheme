@@ -4,6 +4,7 @@ import { Diagram, type SymbolId } from './diagram/schema'
 import { EditPanel, SymbolSheet, uid } from './Editor'
 import example from './examples/heat-pump.json'
 import { ArrowDefs, ComponentNode, PipeEdge, ViewContext, type FsEdge, type FsNode, type Selection } from './flow'
+import { fromFragment, toFragment } from './diagram/share'
 import { History, snapshot } from './history'
 import { initialLang, LangContext, tr, UI, type Lang } from './i18n'
 import { Panel } from './Panel'
@@ -30,7 +31,9 @@ export default function App() {
   const [mode, setMode] = useState<string | null>(null)
   const [editing, setEditing] = useState(false)
   const [adding, setAdding] = useState(false)
-  const [rf, setRf] = useState<ReactFlowInstance<FsNode, FsEdge>>()
+  // True while the app shows a diagram from a share link. Such a diagram is not saved.
+  const [shared, setShared] = useState(false)
+  const rf = useRef<ReactFlowInstance<Diagram['nodes'][number], Diagram['edges'][number]>>(null)
   const history = useRef<History>(null)
   const fileInput = useRef<HTMLInputElement>(null)
   const t = (k: keyof typeof UI) => tr(UI[k], lang)
@@ -39,22 +42,46 @@ export default function App() {
     document.documentElement.lang = lang
   }, [lang])
 
+  useEffect(() => {
+    const open = () =>
+      fromFragment(location.hash)
+        .then((d) => {
+          if (!d) return
+          setDoc(d)
+          setShared(true)
+          setEditing(false)
+          select(null)
+          setTimeout(() => rf.current?.fitView())
+        })
+        .catch((e) => alert(`${tr(UI.invalidLink, lang)} ${e.message ?? e}`))
+    open()
+    addEventListener('hashchange', open)
+    return () => removeEventListener('hashchange', open)
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps -- lang only words the error message
+
   // Save each change, and record it for undo once the user pauses.
   useEffect(() => {
     const s = snapshot(doc)
+    if (shared) return
     localStorage.setItem(STORAGE_KEY, s)
     history.current ??= new History(s)
     const timer = setTimeout(() => history.current!.push(s), 400)
     return () => clearTimeout(timer)
-  }, [doc])
+  }, [doc, shared])
 
   const restore = (s: string | undefined) => s && setDoc(JSON.parse(s))
+  const leaveShared = () => {
+    setShared(false)
+    history.current = null
+    window.history.replaceState(null, '', location.pathname)
+  }
   const replace = (d: Diagram) => {
     if (!confirm(t('confirmReplace'))) return
+    leaveShared()
     setDoc(d)
     select(null)
     setMode(null)
-    setTimeout(() => rf?.fitView())
+    setTimeout(() => rf.current?.fitView())
   }
 
   const importFile = async (file: File) => {
@@ -78,9 +105,22 @@ export default function App() {
     URL.revokeObjectURL(a.href)
   }
 
+  const share = async () => {
+    const url = location.origin + location.pathname + (await toFragment(doc))
+    if (navigator.share) return navigator.share({ title: tr(doc.title, lang), url }).catch(() => {})
+    await navigator.clipboard.writeText(url)
+    alert(t('linkCopied'))
+  }
+
+  const editCopy = () => {
+    if (!confirm(t('confirmReplace'))) return
+    leaveShared()
+    setEditing(true)
+  }
+
   const addNode = (symbol: SymbolId) => {
     const c = document.querySelector('.canvas')!.getBoundingClientRect()
-    const p = rf!.screenToFlowPosition({ x: c.x + c.width / 2, y: c.y + c.height / 2 })
+    const p = rf.current!.screenToFlowPosition({ x: c.x + c.width / 2, y: c.y + c.height / 2 })
     const id = uid(symbol)
     setDoc((d) => ({ ...d, nodes: [...d.nodes, { id, type: 'component', position: p, data: { symbol, label: {}, explanation: {} } }] }))
     select({ kind: 'node', id })
@@ -88,8 +128,8 @@ export default function App() {
   }
 
   const deleteSelected = () => {
-    if (sel?.kind === 'node') rf?.deleteElements({ nodes: [{ id: sel.id }] })
-    if (sel?.kind === 'edge') rf?.deleteElements({ edges: [{ id: sel.id }] })
+    if (sel?.kind === 'node') rf.current?.deleteElements({ nodes: [{ id: sel.id }] })
+    if (sel?.kind === 'edge') rf.current?.deleteElements({ edges: [{ id: sel.id }] })
     if (sel?.kind === 'marker')
       setDoc((d) => ({
         ...d,
@@ -111,9 +151,13 @@ export default function App() {
         <div className={`app${editing ? ' is-editing' : ''}`}>
           <header className="bar">
             <h1>{tr(doc.title, lang) || t('untitled')}</h1>
-            <button className={editing ? 'on' : ''} onClick={() => (setEditing(!editing), setAdding(false))}>
-              {editing ? t('done') : t('edit')}
-            </button>
+            {shared ? (
+              <button onClick={editCopy}>{t('editCopy')}</button>
+            ) : (
+              <button className={editing ? 'on' : ''} onClick={() => (setEditing(!editing), setAdding(false))}>
+                {editing ? t('done') : t('edit')}
+              </button>
+            )}
             <button onClick={() => setLang(lang === 'de' ? 'en' : 'de')}>{lang === 'de' ? 'EN' : 'DE'}</button>
             <details className="menu">
               <summary aria-label="Menu">⋯</summary>
@@ -122,6 +166,7 @@ export default function App() {
                 <button onClick={() => replace(Diagram.parse(example))}>{t('loadExample')}</button>
                 <button onClick={() => fileInput.current?.click()}>{t('importJson')}</button>
                 <button onClick={exportFile}>{t('exportJson')}</button>
+                <button onClick={share}>{t('shareLink')}</button>
               </div>
             </details>
             <input
@@ -162,7 +207,7 @@ export default function App() {
                 edges={doc.edges}
                 nodeTypes={nodeTypes}
                 edgeTypes={edgeTypes}
-                onInit={setRf}
+                onInit={(i) => (rf.current = i)}
                 onNodesChange={onNodesChange}
                 onEdgesChange={onEdgesChange}
                 onConnect={(c) => {
@@ -197,7 +242,7 @@ export default function App() {
             {editing ? (
               <EditPanel doc={doc} sel={sel} update={setDoc} select={select} />
             ) : (
-              <Panel doc={doc} sel={sel} mode={doc.modes.find((m) => m.id === mode)} />
+              <Panel doc={doc} sel={sel} mode={doc.modes.find((m) => m.id === mode)} notice={shared ? t('sharedView') : undefined} />
             )}
           </div>
         </div>
