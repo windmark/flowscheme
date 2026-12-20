@@ -1,0 +1,617 @@
+{
+  "version": 1,
+  "title": {
+    "en": "Heat pump with parallel buffer and hot-water tank",
+    "de": "Wärmepumpe mit Parallelpuffer und Warmwasserspeicher"
+  },
+  "modes": [
+    {
+      "id": "heat",
+      "name": {
+        "en": "Heating",
+        "de": "Heizen"
+      },
+      "description": {
+        "en": "The heat pump loads the buffer tank. PC1 takes water from the buffer to the radiators. The two loops meet in the buffer.",
+        "de": "Die Wärmepumpe lädt den Pufferspeicher. PC1 bringt Wasser aus dem Puffer zu den Heizkörpern. Die beiden Kreise treffen sich im Puffer."
+      }
+    },
+    {
+      "id": "dhw",
+      "name": {
+        "en": "Hot water",
+        "de": "Warmwasser"
+      },
+      "description": {
+        "en": "The 3-way valve sends all heat to the hot-water tank. The radiators continue to get heat from the buffer.",
+        "de": "Das 3-Wege-Ventil schickt die ganze Wärme in den Warmwasserspeicher. Die Heizkörper bekommen weiter Wärme aus dem Puffer."
+      }
+    },
+    {
+      "id": "defrost",
+      "name": {
+        "en": "Defrost",
+        "de": "Abtauen"
+      },
+      "description": {
+        "en": "Ice forms on the outdoor unit in cold, damp weather. The heat pump runs in reverse for a few minutes and takes heat from the buffer to melt the ice.",
+        "de": "Bei kaltem, feuchtem Wetter bildet sich Eis auf der Außeneinheit. Die Wärmepumpe läuft einige Minuten rückwärts und nimmt Wärme aus dem Puffer, um das Eis zu schmelzen."
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "id": "indoor",
+      "position": {
+        "x": 200,
+        "y": 20
+      },
+      "data": {
+        "symbol": "frame",
+        "label": {
+          "en": "Indoor unit",
+          "de": "Inneneinheit"
+        },
+        "explanation": {
+          "en": "The indoor unit holds the pumps, the backup heater, the 3-way valve and the buffer tank in one housing.",
+          "de": "Die Inneneinheit enthält die Pumpen, den Heizstab, das 3-Wege-Ventil und den Pufferspeicher in einem Gehäuse."
+        }
+      },
+      "width": 480,
+      "height": 320
+    },
+    {
+      "id": "outdoor",
+      "position": {
+        "x": 20,
+        "y": 136
+      },
+      "data": {
+        "symbol": "heat_pump",
+        "label": {
+          "en": "Outdoor unit",
+          "de": "Außeneinheit"
+        },
+        "explanation": {
+          "en": "The outdoor unit takes heat from the outside air and transfers it to the heating water. Its compressor makes the water warmer than the air. It works best with low flow temperatures.",
+          "de": "Die Außeneinheit nimmt Wärme aus der Außenluft auf und gibt sie an das Heizwasser ab. Der Verdichter macht das Wasser wärmer als die Luft. Sie arbeitet am besten mit niedrigen Vorlauftemperaturen."
+        }
+      }
+    },
+    {
+      "id": "pc0",
+      "position": {
+        "x": 220,
+        "y": 140
+      },
+      "data": {
+        "symbol": "pump",
+        "label": {
+          "en": "PC0",
+          "de": "PC0"
+        },
+        "explanation": {
+          "en": "The primary pump moves water between the outdoor unit and the indoor unit. It runs when the heat pump produces heat, and during defrost.",
+          "de": "Die Primärpumpe bewegt das Wasser zwischen Außen- und Inneneinheit. Sie läuft, wenn die Wärmepumpe Wärme erzeugt, und beim Abtauen."
+        }
+      }
+    },
+    {
+      "id": "heater",
+      "position": {
+        "x": 300,
+        "y": 140
+      },
+      "data": {
+        "symbol": "heater",
+        "label": {
+          "en": "Backup heater",
+          "de": "Heizstab"
+        },
+        "explanation": {
+          "en": "The electric heater adds heat when the heat pump alone is not enough, for example on very cold days. It also heats the hot water above 60 °C for legionella protection. It uses much more electricity per kWh of heat than the heat pump.",
+          "de": "Der elektrische Heizstab hilft, wenn die Wärmepumpe allein nicht reicht, zum Beispiel an sehr kalten Tagen. Er heizt das Warmwasser auch für den Legionellenschutz über 60 °C. Er braucht pro kWh Wärme viel mehr Strom als die Wärmepumpe."
+        }
+      }
+    },
+    {
+      "id": "vw1",
+      "position": {
+        "x": 390,
+        "y": 138
+      },
+      "data": {
+        "symbol": "valve_3way",
+        "label": {
+          "en": "VW1",
+          "de": "VW1"
+        },
+        "explanation": {
+          "en": "The 3-way valve sends the hot water from the heat pump either to the buffer tank (heating) or to the coil in the hot-water tank. It can only do one at a time.",
+          "de": "Das 3-Wege-Ventil schickt das warme Wasser der Wärmepumpe entweder in den Pufferspeicher (Heizen) oder in die Heizschlange des Warmwasserspeichers. Es kann immer nur eins davon."
+        }
+      }
+    },
+    {
+      "id": "buffer",
+      "position": {
+        "x": 480,
+        "y": 60
+      },
+      "data": {
+        "symbol": "buffer_tank",
+        "label": {
+          "en": "Buffer 70 l",
+          "de": "Puffer 70 l"
+        },
+        "explanation": {
+          "en": "The buffer tank is where the two loops meet. The heat pump loads it, and the heating pump PC1 takes water from it. This parallel layout lets both pumps run at their own flow rates. The buffer also supplies heat for defrost.",
+          "de": "Im Pufferspeicher treffen sich die zwei Kreise. Die Wärmepumpe lädt ihn, und die Heizungspumpe PC1 nimmt Wasser aus ihm. Durch diese Parallelschaltung kann jede Pumpe mit ihrem eigenen Volumenstrom laufen. Der Puffer liefert auch die Wärme zum Abtauen."
+        }
+      }
+    },
+    {
+      "id": "pc1",
+      "position": {
+        "x": 590,
+        "y": 62
+      },
+      "data": {
+        "symbol": "pump",
+        "label": {
+          "en": "PC1",
+          "de": "PC1"
+        },
+        "explanation": {
+          "en": "The heating pump moves water from the buffer tank to the radiators and back. It runs independently of the heat pump.",
+          "de": "Die Heizungspumpe bewegt Wasser vom Pufferspeicher zu den Heizkörpern und zurück. Sie läuft unabhängig von der Wärmepumpe."
+        }
+      }
+    },
+    {
+      "id": "vessel",
+      "position": {
+        "x": 490,
+        "y": 230
+      },
+      "data": {
+        "symbol": "expansion_vessel",
+        "label": {
+          "en": "Expansion vessel",
+          "de": "Ausdehnungsgefäß"
+        },
+        "explanation": {
+          "en": "Water expands when it gets warm. The expansion vessel takes up this extra volume and keeps the system pressure stable. No water flows through it.",
+          "de": "Wasser dehnt sich beim Erwärmen aus. Das Ausdehnungsgefäß nimmt dieses zusätzliche Volumen auf und hält den Anlagendruck stabil. Es fließt kein Wasser hindurch."
+        }
+      }
+    },
+    {
+      "id": "radiators",
+      "position": {
+        "x": 760,
+        "y": 42
+      },
+      "data": {
+        "symbol": "radiator",
+        "label": {
+          "en": "Radiators",
+          "de": "Heizkörper"
+        },
+        "explanation": {
+          "en": "The radiators give the heat to the rooms. Large radiators need a lower flow temperature, and a lower flow temperature makes the heat pump more efficient.",
+          "de": "Die Heizkörper geben die Wärme an die Räume ab. Große Heizkörper brauchen eine niedrigere Vorlauftemperatur, und das macht die Wärmepumpe effizienter."
+        }
+      }
+    },
+    {
+      "id": "tank",
+      "position": {
+        "x": 360,
+        "y": 400
+      },
+      "data": {
+        "symbol": "dhw_tank",
+        "label": {
+          "en": "Hot-water tank",
+          "de": "Warmwasserspeicher"
+        },
+        "explanation": {
+          "en": "The hot-water tank stores drinking water. A coil inside it carries heating water from the heat pump and warms the drinking water. The two waters never mix.",
+          "de": "Der Warmwasserspeicher speichert Trinkwasser. Eine Heizschlange im Speicher führt Heizwasser von der Wärmepumpe und erwärmt das Trinkwasser. Die beiden Wässer mischen sich nie."
+        }
+      }
+    },
+    {
+      "id": "taps",
+      "position": {
+        "x": 600,
+        "y": 401.5
+      },
+      "data": {
+        "symbol": "tap",
+        "label": {
+          "en": "Taps",
+          "de": "Zapfstellen"
+        },
+        "explanation": {
+          "en": "Showers and taps take hot water from the top of the tank. Cold water flows in at the bottom at the same time.",
+          "de": "Duschen und Wasserhähne nehmen Warmwasser oben aus dem Speicher. Gleichzeitig fließt unten Kaltwasser nach."
+        }
+      }
+    },
+    {
+      "id": "main",
+      "position": {
+        "x": 560,
+        "y": 492
+      },
+      "data": {
+        "symbol": "box",
+        "label": {
+          "en": "Cold water main",
+          "de": "Kaltwasseranschluss"
+        },
+        "explanation": {
+          "en": "The house connection supplies cold drinking water at mains pressure.",
+          "de": "Der Hausanschluss liefert kaltes Trinkwasser mit Netzdruck."
+        }
+      },
+      "width": 100,
+      "height": 50
+    }
+  ],
+  "edges": [
+    {
+      "id": "prim1",
+      "source": "outdoor",
+      "sourceHandle": "out",
+      "target": "pc0",
+      "targetHandle": "in",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "heat",
+          "dhw",
+          "defrost"
+        ],
+        "explanation": {
+          "en": "Warm water from the outdoor unit goes into the house.",
+          "de": "Warmes Wasser aus der Außeneinheit fließt ins Haus."
+        },
+        "markers": [
+          {
+            "id": "m1",
+            "t": 0.5,
+            "label": "1",
+            "name": {
+              "en": "Flexible hoses",
+              "de": "Flexschläuche"
+            },
+            "explanation": {
+              "en": "Flexible hoses connect the outdoor unit. They stop vibration from the compressor going into the house pipes.",
+              "de": "Flexschläuche schließen die Außeneinheit an. Sie verhindern, dass Vibrationen des Verdichters in die Hausleitungen gehen."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "prim2",
+      "source": "pc0",
+      "sourceHandle": "out",
+      "target": "heater",
+      "targetHandle": "in",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "heat",
+          "dhw",
+          "defrost"
+        ],
+        "explanation": {
+          "en": "PC0 pushes the water through the backup heater.",
+          "de": "PC0 drückt das Wasser durch den Heizstab."
+        }
+      }
+    },
+    {
+      "id": "prim3",
+      "source": "heater",
+      "sourceHandle": "out",
+      "target": "vw1",
+      "targetHandle": "ab",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "heat",
+          "dhw",
+          "defrost"
+        ],
+        "explanation": {
+          "en": "The water arrives at the 3-way valve, which decides where it goes.",
+          "de": "Das Wasser kommt am 3-Wege-Ventil an, das entscheidet, wohin es fließt."
+        }
+      }
+    },
+    {
+      "id": "charge",
+      "source": "vw1",
+      "sourceHandle": "a",
+      "target": "buffer",
+      "targetHandle": "l1",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "heat",
+          "defrost"
+        ],
+        "explanation": {
+          "en": "In heating mode, the valve sends the water into the buffer tank.",
+          "de": "Im Heizbetrieb schickt das Ventil das Wasser in den Pufferspeicher."
+        },
+        "points": [
+          [
+            455,
+            160
+          ],
+          [
+            455,
+            82
+          ]
+        ]
+      }
+    },
+    {
+      "id": "bufret",
+      "source": "buffer",
+      "sourceHandle": "l2",
+      "target": "outdoor",
+      "targetHandle": "in",
+      "data": {
+        "kind": "return",
+        "modes": [
+          "heat",
+          "defrost"
+        ],
+        "explanation": {
+          "en": "Cooler water from the bottom of the buffer goes back to the outdoor unit.",
+          "de": "Kühleres Wasser unten aus dem Puffer fließt zurück zur Außeneinheit."
+        },
+        "points": [
+          [
+            460,
+            148
+          ],
+          [
+            460,
+            320
+          ],
+          [
+            175,
+            320
+          ],
+          [
+            175,
+            192
+          ]
+        ],
+        "markers": [
+          {
+            "id": "m2",
+            "t": 0.55,
+            "label": "2",
+            "name": {
+              "en": "Dirt and magnetite separator",
+              "de": "Schlamm- und Magnetitabscheider"
+            },
+            "explanation": {
+              "en": "The separator catches dirt and magnetite in the water. This protects the heat exchanger in the outdoor unit and the pumps.",
+              "de": "Der Abscheider fängt Schmutz und Magnetit im Wasser auf. Das schützt den Wärmetauscher der Außeneinheit und die Pumpen."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dhwflow",
+      "source": "vw1",
+      "sourceHandle": "b",
+      "target": "tank",
+      "targetHandle": "coil_in",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "dhw"
+        ],
+        "explanation": {
+          "en": "In hot-water mode, the valve sends the water into the coil of the hot-water tank.",
+          "de": "Im Warmwasserbetrieb schickt das Ventil das Wasser in die Heizschlange des Warmwasserspeichers."
+        },
+        "points": [
+          [
+            412,
+            380
+          ],
+          [
+            330,
+            380
+          ],
+          [
+            330,
+            471.5
+          ]
+        ]
+      }
+    },
+    {
+      "id": "dhwret",
+      "source": "tank",
+      "sourceHandle": "coil_out",
+      "target": "outdoor",
+      "targetHandle": "in",
+      "data": {
+        "kind": "return",
+        "modes": [
+          "dhw"
+        ],
+        "explanation": {
+          "en": "The cooled water leaves the coil and goes back to the outdoor unit.",
+          "de": "Das abgekühlte Wasser verlässt die Heizschlange und fließt zurück zur Außeneinheit."
+        },
+        "points": [
+          [
+            150,
+            510.5
+          ],
+          [
+            150,
+            192
+          ]
+        ]
+      }
+    },
+    {
+      "id": "heat1",
+      "source": "buffer",
+      "sourceHandle": "r1",
+      "target": "pc1",
+      "targetHandle": "in",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "heat",
+          "dhw",
+          "defrost"
+        ],
+        "explanation": {
+          "en": "PC1 takes hot water from the top of the buffer.",
+          "de": "PC1 nimmt heißes Wasser oben aus dem Puffer."
+        }
+      }
+    },
+    {
+      "id": "heat2",
+      "source": "pc1",
+      "sourceHandle": "out",
+      "target": "radiators",
+      "targetHandle": "in",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "heat",
+          "dhw",
+          "defrost"
+        ],
+        "explanation": {
+          "en": "The heating flow goes to the radiators. It keeps running while the heat pump makes hot water, because the buffer still holds heat.",
+          "de": "Der Heizungsvorlauf geht zu den Heizkörpern. Er läuft weiter, während die Wärmepumpe Warmwasser macht, weil der Puffer noch Wärme enthält."
+        }
+      }
+    },
+    {
+      "id": "heatret",
+      "source": "radiators",
+      "sourceHandle": "out",
+      "target": "buffer",
+      "targetHandle": "r2",
+      "data": {
+        "kind": "return",
+        "modes": [
+          "heat",
+          "dhw",
+          "defrost"
+        ],
+        "explanation": {
+          "en": "The heating return goes back into the bottom of the buffer.",
+          "de": "Der Heizungsrücklauf fließt unten zurück in den Puffer."
+        },
+        "points": [
+          [
+            890,
+            82
+          ],
+          [
+            890,
+            148
+          ]
+        ],
+        "markers": [
+          {
+            "id": "m3",
+            "t": 0.3,
+            "label": "3",
+            "name": {
+              "en": "Shut-off valves",
+              "de": "Absperrhähne"
+            },
+            "explanation": {
+              "en": "Ball valves let an installer close the heating circuit for service without draining the whole system.",
+              "de": "Mit Kugelhähnen kann ein Fachbetrieb den Heizkreis für Wartung schließen, ohne die ganze Anlage zu entleeren."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "exp",
+      "source": "vessel",
+      "sourceHandle": "p",
+      "target": "buffer",
+      "targetHandle": "b",
+      "data": {
+        "kind": "other",
+        "modes": [],
+        "explanation": {
+          "en": "The expansion vessel connects to the heating water. Water only moves here when the pressure changes.",
+          "de": "Das Ausdehnungsgefäß ist mit dem Heizwasser verbunden. Hier bewegt sich nur Wasser, wenn sich der Druck ändert."
+        }
+      }
+    },
+    {
+      "id": "hot",
+      "source": "tank",
+      "sourceHandle": "hot",
+      "target": "taps",
+      "targetHandle": "in",
+      "data": {
+        "kind": "dhw",
+        "modes": [],
+        "explanation": {
+          "en": "Hot drinking water goes to the taps. It flows only when someone opens a tap.",
+          "de": "Warmes Trinkwasser fließt zu den Zapfstellen. Es fließt nur, wenn jemand einen Hahn öffnet."
+        }
+      }
+    },
+    {
+      "id": "cold",
+      "source": "main",
+      "sourceHandle": "l",
+      "target": "tank",
+      "targetHandle": "cold",
+      "data": {
+        "kind": "cold",
+        "modes": [],
+        "explanation": {
+          "en": "Cold drinking water fills the tank from the bottom.",
+          "de": "Kaltes Trinkwasser füllt den Speicher von unten."
+        },
+        "markers": [
+          {
+            "id": "m4",
+            "t": 0.5,
+            "label": "4",
+            "name": {
+              "en": "Safety group",
+              "de": "Sicherheitsgruppe"
+            },
+            "explanation": {
+              "en": "The safety group has a shut-off valve, a check valve and a safety valve. The safety valve opens if the pressure in the tank gets too high.",
+              "de": "Die Sicherheitsgruppe hat ein Absperrventil, einen Rückflussverhinderer und ein Sicherheitsventil. Das Sicherheitsventil öffnet, wenn der Druck im Speicher zu hoch wird."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
