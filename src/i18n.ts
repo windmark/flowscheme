@@ -28,6 +28,7 @@ export const UI = {
   newDiagram: { en: 'New diagram', de: 'Neues Schema' },
   loadExample: { en: 'Load example', de: 'Beispiel laden' },
   importJson: { en: 'Import JSON', de: 'JSON importieren' },
+  exportImage: { en: 'Save as image', de: 'Als Bild speichern' },
   exportJson: { en: 'Export JSON', de: 'JSON exportieren' },
   confirmReplace: { en: 'Replace the current diagram?', de: 'Das aktuelle Schema ersetzen?' },
   invalidFile: { en: 'This file is not a valid diagram:', de: 'Diese Datei ist kein gültiges Schema:' },
