@@ -470,7 +470,7 @@ export default function App() {
                 </ViewportPortal>
               </ReactFlow>
               )}
-              {!editing && <div className="legend">
+              {!editing && !(compare && sideBySide) && <div className="legend">
                 {legendKinds.map((k) => (
                   <span key={k}>
                     <i className={`swatch pipe-${k}`} style={{ borderColor: `var(--${k})` }} />
