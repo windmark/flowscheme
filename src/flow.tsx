@@ -91,7 +91,12 @@ export function PipeEdge({ id, sourceX, sourceY, targetX, targetY, data }: EdgeP
         id={id}
         path={toPath(pts)}
         className={`pipe pipe-${kind}${state}${selected ? ' selected' : ''}`}
-        style={{ stroke: `var(--${kind})` }}
+        // Inline so image export keeps them. It does not copy class styles of SVG paths.
+        style={{
+          stroke: `var(--${kind})`,
+          opacity: state === ' dim' ? 0.15 : undefined,
+          strokeDasharray: state === ' flowing' ? '8 6' : kind === 'circulation' ? '6 5' : undefined,
+        }}
         markerEnd={`url(#arrow-${kind})`}
         interactionWidth={24}
       />
