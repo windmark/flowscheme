@@ -1,0 +1,275 @@
+import { Suspense, use, useState } from 'react'
+import { COLLECTIONS, facetLabels, filterEntries, loadDiagram, type Collection, type Entry, type Filters } from './collections'
+import type { Diagram } from './diagram/schema'
+import { THUMB_H, THUMB_W, thumbPaths } from './diagram/thumb'
+import { useTr } from './i18n'
+
+const KINDS = ['flow', 'return', 'dhw', 'cold', 'circulation', 'refrigerant', 'other'] as const
+
+function ThumbSvg({ doc, className = 'thumb' }: { doc: Diagram; className?: string }) {
+  const t = thumbPaths(doc)
+  return (
+    <svg className={className} viewBox={`0 0 ${THUMB_W} ${THUMB_H}`} aria-hidden="true">
+      <path d={t.frames} className="t-frame" />
+      {KINDS.map((k) => t.pipes[k] && <path key={k} d={t.pipes[k]} className="t-pipe" style={{ stroke: `var(--${k})` }} />)}
+      <path d={t.boxes} className="t-box" />
+      <path d={t.accent} className="t-accent" />
+    </svg>
+  )
+}
+
+function EntryThumbInner({ c, e, className }: { c: Collection; e: Entry; className?: string }) {
+  return <ThumbSvg doc={use(loadDiagram(c, e))} className={className} />
+}
+
+/** Preview of a collection entry. It loads the diagram file the first time. */
+function EntryThumb(props: { c: Collection; e: Entry; className?: string }) {
+  return (
+    <Suspense fallback={<span className={props.className ?? 'thumb'} />}>
+      <EntryThumbInner {...props} />
+    </Suspense>
+  )
+}
+
+const ChevronLeft = () => (
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+    <path d="M15 6l-6 6 6 6" />
+  </svg>
+)
+const SearchIcon = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+    <circle cx="11" cy="11" r="7" />
+    <path d="M20 20l-3.5-3.5" />
+  </svg>
+)
+
+type Props = {
+  mine: Diagram
+  onOpenMine: () => void
+  onOpen: (c: Collection, list: Entry[], i: number) => void
+  onClose: () => void
+}
+
+/** The library: all collections, the diagram saved on this device, and each collection with search and filters. */
+export function Library({ mine, onOpenMine, onOpen, onClose }: Props) {
+  const t = useTr()
+  const [openId, setOpenId] = useState<string | null>(null)
+  const [query, setQuery] = useState('')
+  const [filters, setFilters] = useState<Filters>({})
+  const [sheet, setSheet] = useState(false)
+  const [picked, setPicked] = useState<string | null>(null)
+  const c = COLLECTIONS.find((x) => x.id === openId)
+
+  const openCollection = (id: string | null) => {
+    setOpenId(id)
+    setFilters({})
+    setPicked(null)
+  }
+
+  if (!c) {
+    const q = query.trim().toLowerCase()
+    const mineMatches = !q || [mine.title.en, mine.title.de, ...mine.tags].join(' ').toLowerCase().includes(q)
+    const hits = q ? COLLECTIONS.flatMap((col) => filterEntries(col, q, {}).map((e) => ({ col, e }))) : []
+    return (
+      <div className="library">
+        <header className="bar">
+          <h1>{t('library')}</h1>
+          <button onClick={onClose}>{t('close')}</button>
+        </header>
+        <div className="lib-scroll">
+          <label className="search">
+            <SearchIcon />
+            <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t('searchAll')} aria-label={t('searchAll')} />
+          </label>
+          {q ? (
+            <section>
+              {hits.map(({ col, e }) => (
+                <button key={col.id + e.id} className="card" onClick={() => onOpen(col, [e], 0)}>
+                  <EntryThumb c={col} e={e} />
+                  <span className="card-text">
+                    <span className="eyebrow">{t(col.title)}</span>
+                    <span className="card-title">{t(e.title)}</span>
+                  </span>
+                </button>
+              ))}
+              {mineMatches && <MineCard mine={mine} onOpenMine={onOpenMine} />}
+              {!hits.length && !mineMatches && <p className="hint">{t('noMatch')}</p>}
+            </section>
+          ) : (
+            <>
+              <section>
+                <h2 className="section-title">{t('collections')}</h2>
+                {COLLECTIONS.map((col) => {
+                  const n = col.entries.length
+                  const covers = [col.entries[0], col.entries[Math.floor(n / 2)], col.entries[n - 1]].filter(Boolean)
+                  return (
+                    <button key={col.id} className="card collection" onClick={() => openCollection(col.id)}>
+                      <span className="covers">
+                        {covers.map((e) => (
+                          <EntryThumb key={e.id} c={col} e={e} />
+                        ))}
+                      </span>
+                      <span className="card-title">{t(col.title)}</span>
+                      <span className="card-sub">
+                        {n} {t('diagrams')} · {t(col.description)}
+                      </span>
+                    </button>
+                  )
+                })}
+              </section>
+              <section>
+                <h2 className="section-title">{t('onThisDevice')}</h2>
+                <MineCard mine={mine} onOpenMine={onOpenMine} />
+              </section>
+            </>
+          )}
+        </div>
+      </div>
+    )
+  }
+
+  const [first, ...rest] = c.facets
+  const list = filterEntries(c, query, filters)
+  const active = rest.filter((f) => filters[f.key]).length
+  const sel = list.find((e) => e.id === picked) ?? list[0]
+  const setFilter = (key: string, v: string | undefined) => setFilters((fs) => ({ ...fs, [key]: v }))
+  const clear = () => (setFilters({}), setQuery(''))
+  // On a wide screen a tap shows the preview beside the list. On a phone it opens the diagram.
+  const tap = (e: Entry, i: number) => (matchMedia('(min-width: 900px)').matches ? setPicked(e.id) : onOpen(c, list, i))
+
+  return (
+    <div className="library">
+      <header className="bar">
+        <button className="icon" aria-label={t('back')} onClick={() => openCollection(null)}>
+          <ChevronLeft />
+        </button>
+        <h1>
+          {t(c.title)}
+          <small>{t('collectionReadOnly')}</small>
+        </h1>
+        <button onClick={onClose}>{t('close')}</button>
+      </header>
+      <div className="lib-split">
+        <div className="lib-list">
+          <div className="lib-controls">
+            <label className="search">
+              <SearchIcon />
+              <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t('searchCollection')} aria-label={t('searchCollection')} />
+            </label>
+            {first && (
+              <div className="chip-row">
+                <button className={!filters[first.key] ? 'on' : ''} aria-pressed={!filters[first.key]} onClick={() => setFilter(first.key, undefined)}>
+                  {t('all')}
+                </button>
+                {Object.entries(first.values).map(([v, label]) => (
+                  <button key={v} className={filters[first.key] === v ? 'on' : ''} aria-pressed={filters[first.key] === v} onClick={() => setFilter(first.key, v)}>
+                    {t(label)}
+                  </button>
+                ))}
+              </div>
+            )}
+            <div className="row-between">
+              {rest.length > 0 && (
+                <button className={active ? 'on' : ''} onClick={() => setSheet(true)}>
+                  {t('filters')}
+                  {active ? ` · ${active}` : ''}
+                </button>
+              )}
+              <span className="count">
+                {list.length === c.entries.length ? `${list.length} ${t('diagrams')}` : `${list.length} ${t('of')} ${c.entries.length} ${t('diagrams')}`}
+              </span>
+            </div>
+          </div>
+          <div className="lib-scroll">
+            {list.map((e, i) => (
+              <button key={e.id} className={`card${sel?.id === e.id ? ' picked' : ''}`} onClick={() => tap(e, i)} onDoubleClick={() => onOpen(c, list, i)}>
+                <EntryThumb c={c} e={e} />
+                <span className="card-text">
+                  {first && <span className="eyebrow">{facetLabels(first, e).map(t).join(', ')}</span>}
+                  <span className="card-title">{t(e.title)}</span>
+                  <span className="card-sub">{rest.flatMap((f) => facetLabels(f, e)).map(t).join(' · ')}</span>
+                </span>
+              </button>
+            ))}
+            {!list.length && (
+              <div className="empty">
+                <p>{t('noMatch')}</p>
+                <button onClick={clear}>{t('clearAll')}</button>
+              </div>
+            )}
+          </div>
+        </div>
+        {sel && (
+          <aside className="lib-preview">
+            <EntryThumb key={sel.id} c={c} e={sel} className="thumb big" />
+            <div className="preview-head">
+              <div>
+                {first && <div className="eyebrow">{facetLabels(first, sel).map(t).join(', ')}</div>}
+                <h2>{t(sel.title)}</h2>
+                <p>{t(sel.summary)}</p>
+              </div>
+              <div className="preview-actions">
+                <button className="on" onClick={() => onOpen(c, list, list.indexOf(sel))}>
+                  {t('open')}
+                </button>
+              </div>
+            </div>
+            <dl className="facts">
+              {c.facets.map((f) => (
+                <div key={f.key}>
+                  <dt>{t(f.label)}</dt>
+                  <dd>{facetLabels(f, sel).map(t).join(' + ')}</dd>
+                </div>
+              ))}
+            </dl>
+          </aside>
+        )}
+      </div>
+      {sheet && (
+        <div className="scrim" onClick={(e) => e.target === e.currentTarget && setSheet(false)}>
+          <div className="filter-sheet" role="dialog" aria-label={t('filters')}>
+            <div className="row-between">
+              <h2>{t('filters')}</h2>
+              <button className="link" onClick={() => setFilters({})}>
+                {t('clearAll')}
+              </button>
+            </div>
+            {rest.map((f) => (
+              <fieldset key={f.key}>
+                <legend>{t(f.label)}</legend>
+                <div className="chip-row wrap">
+                  {Object.entries(f.values).map(([v, label]) => (
+                    <button
+                      key={v}
+                      className={filters[f.key] === v ? 'on' : ''}
+                      aria-pressed={filters[f.key] === v}
+                      onClick={() => setFilter(f.key, filters[f.key] === v ? undefined : v)}
+                    >
+                      {t(label)}
+                    </button>
+                  ))}
+                </div>
+              </fieldset>
+            ))}
+            <button className="on wide" onClick={() => setSheet(false)}>
+              {t('show')} {list.length} {t('diagrams')}
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}
+
+function MineCard({ mine, onOpenMine }: { mine: Diagram; onOpenMine: () => void }) {
+  const t = useTr()
+  return (
+    <button className="card" onClick={onOpenMine}>
+      <ThumbSvg doc={mine} />
+      <span className="card-text">
+        <span className="card-title">{t(mine.title) || t('untitled')}</span>
+        <span className="card-sub">{[t('savedHere'), ...mine.tags].join(' · ')}</span>
+      </span>
+    </button>
+  )
+}

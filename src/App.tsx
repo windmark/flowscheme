@@ -12,6 +12,8 @@ import { exportPng, cssColor } from './exportImage'
 import { History, snapshot } from './history'
 import { initialLang, LangContext, tr, UI, type Lang } from './i18n'
 import { describe, Panel } from './Panel'
+import { loadDiagram, type Collection, type Entry } from './collections'
+import { Library } from './Library'
 
 const nodeTypes = { component: ComponentNode }
 const edgeTypes = { pipe: PipeEdge }
@@ -54,6 +56,10 @@ export default function App() {
   const [adding, setAdding] = useState(false)
   // True while the app shows a diagram from a share link. Such a diagram is not saved.
   const [shared, setShared] = useState(false)
+  // The collection list a diagram was opened from, and its place in that list. Such a diagram is not saved either.
+  const [browse, setBrowse] = useState<{ c: Collection; list: Entry[]; i: number } | null>(null)
+  // The library mounts on first use and then stays, so its search and filters survive a look at a diagram.
+  const [library, setLibrary] = useState<'closed' | 'open' | 'hidden'>('closed')
   const rf = useRef<ReactFlowInstance<Diagram['nodes'][number], Diagram['edges'][number]>>(null)
   const history = useRef<History>(null)
   const fileInput = useRef<HTMLInputElement>(null)
@@ -85,18 +91,39 @@ export default function App() {
   // Save each change, and record it for undo once the user pauses.
   useEffect(() => {
     const s = snapshot(doc)
-    if (shared) return
+    if (shared || browse) return
     localStorage.setItem(STORAGE_KEY, s)
     history.current ??= new History(s)
     const timer = setTimeout(() => history.current!.push(s), 400)
     return () => clearTimeout(timer)
-  }, [doc, shared])
+  }, [doc, shared, browse])
 
   const restore = (s: string | undefined) => s && setDoc(JSON.parse(s))
   const leaveShared = () => {
     setShared(false)
+    setBrowse(null)
     history.current = null
     window.history.replaceState(null, '', location.pathname)
+  }
+  const show = (d: Diagram) => {
+    setDoc(d)
+    setEditing(false)
+    setStep(null)
+    setSel(null)
+    setMode(null)
+    setTimeout(() => rf.current?.fitView())
+  }
+  const openEntry = (c: Collection, list: Entry[], i: number) =>
+    loadDiagram(c, list[i]).then((d) => {
+      leaveShared()
+      setBrowse({ c, list, i })
+      setLibrary('hidden')
+      show(d)
+    })
+  const openMine = () => {
+    leaveShared()
+    setLibrary('hidden')
+    show(loadSaved())
   }
   const replace = (d: Diagram, ask = true) => {
     if (ask && !confirm(t('confirmReplace'))) return
@@ -222,8 +249,13 @@ export default function App() {
       <ViewContext value={{ sel, select, mode, editing, focus: editing ? null : focus, update: setDoc }}>
         <div className={`app${editing ? ' is-editing' : ''}`}>
           <header className="bar">
+            <button className="icon" aria-label={t('openLibrary')} onClick={() => (setEditing(false), setLibrary('open'))}>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M4 5h5v14H4zM10 5h5v14h-5zM16 6l4 1-3 13-4-1z" />
+              </svg>
+            </button>
             <h1>{tr(doc.title, lang) || t('untitled')}</h1>
-            {shared ? (
+            {shared || browse ? (
               <button onClick={editCopy}>{t('editCopy')}</button>
             ) : (
               <button className={editing ? 'on' : ''} onClick={() => (setEditing(!editing), setAdding(false), setStep(null))}>
@@ -250,6 +282,23 @@ export default function App() {
               onChange={(e) => (e.target.files?.[0] && importFile(e.target.files[0]), (e.target.value = ''))}
             />
           </header>
+          {browse && (
+            <nav className="tools browse">
+              <button className="link" onClick={() => setLibrary('open')}>
+                ‹ {tr(browse.c.title, lang)}
+              </button>
+              <span className="spacer" />
+              <button className="icon" aria-label={t('previous')} onClick={() => openEntry(browse.c, browse.list, (browse.i - 1 + browse.list.length) % browse.list.length)}>
+                ‹
+              </button>
+              <span className="count">
+                {browse.i + 1} {t('of')} {browse.list.length}
+              </span>
+              <button className="icon" aria-label={t('nextDiagram')} onClick={() => openEntry(browse.c, browse.list, (browse.i + 1) % browse.list.length)}>
+                ›
+              </button>
+            </nav>
+          )}
           {editing && (
             <nav className="tools">
               <button onClick={() => setAdding(true)}>{t('add')}</button>
@@ -353,6 +402,8 @@ export default function App() {
                   notice={
                     shared ? (
                       t('sharedView')
+                    ) : browse ? (
+                      t('fromCollection')
                     ) : oldExample ? (
                       <>
                         {t('newExample')}
@@ -371,6 +422,16 @@ export default function App() {
             </section>
           </div>
         </div>
+        {library !== 'closed' && (
+          <div className="library-layer" hidden={library === 'hidden'}>
+            <Library
+              mine={shared || browse ? loadSaved() : doc}
+              onOpenMine={openMine}
+              onOpen={openEntry}
+              onClose={() => setLibrary('hidden')}
+            />
+          </div>
+        )}
       </ViewContext>
     </LangContext>
   )
