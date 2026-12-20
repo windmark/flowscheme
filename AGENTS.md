@@ -36,6 +36,7 @@ Run lint, typecheck, test and build before you open a pull request. CI runs the 
 | `src/i18n.ts` | UI texts in English and German |
 | `src/diagram/schema.ts` | zod schema of the diagram document |
 | `src/diagram/geometry.ts` | Pipe path helpers |
+| `src/diagram/share.ts` | Share links: the compressed diagram in the URL fragment |
 | `src/examples/heat-pump.json` | Example diagram and acceptance test |
 | `public/diagram.schema.json` | Generated JSON Schema. Run `npm run schema` after a schema change. |
 | `docs/diagram-format.md` | Diagram format reference |

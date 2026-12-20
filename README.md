@@ -41,6 +41,8 @@ Texts exist in English and German. The panel edits the texts of the current lang
 
 The app saves the diagram in your browser. The **⋯** menu can start a new diagram, load the example, and import or export JSON.
 
+**Share link** in the **⋯** menu makes a link that contains the full diagram. The diagram does not go to a server. A person who opens the link sees the diagram and can tap **Edit a copy**.
+
 ## Documentation
 
 - [AGENTS.md](AGENTS.md): project map and rules for contributors and coding agents.
