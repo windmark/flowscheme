@@ -7,7 +7,7 @@ const [repo, dir] = process.argv.slice(2)
 const { Diagram } = await import(pathToFileURL(resolve(repo, 'src/diagram/schema.ts')).href)
 const { SYMBOLS } = await import(pathToFileURL(resolve(repo, 'src/symbols.ts')).href)
 let bad = 0
-for (const f of readdirSync(dir).filter((f) => f.endsWith('.json') && f !== 'index.json')) {
+for (const f of readdirSync(dir).filter((f) => f.endsWith('.json') && f !== 'index.json' && f !== 'collection.json')) {
   const raw = JSON.parse(readFileSync(join(dir, f), 'utf8'))
   const r = Diagram.safeParse(raw)
   const errs = r.success ? [] : r.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`)
