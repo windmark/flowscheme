@@ -36,7 +36,7 @@ On a phone, tap the bar above the panel to collapse it to one line. A tap on a p
 Tap **Edit** to change the diagram. In edit mode you can:
 
 1. Add a part with **+ Part**.
-2. Drag a part to move it.
+2. Drag a part to move it. Drag a frame by its label to move it with everything inside it.
 3. Draw a pipe: tap a port, then tap a second port.
 4. Tap a pipe and then **+** to add a bend. Drag a bend to move it. Double-tap a bend to remove it.
 5. Add a **Junction** where two pipes join. Connect each pipe to the dot.
