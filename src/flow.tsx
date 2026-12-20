@@ -1,6 +1,17 @@
-import { BaseEdge, EdgeLabelRenderer, Handle, Position, type Edge, type EdgeProps, type Node, type NodeProps } from '@xyflow/react'
-import { createContext, useContext } from 'react'
-import { PIPE_KINDS, type DiagramEdge, type DiagramNode } from './diagram/schema'
+import {
+  BaseEdge,
+  EdgeLabelRenderer,
+  Handle,
+  NodeResizer,
+  Position,
+  useReactFlow,
+  type Edge,
+  type EdgeProps,
+  type Node,
+  type NodeProps,
+} from '@xyflow/react'
+import { createContext, useContext, type PointerEvent } from 'react'
+import { PIPE_KINDS, type Diagram, type DiagramEdge, type DiagramNode } from './diagram/schema'
 import { pointAt, toPath, type Pt } from './diagram/geometry'
 import { useTr } from './i18n'
 import { SYMBOLS } from './symbols'
@@ -10,23 +21,36 @@ export type FsEdge = Edge<DiagramEdge['data'], 'pipe'>
 
 export type Selection = { kind: 'node' | 'edge'; id: string } | { kind: 'marker'; id: string; edgeId: string } | null
 
-/** Selection and active mode. `mode` is null when the diagram shows all pipes. */
-export const ViewContext = createContext<{ sel: Selection; select: (s: Selection) => void; mode: string | null }>({
-  sel: null,
-  select: () => {},
-  mode: null,
+type View = {
+  sel: Selection
+  select: (s: Selection) => void
+  /** Active mode id, or null when the diagram shows all pipes. */
+  mode: string | null
+  editing: boolean
+  update: (f: (d: Diagram) => Diagram) => void
+}
+
+export const ViewContext = createContext<View>({ sel: null, select: () => {}, mode: null, editing: false, update: () => {} })
+
+export const updateEdge = (id: string, f: (e: DiagramEdge) => DiagramEdge) => (d: Diagram) => ({
+  ...d,
+  edges: d.edges.map((e) => (e.id === id ? f(e) : e)),
 })
 
 const POS = { top: Position.Top, right: Position.Right, bottom: Position.Bottom, left: Position.Left }
+const snap = (v: number) => Math.round(v / 5) * 5
+const at = ([x, y]: Pt) => ({ transform: `translate(-50%, -50%) translate(${x}px, ${y}px)` })
 
-export function ComponentNode({ data, width, height }: NodeProps<FsNode>) {
+export function ComponentNode({ data, width, height, selected }: NodeProps<FsNode>) {
   const t = useTr()
+  const { editing } = useContext(ViewContext)
   const def = SYMBOLS[data.symbol]
   const w = (def.resizable && width) || def.w
   const h = (def.resizable && height) || def.h
   const label = t(data.label)
   return (
     <div className={`sym sym-${data.symbol}`} style={{ width: w, height: h }}>
+      {def.resizable && editing && <NodeResizer isVisible={selected} minWidth={40} minHeight={30} />}
       <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`}>
         {def.draw(w, h)}
       </svg>
@@ -44,11 +68,21 @@ export function ComponentNode({ data, width, height }: NodeProps<FsNode>) {
   )
 }
 
-export function PipeEdge({ id, sourceX, sourceY, targetX, targetY, data, selected }: EdgeProps<FsEdge>) {
-  const { sel, select, mode } = useContext(ViewContext)
+export function PipeEdge({ id, sourceX, sourceY, targetX, targetY, data }: EdgeProps<FsEdge>) {
+  const { sel, select, mode, editing, update } = useContext(ViewContext)
+  const selected = sel?.kind === 'edge' && sel.id === id
+  const { screenToFlowPosition } = useReactFlow()
   const kind = data?.kind ?? 'flow'
   const state = mode === null ? '' : data?.modes.includes(mode) ? ' flowing' : ' dim'
   const pts: Pt[] = [[sourceX, sourceY], ...(data?.points ?? []), [targetX, targetY]]
+  const setPoints = (f: (p: Pt[]) => Pt[]) => update(updateEdge(id, (e) => ({ ...e, data: { ...e.data, points: f(e.data.points) } })))
+
+  const drag = (i: number) => (e: PointerEvent) => {
+    if (!e.currentTarget.hasPointerCapture(e.pointerId)) return
+    const p = screenToFlowPosition({ x: e.clientX, y: e.clientY })
+    setPoints((ps) => ps.map((q, j) => (j === i ? [snap(p.x), snap(p.y)] : q)))
+  }
+
   return (
     <>
       <BaseEdge
@@ -60,20 +94,43 @@ export function PipeEdge({ id, sourceX, sourceY, targetX, targetY, data, selecte
         interactionWidth={24}
       />
       <EdgeLabelRenderer>
-        {data?.markers.map((m) => {
-          const [x, y] = pointAt(pts, m.t)
-          const active = sel?.kind === 'marker' && sel.id === m.id
-          return (
-            <button
-              key={m.id}
-              className={`fitting nodrag nopan${state}${active ? ' selected' : ''}`}
-              style={{ transform: `translate(-50%, -50%) translate(${x}px, ${y}px)` }}
-              onClick={() => select({ kind: 'marker', id: m.id, edgeId: id })}
-            >
-              {m.label}
-            </button>
-          )
-        })}
+        {data?.markers.map((m) => (
+          <button
+            key={m.id}
+            className={`fitting nodrag nopan${state}${sel?.kind === 'marker' && sel.id === m.id ? ' selected' : ''}`}
+            style={at(pointAt(pts, m.t))}
+            onClick={() => select({ kind: 'marker', id: m.id, edgeId: id })}
+          >
+            {m.label}
+          </button>
+        ))}
+        {editing && selected && (
+          <>
+            {pts.slice(1, -1).map((p, i) => (
+              <div
+                key={`bend${i}`}
+                className="bend nodrag nopan"
+                style={at(p)}
+                onPointerDown={(e) => e.currentTarget.setPointerCapture(e.pointerId)}
+                onPointerMove={drag(i)}
+                onDoubleClick={() => setPoints((ps) => ps.filter((_, j) => j !== i))}
+              />
+            ))}
+            {pts.slice(1).map((p, i) => {
+              const m: Pt = [snap((p[0] + pts[i][0]) / 2), snap((p[1] + pts[i][1]) / 2)]
+              return (
+                <button
+                  key={`add${i}`}
+                  className="add-bend nodrag nopan"
+                  style={at(m)}
+                  onClick={() => setPoints((ps) => [...ps.slice(0, i), m, ...ps.slice(i)])}
+                >
+                  +
+                </button>
+              )
+            })}
+          </>
+        )}
       </EdgeLabelRenderer>
     </>
   )
