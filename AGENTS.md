@@ -42,10 +42,14 @@ Run lint, typecheck, test and build before you open a pull request. CI runs the 
 | `src/diagram/frames.ts` | What a frame carries when it moves |
 | `src/diagram/route.ts` | Port positions and right-angle bends for new pipes |
 | `src/diagram/share.ts` | Share links: the compressed diagram in the URL fragment |
+| `src/collections.ts` | Loads collections from `collections/`, with search and filters |
+| `src/diagram/thumb.ts` | Small preview paths of a diagram |
+| `collections/` | Collections of diagrams. See `docs/collections.md`. |
 | `src/examples/heat-pump.json` | Example diagram and acceptance test |
 | `src/examples/index.ts` | Parsed example and its version, to offer updates of saved copies |
 | `public/diagram.schema.json` | Generated JSON Schema. Run `npm run schema` after a schema change. |
 | `docs/diagram-format.md` | Diagram format reference |
+| `docs/collections.md` | Collection folder format |
 | `docs/decisions.md` | Product and technical decisions |
 | `.github/workflows/ci.yml` | CI and GitHub Pages deploy |
 

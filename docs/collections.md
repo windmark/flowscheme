@@ -1,0 +1,53 @@
+# Collections
+
+A collection is a folder of diagrams under `collections/`. The app shows each collection in its library. A new folder with the three kinds of files below makes a new collection. No code change is necessary.
+
+## Files
+
+| File | Contents |
+|---|---|
+| `collection.json` | Title, description and filters of the collection |
+| `index.json` | One entry for each diagram |
+| `<id>.json` | One diagram, in the [diagram format](diagram-format.md) |
+
+## collection.json
+
+```json
+{
+  "title": { "en": "Heating hydraulics", "de": "Heizungshydraulik" },
+  "description": { "en": "Common heating setups.", "de": "Übliche Heizungsanlagen." },
+  "facets": [
+    {
+      "key": "source",
+      "label": { "en": "Heat source", "de": "Wärmeerzeuger" },
+      "values": { "hp-air": { "en": "Air heat pump", "de": "Luftwärmepumpe" } }
+    }
+  ]
+}
+```
+
+A facet is a filter. `key` is a field name in the index entries. `values` gives a label for each value of that field. The library shows the first facet as a row of chips and the other facets in the Filters sheet.
+
+## index.json
+
+```json
+[
+  {
+    "id": "hp-air--direct--rad--tank-3way",
+    "file": "hp-air--direct--rad--tank-3way.json",
+    "title": { "en": "Heat pump direct to radiators", "de": "Wärmepumpe direkt auf Heizkörper" },
+    "summary": { "en": "No buffer.", "de": "Kein Puffer." },
+    "tags": ["monoblock", "no-buffer"],
+    "source": "hp-air",
+    "emitters": ["rad"]
+  }
+]
+```
+
+Each facet key holds one value or a list of values. Search covers the title, the summary, the tags and the facet labels in English and German.
+
+A diagram without its own `tags` gets the tags of its index entry.
+
+## Loading
+
+The app bundles each `collection.json` and `index.json`. It loads a diagram file only when a person opens that diagram or the list of its collection. The test in `src/collections.test.ts` loads every diagram of every collection and checks it against the schema.

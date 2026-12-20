@@ -1,6 +1,6 @@
 # Hydraulic catalog
 
-This folder holds 22 example diagrams of common heating setups. Each file follows [`docs/diagram-format.md`](../../docs/diagram-format.md). `index.json` lists all diagrams with metadata for a lookup feature.
+This folder holds 22 example diagrams of common heating setups. Each file follows [`docs/diagram-format.md`](../../docs/diagram-format.md). `index.json` lists all diagrams with metadata for the library. `collection.json` gives the title and the filter labels. See [`docs/collections.md`](../../docs/collections.md).
 
 ## Ids
 
