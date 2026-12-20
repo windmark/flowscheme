@@ -1,0 +1,86 @@
+# Diagram format
+
+A diagram is one JSON document. The zod schema in `src/diagram/schema.ts` defines it. The app publishes the same schema as JSON Schema at [`/diagram.schema.json`](../public/diagram.schema.json).
+
+The document uses the node and edge format of React Flow. Our own fields are in `data`.
+
+## Example
+
+```json
+{
+  "version": 1,
+  "title": { "en": "Pump loop", "de": "Pumpenkreis" },
+  "modes": [{ "id": "heat", "name": { "en": "Heating", "de": "Heizen" } }],
+  "nodes": [
+    { "id": "buffer", "position": { "x": 0, "y": 0 }, "data": { "symbol": "buffer_tank", "label": { "en": "Buffer" } } },
+    { "id": "pc1", "position": { "x": 120, "y": 2 }, "data": { "symbol": "pump", "explanation": { "en": "Moves water to the radiators." } } }
+  ],
+  "edges": [
+    {
+      "id": "flow1",
+      "source": "buffer", "sourceHandle": "r1",
+      "target": "pc1", "targetHandle": "in",
+      "data": { "kind": "flow", "modes": ["heat"], "markers": [{ "id": "m1", "t": 0.5, "label": "1", "name": { "en": "Ball valve" } }] }
+    }
+  ]
+}
+```
+
+The full example is [`src/examples/heat-pump.json`](../src/examples/heat-pump.json).
+
+## Fields
+
+| Field | Meaning |
+|---|---|
+| `version` | Always `1`. |
+| `title` | Diagram title. |
+| `modes[]` | Operating modes. Each mode has an `id`, a `name` and a `description`. |
+| `nodes[]` | Parts of the system. `data.symbol` selects the drawing. `position` is the top-left corner. |
+| `nodes[].width`, `height` | Size. Only the `frame` and `box` symbols use it. |
+| `edges[]` | Pipes between two ports. `sourceHandle` and `targetHandle` are port ids. |
+| `edges[].data.kind` | Pipe type. It sets the colour. |
+| `edges[].data.modes` | Ids of the modes in which the pipe carries flow. An empty list shows the pipe as inactive in every mode. |
+| `edges[].data.points` | Bends as `[x, y]` pairs, in order from source to target. |
+| `edges[].data.markers[]` | Fittings on the pipe, for example valves. `t` is the position from 0 (source) to 1 (target). |
+
+All texts are objects with `en` and `de`. When one language is missing, the app shows the other one.
+
+Ids must be unique across nodes, edges and modes. An edge must refer to existing nodes and modes.
+
+## Symbols and ports
+
+| Symbol | Ports |
+|---|---|
+| `frame` | none (a dashed box around a group of parts) |
+| `box` | `t`, `r`, `b`, `l` |
+| `heat_pump` | `out`, `in` |
+| `pump` | `in`, `out` |
+| `heater` | `in`, `out` |
+| `valve_3way` | `ab` (common), `a`, `b` |
+| `buffer_tank` | `l1`, `l2`, `r1`, `r2`, `b` |
+| `dhw_tank` | `coil_in`, `coil_out`, `hot`, `circ`, `cold` |
+| `radiator` | `in`, `out` |
+| `floor_heating` | `in`, `out` |
+| `expansion_vessel` | `p` |
+| `tap` | `in` |
+| `sensor` | `p` |
+
+`src/symbols.tsx` defines the size of each symbol and the position of each port.
+
+## Pipe kinds
+
+`flow`, `return`, `dhw` (hot drinking water), `cold` (cold drinking water), `circulation`, `refrigerant`, `other`.
+
+## Write a diagram with a language model
+
+Give a language model the JSON Schema and a description of the system, for example a quote from an installer. Use a prompt like this:
+
+```text
+Write a flowscheme diagram as JSON. It must be valid against this JSON Schema: <paste diagram.schema.json>.
+Use only the listed symbols and port ids. Write every text in English and German.
+Give each part, pipe and fitting a short explanation for a homeowner.
+Add one mode for each operating state and list the active modes on each pipe.
+The system: <describe the system>
+```
+
+Check the result in the app. The app rejects a document that does not match the schema.

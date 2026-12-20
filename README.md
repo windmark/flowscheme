@@ -25,9 +25,14 @@ npm run build      # production build in dist/
 
 CI runs lint, typecheck, test and build on each pull request. A push to `main` deploys `dist/` to GitHub Pages.
 
+## Use
+
+Open the app. Tap a part, pipe or fitting to read its explanation. The `DE`/`EN` button changes the language.
+
 ## Documentation
 
 - [AGENTS.md](AGENTS.md): project map and rules for contributors and coding agents.
+- [docs/diagram-format.md](docs/diagram-format.md): the JSON format of a diagram.
 - [docs/decisions.md](docs/decisions.md): product and technical decisions.
 
 ## License
