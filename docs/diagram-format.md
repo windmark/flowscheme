@@ -68,8 +68,9 @@ A step highlights the ids in `focus`. It also highlights each pipe between two l
 | `expansion_vessel` | `p` |
 | `tap` | `in` |
 | `sensor` | `p` |
+| `junction` | `t`, `r`, `b`, `l` (a dot where pipes join, all ports at the centre) |
 
-`src/symbols.ts` defines the size of each symbol and the position of each port. All symbols show as a rounded box with a label. The buffer tank uses an accent colour.
+`src/symbols.ts` defines the size of each symbol and the position of each port. All symbols show as a rounded box with a label. The buffer tank uses an accent colour. A junction shows as a small dot without a label. Pipes into a junction have no arrowhead, and highlighting passes through it.
 
 ## Pipe kinds
 
