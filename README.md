@@ -37,7 +37,7 @@ Tap **Edit** to change the diagram. In edit mode you can:
 
 1. Add a part with **+ Part**.
 2. Drag a part to move it. Drag a frame by its label to move it with everything inside it.
-3. Draw a pipe: tap a port, then tap a second port.
+3. Draw a pipe: tap a port, then tap a second port. The new pipe gets right-angle bends.
 4. Tap a pipe and then **+** to add a bend. Drag a bend to move it. Double-tap a bend to remove it.
 5. Add a **Junction** where two pipes join. Connect each pipe to the dot.
 6. Edit labels, explanations, pipe types, modes and fittings in the panel.
