@@ -8,7 +8,7 @@ import { focusOf } from './diagram/focus'
 import { fromFragment, toFragment } from './diagram/share'
 import { History, snapshot } from './history'
 import { initialLang, LangContext, tr, UI, type Lang } from './i18n'
-import { Panel } from './Panel'
+import { describe, Panel } from './Panel'
 
 const nodeTypes = { component: ComponentNode }
 const edgeTypes = { pipe: PipeEdge }
@@ -28,7 +28,13 @@ function loadSaved(): Diagram {
 export default function App() {
   const [doc, setDoc] = useState(loadSaved)
   const [lang, setLang] = useState<Lang>(initialLang)
-  const [sel, select] = useState<Selection>(null)
+  const [sel, setSel] = useState<Selection>(null)
+  // On a phone the panel can collapse to one line. A new selection opens it again.
+  const [panelOpen, setPanelOpen] = useState(true)
+  const select = (s: Selection) => {
+    setSel(s)
+    if (s) setPanelOpen(true)
+  }
   const [mode, setMode] = useState<string | null>(null)
   const [editing, setEditing] = useState(false)
   const [adding, setAdding] = useState(false)
@@ -140,6 +146,8 @@ export default function App() {
   }
 
   const focus = useMemo(() => focusOf(doc, sel), [doc, sel])
+  const panelSummary =
+    tr(describe(doc, sel)?.title, lang) || tr(doc.modes.find((m) => m.id === mode)?.name, lang) || t(editing ? 'showPanel' : 'hint')
 
   // Frames sit behind all other symbols.
   const nodes = useMemo(() => doc.nodes.map((n) => (n.data.symbol === 'frame' ? { ...n, zIndex: -1 } : n)), [doc.nodes])
@@ -196,7 +204,7 @@ export default function App() {
                 {t('all')}
               </button>
               {doc.modes.map((m) => (
-                <button key={m.id} className={mode === m.id ? 'on' : ''} onClick={() => setMode(m.id)}>
+                <button key={m.id} className={mode === m.id ? 'on' : ''} onClick={() => (setMode(m.id), setPanelOpen(true))}>
                   {tr(m.name, lang)}
                 </button>
               ))}
@@ -251,11 +259,18 @@ export default function App() {
               </div>}
               {adding && <SymbolSheet onPick={addNode} onClose={() => setAdding(false)} />}
             </main>
-            {editing ? (
-              <EditPanel doc={doc} sel={sel} update={setDoc} select={select} />
-            ) : (
-              <Panel doc={doc} sel={sel} mode={doc.modes.find((m) => m.id === mode)} notice={shared ? t('sharedView') : undefined} />
-            )}
+            <section className={`sheet-panel${panelOpen ? '' : ' collapsed'}`}>
+              <button className="sheet-toggle" aria-expanded={panelOpen} onClick={() => (setPanelOpen(!panelOpen), setTimeout(() => rf.current?.fitView({ padding: 0.05, duration: 200 })))}>
+                <span className="grip" aria-hidden="true" />
+                <span className="sheet-title">{panelOpen ? t('hidePanel') : panelSummary}</span>
+                <span aria-hidden="true">{panelOpen ? '⌄' : '⌃'}</span>
+              </button>
+              {editing ? (
+                <EditPanel doc={doc} sel={sel} update={setDoc} select={select} />
+              ) : (
+                <Panel doc={doc} sel={sel} mode={doc.modes.find((m) => m.id === mode)} notice={shared ? t('sharedView') : undefined} />
+              )}
+            </section>
           </div>
         </div>
       </ViewContext>

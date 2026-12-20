@@ -61,6 +61,8 @@ export const UI = {
   sharedView: { en: 'You see a shared diagram. Your own diagram is still saved.', de: 'Du siehst ein geteiltes Schema. Dein eigenes Schema bleibt gespeichert.' },
   editCopy: { en: 'Edit a copy', de: 'Kopie bearbeiten' },
   legend: { en: 'Legend', de: 'Legende' },
+  hidePanel: { en: 'Hide', de: 'Ausblenden' },
+  showPanel: { en: 'Show the panel', de: 'Bereich anzeigen' },
   untitled: { en: 'Untitled diagram', de: 'Unbenanntes Schema' },
   kind_flow: { en: 'Flow', de: 'Vorlauf' },
   kind_return: { en: 'Return', de: 'Rücklauf' },
