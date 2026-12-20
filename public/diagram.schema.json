@@ -117,7 +117,8 @@
                   "floor_heating",
                   "expansion_vessel",
                   "tap",
-                  "sensor"
+                  "sensor",
+                  "junction"
                 ]
               },
               "label": {

@@ -75,6 +75,10 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .sym .detail { font-size: 11px; color: var(--muted); line-height: 1.2; }
 .sym.accent { background: var(--tank); border-color: var(--tank-line); color: var(--tank-ink); }
 .sym.accent .detail { color: var(--tank-ink); }
+.sym-junction { padding: 0; border: 0; border-radius: 50%; background: var(--ink); }
+.sym-junction::after { content: ''; position: absolute; inset: -12px; }
+.is-editing .sym-junction .react-flow__handle { width: 8px; height: 8px; }
+.is-editing .sym-junction .react-flow__handle::after { inset: -2px; }
 .sym-frame { align-items: flex-start; justify-content: flex-start; border: 1.5px dashed var(--muted); border-radius: 12px; background: transparent; opacity: 0.8; }
 .sym-frame .label { font-size: 12px; font-weight: 400; color: var(--muted); }
 .react-flow__node.selected .sym { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }

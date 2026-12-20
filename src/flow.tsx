@@ -4,6 +4,7 @@ import {
   Handle,
   NodeResizer,
   Position,
+  useInternalNode,
   useReactFlow,
   type Edge,
   type EdgeProps,
@@ -40,6 +41,8 @@ export const updateEdge = (id: string, f: (e: DiagramEdge) => DiagramEdge) => (d
 })
 
 const POS = { top: Position.Top, right: Position.Right, bottom: Position.Bottom, left: Position.Left }
+// All ports of a dot sit at its centre, so pipes meet under the dot and the ring around it stays free to drag.
+const CENTER = { top: '50%', left: '50%', right: 'auto', bottom: 'auto', transform: 'translate(-50%, -50%)' }
 const snap = (v: number) => Math.round(v / 5) * 5
 const at = ([x, y]: Pt) => ({ transform: `translate(-50%, -50%) translate(${x}px, ${y}px)` })
 
@@ -49,8 +52,8 @@ export function ComponentNode({ id, data, width, height, selected }: NodeProps<F
   const def = SYMBOLS[data.symbol]
   const w = (def.resizable && width) || def.w
   const h = (def.resizable && height) || def.h
-  const label = t(data.label) || (editing ? t(def.name) : '')
-  const detail = t(data.detail)
+  const label = def.dot ? '' : t(data.label) || (editing ? t(def.name) : '')
+  const detail = def.dot ? '' : t(data.detail)
   return (
     <div className={`sym sym-${data.symbol}${def.accent ? ' accent' : ''}${focus && !focus.has(id) && data.symbol !== 'frame' ? ' dim' : ''}`} style={{ width: w, height: h }}>
       {def.resizable && editing && <NodeResizer isVisible={selected} minWidth={40} minHeight={30} />}
@@ -62,17 +65,25 @@ export function ComponentNode({ id, data, width, height, selected }: NodeProps<F
           id={port.id}
           type="source"
           position={POS[port.side]}
-          style={port.side === 'top' || port.side === 'bottom' ? { left: `${port.at * 100}%` } : { top: `${port.at * 100}%` }}
+          style={
+            def.dot
+              ? CENTER
+              : port.side === 'top' || port.side === 'bottom'
+                ? { left: `${port.at * 100}%` }
+                : { top: `${port.at * 100}%` }
+          }
         />
       ))}
     </div>
   )
 }
 
-export function PipeEdge({ id, sourceX, sourceY, targetX, targetY, data }: EdgeProps<FsEdge>) {
+export function PipeEdge({ id, target, sourceX, sourceY, targetX, targetY, data }: EdgeProps<FsEdge>) {
   const { sel, select, mode, editing, focus, update } = useContext(ViewContext)
   const selected = sel?.kind === 'edge' && sel.id === id
   const { screenToFlowPosition } = useReactFlow()
+  // A pipe into a junction continues on the other side, so it gets no arrowhead.
+  const intoJunction = useInternalNode<FsNode>(target)?.data.symbol === 'junction'
   const kind = data?.kind ?? 'flow'
   const inMode = mode === null ? null : Boolean(data?.modes.includes(mode))
   const state = (focus && !focus.has(id)) || inMode === false ? ' dim' : inMode ? ' flowing' : ''
@@ -97,7 +108,7 @@ export function PipeEdge({ id, sourceX, sourceY, targetX, targetY, data }: EdgeP
           opacity: state === ' dim' ? 0.15 : undefined,
           strokeDasharray: state === ' flowing' ? '8 6' : kind === 'circulation' ? '6 5' : undefined,
         }}
-        markerEnd={`url(#arrow-${kind})`}
+        markerEnd={intoJunction ? undefined : `url(#arrow-${kind})`}
         interactionWidth={24}
       />
       <EdgeLabelRenderer>

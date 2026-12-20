@@ -14,6 +14,7 @@ export const SYMBOL_IDS = [
   'expansion_vessel',
   'tap',
   'sensor',
+  'junction',
 ] as const
 
 export const PIPE_KINDS = ['flow', 'return', 'dhw', 'cold', 'circulation', 'refrigerant', 'other'] as const

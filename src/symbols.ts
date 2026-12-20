@@ -12,6 +12,8 @@ type SymbolDef = {
   resizable?: boolean
   /** Draw the box with the accent colour. */
   accent?: boolean
+  /** Draw a small dot without a label. */
+  dot?: boolean
 }
 
 const p = (id: string, side: Side, at = 0.5): Port => ({ id, side, at })
@@ -41,4 +43,5 @@ export const SYMBOLS: Record<SymbolId, SymbolDef> = {
   expansion_vessel: { name: { en: 'Expansion vessel', de: 'Ausdehnungsgefäß' }, w: 120, h: 48, ports: [p('p', 'top')] },
   tap: { name: { en: 'Tap', de: 'Zapfstelle' }, w: 120, h: 40, ports: [p('in', 'left')] },
   sensor: { name: { en: 'Sensor', de: 'Fühler' }, w: 50, h: 28, ports: [p('p', 'bottom')] },
+  junction: { name: { en: 'Junction', de: 'Abzweig' }, w: 12, h: 12, ports: [p('t', 'top'), p('r', 'right'), p('b', 'bottom'), p('l', 'left')], dot: true },
 }
