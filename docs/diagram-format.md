@@ -43,10 +43,13 @@ The full example is [`src/examples/heat-pump.json`](../src/examples/heat-pump.js
 | `edges[].data.modes` | Ids of the modes in which the pipe carries flow. An empty list shows the pipe as inactive in every mode. |
 | `edges[].data.points` | Bends as `[x, y]` pairs, in order from source to target. |
 | `edges[].data.markers[]` | Fittings on the pipe, for example valves. `t` is the position from 0 (source) to 1 (target). |
+| `walkthrough[]` | Steps of a guided tour. Each step has a `text`, an optional `mode` and a `focus` list of ids to highlight. |
 
 All texts are objects with `en` and `de`. When one language is missing, the app shows the other one.
 
-Ids must be unique across nodes, edges and modes. An edge must refer to existing nodes and modes.
+Ids must be unique across nodes, edges and modes. An edge must refer to existing nodes and modes. A step must refer to existing modes and ids.
+
+A step highlights the ids in `focus`. It also highlights each pipe between two listed parts, and the ends and fittings of each highlighted pipe. So a list of parts is usually enough.
 
 ## Symbols and ports
 
@@ -81,6 +84,7 @@ Write a flowscheme diagram as JSON. It must be valid against this JSON Schema: <
 Use only the listed symbols and port ids. Write every text in English and German.
 Give each part, pipe and fitting a short explanation for a homeowner.
 Add one mode for each operating state and list the active modes on each pipe.
+Add a walkthrough of 4 to 8 steps that explains the system from the heat source to the taps.
 The system: <describe the system>
 ```
 

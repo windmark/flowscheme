@@ -29,6 +29,8 @@ CI runs lint, typecheck, test and build on each pull request. A push to `main` d
 
 Open the app. Tap a part, pipe or fitting to read its explanation. The app dims everything that is not connected to it. Tap an empty area to show all again.
 
+Tap **▶ Walkthrough** for a guided tour, if the diagram has one. Each step selects a mode, highlights the parts it talks about and zooms to them. Use **Back** and **Next** to move between steps.
+
 On a phone, tap the bar above the panel to collapse it to one line. A tap on a part or a mode opens it again. Tap a mode, for example Heating, to dim the pipes that carry no flow in that mode. The `DE`/`EN` button changes the language.
 
 Tap **Edit** to change the diagram. In edit mode you can:
@@ -38,6 +40,7 @@ Tap **Edit** to change the diagram. In edit mode you can:
 3. Draw a pipe: tap a port, then tap a second port.
 4. Tap a pipe and then **+** to add a bend. Drag a bend to move it. Double-tap a bend to remove it.
 5. Edit labels, explanations, pipe types, modes and fittings in the panel.
+6. Write the walkthrough at the bottom of the panel. For each step, write a text, select a mode and tap the parts to highlight.
 
 Texts exist in English and German. The panel edits the texts of the current language.
 

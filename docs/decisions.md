@@ -21,7 +21,9 @@ The first version contains:
 3. An editor that works on a phone: add symbols, connect pipes, add bends, edit texts and modes.
 4. Sharing: a link that contains the full diagram.
 
-Walkthroughs, more symbols, templates and a forum embed come later.
+Later additions: walkthroughs (added), image export (added), more symbols, templates and a forum embed.
+
+- A diagram has one walkthrough. A step lists parts, and the app highlights the pipes between them. This keeps step editing simple on a phone.
 
 ## Technical
 
