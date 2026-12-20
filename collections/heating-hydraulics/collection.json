@@ -1,0 +1,57 @@
+{
+  "title": { "en": "Heating hydraulics", "de": "Heizungshydraulik" },
+  "description": {
+    "en": "Common heating setups: heat pumps, gas, biomass and district heating.",
+    "de": "Übliche Heizungsanlagen: Wärmepumpen, Gas, Biomasse und Fernwärme."
+  },
+  "facets": [
+    {
+      "key": "source",
+      "label": { "en": "Heat source", "de": "Wärmeerzeuger" },
+      "values": {
+        "hp-air": { "en": "Air heat pump", "de": "Luftwärmepumpe" },
+        "hp-air-split": { "en": "Split heat pump", "de": "Split-Wärmepumpe" },
+        "hp-ground": { "en": "Ground source heat pump", "de": "Erdwärmepumpe" },
+        "hybrid": { "en": "Hybrid", "de": "Hybrid" },
+        "gas-boiler": { "en": "Gas boiler", "de": "Gaskessel" },
+        "gas-combi": { "en": "Gas combi boiler", "de": "Gas-Kombitherme" },
+        "biomass": { "en": "Biomass", "de": "Biomasse" },
+        "district": { "en": "District heating", "de": "Fernwärme" }
+      }
+    },
+    {
+      "key": "hydraulics",
+      "label": { "en": "Hydraulics", "de": "Hydraulik" },
+      "values": {
+        "direct": { "en": "No buffer", "de": "Ohne Puffer" },
+        "direct-overflow": { "en": "No buffer, overflow valve", "de": "Ohne Puffer, Überströmventil" },
+        "buffer-series-return": { "en": "Series buffer in the return", "de": "Reihenpuffer im Rücklauf" },
+        "buffer-series-flow": { "en": "Series buffer in the flow", "de": "Reihenpuffer im Vorlauf" },
+        "buffer-2pipe": { "en": "2-pipe buffer", "de": "2-Rohr-Puffer" },
+        "buffer-parallel": { "en": "Parallel buffer", "de": "Parallelpuffer" },
+        "separator": { "en": "Hydraulic separator", "de": "Hydraulische Weiche" },
+        "boiler-series": { "en": "Boiler in series", "de": "Kessel in Reihe" },
+        "indirect": { "en": "Substation", "de": "Übergabestation" }
+      }
+    },
+    {
+      "key": "emitters",
+      "label": { "en": "Heat emitters", "de": "Heizflächen" },
+      "values": {
+        "rad": { "en": "Radiators", "de": "Heizkörper" },
+        "ufh": { "en": "Floor heating", "de": "Fußbodenheizung" }
+      }
+    },
+    {
+      "key": "dhw",
+      "label": { "en": "Hot water", "de": "Warmwasser" },
+      "values": {
+        "tank-3way": { "en": "Tank, 3-way valve", "de": "Speicher, 3-Wege-Ventil" },
+        "tank-pump": { "en": "Tank, charging pump", "de": "Speicher, Ladepumpe" },
+        "instant": { "en": "Instant hot water", "de": "Durchlauferhitzung" },
+        "fresh-water-station": { "en": "Fresh-water station", "de": "Frischwasserstation" },
+        "dhw-heat-pump": { "en": "Hot-water heat pump", "de": "Warmwasser-Wärmepumpe" }
+      }
+    }
+  ]
+}
