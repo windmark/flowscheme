@@ -28,11 +28,15 @@ CI runs all these checks on each pull request. A push to `main` deploys `dist/` 
 
 ## Use
 
-Open the app. Tap a part, pipe or fitting to read its explanation. The app dims everything that is not connected to it. Tap an empty area to show all again.
+The app starts with one setup and its four places: heat source, hydraulics, rooms and hot water. Tap a place to swap it.
+
+Tap a part, pipe or fitting to read its explanation. The app dims everything that is not connected to it. Tap an empty area to show all again.
 
 Tap **▶ Walkthrough** for a guided tour, if the diagram has one. Each step selects a mode, highlights the parts it talks about and zooms to them. Use **Back** and **Next** to move between steps.
 
-On a phone, tap the bar above the panel to collapse it to one line. A tap on a part or a mode opens it again. Tap a mode, for example Heating, to dim the pipes that carry no flow in that mode. The `DE`/`EN` button changes the language.
+Tap a mode, for example Heating, to dim the pipes that carry no flow in that mode. On a phone, the modes and the walkthrough are in the button at the bottom right.
+
+The **⋯** menu has the settings for light and dark. On a phone, it also changes the language. On a wide screen, use the `DE`/`EN` button.
 
 Tap **Edit** to change the diagram. In edit mode you can:
 
@@ -63,19 +67,17 @@ Tap the library button at the top left. The library shows:
 
 Open a collection to search it in English or German and to filter it. The small picture on each card has fixed places: heat source on the left, rooms on the right, hot water below. Between them you see what sits in between, for example a buffer.
 
-Each setup tells when it fits, when to think twice and which documents it is based on. **Not verified** means that no heating professional checked it yet.
+Each setup tells when it fits, when to think twice and which documents it is based on. **Compared with drawings** means that published drawings show the same piping. **Not verified** means that no drawing shows the complete setup. No heating professional checked the setups yet.
 
- Tap a diagram to open it. Use **‹ ›** to go to the next diagram of the list. A diagram from a collection is read only. Tap **Edit a copy** to make it your own.
+Tap a diagram to open it. Use **‹ ›** to go to the next diagram of the list. A diagram from a collection is read only. Tap **Edit a copy** to make it your own.
 
-### Compare layouts
+### Compare setups
 
-1. In a collection, tap **+** on 2 or 3 diagrams. Each one gets a letter: A, B or C.
+1. In a collection, tap **+** on 2 or 3 diagrams. Or open a diagram and tap **Compare** in the **⋯** menu.
 2. Tap **Compare** in the bar at the bottom.
-3. Read the overlay. Shared parts show once. Dotted lines and letters mark what only some layouts have.
-4. Tap **Layout A**, **B** or **C** to fade out what that layout does not have.
-5. Tap **Side by side** to see each layout on its own, at the same scale.
-
-The panel lists what differs. Tap an item to highlight it.
+3. Tap a name to see that setup. The parts that differ stay bright. A dotted outline shows a part that only another setup has.
+4. Tap **Compare in words** for a table of the differences.
+5. Tap **Side by side** to see the setups next to each other, at the same scale.
 
 [docs/collections.md](docs/collections.md) tells how to add a collection.
 
