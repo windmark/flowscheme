@@ -1,4 +1,4 @@
-"""Layout checks, and with --png a picture of each diagram in <png_dir>. Usage: python3 check.py [--png <png_dir>]"""
+"""Layout and flow checks, and with --png a picture of each diagram in <png_dir>. Usage: python3 check.py [--png <png_dir>]"""
 import html
 import json
 import subprocess
@@ -95,6 +95,24 @@ def check(doc):
     return issues
 
 
+THROUGH = {'junction', 'pump', 'heater', 'valve_3way', 'mixing_valve', 'radiator', 'floor_heating'}
+
+
+def check_flow(doc):
+    """In each mode, water that enters a part must leave it, and a 3-way valve feeds one branch only."""
+    symbol = {n['id']: n['data']['symbol'] for n in doc['nodes']}
+    issues = []
+    for mode in (m['id'] for m in doc['modes']):
+        lit = [e for e in doc['edges'] if mode in e['data'].get('modes', [])]
+        for n, s in symbol.items():
+            into, out = sum(e['target'] == n for e in lit), sum(e['source'] == n for e in lit)
+            if s in THROUGH and (into or out) and not (into and out):
+                issues.append(f'mode {mode}: water stops at {n}')
+            if s == 'valve_3way' and into + out > 2:
+                issues.append(f'mode {mode}: {n} opens both branches')
+    return issues
+
+
 def svg(doc):
     nodes, rects, lines = geom(doc)
     xs = [r[0] for r in rects.values()] + [p[0] for l in lines.values() for p in l]
@@ -150,12 +168,12 @@ if __name__ == '__main__':
     bad = 0
     for f in sorted(folder.glob('*--*.json')):
         doc = json.loads(f.read_text())
-        issues = check(doc)
+        issues = check(doc) + check_flow(doc)
         if issues:
             bad += 1
             print(f.name, *issues, sep='\n    ')
         if png:
             png.mkdir(parents=True, exist_ok=True)
             subprocess.run(['rsvg-convert', '-o', str(png / f'{f.stem}.png')], input=svg(doc), text=True, check=True)
-    print('files with layout issues:', bad)
+    print('files with layout or flow issues:', bad)
     sys.exit(bad > 0)
