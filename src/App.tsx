@@ -9,6 +9,7 @@ import { frameMembers, moveMembers, type Members } from './diagram/frames'
 import { withAutoRoutes } from './diagram/avoid'
 import { tall } from './diagram/tall'
 import { Choice, Menu, MenuItem } from './Menu'
+import { fromUrl, toUrl, type Route } from './route'
 import { ThemeSwitch } from './Theme'
 import { EditZoom, TallFit, tallLimits, useSmallScreen, useTallScreen } from './TallView'
 import { fromFragment, LinkError, toFragment } from './diagram/share'
@@ -21,7 +22,7 @@ import { EntryInfo } from './EntryInfo'
 import { ChangeInfo, Places, SwapSheet, type Before } from './Explore'
 import { Library } from './Library'
 import { newParts } from './explore'
-import { asLayout, idIn, isClose, layoutDoc, mergeLayouts, spotlight, type Merged } from './diagram/merge'
+import { inOwnPlaces, isClose, layoutDoc, mergeLayouts, spotlight, type Merged } from './diagram/merge'
 import { CompareCard, CompareTable } from './Compare'
 
 const nodeTypes = { component: ComponentNode }
@@ -44,13 +45,17 @@ function loadSaved(): Diagram {
   return EXAMPLE
 }
 
-/** The entry to show first, or nothing for the user's own diagram and for a share link. */
-function startEntry(): { c: Collection; e: Entry } | undefined {
+/** What the address without a page shows: the last diagram, or the first one of the collection. */
+function homeRoute(): Route {
   const view = localStorage.getItem(VIEW_KEY)
-  if (view === 'mine' || location.hash) return
+  if (view === 'mine') return { page: 'mine' }
   const find = (test: (c: Collection, e: Entry) => boolean) => COLLECTIONS.flatMap((c) => c.entries.filter((e) => test(c, e)).map((e) => ({ c, e })))[0]
-  return find((_, e) => e.id === view) ?? find((c, e) => e.id === c.start)
+  const first = find((_, e) => e.id === view) ?? find((c, e) => e.id === c.start)
+  return first ? { page: 'setup', ...first } : { page: 'mine' }
 }
+
+/** What the browser keeps with a page: the list that a setup was opened from. */
+type PageState = { list?: string[] } | null
 
 /** Shows the whole diagram when another one opens and when the canvas changes its size, for example because the panel grows. */
 function AutoFit({ of }: { of: Diagram | null }) {
@@ -106,12 +111,14 @@ export default function App() {
   const [browse, setBrowse] = useState<{ c: Collection; list: Entry[]; i: number; before?: Before } | null>(null)
   // The place whose choices are on screen.
   const [swapping, setSwapping] = useState<Facet>()
-  // The first entry, until it is loaded.
-  const [start, setStart] = useState(startEntry)
+  // True until the first page is loaded.
+  const [start, setStart] = useState(true)
   // The layouts under comparison and their merged diagram. Such a diagram is not saved either.
   const [compare, setCompare] = useState<{ c: Collection; entries: Entry[]; merged: Merged } | null>(null)
   // Index of the setup on screen in a comparison.
   const [layout, setLayout] = useState(0)
+  // The collection that the library shows, or none for its first page.
+  const [shelf, setShelf] = useState<Collection>()
   const [sideBySide, setSideBySide] = useState(false)
   // The library mounts on first use and then stays, so its search and filters survive a look at a diagram.
   const [library, setLibrary] = useState<'closed' | 'open' | 'hidden'>('closed')
@@ -126,25 +133,6 @@ export default function App() {
     document.documentElement.lang = lang
   }, [lang])
 
-  useEffect(() => {
-    const open = () =>
-      fromFragment(location.hash)
-        .then((d) => {
-          if (!d) return
-          setDoc(d)
-          setShared(true)
-          setEditing(false)
-          select(null)
-          setCardOff(false)
-        })
-        .catch((e) =>
-          alert(e instanceof LinkError && e.message !== 'broken' ? `${tr(UI.invalidLink, lang)} ${e.message}` : tr(UI.brokenLink, lang)),
-        )
-    open()
-    addEventListener('hashchange', open)
-    return () => removeEventListener('hashchange', open)
-  }, []) // eslint-disable-line react-hooks/exhaustive-deps -- lang only words the error message
-
   // Save each change, and record it for undo once the user pauses.
   useEffect(() => {
     const s = snapshot(doc)
@@ -157,8 +145,12 @@ export default function App() {
 
   const entry = browse?.list[browse.i]
   useEffect(() => {
-    if (!start && !shared && !compare && !location.hash) localStorage.setItem(VIEW_KEY, entry?.id ?? 'mine')
+    if (!start && !shared && !compare) localStorage.setItem(VIEW_KEY, entry?.id ?? 'mine')
   }, [start, shared, compare, entry])
+  const pageTitle = library === 'open' ? (shelf ? tr(shelf.title, lang) : t('library')) : compare ? t('comparison') : tr(doc.title, lang)
+  useEffect(() => {
+    document.title = pageTitle ? `${pageTitle} · flowscheme` : 'flowscheme'
+  }, [pageTitle])
 
   const restore = (s: string | undefined) => {
     if (!s) return
@@ -171,7 +163,6 @@ export default function App() {
     setBrowse(null)
     setCompare(null)
     history.current = null
-    window.history.replaceState(null, '', location.pathname)
   }
   const show = (d: Diagram) => {
     setDoc(d)
@@ -180,45 +171,106 @@ export default function App() {
     setSel(null)
     setMode(null)
   }
-  const openEntry = (c: Collection, list: Entry[], i: number) =>
-    loadDiagram(c, list[i]).then((d) => {
+  // The URL of the diagram on screen. The library lies over it, so it stays loaded.
+  const shown = useRef('')
+  // Counts the pages opened, so a slow load never replaces a newer page.
+  const turn = useRef(0)
+  /** Load what a URL names. `before` and `keepMode` belong to a swap. */
+  const open = async (route: Route, state: PageState = null, { before, keepMode }: { before?: Before; keepMode?: boolean } = {}): Promise<void> => {
+    const now = ++turn.current
+    setSwapping(undefined)
+    setAbout(false)
+    if (route.page === 'home') {
+      const next = homeRoute()
+      window.history.replaceState(null, '', toUrl(next))
+      return open(next)
+    }
+    if (route.page === 'library') {
+      setEditing(false)
+      setShelf(route.c)
+      setLibrary('open')
+      return
+    }
+    setLibrary((l) => (l === 'closed' ? l : 'hidden'))
+    const url = toUrl(route)
+    if (shown.current === url && !before) return
+    if (route.page === 'mine') {
       leaveShared()
-      setBrowse({ c, list, i })
-      setLibrary('hidden')
+      show(loadSaved())
+    } else if (route.page === 'setup') {
+      const { c, e } = route
+      const d = await loadDiagram(c, e)
+      if (now !== turn.current) return
+      const list = state?.list?.flatMap((id) => c.entries.find((x) => x.id === id) ?? []) ?? []
+      leaveShared()
+      setBrowse({ c, list: list.includes(e) ? list : [e], i: Math.max(0, list.indexOf(e)), before })
       show(d)
-    })
-  useEffect(() => {
-    if (start) openEntry(start.c, [start.e], 0).finally(() => setStart(undefined))
-  }, []) // eslint-disable-line react-hooks/exhaustive-deps -- once, at the start
-  // A swap keeps the operating mode, so the two diagrams stay easy to compare.
-  const swapTo = (c: Collection, e: Entry, before?: Before) =>
-    loadDiagram(c, e).then((d) => {
-      setSwapping(undefined)
-      setBrowse({ c, list: [e], i: 0, before })
-      show(d)
-      setMode(d.modes.some((m) => m.id === mode) ? mode : null)
-      setCardOff(false)
-    })
-  const openCompare = (c: Collection, entries: Entry[]) =>
-    Promise.all(entries.map((e) => loadDiagram(c, e))).then((ds) => {
-      const merged = mergeLayouts(ds)
+      if (keepMode) setMode(d.modes.some((m) => m.id === mode) ? mode : null)
+      setCardOff(!before)
+    } else {
+      const { c, entries, k } = route
+      const merged = mergeLayouts(await Promise.all(entries.map((e) => loadDiagram(c, e))))
+      if (now !== turn.current) return
       leaveShared()
       setCompare({ c, entries, merged })
-      setLayout(0)
+      setLayout(k)
       setSideBySide(false)
-      setLibrary('hidden')
       setCardOff(false)
-      show(layoutDoc(merged, 0))
-    })
-  const openMine = () => {
-    leaveShared()
+      show(layoutDoc(merged, k, tallScreen))
+    }
+    shown.current = url
+  }
+  /** Load what the address bar shows, at the start and after Back and Forward. */
+  const openAddress = useEffectEvent(async () => {
+    try {
+      const d = await fromFragment(location.hash)
+      if (!d) return await open(fromUrl(location), window.history.state as PageState)
+      leaveShared()
+      setLibrary((l) => (l === 'closed' ? l : 'hidden'))
+      setShared(true)
+      show(d)
+      setCardOff(false)
+      shown.current = location.href
+    } catch (e) {
+      if (!(e instanceof LinkError)) throw e
+      alert(e.message !== 'broken' ? `${t('invalidLink')} ${e.message}` : t('brokenLink'))
+      if (!shown.current) await open({ page: 'home' })
+    }
+  })
+  useEffect(() => {
+    const load = () => openAddress().finally(() => setStart(false))
+    load()
+    addEventListener('popstate', load)
+    return () => removeEventListener('popstate', load)
+  }, [])
+  /** Go to a page inside the app. Each page is one step for the Back button. */
+  const go = (route: Route, state: PageState = null, more?: { before?: Before; keepMode?: boolean }) => {
+    const url = toUrl(route)
+    if (url !== location.pathname + location.search || location.hash) window.history.pushState(state, '', url)
+    return open(route, state, more)
+  }
+  const openEntry = (c: Collection, list: Entry[], i: number) => go({ page: 'setup', c, e: list[i] }, { list: list.map((e) => e.id) })
+  // A swap keeps the operating mode, so the two diagrams stay easy to compare.
+  const swapTo = (c: Collection, e: Entry, before?: Before) => go({ page: 'setup', c, e }, null, { before, keepMode: true })
+  const openCompare = (c: Collection, entries: Entry[]) => go({ page: 'compare', c, entries, k: 0 })
+  const openMine = () => go({ page: 'mine' })
+  const openLibrary = (c = shelf) => go({ page: 'library', c })
+  const closeLibrary = () => {
+    if (!shown.current) return void go({ page: 'home' })
+    window.history.pushState(null, '', shown.current)
     setLibrary('hidden')
-    show(loadSaved())
+  }
+  /** The diagram on screen is now the user's own, so it gets that address. */
+  const nowMine = () => {
+    leaveShared()
+    const url = toUrl({ page: 'mine' })
+    if (shown.current !== url) window.history.pushState(null, '', url)
+    shown.current = url
   }
   const replace = (d: Diagram, ask = true) => {
     if (ask && !confirm(t('confirmReplace'))) return
     if (d === EXAMPLE) exampleSeen()
-    leaveShared()
+    nowMine()
     setStep(null)
     setDoc(d)
     select(null)
@@ -258,17 +310,22 @@ export default function App() {
     setSideBySide(false)
     setExporting(true)
     setSel(null)
-    setDoc((d) => ({ ...d, nodes: d.nodes.map((n) => ({ ...n, selected: false })), edges: d.edges.map((e) => ({ ...e, selected: false })) }))
+    // An image shows the wide view, so a compared setup needs its own places.
+    const plain = compare ? inOwnPlaces(compare.merged, layout) : doc
+    setDoc({ ...plain, nodes: plain.nodes.map((n) => ({ ...n, selected: false })), edges: plain.edges.map((e) => ({ ...e, selected: false })) })
     // Wait for the opacity transition of dimmed elements to end.
     await new Promise((r) => setTimeout(r, 300))
     const modeName = tr(doc.modes.find((m) => m.id === mode)?.name, lang)
     const title = [tr(doc.title, lang) || t('untitled'), modeName].filter(Boolean).join(' – ')
     const legend = legendKinds.map((k) => ({ label: legendName(k), color: cssColor(`--${k}`), dashed: k === 'circulation' }))
-    await exportPng(withAutoRoutes(doc), title, legend, `${fileName}${modeName ? `-${modeName}` : ''}.png`).finally(() => setExporting(false))
+    await exportPng(withAutoRoutes(plain), title, legend, `${fileName}${modeName ? `-${modeName}` : ''}.png`).finally(() => {
+      setExporting(false)
+      if (compare) setDoc(layoutDoc(compare.merged, layout, tallScreen))
+    })
   }
 
   const share = async () => {
-    const url = location.origin + location.pathname + (await toFragment(single))
+    const url = location.origin + toUrl({ page: 'home' }) + (await toFragment(single))
     if (navigator.share) return navigator.share({ title: tr(doc.title, lang), url }).catch(() => {})
     await navigator.clipboard.writeText(url)
     alert(t('linkCopied'))
@@ -276,7 +333,7 @@ export default function App() {
 
   const editCopy = () => {
     if (!confirm(t('confirmReplace'))) return
-    leaveShared()
+    nowMine()
     setEditing(true)
   }
 
@@ -300,6 +357,13 @@ export default function App() {
     select(null)
   }
 
+  // When a phone turns, a comparison changes between shared places and own places.
+  const [wasTall, setWasTall] = useState(tallScreen)
+  if (wasTall !== tallScreen) {
+    setWasTall(tallScreen)
+    if (compare) setDoc(layoutDoc(compare.merged, layout, tallScreen))
+  }
+
   const steps = doc.walkthrough
   // A phone shows a turned copy, from top to bottom. The document stays wide, so editing and sharing do not change.
   const isTall = tallScreen && !editing && !exporting && !(compare && sideBySide)
@@ -319,7 +383,11 @@ export default function App() {
   }, [spot, browse, sel, cardOff, step, mode, doc])
   const openLayout = (k: number, x: Selection = null) => {
     setLayout(k)
-    const d = layoutDoc(compare!.merged, k)
+    // Another tab is not another page.
+    const url = toUrl({ page: 'compare', c: compare!.c, entries: compare!.entries, k })
+    window.history.replaceState(null, '', url)
+    shown.current = url
+    const d = layoutDoc(compare!.merged, k, tallScreen)
     setDoc(d)
     setMode((m) => (d.modes.some((y) => y.id === m) ? m : null))
     setStep(null)
@@ -341,7 +409,7 @@ export default function App() {
     if (e.key !== 'Escape' || e.defaultPrevented) return
     if (swapping) setSwapping(undefined)
     else if (about) setAbout(false)
-    else if (library === 'open') setLibrary('hidden')
+    else if (library === 'open') closeLibrary()
     else if (modeList) setModeList(false)
     else if (step !== null) goTo(null)
     else if (sel) select(null)
@@ -487,7 +555,7 @@ export default function App() {
         select={(k, x) => {
           setAbout(false)
           setSideBySide(false)
-          openLayout(k, x?.kind === 'node' ? { ...x, id: idIn(compare.merged, k, x.id) } : x)
+          openLayout(k, x)
         }}
       />
     )
@@ -528,7 +596,7 @@ export default function App() {
       <ViewContext value={{ sel, select, mode, editing, focus: editing ? null : focus, update: setDoc, fresh, ghosts }}>
         <div className={`app${editing ? ' is-editing' : ''}`}>
           <header className="bar">
-            <button className="icon" aria-label={t('openLibrary')} onClick={() => (setEditing(false), setPick(undefined), setLibrary('open'))}>
+            <button className="icon" aria-label={t('openLibrary')} onClick={() => (setPick(undefined), openLibrary())}>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M4 5h5v14H4zM10 5h5v14h-5zM16 6l4 1-3 13-4-1z" />
               </svg>
@@ -559,7 +627,7 @@ export default function App() {
                     onClick={() => {
                       const n = (pick?.n ?? 0) + 1
                       setPick(compare ? { c: compare.c, entries: compare.entries, n } : { c: browse!.c, entries: [entry!], n })
-                      setLibrary('open')
+                      openLibrary((compare ?? browse)!.c)
                     }}
                   />
                 )}
@@ -588,7 +656,7 @@ export default function App() {
           </header>
           {browse && browse.list.length > 1 && (
             <nav className="tools browse">
-              <button className="link" onClick={() => setLibrary('open')}>
+              <button className="link" onClick={() => openLibrary(browse.c)}>
                 ‹ {tr(browse.c.title, lang)}
               </button>
               <span className="spacer" />
@@ -606,7 +674,7 @@ export default function App() {
           {browse && entry && <Places c={browse.c} e={entry} open={swapping} onOpen={setSwapping} />}
           {compare && !smallScreen && (
             <nav className="tools browse">
-              <button className="link" onClick={() => setLibrary('open')}>
+              <button className="link" onClick={() => openLibrary(compare.c)}>
                 ‹ {tr(compare.c.title, lang)}
               </button>
               <span className="spacer" />
@@ -664,7 +732,7 @@ export default function App() {
               ))}
             </nav>
           )}
-          <div className="body" hidden={Boolean(start)}>
+          <div className="body" hidden={start}>
             <main
               className={`canvas${isTall ? ' is-tall' : ''}`}
               // React Flow makes parts and pipes focusable, but Enter does not reach onNodeClick.
@@ -679,10 +747,7 @@ export default function App() {
               {compare && sideBySide ? (
                 <div className="side-by-side">
                   {compare.entries.map((e, i) => {
-                    const d = compare.merged
-                    const ids = spotlight(d, i).all
-                    // Close setups show the same places in each pane.
-                    const pane = isClose(d) ? { nodes: d.doc.nodes.map((n) => (ids.has(n.id) ? { ...n, data: d.own[i].get(n.id)! } : { ...n, className: 'absent' })), edges: withAutoRoutes(asLayout(d, i)).edges.filter((x) => ids.has(x.id)) } : withAutoRoutes(d.layouts[i])
+                    const pane = withAutoRoutes(inOwnPlaces(compare.merged, i))
                     return (
                       <figure key={e.id}>
                         <figcaption>{tr(names[i], lang)}</figcaption>
@@ -699,7 +764,6 @@ export default function App() {
                           nodesConnectable={false}
                           minZoom={0.1}
                           fitView
-                          // All panes frame all parts, so they show the same scale and the same place for each part.
                           fitViewOptions={{ padding: '4%' }}
                           proOptions={{ hideAttribution: true }}
                         >
@@ -828,7 +892,9 @@ export default function App() {
               onCompare={openCompare}
               onOpenMine={openMine}
               onOpen={openEntry}
-              onClose={() => setLibrary('hidden')}
+              shelf={shelf}
+              onShelf={(c) => go({ page: 'library', c })}
+              onClose={closeLibrary}
             />
           </div>
         )}

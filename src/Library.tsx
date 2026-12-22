@@ -57,14 +57,16 @@ type Props = {
   onOpen: (c: Collection, list: Entry[], i: number) => void
   onClose: () => void
   onCompare: (c: Collection, entries: Entry[]) => void
+  /** The open collection, or none for the first page of the library. */
+  shelf?: Collection
+  onShelf: (c: Collection | undefined) => void
   /** Opens the library in this collection, with these entries picked for a comparison. */
   pick?: { c: Collection; entries: Entry[] }
 }
 
 /** The library: all collections, the diagram saved on this device, and each collection with search and filters. */
-export function Library({ mine, onOpenMine, onOpen, onClose, onCompare, pick }: Props) {
+export function Library({ mine, onOpenMine, onOpen, onClose, onCompare, pick, shelf: c, onShelf }: Props) {
   const t = useTr()
-  const [openId, setOpenId] = useState<string | null>(pick?.c.id ?? null)
   const [query, setQuery] = useState('')
   const [filters, setFilters] = useState<Filters>({})
   const [sheet, setSheet] = useState(false)
@@ -77,10 +79,9 @@ export function Library({ mine, onOpenMine, onOpen, onClose, onCompare, pick }: 
   const [picked, setPicked] = useState<string | null>(null)
   // Diagrams picked for a comparison, in the order of the tabs.
   const [compare, setCompare] = useState<Entry[]>(pick?.entries ?? [])
-  const c = COLLECTIONS.find((x) => x.id === openId)
 
-  const openCollection = (id: string | null) => {
-    setOpenId(id)
+  const openCollection = (col?: Collection) => {
+    onShelf(col)
     setFilters({})
     setPicked(null)
     setCompare([])
@@ -125,7 +126,7 @@ export function Library({ mine, onOpenMine, onOpen, onClose, onCompare, pick }: 
                   const n = col.entries.length
                   const covers = [col.entries[0], col.entries[Math.floor(n / 2)], col.entries[n - 1]].filter(Boolean)
                   return (
-                    <button key={col.id} className="card collection" onClick={() => openCollection(col.id)}>
+                    <button key={col.id} className="card collection" onClick={() => openCollection(col)}>
                       <span className="covers">
                         {covers.map((e) => (
                           <EntryThumb key={e.id} c={col} e={e} />
@@ -165,7 +166,7 @@ export function Library({ mine, onOpenMine, onOpen, onClose, onCompare, pick }: 
   return (
     <div className="library">
       <header className="bar">
-        <button className="icon" aria-label={t('back')} onClick={() => openCollection(null)}>
+        <button className="icon" aria-label={t('back')} onClick={() => openCollection()}>
           <ChevronLeft />
         </button>
         <h1>
