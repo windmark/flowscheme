@@ -668,7 +668,7 @@ export default function App() {
                 fitView={!isTall}
                 fitViewOptions={{ padding: '4%' }}
               >
-                {isTall ? <TallFit of={view} ids={watch} cover={cover} /> : editing && smallScreen ? <EditZoom of={doc} sel={sel} /> : <AutoFit of={editing || step !== null ? null : doc} />}
+                {isTall ? <TallFit of={view} ids={watch} cover={cover} group={compare?.entries.map((e) => e.id).join() ?? ''} /> : editing && smallScreen ? <EditZoom of={doc} sel={sel} /> : <AutoFit of={editing || step !== null ? null : doc} />}
                 <Background />
                 {!isTall && <Controls showInteractive={false} />}
                 {/* Inside the viewport, so image export copies the arrowheads too. */}
