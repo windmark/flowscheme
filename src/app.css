@@ -309,4 +309,29 @@ button.link, .tools button.link { border: 0; background: transparent; color: var
 @media (pointer: coarse) { .react-flow__controls-zoomin, .react-flow__controls-zoomout { display: none; } }
 
 /* Tall diagrams on a phone: the label of a frame runs along its left side. */
-.is-tall .sym-frame .label { position: absolute; left: 3px; top: 10px; writing-mode: vertical-rl; transform: rotate(180deg); }
+.is-tall .sym-frame .label { position: absolute; left: 3px; bottom: 10px; writing-mode: vertical-rl; transform: rotate(180deg); }
+
+/* Phones: the canvas gets all the space. A card explains one thing, the About sheet holds the rest. */
+.sym.fresh { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+.phone-card {
+  position: absolute; left: 8px; right: 8px; bottom: calc(8px + env(safe-area-inset-bottom)); z-index: 8; box-sizing: border-box; max-height: 45%;
+  padding: 12px 44px 12px 14px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); box-shadow: 0 4px 20px rgb(0 0 0 / 0.25); font-size: 14px;
+}
+.phone-card h2 { margin: 0 0 2px; font-size: 15px; }
+.phone-card p { margin: 0; line-height: 1.4; }
+.phone-card .row { margin: 8px 0 0; }
+.phone-card .hint { font-size: 12px; }
+.phone-card:has(.card-action) h2 { padding-right: 70px; }
+.panel button.card-action { position: absolute; top: 4px; right: 44px; min-height: 40px; padding: 0 6px; border: 0; background: transparent; color: light-dark(var(--accent), #a59cf5); font-weight: 500; }
+.phone-card .change { gap: 0; line-height: 1.5; }
+.phone-card .change .row { gap: 18px; margin: 0 0 -8px; }
+.phone-card .change button { min-height: 40px; padding: 0; border: 0; background: transparent; color: light-dark(var(--accent), #a59cf5); font-weight: 500; }
+.phone-card .change .chips button { min-height: 0; font-size: 14px; color: inherit; font-weight: 400; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+.panel button.card-close { position: absolute; top: 4px; right: 4px; width: 40px; min-height: 40px; padding: 0; border: 0; background: transparent; color: var(--muted); font-size: 22px; line-height: 1; }
+.about { gap: 10px; max-height: 85%; }
+.about .legend { display: flex; }
+@media (max-width: 899px) {
+  .places small { display: none; }
+  .places button { padding: 5px 2px; }
+  .modes { padding: 6px 12px; }
+}

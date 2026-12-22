@@ -8,16 +8,17 @@ import { focusOf, stepFocus } from './diagram/focus'
 import { frameMembers, moveMembers, type Members } from './diagram/frames'
 import { withAutoRoutes } from './diagram/avoid'
 import { tall } from './diagram/tall'
-import { TallFit, tallLimits, useTallScreen } from './TallView'
+import { TallFit, tallLimits, useSmallScreen, useTallScreen } from './TallView'
 import { fromFragment, LinkError, toFragment } from './diagram/share'
 import { exportPng, cssColor } from './exportImage'
 import { History, snapshot } from './history'
 import { initialLang, LangContext, tr, UI, type Lang } from './i18n'
-import { describe, Panel } from './Panel'
+import { Card, describe, Detail, Panel } from './Panel'
 import { COLLECTIONS, loadDiagram, type Collection, type Entry, type Facet } from './collections'
 import { EntryInfo } from './EntryInfo'
 import { ChangeInfo, Places, SwapSheet, type Before } from './Explore'
 import { Library } from './Library'
+import { newParts } from './explore'
 import { mergeLayouts, type Merged } from './diagram/merge'
 import { badgesOf, CompareInfo, layoutIds, LETTERS } from './Compare'
 
@@ -73,12 +74,13 @@ export default function App() {
   }
   const [lang, setLang] = useState<Lang>(initialLang)
   const [sel, setSel] = useState<Selection>(null)
-  // On a phone the panel can collapse to one line, and it starts that way. A new selection opens it.
+  // While someone edits on a phone, the panel can collapse to one line. A new selection opens it.
   const [panelOpen, setPanelOpen] = useState(() => !matchMedia('(max-width: 899px)').matches)
   // Index of the walkthrough step on screen, or null outside the walkthrough.
   const [step, setStep] = useState<number | null>(null)
   const select = (s: Selection) => {
     setSel(s)
+    setCardOff(!s)
     setStep(null)
     if (s) setPanelOpen(true)
   }
@@ -88,6 +90,11 @@ export default function App() {
   // An image always shows the wide diagram.
   const [exporting, setExporting] = useState(false)
   const tallScreen = useTallScreen()
+  // A phone has no panel. A small card explains one thing at a time, and a sheet holds the rest.
+  const small = useSmallScreen() && !editing
+  const [cardOff, setCardOff] = useState(false)
+  const [cover, setCover] = useState(0)
+  const [about, setAbout] = useState(false)
   // True while the app shows a diagram from a share link. Such a diagram is not saved.
   const [shared, setShared] = useState(false)
   // The collection list a diagram was opened from, and its place in that list. Such a diagram is not saved either.
@@ -177,7 +184,7 @@ export default function App() {
       setBrowse({ c, list: [e], i: 0, before })
       show(d)
       setMode(d.modes.some((m) => m.id === mode) ? mode : null)
-      setPanelOpen(true)
+      setCardOff(false)
     })
   const openCompare = (c: Collection, entries: Entry[]) =>
     Promise.all(entries.map((e) => loadDiagram(c, e))).then((ds) => {
@@ -289,6 +296,8 @@ export default function App() {
     [doc, sel, step, steps, compare, layout],
   )
   const place = browse && sel?.kind === 'node' ? browse.c.facets.find((f) => f.parts.includes(sel.id)) : undefined
+  // Parts that the last swap added stand out until something else is selected.
+  const fresh = useMemo(() => (browse?.before && !sel && !cardOff && step === null && mode === null ? new Set(newParts(browse.before.doc, doc).map((n) => n.id)) : undefined), [browse, sel, cardOff, step, mode, doc])
   const badges = useMemo(
     () => (compare && layout === null && !sideBySide ? badgesOf(compare.merged, compare.entries.length) : undefined),
     [compare, layout, sideBySide],
@@ -297,11 +306,13 @@ export default function App() {
     setStep(i)
     setSel(null)
     setMode(i === null ? null : (steps[i].mode ?? null))
-    setPanelOpen(true)
+    setCardOff(false)
+    // The tall view keeps its zoom and brings the parts of the step into view itself.
+    if (isTall) return
     const ids = i === null ? [] : [...stepFocus(doc, steps[i].focus)].filter((id) => doc.nodes.some((n) => n.id === id))
-    if (i === null && isTall) return
     setTimeout(() => rf.current?.fitView({ nodes: ids.length ? ids.map((id) => ({ id })) : undefined, padding: '12%', maxZoom: 1.5, duration: 300 }))
   }
+  const watch = step !== null ? (steps[step]?.focus ?? []) : sel ? ['edgeId' in sel ? sel.edgeId : sel.id] : []
   const panelSummary =
     (step !== null && `${t('step')} ${step + 1} ${t('of')} ${steps.length}`) ||
     tr(describe(doc, sel)?.title, lang) || tr(doc.modes.find((m) => m.id === mode)?.name, lang) || tr(entry?.title, lang) || t(editing ? 'showPanel' : 'hint')
@@ -309,7 +320,7 @@ export default function App() {
   // Pipes marked auto get their bends here, on each change. So they follow parts while someone drags them.
   const view = useMemo(() => (isTall ? tall(doc) : withAutoRoutes(doc)), [doc, isTall])
   const routed = view.edges
-  const limits = useMemo(() => (isTall ? tallLimits(view) : undefined), [view, isTall])
+  const limits = useMemo(() => (isTall ? tallLimits(view, cover * 2) : undefined), [view, isTall, cover])
   // Frames sit behind all other symbols.
   const nodes = useMemo(() => view.nodes.map((n) => (n.data.symbol === 'frame' ? { ...n, zIndex: -1 } : n)), [view.nodes])
   // Contents of each frame being dragged, taken when the drag starts, so a frame does not pick up what it passes over.
@@ -343,9 +354,79 @@ export default function App() {
     </div>
   )
 
+  const notice = compare ? (
+      sideBySide ? undefined : layout === null ? t('compareHint') : t('compareLayoutHint')
+    ) : shared ? (
+      t('sharedView')
+    ) : browse ? (
+      browse.before && !sel && step === null ? (
+        <ChangeInfo
+          before={browse.before}
+          doc={doc}
+          select={select}
+          onUndo={() => swapTo(browse.c, browse.before!.entry)}
+          onCompare={() => openCompare(browse.c, [browse.before!.entry, entry!])}
+        />
+      ) : undefined
+    ) : oldExample ? (
+      <>
+        {t('newExample')}
+        <span className="row">
+          <button className="on" onClick={() => replace(EXAMPLE, false)}>
+            {t('loadNewExample')}
+          </button>
+          <button onClick={exampleSeen}>{t('keepMine')}</button>
+        </span>
+      </>
+    ) : undefined
+  const guide = entry ? (
+    <>
+      <h2>{tr(entry.title, lang)}</h2>
+      <p>{tr(entry.summary, lang)}</p>
+      <EntryInfo e={entry} />
+    </>
+  ) : (
+    compare && (
+      <CompareInfo
+        merged={compare.merged}
+        entries={compare.entries}
+        select={(x) => {
+          setAbout(false)
+          select(x)
+        }}
+      />
+    )
+  )
+  const change = place && (
+    <p className="row">
+      <button onClick={() => setSwapping(place)}>
+        {t('change')}: {tr(place.label, lang)}
+      </button>
+    </p>
+  )
+  const activeMode = doc.modes.find((m) => m.id === mode)
+  const hasDetail = step !== null || sel !== null || activeMode !== undefined
+  const card = small && !cardOff && !about && (hasDetail || notice) && (
+    <Card
+      onClose={() => {
+        if (step !== null) goTo(null)
+        select(null)
+      }}
+      onHeight={setCover}
+    >
+      {hasDetail ? <Detail doc={doc} sel={sel} mode={activeMode} tour={step === null ? undefined : { step, goTo }} /> : notice}
+      {!hasDetail && shared && <p className="disclaimer">{t('disclaimer')}</p>}
+      {place && (
+        <button className="link card-action" onClick={() => setSwapping(place)}>
+          {t('change')}
+        </button>
+      )}
+    </Card>
+  )
+
   return (
     <LangContext value={lang}>
-      <ViewContext value={{ sel, select, mode, editing, focus: editing ? null : focus, update: setDoc, badges }}>
+      <ViewContext value={{ sel, select, mode, editing, focus: editing ? null : focus, update: setDoc, badges, fresh }}>
         <div className={`app${editing ? ' is-editing' : ''}`}>
           <header className="bar">
             <button className="icon" aria-label={t('openLibrary')} onClick={() => (setEditing(false), setLibrary('open'))}>
@@ -354,6 +435,14 @@ export default function App() {
               </svg>
             </button>
             <h1>{tr(doc.title, lang) || t('untitled')}</h1>
+            {small && (
+              <button className="icon" aria-label={t('about')} onClick={() => setAbout(true)}>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 11v5M12 7.500v.01" />
+                </svg>
+              </button>
+            )}
             {compare ? null : shared || browse ? (
               <button className={browse ? 'wide-only' : ''} onClick={editCopy}>{t('editCopy')}</button>
             ) : (
@@ -458,7 +547,7 @@ export default function App() {
                 {t('all')}
               </button>
               {doc.modes.map((m) => (
-                <button key={m.id} className={mode === m.id && step === null ? 'on' : ''} onClick={() => (setMode(m.id), setStep(null), setPanelOpen(true))}>
+                <button key={m.id} className={mode === m.id && step === null ? 'on' : ''} onClick={() => (setMode(m.id), setStep(null), setSel(null), setCardOff(false))}>
                   {tr(m.name, lang)}
                 </button>
               ))}
@@ -538,7 +627,7 @@ export default function App() {
                 fitView={!isTall}
                 fitViewOptions={{ padding: '4%' }}
               >
-                {isTall ? <TallFit of={view} sel={sel} active={step === null} /> : <AutoFit of={editing || step !== null ? null : doc} />}
+                {isTall ? <TallFit of={view} ids={watch} cover={cover} /> : <AutoFit of={editing || step !== null ? null : doc} />}
                 <Background />
                 {!isTall && <Controls showInteractive={false} />}
                 {/* Inside the viewport, so image export copies the arrowheads too. */}
@@ -548,9 +637,10 @@ export default function App() {
               </ReactFlow>
               )}
               {!editing && !(compare && sideBySide) && legend}
+              {card}
               {adding && <SymbolSheet onPick={addNode} onClose={() => setAdding(false)} />}
             </main>
-            <section className={`sheet-panel${panelOpen ? '' : ' collapsed'}`}>
+            {!small && <section className={`sheet-panel${panelOpen ? '' : ' collapsed'}`}>
               <button className="sheet-toggle" aria-expanded={panelOpen} onClick={() => setPanelOpen(!panelOpen)}>
                 <span className="grip" aria-hidden="true" />
                 <span className="sheet-title">{panelOpen ? t('hidePanel') : panelSummary}</span>
@@ -563,57 +653,43 @@ export default function App() {
                   legend={legend}
                   doc={doc}
                   sel={sel}
-                  mode={doc.modes.find((m) => m.id === mode)}
-                  notice={
-                    compare ? (
-                      sideBySide ? undefined : layout === null ? t('compareHint') : t('compareLayoutHint')
-                    ) : shared ? (
-                      t('sharedView')
-                    ) : browse ? (
-                      browse.before && !sel && step === null ? (
-                        <ChangeInfo
-                          before={browse.before}
-                          doc={doc}
-                          select={select}
-                          onUndo={() => swapTo(browse.c, browse.before!.entry)}
-                          onCompare={() => openCompare(browse.c, [browse.before!.entry, entry!])}
-                        />
-                      ) : undefined
-                    ) : oldExample ? (
-                      <>
-                        {t('newExample')}
-                        <span className="row">
-                          <button className="on" onClick={() => replace(EXAMPLE, false)}>
-                            {t('loadNewExample')}
-                          </button>
-                          <button onClick={exampleSeen}>{t('keepMine')}</button>
-                        </span>
-                      </>
-                    ) : undefined
-                  }
+                  mode={activeMode}
+                  notice={notice}
                   curated={Boolean(browse || compare)}
                   tour={step === null ? undefined : { step, goTo }}
                 >
-                  {entry && !sel && step === null && (
-                    <>
-                      <h2>{tr(entry.title, lang)}</h2>
-                      <p>{tr(entry.summary, lang)}</p>
-                      <EntryInfo e={entry} />
-                    </>
-                  )}
-                  {place && (
-                    <p className="row">
-                      <button onClick={() => setSwapping(place)}>
-                        {t('change')}: {tr(place.label, lang)}
-                      </button>
-                    </p>
-                  )}
-                  {compare && <CompareInfo merged={compare.merged} entries={compare.entries} select={select} />}
+                  {!sel && step === null && !compare && guide}
+                  {change}
+                  {compare && guide}
                 </Panel>
               )}
-            </section>
+            </section>}
           </div>
         </div>
+        {small && about && (
+          <div className="scrim" onClick={(e) => e.target === e.currentTarget && setAbout(false)}>
+            <div className="filter-sheet about panel" role="dialog" aria-label={t('about')}>
+              <div className="row-between">
+                <h2>{t(compare ? 'comparison' : 'about')}</h2>
+                <button autoFocus onClick={() => setAbout(false)}>
+                  {t('close')}
+                </button>
+              </div>
+              {legend}
+              {guide || (
+                <>
+                  <h2>{tr(doc.title, lang) || t('untitled')}</h2>
+                  <p className="tags">
+                    {doc.tags.map((tag) => (
+                      <span key={tag}>{tag}</span>
+                    ))}
+                  </p>
+                </>
+              )}
+              <p className="disclaimer">{t(browse || compare ? 'advice' : 'disclaimer')}</p>
+            </div>
+          </div>
+        )}
         {swapping && browse && entry && (
           <SwapSheet c={browse.c} e={entry} f={swapping} onPick={(e) => swapTo(browse.c, e, { entry, doc })} onClose={() => setSwapping(undefined)} />
         )}

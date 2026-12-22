@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useEffect, useRef, type ReactNode } from 'react'
 import type { Diagram, Text } from './diagram/schema'
 import type { Selection } from './flow'
 import { UI, useTr } from './i18n'
@@ -33,39 +33,78 @@ type Props = {
   curated?: boolean
 }
 
+function Tour({ doc, step, goTo }: { doc: Diagram; step: number; goTo: (i: number | null) => void }) {
+  const t = useTr()
+  return (
+    <>
+      <p className="hint">
+        {t('step')} {step + 1} {t('of')} {doc.walkthrough.length}
+      </p>
+      <p>{t(doc.walkthrough[step].text)}</p>
+      <div className="row">
+        <button disabled={step === 0} onClick={() => goTo(step - 1)}>
+          {t('back')}
+        </button>
+        {step < doc.walkthrough.length - 1 ? (
+          <button className="on" onClick={() => goTo(step + 1)}>
+            {t('next')}
+          </button>
+        ) : (
+          <button className="on" onClick={() => goTo(null)}>
+            {t('finish')}
+          </button>
+        )}
+      </div>
+    </>
+  )
+}
+
+/** On a phone: a small card over the canvas, for one thing at a time. It is as tall as its text and never makes the canvas smaller. */
+export function Card({ children, onClose, onHeight }: { children: ReactNode; onClose: () => void; onHeight: (h: number) => void }) {
+  const t = useTr()
+  const ref = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const el = ref.current!
+    const size = new ResizeObserver(() => onHeight(el.offsetHeight + 16))
+    size.observe(el)
+    return () => {
+      size.disconnect()
+      onHeight(0)
+    }
+  }, [onHeight])
+  return (
+    <div ref={ref} className="phone-card panel" role="status">
+      <button className="card-close" aria-label={t('close')} onClick={onClose}>
+        ×
+      </button>
+      {children}
+    </div>
+  )
+}
+
+/** What the card or the panel says about the selection, the walkthrough or the mode. */
+export function Detail({ doc, sel, mode, tour }: Pick<Props, 'doc' | 'sel' | 'mode' | 'tour'>) {
+  const t = useTr()
+  if (tour) return <Tour doc={doc} step={tour.step} goTo={tour.goTo} />
+  const d = describe(doc, sel) ?? (mode && { title: mode.name, text: mode.description })
+  return (
+    d && (
+      <>
+        <h2>{t(d.title)}</h2>
+        <p>{t(d.text)}</p>
+      </>
+    )
+  )
+}
+
 export function Panel({ doc, sel, mode, notice, tour, children, legend, curated }: Props) {
   const t = useTr()
-  const d = describe(doc, sel) ?? (mode && { title: mode.name, text: mode.description })
+  const detail = tour || sel || mode
   return (
     <aside className="panel">
       {notice && <div className="notice">{notice}</div>}
-      {tour ? (
-        <>
-          <p className="hint">
-            {t('step')} {tour.step + 1} {t('of')} {doc.walkthrough.length}
-          </p>
-          <p>{t(doc.walkthrough[tour.step].text)}</p>
-          <div className="row">
-            <button disabled={tour.step === 0} onClick={() => tour.goTo(tour.step - 1)}>
-              {t('back')}
-            </button>
-            {tour.step < doc.walkthrough.length - 1 ? (
-              <button className="on" onClick={() => tour.goTo(tour.step + 1)}>
-                {t('next')}
-              </button>
-            ) : (
-              <button className="on" onClick={() => tour.goTo(null)}>
-                {t('finish')}
-              </button>
-            )}
-          </div>
-        </>
-      ) : d ? (
-        <>
-          <h2>{t(d.title)}</h2>
-          <p>{t(d.text)}</p>
-        </>
-      ) : (
+      <Detail doc={doc} sel={sel} mode={mode} tour={tour} />
+      {!detail && (
         <>
           {!(curated && notice) && <p className="hint">{t(curated ? 'exploreHint' : 'hint')}</p>}
           {!children && doc.tags.length > 0 && (
@@ -75,9 +114,9 @@ export function Panel({ doc, sel, mode, notice, tour, children, legend, curated 
               ))}
             </p>
           )}
+          {legend}
         </>
       )}
-      {!d && !tour && legend}
       {children}
       <p className="disclaimer">{t(curated ? 'advice' : 'disclaimer')}</p>
     </aside>

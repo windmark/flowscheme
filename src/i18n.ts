@@ -113,6 +113,7 @@ export const UI = {
   hidePanel: { en: 'Hide', de: 'Ausblenden' },
   showPanel: { en: 'Show the panel', de: 'Bereich anzeigen' },
   fit: { en: 'Whole diagram or full width', de: 'Ganzes Schema oder volle Breite' },
+  about: { en: 'About this setup', de: 'Über diese Anlage' },
   walkthrough: { en: 'Walkthrough', de: 'Rundgang' },
   step: { en: 'Step', de: 'Schritt' },
   of: { en: 'of', de: 'von' },
