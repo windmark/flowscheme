@@ -11,6 +11,8 @@ export type Merged = {
   doc: Diagram
   /** For each id in doc: the indexes of the layouts that contain it. */
   members: Record<string, number[]>
+  /** For each layout: its own texts for each part. A shared part can have another second line in each layout. */
+  own: Map<string, DiagramNode['data']>[]
 }
 
 type Box = { x: number; y: number; w: number; h: number }
@@ -209,9 +211,16 @@ export function mergeLayouts(ds: Diagram[]): Merged {
     }
   })
   const modes = ds.flatMap((d) => d.modes).filter((m, i, a) => a.findIndex((x) => x.id === m.id) === i)
-  const doc: Diagram = { version: 1, title: ds[0].title, modes, nodes: placed, edges, walkthrough: [], tags: [] }
-  return { doc, members }
+  const own = ds.map((d, k) => new Map(d.nodes.map((n) => [ids[k].get(n.id)!, n.data])))
+  // The second line of a shared part names what each layout has.
+  const both = (id: string, lang: 'en' | 'de') => [...new Set(own.flatMap((o) => o.get(id)?.detail[lang] ?? []))].join(' / ') || undefined
+  const nodesOut = placed.map((n) => ({ ...n, data: { ...n.data, detail: { en: both(n.id, 'en'), de: both(n.id, 'de') } } }))
+  const doc: Diagram = { version: 1, title: ds[0].title, modes, nodes: nodesOut, edges, walkthrough: [], tags: [] }
+  return { doc, members, own }
 }
+
+/** The merged diagram with the texts of one layout. */
+export const asLayout = (m: Merged, k: number): Diagram => ({ ...m.doc, nodes: m.doc.nodes.map((n) => ({ ...n, data: m.own[k].get(n.id) ?? n.data })) })
 
 /** Groups of parts and pipes that only some layouts have, keyed by those layouts, for example "1,2". */
 export function differences(m: Merged, layouts: number) {

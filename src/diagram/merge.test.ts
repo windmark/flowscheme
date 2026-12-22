@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { differences, mergeLayouts } from './merge'
+import { asLayout, differences, mergeLayouts } from './merge'
 import { Diagram } from './schema'
 
 const node = (id: string, x: number, y: number, label = id) => ({ id, position: { x, y }, data: { symbol: 'pump', label: { en: label } } })
@@ -57,4 +57,11 @@ test('fittings with the same id in two layouts stay apart, and fittings on a sha
   const m = mergeLayouts([fitting(a), fitting(b)])
   expect(m.members).toMatchObject({ 'm-p~0': [0], 'm-p~1': [1] })
   expect(mergeLayouts([fitting(a), fitting(a)]).members['m-p~0']).toEqual([0, 1])
+})
+
+test('a shared part keeps the second line of each layout', () => {
+  const tank = (detail: string) => doc([{ id: 't', position: { x: 0, y: 0 }, data: { symbol: 'buffer_tank', label: { en: 'Buffer' }, detail: { en: detail } } }], [])
+  const m = mergeLayouts([tank('Series'), tank('Parallel')])
+  expect(m.doc.nodes[0].data.detail.en).toBe('Series / Parallel')
+  expect(asLayout(m, 1).nodes[0].data.detail.en).toBe('Parallel')
 })
