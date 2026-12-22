@@ -13,6 +13,8 @@ const Meta = z.object({
       z.object({
         key: z.string(),
         label: TextSchema,
+        /** What the builder asks about this place, in plain words. */
+        question: TextSchema.optional(),
         /** Place of this facet in the small picture of an entry. */
         slot: z.enum(['left', 'middle', 'right', 'bottom']).optional(),
         /** Ids of the parts that belong to this place. A tap on one offers to change the place. */
