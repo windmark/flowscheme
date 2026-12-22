@@ -74,6 +74,7 @@ export const UI = {
   sideBySide: { en: 'Side by side', de: 'Nebeneinander' },
   onlyHere: { en: 'Only here:', de: 'Nur hier:' },
   altered: { en: 'Different:', de: 'Anders:' },
+  notInAll: { en: 'Not in all setups:', de: 'Nicht in allen Anlagen:' },
   notHere: { en: 'Not here:', de: 'Fehlt hier:' },
   samePartsHere: { en: 'All setups have the same parts. Only the pipes in full colour differ.', de: 'Alle Anlagen haben dieselben Bauteile. Nur die kräftig gezeichneten Rohre unterscheiden sich.' },
   farApart: { en: 'These setups share few parts, so each one shows its own layout.', de: 'Diese Anlagen haben wenig gemeinsam, deshalb zeigt jede ihr eigenes Layout.' },
@@ -180,6 +181,7 @@ export const UI = {
   kind_cold: { en: 'Cold water', de: 'Kaltwasser' },
   kind_circulation: { en: 'Circulation', de: 'Zirkulation' },
   kind_refrigerant: { en: 'Refrigerant', de: 'Kältemittel' },
+  legendOther: { en: 'Brine, glycol or air', de: 'Sole, Glykol oder Luft' },
   kind_other: { en: 'Other', de: 'Sonstige' },
 } satisfies Record<string, Text>
 

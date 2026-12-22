@@ -51,8 +51,8 @@ export function SwapSheet({ c, e, f, onPick, onClose }: { c: Collection; e: Entr
     { title: t('changesMore'), list: all.filter((s) => s.also.length).sort((a, b) => Number(a.far) - Number(b.far) || a.also.length - b.also.length) },
   ]
   return (
-    <div className="scrim" onClick={(ev) => ev.target === ev.currentTarget && onClose()} onKeyDown={(ev) => ev.key === 'Escape' && onClose()}>
-      <div className="filter-sheet swaps" style={{ '--place': places(c).indexOf(f) } as CSSProperties} role="dialog" aria-label={t(f.label)}>
+    <div className="scrim" onClick={(ev) => ev.target === ev.currentTarget && onClose()}>
+      <div className="filter-sheet swaps" style={{ '--place': places(c).indexOf(f) } as CSSProperties} role="dialog" aria-modal="true" aria-label={t(f.label)}>
         <div className="row-between">
           <h2>{t(f.label)}</h2>
           <button autoFocus onClick={onClose}>

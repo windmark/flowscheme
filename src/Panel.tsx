@@ -31,6 +31,8 @@ type Props = {
   legend?: ReactNode
   /** The diagram comes from a collection. */
   curated?: boolean
+  /** What a person can tap, while nothing is selected. */
+  hint?: 'hint' | 'exploreHint'
 }
 
 function Tour({ doc, step, goTo }: { doc: Diagram; step: number; goTo: (i: number | null) => void }) {
@@ -97,7 +99,7 @@ export function Detail({ doc, sel, mode, tour }: Pick<Props, 'doc' | 'sel' | 'mo
   )
 }
 
-export function Panel({ doc, sel, mode, notice, tour, children, legend, curated }: Props) {
+export function Panel({ doc, sel, mode, notice, tour, children, legend, curated, hint }: Props) {
   const t = useTr()
   const detail = tour || sel || mode
   return (
@@ -106,7 +108,7 @@ export function Panel({ doc, sel, mode, notice, tour, children, legend, curated 
       <Detail doc={doc} sel={sel} mode={mode} tour={tour} />
       {!detail && (
         <>
-          {!(curated && notice) && <p className="hint">{t(curated ? 'exploreHint' : 'hint')}</p>}
+          {hint && !(curated && notice) && <p className="hint">{t(hint)}</p>}
           {!children && doc.tags.length > 0 && (
             <p className="tags">
               {doc.tags.map((tag) => (

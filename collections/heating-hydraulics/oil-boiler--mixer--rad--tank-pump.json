@@ -109,7 +109,7 @@
         "symbol": "pump",
         "label": {
           "en": "Tank pump",
-          "de": "Speicherladepumpe"
+          "de": "Ladepumpe"
         },
         "explanation": {
           "en": "The tank charging pump runs when the tank sensor asks for heat. The controller usually stops the heating pump then.",

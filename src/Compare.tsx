@@ -17,7 +17,7 @@ const title = (t: (x: Text) => string, d: Diagram['nodes'][number]['data'], deta
 /** For the card on a phone: what this setup has or lacks, compared with the others. */
 export function CompareCard({ merged, k }: { merged: Merged; k: number }) {
   const t = useTr()
-  const { own, altered, missing } = spotlight(merged, k)
+  const { own, altered, missing, ownFittings, missingFittings } = spotlight(merged, k)
   if (!isClose(merged)) return <div>{t('farApart')}</div>
   const line = (label: string, text: string) =>
     text && (
@@ -25,13 +25,16 @@ export function CompareCard({ merged, k }: { merged: Merged; k: number }) {
         <b>{label}</b> {text}
       </div>
     )
-  const names = (ids: string[], detail = false) => nodesOf(merged, ids, k).map((n) => title(t, n.data, detail)).join(', ')
+  const nodes = (ids: string[]) => nodesOf(merged, ids, k).map((n) => n.data)
+  // Two parts with the same name but another symbol, for example two kinds of buffer, are one part that differs.
+  const twin = (d: Text, ids: string[]) => nodes(ids).some((x) => t(x.label) === t(d))
+  const names = (ds: ReturnType<typeof nodes>, detail = false, more: Text[] = []) => [...ds.map((d) => title(t, d, detail)), ...more.map(t)].join(', ')
   return (
     <div className="change">
-      {line(t('onlyHere'), names(own))}
-      {line(t('altered'), names(altered, true))}
-      {line(t('notHere'), names(missing))}
-      {!own.length && !altered.length && !missing.length && <div>{t('samePartsHere')}</div>}
+      {line(t(merged.layouts.length > 2 ? 'notInAll' : 'onlyHere'), names(nodes(own).filter((d) => !twin(d.label, missing)), false, ownFittings))}
+      {line(t('altered'), names([...nodes(altered), ...nodes(own).filter((d) => twin(d.label, missing))], true))}
+      {line(t('notHere'), names(nodes(missing).filter((d) => !twin(d.label, own)), false, missingFittings))}
+      {!own.length && !altered.length && !missing.length && !ownFittings.length && !missingFittings.length && <div>{t('samePartsHere')}</div>}
     </div>
   )
 }
@@ -49,15 +52,21 @@ export function CompareTable({ c, merged, entries, select }: { c: Collection; me
     </ul>
   )
   const parts = (k: number) => {
-    const { own, altered } = spots[k]
+    const { own, altered, ownFittings } = spots[k]
     const items = [...nodesOf(merged, own, k).map((n) => ({ ...n, detail: false })), ...nodesOf(merged, altered, k).map((n) => ({ ...n, detail: true }))]
-    return items.length
-      ? items.map((n) => (
+    if (!items.length && !ownFittings.length) return '–'
+    return (
+      <>
+        {items.map((n) => (
           <button key={n.id} className="link" onClick={() => select(k, { kind: 'node', id: n.id })}>
             {title(t, n.data, n.detail)}
           </button>
-        ))
-      : '–'
+        ))}
+        {ownFittings.map((x) => (
+          <div key={t(x)}>{t(x)}</div>
+        ))}
+      </>
+    )
   }
   // The names hold only one of the places that differ. If there are more, each gets a row.
   const differ = differing(c, entries)

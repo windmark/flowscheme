@@ -91,7 +91,7 @@
         "symbol": "pump",
         "label": {
           "en": "Tank pump",
-          "de": "Speicherladepumpe"
+          "de": "Ladepumpe"
         },
         "explanation": {
           "en": "The tank charging pump runs only when the tank needs heat. The controller usually gives hot water priority.",

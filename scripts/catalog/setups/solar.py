@@ -135,9 +135,9 @@ def b_gas_combisolar(e):
     back = ret_backbone(d, gen=('boiler', 'b'), modes_all=('heat', 'heat-solar', 'dhw'), jret_x=64, jv_x=194, ret2_dhw=True)
     d.node('jchr', 'junction', 304, 294)
     d.node('jlift', 'junction', 414, 294)
-    d.node('lift', 'valve_3way', 640, 284, label=T('Lift valve', 'Umschaltventil'),
-           expl=T('A controller compares tank and return temperature. If the tank is warmer, the return flows through the tank first.',
-                  'Eine Regelung vergleicht Speicher und Rücklauf. Ist der Speicher wärmer, fließt der Rücklauf zuerst durch den Speicher.'))
+    d.node('lift', 'valve_3way', 640, 284, label=T('VW2', 'VW2'),
+           expl=T('This 3-way valve lifts the return temperature. A controller compares tank and return. If the tank is warmer, the return flows through the tank first.',
+                  'Dieses 3-Wege-Ventil hebt die Rücklauftemperatur an. Eine Regelung vergleicht Speicher und Rücklauf. Ist der Speicher wärmer, fließt der Rücklauf zuerst durch den Speicher.'))
     d.node('combi', 'combi_tank', 470, 360, label=T('Combi tank', 'Kombispeicher'), detail=T('Heating water', 'Heizwasser'),
            expl=T('One large tank of heating water, often 600 to 1000 litres. Tap water warms in a coil inside. Sensors sit top, middle and bottom.',
                   'Ein großer Speicher mit Heizwasser, oft 600 bis 1000 Liter. Trinkwasser erwärmt sich in einer Wendel darin. Fühler sitzen oben, mittig und unten.'))
@@ -167,8 +167,8 @@ def b_gas_combisolar(e):
     d.pipe('coldmix', 'jc', 't', 'tmv', 'cold', 'cold', every)
     d.step(T('The sun warms the lower part of the combi tank through the solar coil.', 'Die Sonne erwärmt über die Solarwendel den unteren Teil des Kombispeichers.'),
            ['collector', 'sflow', 'combi', 'ps'], 'solar')
-    d.step(T('The return reaches the lift valve. If the tank is warmer, it flows through the tank first.',
-             'Der Rücklauf erreicht das Umschaltventil. Ist der Speicher wärmer, fließt er zuerst hindurch.'), [em, 'lift', 'liftin', 'combi', 'liftout'], 'heat-solar')
+    d.step(T('The return reaches the valve VW2. If the tank is warmer, it flows through the tank first.',
+             'Der Rücklauf erreicht das Ventil VW2. Ist der Speicher wärmer, fließt er zuerst hindurch.'), [em, 'lift', 'liftin', 'combi', 'liftout'], 'heat-solar')
     d.step(T('The boiler then adds only the missing heat.', 'Der Kessel ergänzt dann nur die fehlende Wärme.'), ['jlift', 'jv', 'boiler', 'pb', 'vw1', em], 'heat-solar')
     d.step(T('If the tank top gets too cool, the boiler reheats it.', 'Wird der Speicher oben zu kühl, heizt der Kessel nach.'), ['boiler', 'vw1', 'charge', 'combi', 'chargeret'], 'dhw')
     d.step(T('Tap water warms while it flows up through the coil. Tank water and tap water never mix.',

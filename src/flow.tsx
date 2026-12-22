@@ -13,7 +13,7 @@ import {
 } from '@xyflow/react'
 import { createContext, useContext, type PointerEvent } from 'react'
 import { PIPE_KINDS, type Diagram, type DiagramEdge, type DiagramNode } from './diagram/schema'
-import { pointAt, toPath, type Pt } from './diagram/geometry'
+import { pointAt, spread, toPath, type Pt } from './diagram/geometry'
 import { useTr } from './i18n'
 import { portAt } from './diagram/route'
 import { shapeOf, SYMBOLS } from './symbols'
@@ -105,6 +105,9 @@ export function PipeEdge({ id, source, target, sourceHandleId, targetHandleId, s
   const setPoints = (f: (p: Pt[]) => Pt[]) =>
     update(updateEdge(id, (e) => ({ ...e, data: { ...e.data, route: undefined, points: f(e.data.route === 'auto' ? (data?.points ?? []) : e.data.points) } })))
 
+  const length = pts.slice(1).reduce((sum, [x, y], i) => sum + Math.hypot(x - pts[i][0], y - pts[i][1]), 0)
+  const places = spread((data?.markers ?? []).map((m) => m.t), length, from?.data.symbol === 'junction', intoJunction)
+
   const drag = (i: number) => (e: PointerEvent) => {
     if (!e.currentTarget.hasPointerCapture(e.pointerId)) return
     const p = screenToFlowPosition({ x: e.clientX, y: e.clientY })
@@ -127,11 +130,11 @@ export function PipeEdge({ id, source, target, sourceHandleId, targetHandleId, s
         interactionWidth={24}
       />
       <EdgeLabelRenderer>
-        {data?.markers.map((m) => (
+        {data?.markers.map((m, i) => (
           <button
             key={m.id}
             className={`fitting nodrag nopan${state || (focus && !focus.has(m.id) ? ' dim' : '')}${sel?.kind === 'marker' && sel.id === m.id ? ' selected' : ''}`}
-            style={at(pointAt(pts, m.t))}
+            style={at(pointAt(pts, places[i]))}
             onClick={() => select({ kind: 'marker', id: m.id, edgeId: id })}
           >
             {m.label}

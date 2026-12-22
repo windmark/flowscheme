@@ -1,5 +1,5 @@
 import { Background, ConnectionMode, Controls, ReactFlow, useNodesInitialized, useReactFlow, ViewportPortal, type OnEdgesChange, type OnNodesChange, type ReactFlowInstance } from '@xyflow/react'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useEffectEvent, useMemo, useRef, useState } from 'react'
 import { Diagram, PIPE_KINDS, type SymbolId } from './diagram/schema'
 import { EditPanel, SymbolSheet, uid } from './Editor'
 import { EXAMPLE, EXAMPLE_VERSION, isOldExample } from './examples'
@@ -21,7 +21,7 @@ import { EntryInfo } from './EntryInfo'
 import { ChangeInfo, Places, SwapSheet, type Before } from './Explore'
 import { Library } from './Library'
 import { newParts } from './explore'
-import { idIn, isClose, layoutDoc, mergeLayouts, spotlight, type Merged } from './diagram/merge'
+import { asLayout, idIn, isClose, layoutDoc, mergeLayouts, spotlight, type Merged } from './diagram/merge'
 import { CompareCard, CompareTable } from './Compare'
 
 const nodeTypes = { component: ComponentNode }
@@ -135,6 +135,7 @@ export default function App() {
           setShared(true)
           setEditing(false)
           select(null)
+          setCardOff(false)
         })
         .catch((e) =>
           alert(e instanceof LinkError && e.message !== 'broken' ? `${tr(UI.invalidLink, lang)} ${e.message}` : tr(UI.brokenLink, lang)),
@@ -159,7 +160,12 @@ export default function App() {
     if (!start && !shared && !compare && !location.hash) localStorage.setItem(VIEW_KEY, entry?.id ?? 'mine')
   }, [start, shared, compare, entry])
 
-  const restore = (s: string | undefined) => s && setDoc(JSON.parse(s))
+  const restore = (s: string | undefined) => {
+    if (!s) return
+    setDoc(JSON.parse(s))
+    // The selected part may not exist in the older version.
+    setSel(null)
+  }
   const leaveShared = () => {
     setShared(false)
     setBrowse(null)
@@ -231,7 +237,8 @@ export default function App() {
     else alert(`${t('invalidFile')} ${r.error.issues[0].message}`)
   }
 
-  const legendKinds = PIPE_KINDS.filter((k) => k !== 'other' && doc.edges.some((e) => e.data.kind === k))
+  const legendKinds = PIPE_KINDS.filter((k) => doc.edges.some((e) => e.data.kind === k && (k !== 'other' || e.data.modes.length > 0)))
+  const legendName = (k: (typeof PIPE_KINDS)[number]) => t(k === 'other' ? 'legendOther' : `kind_${k}`)
   // A comparison shares and exports the setup on screen, without the parts of the others.
   const single = compare ? compare.merged.layouts[layout] : doc
   const fileName = tr(doc.title, lang).replace(/[^\p{L}\p{N}]+/gu, '-') || 'diagram'
@@ -248,6 +255,7 @@ export default function App() {
   const exportImage = async () => {
     // Show the plain diagram: no ports, no selection. The active mode stays, so a mode can be exported.
     setEditing(false)
+    setSideBySide(false)
     setExporting(true)
     setSel(null)
     setDoc((d) => ({ ...d, nodes: d.nodes.map((n) => ({ ...n, selected: false })), edges: d.edges.map((e) => ({ ...e, selected: false })) }))
@@ -255,7 +263,7 @@ export default function App() {
     await new Promise((r) => setTimeout(r, 300))
     const modeName = tr(doc.modes.find((m) => m.id === mode)?.name, lang)
     const title = [tr(doc.title, lang) || t('untitled'), modeName].filter(Boolean).join(' – ')
-    const legend = legendKinds.map((k) => ({ label: t(`kind_${k}`), color: cssColor(`--${k}`), dashed: k === 'circulation' }))
+    const legend = legendKinds.map((k) => ({ label: legendName(k), color: cssColor(`--${k}`), dashed: k === 'circulation' }))
     await exportPng(withAutoRoutes(doc), title, legend, `${fileName}${modeName ? `-${modeName}` : ''}.png`).finally(() => setExporting(false))
   }
 
@@ -328,6 +336,21 @@ export default function App() {
     const ids = i === null ? [] : [...stepFocus(doc, steps[i].focus)].filter((id) => doc.nodes.some((n) => n.id === id))
     setTimeout(() => rf.current?.fitView({ nodes: ids.length ? ids.map((id) => ({ id })) : undefined, padding: '12%', maxZoom: 1.5, duration: 300 }))
   }
+  // Escape closes what is on top.
+  const escape = useEffectEvent((e: KeyboardEvent) => {
+    if (e.key !== 'Escape' || e.defaultPrevented) return
+    if (swapping) setSwapping(undefined)
+    else if (about) setAbout(false)
+    else if (library === 'open') setLibrary('hidden')
+    else if (modeList) setModeList(false)
+    else if (step !== null) goTo(null)
+    else if (sel) select(null)
+    else setCardOff(true)
+  })
+  useEffect(() => {
+    addEventListener('keydown', escape)
+    return () => removeEventListener('keydown', escape)
+  }, [])
   const watch = step !== null ? (steps[step]?.focus ?? []) : sel ? ['edgeId' in sel ? sel.edgeId : sel.id] : []
   const names = compare ? compareNames(compare.c, compare.entries) : []
   const panelSummary =
@@ -416,7 +439,7 @@ export default function App() {
       {legendKinds.map((k) => (
         <span key={k}>
           <i className={`swatch pipe-${k}`} style={{ borderColor: `var(--${k})` }} />
-          {t(`kind_${k}`)}
+          {legendName(k)}
         </span>
       ))}
     </div>
@@ -642,14 +665,24 @@ export default function App() {
             </nav>
           )}
           <div className="body" hidden={Boolean(start)}>
-            <main className={`canvas${isTall ? ' is-tall' : ''}`}>
+            <main
+              className={`canvas${isTall ? ' is-tall' : ''}`}
+              // React Flow makes parts and pipes focusable, but Enter does not reach onNodeClick.
+              onKeyDown={(e) => {
+                const el = e.target as HTMLElement
+                const id = el.dataset.id
+                if (e.key !== 'Enter' || !id) return
+                if (el.matches('.react-flow__node')) select({ kind: 'node', id })
+                if (el.matches('.react-flow__edge')) select({ kind: 'edge', id })
+              }}
+            >
               {compare && sideBySide ? (
                 <div className="side-by-side">
                   {compare.entries.map((e, i) => {
                     const d = compare.merged
                     const ids = spotlight(d, i).all
                     // Close setups show the same places in each pane.
-                    const pane = isClose(d) ? { nodes: d.doc.nodes.map((n) => (ids.has(n.id) ? { ...n, data: d.own[i].get(n.id)! } : { ...n, className: 'absent' })), edges: withAutoRoutes(d.doc).edges.filter((x) => ids.has(x.id)) } : withAutoRoutes(d.layouts[i])
+                    const pane = isClose(d) ? { nodes: d.doc.nodes.map((n) => (ids.has(n.id) ? { ...n, data: d.own[i].get(n.id)! } : { ...n, className: 'absent' })), edges: withAutoRoutes(asLayout(d, i)).edges.filter((x) => ids.has(x.id)) } : withAutoRoutes(d.layouts[i])
                     return (
                       <figure key={e.id}>
                         <figcaption>{tr(names[i], lang)}</figcaption>
@@ -747,6 +780,7 @@ export default function App() {
                   mode={activeMode}
                   notice={notice}
                   curated={Boolean(browse || compare)}
+                  hint={compare ? undefined : browse ? 'exploreHint' : 'hint'}
                   tour={step === null ? undefined : { step, goTo }}
                 >
                   {!sel && step === null && !compare && guide}
@@ -759,7 +793,7 @@ export default function App() {
         </div>
         {small && about && (
           <div className="scrim" onClick={(e) => e.target === e.currentTarget && setAbout(false)}>
-            <div className="filter-sheet about panel" role="dialog" aria-label={t('about')}>
+            <div className="filter-sheet about panel" role="dialog" aria-modal="true" aria-label={t('about')}>
               <div className="row-between">
                 <h2>{t(compare ? 'comparison' : 'about')}</h2>
                 <button autoFocus onClick={() => setAbout(false)}>

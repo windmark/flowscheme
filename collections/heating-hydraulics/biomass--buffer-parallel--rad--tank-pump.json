@@ -215,7 +215,7 @@
         "symbol": "pump",
         "label": {
           "en": "Tank pump",
-          "de": "Speicherladepumpe"
+          "de": "Ladepumpe"
         },
         "explanation": {
           "en": "The tank charging pump loads the hot-water tank with hot water from the top of the buffer.",

@@ -196,12 +196,12 @@
       "data": {
         "symbol": "valve_3way",
         "label": {
-          "en": "Lift valve",
-          "de": "Umschaltventil"
+          "en": "VW2",
+          "de": "VW2"
         },
         "explanation": {
-          "en": "A controller compares tank and return temperature. If the tank is warmer, the return flows through the tank first.",
-          "de": "Eine Regelung vergleicht Speicher und Rücklauf. Ist der Speicher wärmer, fließt der Rücklauf zuerst durch den Speicher."
+          "en": "This 3-way valve lifts the return temperature. A controller compares tank and return. If the tank is warmer, the return flows through the tank first.",
+          "de": "Dieses 3-Wege-Ventil hebt die Rücklauftemperatur an. Eine Regelung vergleicht Speicher und Rücklauf. Ist der Speicher wärmer, fließt der Rücklauf zuerst durch den Speicher."
         }
       }
     },
@@ -982,8 +982,8 @@
     },
     {
       "text": {
-        "en": "The return reaches the lift valve. If the tank is warmer, it flows through the tank first.",
-        "de": "Der Rücklauf erreicht das Umschaltventil. Ist der Speicher wärmer, fließt er zuerst hindurch."
+        "en": "The return reaches the valve VW2. If the tank is warmer, it flows through the tank first.",
+        "de": "Der Rücklauf erreicht das Ventil VW2. Ist der Speicher wärmer, fließt er zuerst hindurch."
       },
       "focus": [
         "radiators",

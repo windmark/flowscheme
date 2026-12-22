@@ -1,4 +1,4 @@
-import { Suspense, use, useState } from 'react'
+import { Suspense, use, useEffect, useState } from 'react'
 import { COLLECTIONS, facetIcons, facetLabels, filterEntries, groupEntries, loadDiagram, type Collection, type Entry, type Filters } from './collections'
 import type { Diagram } from './diagram/schema'
 import { THUMB_H, THUMB_W, thumbPaths } from './diagram/thumb'
@@ -68,6 +68,12 @@ export function Library({ mine, onOpenMine, onOpen, onClose, onCompare, pick }: 
   const [query, setQuery] = useState('')
   const [filters, setFilters] = useState<Filters>({})
   const [sheet, setSheet] = useState(false)
+  useEffect(() => {
+    if (!sheet) return
+    const close = (e: KeyboardEvent) => e.key === 'Escape' && (e.preventDefault(), setSheet(false))
+    addEventListener('keydown', close, true)
+    return () => removeEventListener('keydown', close, true)
+  }, [sheet])
   const [picked, setPicked] = useState<string | null>(null)
   // Diagrams picked for a comparison, in the order of the tabs.
   const [compare, setCompare] = useState<Entry[]>(pick?.entries ?? [])
@@ -223,7 +229,7 @@ export function Library({ mine, onOpenMine, onOpen, onClose, onCompare, pick }: 
                       <button
                         className={`pick${k >= 0 ? ' on' : ''}`}
                         aria-pressed={k >= 0}
-                        aria-label={t('compare')}
+                        aria-label={`${t('compare')}: ${t(e.name ?? e.title)}`}
                         title={t(k >= 0 ? 'inCompare' : compare.length >= MAX_COMPARE ? 'compareFull' : 'compare')}
                         disabled={k < 0 && compare.length >= MAX_COMPARE}
                         onClick={() => toggleCompare(e)}
@@ -286,7 +292,7 @@ export function Library({ mine, onOpenMine, onOpen, onClose, onCompare, pick }: 
       )}
       {sheet && (
         <div className="scrim" onClick={(e) => e.target === e.currentTarget && setSheet(false)}>
-          <div className="filter-sheet" role="dialog" aria-label={t('filters')}>
+          <div className="filter-sheet" role="dialog" aria-modal="true" aria-label={t('filters')}>
             <div className="row-between">
               <h2>{t('filters')}</h2>
               <button className="link" onClick={() => setFilters({})}>
