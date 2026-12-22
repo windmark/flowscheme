@@ -58,7 +58,7 @@ def b_biomass(e):
     d.pipe('secret', em, 'out', 'jby', 'r', 'return', ['heat'])
     d.pipe('secret2', 'jby', 'l', 'buffer', 'r2', 'return', ['heat'])
     d.pipe('bypass', 'jby', 't', 'mixer', 'cold', 'return', ['heat'], T('Return water for the mixing valve.', 'Rücklaufwasser für den Mischer.'))
-    d.node('pcl', 'pump', 500, 284, label=T('Tank pump', 'Speicherladepumpe'),
+    d.node('pcl', 'pump', 500, 284, label=T('Tank pump', 'Ladepumpe'),
            expl=T('The tank charging pump loads the hot-water tank with hot water from the top of the buffer.', 'Die Speicherladepumpe lädt den Warmwasserspeicher mit heißem Wasser aus dem oberen Teil des Puffers.'))
     d.pipe('lflow', 'jh', 'b', 'pcl', 'in', 'flow', ['dhw'])
     dhw_tank(d, x=600, charge_from=('pcl', 'out'), ret_to=('buffer', 'b'), ret_pts=[(395, 508)], charge_markers=[mk(d, 'check', 0.3)])
@@ -108,7 +108,7 @@ def b_district(e):
     d.node('js', 'junction', 384, 134)
     d.node('pch', 'pump', 430, 124, label=T('Heating pump', 'Heizkreispumpe'),
            expl=T('The heating pump moves the heating water to the radiators.', 'Die Heizkreispumpe fördert das Heizwasser zu den Heizkörpern.'))
-    d.node('pcl', 'pump', 430, 404, label=T('Tank pump', 'Speicherladepumpe'),
+    d.node('pcl', 'pump', 430, 404, label=T('Tank pump', 'Ladepumpe'),
            expl=T('The tank pump runs only when the hot-water tank needs heat.', 'Die Speicherladepumpe läuft nur, wenn der Warmwasserspeicher Wärme braucht.'))
     d.pipe('prim', 'hx', 'r', 'js', 'l', 'flow', dm, markers=[mk(d, 'safety_heat')])
     d.pipe('hflow', 'js', 'r', 'pch', 'in', 'flow', ['heat'])

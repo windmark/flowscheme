@@ -87,7 +87,7 @@ def b_gas_pump(e):
     d.node('js', 'junction', 194, 134)
     d.node('pch', 'pump', 240, 124, label=T('Heating pump', 'Heizkreispumpe'),
            expl=T('The heating pump moves water to the radiators.', 'Die Heizkreispumpe fördert Wasser zu den Heizkörpern.'))
-    d.node('pcl', 'pump', 240, 404, label=T('Tank pump', 'Speicherladepumpe'),
+    d.node('pcl', 'pump', 240, 404, label=T('Tank pump', 'Ladepumpe'),
            expl=T('The tank charging pump runs only when the tank needs heat. The controller usually gives hot water priority.',
                   'Die Speicherladepumpe läuft nur, wenn der Speicher Wärme braucht. Die Regelung gibt meist dem Warmwasser Vorrang.'))
     em = emitter(d, 'rad', 400, 112)
@@ -148,7 +148,7 @@ def b_oil(e):
                 'Der Mischer mit Stellmotor mischt heißes Kesselwasser mit kühlem Rücklaufwasser. So bekommen die Heizkörper nur die nötige Temperatur.'))
     d.node('pch', 'pump', 380, 124, label=T('Heating pump', 'Heizkreispumpe'),
            expl=T('The heating pump moves the mixed water to the radiators.', 'Die Heizkreispumpe fördert das gemischte Wasser zu den Heizkörpern.'))
-    d.node('pcl', 'pump', 240, 404, label=T('Tank pump', 'Speicherladepumpe'),
+    d.node('pcl', 'pump', 240, 404, label=T('Tank pump', 'Ladepumpe'),
            expl=T('The tank charging pump runs when the tank sensor asks for heat. The controller usually stops the heating pump then.',
                   'Die Speicherladepumpe läuft, wenn der Speicherfühler Wärme anfordert. Die Regelung schaltet dann meist die Heizkreispumpe ab.'))
     em = emitter(d, 'rad', 570, 112)
