@@ -12,8 +12,9 @@ import { exportPng, cssColor } from './exportImage'
 import { History, snapshot } from './history'
 import { initialLang, LangContext, tr, UI, type Lang } from './i18n'
 import { describe, Panel } from './Panel'
-import { loadDiagram, type Collection, type Entry } from './collections'
+import { COLLECTIONS, loadDiagram, type Collection, type Entry, type Facet } from './collections'
 import { EntryInfo } from './EntryInfo'
+import { ChangeInfo, Places, SwapSheet, type Before } from './Explore'
 import { Library } from './Library'
 import { mergeLayouts, type Merged } from './diagram/merge'
 import { badgesOf, CompareInfo, layoutIds, LETTERS } from './Compare'
@@ -23,6 +24,8 @@ const edgeTypes = { pipe: PipeEdge }
 const STORAGE_KEY = 'flowscheme.diagram'
 // Version of the example the user last loaded or chose to skip.
 const EXAMPLE_KEY = 'flowscheme.exampleVersion'
+// What was on screen last: 'mine' for the saved diagram, or the id of a collection entry.
+const VIEW_KEY = 'flowscheme.view'
 const EMPTY: Diagram = { version: 1, title: {}, modes: [], nodes: [], edges: [], walkthrough: [], tags: [] }
 
 function loadSaved(): Diagram {
@@ -34,6 +37,14 @@ function loadSaved(): Diagram {
   }
   localStorage.setItem(EXAMPLE_KEY, EXAMPLE_VERSION)
   return EXAMPLE
+}
+
+/** The entry to show first, or nothing for the user's own diagram and for a share link. */
+function startEntry(): { c: Collection; e: Entry } | undefined {
+  const view = localStorage.getItem(VIEW_KEY)
+  if (view === 'mine' || location.hash) return
+  const find = (test: (c: Collection, e: Entry) => boolean) => COLLECTIONS.flatMap((c) => c.entries.filter((e) => test(c, e)).map((e) => ({ c, e })))[0]
+  return find((_, e) => e.id === view) ?? find((c, e) => e.id === c.start)
 }
 
 /** Shows the whole diagram when another one opens and when the canvas changes its size, for example because the panel grows. */
@@ -75,7 +86,11 @@ export default function App() {
   // True while the app shows a diagram from a share link. Such a diagram is not saved.
   const [shared, setShared] = useState(false)
   // The collection list a diagram was opened from, and its place in that list. Such a diagram is not saved either.
-  const [browse, setBrowse] = useState<{ c: Collection; list: Entry[]; i: number } | null>(null)
+  const [browse, setBrowse] = useState<{ c: Collection; list: Entry[]; i: number; before?: Before } | null>(null)
+  // The place whose choices are on screen.
+  const [swapping, setSwapping] = useState<Facet>()
+  // The first entry, until it is loaded.
+  const [start, setStart] = useState(startEntry)
   // The layouts under comparison and their merged diagram. Such a diagram is not saved either.
   const [compare, setCompare] = useState<{ c: Collection; entries: Entry[]; merged: Merged } | null>(null)
   // Index of the one layout to show in a comparison, or null for all.
@@ -120,6 +135,11 @@ export default function App() {
     return () => clearTimeout(timer)
   }, [doc, shared, browse, compare])
 
+  const entry = browse?.list[browse.i]
+  useEffect(() => {
+    if (!start && !shared && !compare && !location.hash) localStorage.setItem(VIEW_KEY, entry?.id ?? 'mine')
+  }, [start, shared, compare, entry])
+
   const restore = (s: string | undefined) => s && setDoc(JSON.parse(s))
   const leaveShared = () => {
     setShared(false)
@@ -141,6 +161,18 @@ export default function App() {
       setBrowse({ c, list, i })
       setLibrary('hidden')
       show(d)
+    })
+  useEffect(() => {
+    if (start) openEntry(start.c, [start.e], 0).finally(() => setStart(undefined))
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps -- once, at the start
+  // A swap keeps the operating mode, so the two diagrams stay easy to compare.
+  const swapTo = (c: Collection, e: Entry, before?: Before) =>
+    loadDiagram(c, e).then((d) => {
+      setSwapping(undefined)
+      setBrowse({ c, list: [e], i: 0, before })
+      show(d)
+      setMode(d.modes.some((m) => m.id === mode) ? mode : null)
+      setPanelOpen(true)
     })
   const openCompare = (c: Collection, entries: Entry[]) =>
     Promise.all(entries.map((e) => loadDiagram(c, e))).then((ds) => {
@@ -248,6 +280,7 @@ export default function App() {
           : focusOf(doc, sel),
     [doc, sel, step, steps, compare, layout],
   )
+  const place = browse && sel?.kind === 'node' ? browse.c.facets.find((f) => f.parts.includes(sel.id)) : undefined
   const badges = useMemo(
     () => (compare && layout === null && !sideBySide ? badgesOf(compare.merged, compare.entries.length) : undefined),
     [compare, layout, sideBySide],
@@ -287,6 +320,18 @@ export default function App() {
   const onEdgesChange: OnEdgesChange<FsEdge> = (changes) =>
     setDoc((d) => ({ ...d, edges: changes.applyTo(d.edges as FsEdge[]) as Diagram['edges'] }))
 
+  // Over the canvas on a wide screen, in the panel on a phone.
+  const legend = (
+    <div className="legend">
+      {legendKinds.map((k) => (
+        <span key={k}>
+          <i className={`swatch pipe-${k}`} style={{ borderColor: `var(--${k})` }} />
+          {t(`kind_${k}`)}
+        </span>
+      ))}
+    </div>
+  )
+
   return (
     <LangContext value={lang}>
       <ViewContext value={{ sel, select, mode, editing, focus: editing ? null : focus, update: setDoc, badges }}>
@@ -299,7 +344,7 @@ export default function App() {
             </button>
             <h1>{tr(doc.title, lang) || t('untitled')}</h1>
             {compare ? null : shared || browse ? (
-              <button onClick={editCopy}>{t('editCopy')}</button>
+              <button className={browse ? 'wide-only' : ''} onClick={editCopy}>{t('editCopy')}</button>
             ) : (
               <button className={editing ? 'on' : ''} onClick={() => (setEditing(!editing), setAdding(false), setStep(null))}>
                 {editing ? t('done') : t('edit')}
@@ -309,6 +354,8 @@ export default function App() {
             <details className="menu">
               <summary aria-label="Menu">⋯</summary>
               <div onClick={(e) => (e.currentTarget.parentElement as HTMLDetailsElement).removeAttribute('open')}>
+                {browse && <button onClick={editCopy}>{t('editCopy')}</button>}
+                {(browse || shared || compare) && <button onClick={openMine}>{t('myDiagram')}</button>}
                 <button onClick={() => replace(EMPTY)}>{t('newDiagram')}</button>
                 <button onClick={() => replace(EXAMPLE)}>{t('loadExample')}</button>
                 <button onClick={() => fileInput.current?.click()}>{t('importJson')}</button>
@@ -325,7 +372,7 @@ export default function App() {
               onChange={(e) => (e.target.files?.[0] && importFile(e.target.files[0]), (e.target.value = ''))}
             />
           </header>
-          {browse && (
+          {browse && browse.list.length > 1 && (
             <nav className="tools browse">
               <button className="link" onClick={() => setLibrary('open')}>
                 ‹ {tr(browse.c.title, lang)}
@@ -342,6 +389,7 @@ export default function App() {
               </button>
             </nav>
           )}
+          {browse && entry && <Places c={browse.c} e={entry} open={swapping} onOpen={setSwapping} />}
           {compare && (
             <nav className="tools browse">
               <button className="link" onClick={() => setLibrary('open')}>
@@ -405,7 +453,7 @@ export default function App() {
               ))}
             </nav>
           )}
-          <div className="body">
+          <div className="body" hidden={Boolean(start)}>
             <main className="canvas">
               {compare && sideBySide ? (
                 <div className="side-by-side">
@@ -484,14 +532,7 @@ export default function App() {
                 </ViewportPortal>
               </ReactFlow>
               )}
-              {!editing && !(compare && sideBySide) && <div className="legend">
-                {legendKinds.map((k) => (
-                  <span key={k}>
-                    <i className={`swatch pipe-${k}`} style={{ borderColor: `var(--${k})` }} />
-                    {t(`kind_${k}`)}
-                  </span>
-                ))}
-              </div>}
+              {!editing && !(compare && sideBySide) && legend}
               {adding && <SymbolSheet onPick={addNode} onClose={() => setAdding(false)} />}
             </main>
             <section className={`sheet-panel${panelOpen ? '' : ' collapsed'}`}>
@@ -504,6 +545,7 @@ export default function App() {
                 <EditPanel doc={doc} sel={sel} update={setDoc} select={select} />
               ) : (
                 <Panel
+                  legend={legend}
                   doc={doc}
                   sel={sel}
                   mode={doc.modes.find((m) => m.id === mode)}
@@ -513,7 +555,15 @@ export default function App() {
                     ) : shared ? (
                       t('sharedView')
                     ) : browse ? (
-                      t('fromCollection')
+                      browse.before && !sel && step === null ? (
+                        <ChangeInfo
+                          before={browse.before}
+                          doc={doc}
+                          select={select}
+                          onUndo={() => swapTo(browse.c, browse.before!.entry)}
+                          onCompare={() => openCompare(browse.c, [browse.before!.entry, entry!])}
+                        />
+                      ) : undefined
                     ) : oldExample ? (
                       <>
                         {t('newExample')}
@@ -526,14 +576,22 @@ export default function App() {
                       </>
                     ) : undefined
                   }
+                  curated={Boolean(browse || compare)}
                   tour={step === null ? undefined : { step, goTo }}
                 >
-                  {browse && !sel && step === null && (
+                  {entry && !sel && step === null && (
                     <>
-                      <h2>{tr(browse.list[browse.i].title, lang)}</h2>
-                      <p>{tr(browse.list[browse.i].summary, lang)}</p>
-                      <EntryInfo e={browse.list[browse.i]} />
+                      <h2>{tr(entry.title, lang)}</h2>
+                      <p>{tr(entry.summary, lang)}</p>
+                      <EntryInfo e={entry} />
                     </>
+                  )}
+                  {place && (
+                    <p className="row">
+                      <button onClick={() => setSwapping(place)}>
+                        {t('change')}: {tr(place.label, lang)}
+                      </button>
+                    </p>
                   )}
                   {compare && <CompareInfo merged={compare.merged} entries={compare.entries} select={select} />}
                 </Panel>
@@ -541,6 +599,9 @@ export default function App() {
             </section>
           </div>
         </div>
+        {swapping && browse && entry && (
+          <SwapSheet c={browse.c} e={entry} f={swapping} onPick={(e) => swapTo(browse.c, e, { entry, doc })} onClose={() => setSwapping(undefined)} />
+        )}
         {library !== 'closed' && (
           <div className="library-layer" hidden={library === 'hidden'}>
             <Library

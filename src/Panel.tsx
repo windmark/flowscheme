@@ -28,9 +28,12 @@ type Props = {
   notice?: ReactNode
   tour?: { step: number; goTo: (i: number | null) => void }
   children?: ReactNode
+  legend?: ReactNode
+  /** The diagram comes from a collection. */
+  curated?: boolean
 }
 
-export function Panel({ doc, sel, mode, notice, tour, children }: Props) {
+export function Panel({ doc, sel, mode, notice, tour, children, legend, curated }: Props) {
   const t = useTr()
   const d = describe(doc, sel) ?? (mode && { title: mode.name, text: mode.description })
   return (
@@ -64,7 +67,7 @@ export function Panel({ doc, sel, mode, notice, tour, children }: Props) {
         </>
       ) : (
         <>
-          <p className="hint">{t('hint')}</p>
+          {!(curated && notice) && <p className="hint">{t(curated ? 'exploreHint' : 'hint')}</p>}
           {!children && doc.tags.length > 0 && (
             <p className="tags">
               {doc.tags.map((tag) => (
@@ -74,8 +77,9 @@ export function Panel({ doc, sel, mode, notice, tour, children }: Props) {
           )}
         </>
       )}
+      {!d && !tour && legend}
       {children}
-      <p className="disclaimer">{t('disclaimer')}</p>
+      <p className="disclaimer">{t(curated ? 'advice' : 'disclaimer')}</p>
     </aside>
   )
 }
