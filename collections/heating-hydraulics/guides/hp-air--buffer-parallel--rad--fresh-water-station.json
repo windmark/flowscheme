@@ -1,0 +1,49 @@
+{
+  "status": "draft",
+  "prevalence": "occasional",
+  "upside": {
+    "en": "Drinking water is heated fresh and not stored warm.",
+    "de": "Trinkwasser wird frisch erwärmt und nicht warm gespeichert."
+  },
+  "downside": {
+    "en": "A hot buffer zone raises power use and the parts cost more.",
+    "de": "Eine heiße Pufferzone erhöht den Stromverbrauch und die Technik kostet mehr."
+  },
+  "fitsWhen": [
+    {
+      "en": "Hot water should not stand in a tank for hygiene reasons.",
+      "de": "Aus Hygienegründen soll kein Warmwasser im Speicher stehen."
+    },
+    {
+      "en": "There is space for a large or divided buffer.",
+      "de": "Es gibt Platz für einen großen oder geteilten Puffer."
+    }
+  ],
+  "avoidWhen": [
+    {
+      "en": "Space is tight or the budget is small.",
+      "de": "Der Platz ist knapp oder das Budget klein."
+    },
+    {
+      "en": "The water is very hard and nobody services the heat exchanger.",
+      "de": "Das Wasser ist sehr hart und niemand wartet den Wärmetauscher."
+    }
+  ],
+  "sources": [
+    {
+      "title": "BWP Leitfaden Hydraulik (July 2016)",
+      "ref": "Schema 7, p. 18-19",
+      "url": "https://www.diekaelte.de/sites/default/files/ulmer/file_725238.pdf"
+    },
+    {
+      "title": "Windhager Hydraulikschemen Evolution",
+      "ref": "S301, p. 20-21",
+      "url": "https://www.windhager.com/fileadmin/PDF_Documents/Landingpage_Waermepumpe/Hydraulikschemen_Evolution.pdf"
+    },
+    {
+      "title": "VdZ Fachinformation Wärmepumpen",
+      "ref": "p. 11",
+      "url": "https://www.shk-profi.de/download/1918450/VdZ_Waermepumpen_WEB_Einzelseiten.pdf"
+    }
+  ]
+}

@@ -47,7 +47,7 @@ def gas_boiler(d, label=None, detail=None, expl=None, x=0, y=110, w=140, h=60):
 
 
 def parallel(d, front, ufh_mixed=False, separator=False, buffer_x=560, heat_modes=HEATING,
-             back=None, sec_modes=('heat',), charge2_pts=None):
+             back=None, sec_modes=('heat',), charge2_pts=None, trv='trv'):
     """Buffer or separator with PC1 to radiators and optionally a mixed floor heating circuit with PC2."""
     hub = 'separator' if separator else 'buffer'
     part(d, 'separator' if separator else 'buffer_parallel', hub, 'separator' if separator else 'buffer_tank', buffer_x, 116)
@@ -68,7 +68,7 @@ def parallel(d, front, ufh_mixed=False, separator=False, buffer_x=560, heat_mode
          **({'expl': T('PC1 pumps water from the separator to the radiators.', 'PC1 pumpt Wasser von der Weiche zu den Heizkörpern.')} if separator else {}))
     em = emitter(d, 'rad', pc1_x + 110, 112)
     d.pipe('sec2', *(('jh', 'r') if ufh_mixed else (hub, 'r1')), 'pc1', 'in', 'flow', list(sec_modes))
-    d.pipe('sec3', 'pc1', 'out', em, 'in', 'flow', list(sec_modes), markers=[mk(d, 'trv', 0.5)])
+    d.pipe('sec3', 'pc1', 'out', em, 'in', 'flow', list(sec_modes), markers=[mk(d, trv, 0.5)])
     if ufh_mixed:
         d.node('jr', 'junction', bx + 140, 294)
         d.pipe('secret', em, 'out', 'jr', 'r', 'return', list(sec_modes))

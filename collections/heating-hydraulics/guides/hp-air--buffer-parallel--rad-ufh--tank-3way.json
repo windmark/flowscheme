@@ -1,0 +1,44 @@
+{
+  "status": "draft",
+  "prevalence": "common",
+  "upside": {
+    "en": "Each circuit gets the temperature it needs.",
+    "de": "Jeder Kreis bekommt die passende Temperatur."
+  },
+  "downside": {
+    "en": "More parts cost more, and the heat pump still follows the radiator temperature.",
+    "de": "Mehr Bauteile kosten mehr, und die Wärmepumpe richtet sich nach den Heizkörpern."
+  },
+  "fitsWhen": [
+    {
+      "en": "The house has radiators and floor heating with different temperatures.",
+      "de": "Das Haus hat Heizkörper und Fußbodenheizung mit verschiedenen Temperaturen."
+    },
+    {
+      "en": "Both circuits need their own pump and control.",
+      "de": "Beide Kreise brauchen eine eigene Pumpe und Regelung."
+    }
+  ],
+  "avoidWhen": [
+    {
+      "en": "The radiators can run at floor heating temperature.",
+      "de": "Die Heizkörper kommen mit der Temperatur der Fußbodenheizung aus."
+    },
+    {
+      "en": "The house has only one kind of heat emitter.",
+      "de": "Das Haus hat nur eine Art von Heizflächen."
+    }
+  ],
+  "sources": [
+    {
+      "title": "BWP Leitfaden Hydraulik (July 2016)",
+      "ref": "Schema 3, p. 10-11",
+      "url": "https://www.diekaelte.de/sites/default/files/ulmer/file_725238.pdf"
+    },
+    {
+      "title": "Viessmann Anlagenschema Vitocal 200-S/200-A",
+      "ref": "4802417_2104_06",
+      "url": "https://community.viessmann.de/viessmann/attachments/viessmann/customers-heatpump-hybrid/44806/2/4802417_2104_06.pdf"
+    }
+  ]
+}

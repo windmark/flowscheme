@@ -1,0 +1,48 @@
+{
+  "status": "draft",
+  "prevalence": "occasional",
+  "upside": {
+    "en": "The boiler burns cleanly in long cycles while the buffer serves the house.",
+    "de": "Der Kessel brennt sauber in langen Phasen, der Puffer versorgt das Haus."
+  },
+  "downside": {
+    "en": "It needs much space, maintenance and a high investment.",
+    "de": "Es braucht viel Platz, Wartung und eine hohe Investition."
+  },
+  "fitsWhen": [
+    {
+      "en": "There is dry space for fuel and a large buffer.",
+      "de": "Es gibt trockenen Platz für Brennstoff und einen großen Puffer."
+    },
+    {
+      "en": "The house needs high flow temperatures.",
+      "de": "Das Haus braucht hohe Vorlauftemperaturen."
+    }
+  ],
+  "avoidWhen": [
+    {
+      "en": "The boiler room is small or low.",
+      "de": "Der Heizraum ist klein oder niedrig."
+    },
+    {
+      "en": "Nobody wants to handle fuel and ash (especially logs).",
+      "de": "Niemand will Brennstoff und Asche handhaben (vor allem bei Scheitholz)."
+    }
+  ],
+  "sources": [
+    {
+      "title": "1. BImSchV § 5",
+      "ref": "§ 5 Abs. 4",
+      "url": "https://www.gesetze-im-internet.de/bimschv_1_2010/__5.html"
+    },
+    {
+      "title": "Windhager scheme DuoWIN2 DELUXE Hybrid",
+      "ref": "HY-6-ANL453",
+      "url": "https://www.windhager.com/fileadmin/PDF_Documents/Schemata/DuoWIN2_DELUXE_HY-6-ANL453-D-6-H2S0-0250.pdf"
+    },
+    {
+      "title": "BDEW: Beheizungsstruktur 2025",
+      "url": "https://www.bdew.de/media/documents/Wohnungsbestand_Beheizungsstruktur_2025_online_o_dw_jaehrlich_CMi_19062026.pdf"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "status": "draft",
+  "prevalence": "occasional",
+  "upside": {
+    "en": "Compact: one wall unit and no tank.",
+    "de": "Kompakt: ein Wandgerät und kein Speicher."
+  },
+  "downside": {
+    "en": "Hot-water flow is limited by the unit's output.",
+    "de": "Die Warmwassermenge ist durch die Geräteleistung begrenzt."
+  },
+  "fitsWhen": [
+    {
+      "en": "One bathroom and usually only one tap runs at a time.",
+      "de": "Ein Bad und meist läuft nur eine Zapfstelle gleichzeitig."
+    },
+    {
+      "en": "There is no space for a hot-water tank.",
+      "de": "Für einen Warmwasserspeicher fehlt der Platz."
+    }
+  ],
+  "avoidWhen": [
+    {
+      "en": "Two showers often run at the same time.",
+      "de": "Zwei Duschen laufen oft gleichzeitig."
+    },
+    {
+      "en": "Taps are far from the unit and warm water takes long.",
+      "de": "Die Zapfstellen sind weit weg und warmes Wasser braucht lange."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Vaillant ecoTEC plus VCW 26CS/32CS manual",
+      "url": "https://www.vaillant.at/api/download/product/de/_ecotec-plus-vcw-26cs1%E2%80%915-und-vcw-32cs1-5_1343467.pdf"
+    },
+    {
+      "title": "Shop data sheet: Vaillant ecoTEC plus VCW 206/5-5 (retailer)",
+      "url": "https://www.loebbeshop.de/ecotec-plus-vcw-206/5-5"
+    },
+    {
+      "title": "BDEW: Beheizungsstruktur des Wohnungsbestandes 2025",
+      "url": "https://www.bdew.de/media/documents/Wohnungsbestand_Beheizungsstruktur_2025_online_o_dw_jaehrlich_CMi_19062026.pdf"
+    }
+  ]
+}

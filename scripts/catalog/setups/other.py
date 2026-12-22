@@ -22,8 +22,8 @@ def b_biomass(e):
            expl=T('Moves water through the boiler loop and into the buffer.', 'Fördert Wasser durch den Kesselkreis und in den Puffer.'))
     d.node('jf', 'junction', 264, 134)
     part(d, 'buffer_parallel', 'buffer', 'buffer_tank', 360, 116, label=T('Buffer', 'Pufferspeicher'), detail=T('Large', 'Groß'),
-         expl=T('Pellet boilers need about 20 to 30 litres per kW, log boilers 50 litres or more. The buffer stores the heat of a whole burn and gives it to the house over hours.',
-                'Pelletkessel brauchen etwa 20 bis 30 Liter pro kW, Scheitholzkessel 50 Liter oder mehr. Der Puffer speichert die Wärme eines ganzen Abbrands und gibt sie über Stunden an das Haus ab.'))
+         expl=T('The German rules ask for at least 20 litres per kW for pellet boilers and 55 for log boilers. The buffer gives the stored heat to the house over hours.',
+                'Vorgeschrieben sind mindestens 20 Liter pro kW für Pelletkessel und 55 für Scheitholzkessel. Der Puffer gibt die gespeicherte Wärme über Stunden an das Haus ab.'))
     d.node('jrr', 'junction', 264, 206)
     d.pipe('bflow', 'boiler', 'r', 'pk', 'in', 'flow', bm, markers=[mk(d, 'safety_heat', 0.5)])
     d.pipe('bflow2', 'pk', 'out', 'jf', 'l', 'flow', bm)
@@ -71,16 +71,16 @@ def b_biomass(e):
     return d
 
 
-@entry('district--indirect--rad--tank-3way', T('Station with hot-water tank', 'Station mit Warmwasserspeicher'),
+@entry('district--indirect--rad--tank-pump', T('Station with hot-water tank', 'Station mit Warmwasserspeicher'),
        T('District heating substation, radiators', 'Fernwärme-Übergabestation, Heizkörper'),
-       T('A plate heat exchanger separates the district heating network from the house. The house side works like a boiler system. Many stations heat the hot water with a second exchanger instead.',
-         'Ein Plattenwärmetauscher trennt das Fernwärmenetz vom Haus. Die Hausseite funktioniert wie eine Kesselanlage. Viele Stationen bereiten das Warmwasser stattdessen über einen zweiten Wärmetauscher.'),
-       'district', 'indirect', ['rad'], 'tank-3way', ['district heating', 'Fernwärme', 'substation', 'Übergabestation', 'indirect connection'])
+       T('A plate heat exchanger separates the district heating network from the house. One pump serves the radiators, a second one loads the hot-water tank.',
+         'Ein Plattenwärmetauscher trennt das Fernwärmenetz vom Haus. Eine Pumpe versorgt die Heizkörper, eine zweite lädt den Warmwasserspeicher.'),
+       'district', 'indirect', ['rad'], 'tank-pump', ['district heating', 'Fernwärme', 'substation', 'Übergabestation', 'indirect connection'])
 def b_district(e):
     d = new(e)
     d.mode('heat', T('Heating', 'Heizen'), T('District heat heats the rooms.', 'Die Fernwärme heizt die Räume.'))
-    d.mode('dhw', T('Hot water', 'Warmwasser'), T('District heat loads the hot-water tank. The diverter valve sends the heating water to the tank, so heating pauses.',
-                                                   'Die Fernwärme lädt den Warmwasserspeicher. Das Umschaltventil leitet das Heizwasser zum Speicher, die Heizung pausiert.'))
+    d.mode('dhw', T('Hot water', 'Warmwasser'), T('District heat loads the hot-water tank. The tank pump runs, and the heating usually pauses.',
+                                                   'Die Fernwärme lädt den Warmwasserspeicher. Die Speicherladepumpe läuft, die Heizung pausiert meist.'))
     dm = ('heat', 'dhw')
     box(d, 'network', 0, 110, 140, 60, T('District heating', 'Fernwärme'), T('Network', 'Netz'),
         T('Hot water from the district heating network, often 70 to 110 °C. The utility owns the network.',
@@ -101,19 +101,23 @@ def b_district(e):
     d.pipe('nret', 'hx', 't', 'network', 't', 'return', dm,
            T('Cooled network water goes back. Utilities want a low return temperature.', 'Abgekühltes Netzwasser geht zurück. Versorger wollen eine niedrige Rücklauftemperatur.'),
            points=[(290, 90), (70, 90)])
-    d.node('pb', 'pump', 380, 124, label=T('Pump', 'Pumpe'), expl=T('The heating pump moves the house heating water.', 'Die Heizungspumpe fördert das Heizungswasser im Haus.'))
-    d.node('vw1', 'valve_3way', 470, 124, label=T('VW1', 'VW1'), expl=T('The diverter valve switches between heating and the hot-water tank.', 'Das Umschaltventil schaltet zwischen Heizung und Warmwasserspeicher um.'))
-    d.pipe('prim', 'hx', 'r', 'pb', 'in', 'flow', dm)
-    d.pipe('prim2', 'pb', 'out', 'vw1', 'ab', 'flow', dm)
-    em = emitter(d, 'rad', 620, 112)
-    d.pipe('hflow', 'vw1', 'a', em, 'in', 'flow', ['heat'], markers=[mk(d, 'trv_gen', 0.6)])
-    back = ret_backbone(d, gen=('hx', 'b'), modes_all=dm, jret_x=284)
+    d.node('js', 'junction', 384, 134)
+    d.node('pch', 'pump', 430, 124, label=T('Heating pump', 'Heizkreispumpe'),
+           expl=T('The heating pump moves the heating water to the radiators.', 'Die Heizkreispumpe fördert das Heizwasser zu den Heizkörpern.'))
+    d.node('pcl', 'pump', 430, 404, label=T('Tank pump', 'Speicherladepumpe'),
+           expl=T('The tank pump runs only when the hot-water tank needs heat.', 'Die Speicherladepumpe läuft nur, wenn der Warmwasserspeicher Wärme braucht.'))
+    d.pipe('prim', 'hx', 'r', 'js', 'l', 'flow', dm, markers=[mk(d, 'safety_heat')])
+    d.pipe('hflow', 'js', 'r', 'pch', 'in', 'flow', ['heat'])
+    d.pipe('lflow', 'js', 'b', 'pcl', 'in', 'flow', ['dhw'])
+    em = emitter(d, 'rad', 600, 112)
+    d.pipe('hflow2', 'pch', 'out', em, 'in', 'flow', ['heat'], markers=[mk(d, 'check', 0.25), mk(d, 'trv_gen', 0.75)])
+    back = ret_backbone(d, gen=('hx', 'b'), modes_all=dm, jret_x=284, jv_x=500)
     d.pipe('hret', em, 'out', *back, 'return', ['heat'])
-    dhw_tank(d, x=360, charge_from=('vw1', 'b'), charge_pts=[(505, 420), (340, 420), (340, 484)], ret_to=('jret', 'b'), ret_pts=[(290, 508)])
+    dhw_tank(d, x=550, charge_from=('pcl', 'out'), ret_to=('jret', 'b'), ret_pts=[(290, 508)], charge_markers=[mk(d, 'check', 0.3)])
     d.step(T('Hot network water flows through the heat exchanger and back to the network.', 'Heißes Netzwasser fließt durch den Wärmetauscher und zurück ins Netz.'),
            ['network', 'hx'], 'heat')
-    d.step(T('On the house side a pump moves the heated water to the radiators.', 'Auf der Hausseite fördert eine Pumpe das erwärmte Wasser zu den Heizkörpern.'), ['hx', 'pb', 'vw1', em], 'heat')
-    d.step(T('For hot water VW1 switches to the tank.', 'Für Warmwasser schaltet VW1 auf den Speicher um.'), ['hx', 'pb', 'vw1', 'tank'], 'dhw')
+    d.step(T('On the house side a pump moves the heated water to the radiators.', 'Auf der Hausseite fördert eine Pumpe das erwärmte Wasser zu den Heizkörpern.'), ['hx', 'pch', em], 'heat')
+    d.step(T('When the tank needs heat, the tank pump runs.', 'Braucht der Speicher Wärme, läuft die Speicherladepumpe.'), ['hx', 'js', 'pcl', 'tank'], 'dhw')
     d.step(T('A cool house return keeps the network return cool. Some utilities charge more for a warm return.',
              'Ein kühler Hausrücklauf hält den Netzrücklauf kühl. Manche Versorger berechnen mehr für einen warmen Rücklauf.'), ['jret', 'hx', 'network'], 'heat')
     return d

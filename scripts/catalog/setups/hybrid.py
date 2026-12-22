@@ -37,8 +37,9 @@ def b_hybrid_sep(e):
              'An sehr kalten Tagen startet der Kessel und speist ebenfalls die Weiche. Rückschlagventile verhindern, dass Wasser rückwärts durch den stillstehenden Erzeuger fließt.'),
            ['boiler', 'jbf', 'jbr', 'separator'], 'gas')
     d.step(T('The heat pump heats the hot water through VW1.', 'Die Wärmepumpe bereitet das Warmwasser über VW1.'), ['vw1', 'tank'], 'dhw')
-    d.step(T('In defrost the heat pump takes heat back from the water. The radiators keep running from the separator.',
-             'Beim Abtauen holt sich die Wärmepumpe Wärme aus dem Wasser zurück. Die Heizkörper laufen über die Weiche weiter.'), ['outdoor', 'pc0', 'separator', 'pc1'], 'defrost')
+    d.step(T('In defrost the heat pump takes heat back from the water. The separator stores almost none, so the heat comes from the radiator water. Some planners use a small buffer instead.',
+             'Beim Abtauen holt sich die Wärmepumpe Wärme aus dem Wasser zurück. Die Weiche speichert fast nichts, die Wärme kommt also aus dem Heizkörperwasser. Manche Planer nehmen deshalb einen kleinen Puffer.'),
+           ['outdoor', 'pc0', 'separator', 'pc1'], 'defrost')
     return d
 
 
@@ -57,14 +58,16 @@ def b_hybrid_series(e):
          expl=T('The boiler sits in the flow after the heat pump. When the heat pump cannot reach the needed temperature, the boiler heats the rest. Otherwise water just passes through, which costs some pump pressure.',
                 'Der Kessel sitzt im Vorlauf nach der Wärmepumpe. Erreicht die Wärmepumpe die nötige Temperatur nicht, heizt der Kessel nach. Sonst fließt das Wasser nur hindurch, was etwas Pumpendruck kostet.'))
     part(d, 'vw1', 'vw1', 'valve_3way', 430, 124)
-    d.pipe('prim', 'outdoor', 'out', 'pc0', 'in', 'flow', HYB, markers=[mk(d, 'flex', 0.4)])
+    d.pipe('prim', 'outdoor', 'out', 'pc0', 'in', 'flow', HYB, markers=[mk(d, 'flex', 0.25), mk(d, 'safety_heat', 0.75)])
     d.pipe('prim2', 'pc0', 'out', 'boiler', 'l', 'flow', HYB)
     d.pipe('prim3', 'boiler', 'r', 'vw1', 'ab', 'flow', HYB)
     em = emitter(d, 'rad', 620, 112)
     hm = ('heat', 'gas', 'defrost')
     d.pipe('hflow', 'vw1', 'a', em, 'in', 'flow', hm, markers=[mk(d, 'trv', 0.6)])
     back = ret_backbone(d, modes_all=HYB)
-    d.pipe('hret', em, 'out', *back, 'return', hm)
+    d.pipe('hret', em, 'out', *back, 'return', hm,
+           T('Enough radiators must stay open for the minimum flow, or the system needs an overflow valve.',
+             'Genug Heizkörper müssen für den Mindestvolumenstrom offen bleiben, sonst braucht die Anlage ein Überströmventil.'))
     std_dhw(d)
     d.step(T('The heat pump heats the water. PC0 moves all water in one loop.', 'Die Wärmepumpe erwärmt das Wasser. PC0 bewegt das ganze Wasser in einem Kreis.'),
            ['outdoor', 'pc0'], 'heat')

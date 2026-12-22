@@ -23,8 +23,8 @@
         "de": "Warmwasser"
       },
       "description": {
-        "en": "District heat loads the hot-water tank. The diverter valve sends the heating water to the tank, so heating pauses.",
-        "de": "Die Fernwärme lädt den Warmwasserspeicher. Das Umschaltventil leitet das Heizwasser zum Speicher, die Heizung pausiert."
+        "en": "District heat loads the hot-water tank. The tank pump runs, and the heating usually pauses.",
+        "de": "Die Fernwärme lädt den Warmwasserspeicher. Die Speicherladepumpe läuft, die Heizung pausiert meist."
       }
     }
   ],
@@ -78,45 +78,55 @@
       "height": 60
     },
     {
-      "id": "pb",
+      "id": "js",
       "position": {
-        "x": 380,
+        "x": 384,
+        "y": 134
+      },
+      "data": {
+        "symbol": "junction"
+      }
+    },
+    {
+      "id": "pch",
+      "position": {
+        "x": 430,
         "y": 124
       },
       "data": {
         "symbol": "pump",
         "label": {
-          "en": "Pump",
-          "de": "Pumpe"
+          "en": "Heating pump",
+          "de": "Heizkreispumpe"
         },
         "explanation": {
-          "en": "The heating pump moves the house heating water.",
-          "de": "Die Heizungspumpe fördert das Heizungswasser im Haus."
+          "en": "The heating pump moves the heating water to the radiators.",
+          "de": "Die Heizkreispumpe fördert das Heizwasser zu den Heizkörpern."
         }
       }
     },
     {
-      "id": "vw1",
+      "id": "pcl",
       "position": {
-        "x": 470,
-        "y": 124
+        "x": 430,
+        "y": 404
       },
       "data": {
-        "symbol": "valve_3way",
+        "symbol": "pump",
         "label": {
-          "en": "VW1",
-          "de": "VW1"
+          "en": "Tank pump",
+          "de": "Speicherladepumpe"
         },
         "explanation": {
-          "en": "The diverter valve switches between heating and the hot-water tank.",
-          "de": "Das Umschaltventil schaltet zwischen Heizung und Warmwasserspeicher um."
+          "en": "The tank pump runs only when the hot-water tank needs heat.",
+          "de": "Die Speicherladepumpe läuft nur, wenn der Warmwasserspeicher Wärme braucht."
         }
       }
     },
     {
       "id": "radiators",
       "position": {
-        "x": 620,
+        "x": 600,
         "y": 112
       },
       "data": {
@@ -144,7 +154,7 @@
     {
       "id": "jv",
       "position": {
-        "x": 394,
+        "x": 500,
         "y": 294
       },
       "data": {
@@ -154,7 +164,7 @@
     {
       "id": "vessel",
       "position": {
-        "x": 340,
+        "x": 446,
         "y": 330
       },
       "data": {
@@ -172,7 +182,7 @@
     {
       "id": "tank",
       "position": {
-        "x": 360,
+        "x": 550,
         "y": 440
       },
       "data": {
@@ -194,7 +204,7 @@
     {
       "id": "taps",
       "position": {
-        "x": 600,
+        "x": 790,
         "y": 432
       },
       "data": {
@@ -212,7 +222,7 @@
     {
       "id": "main",
       "position": {
-        "x": 600,
+        "x": 790,
         "y": 488
       },
       "data": {
@@ -324,8 +334,8 @@
       "id": "prim",
       "source": "hx",
       "sourceHandle": "r",
-      "target": "pb",
-      "targetHandle": "in",
+      "target": "js",
+      "targetHandle": "l",
       "data": {
         "kind": "flow",
         "modes": [
@@ -333,29 +343,62 @@
           "dhw"
         ],
         "points": [],
-        "markers": []
-      }
-    },
-    {
-      "id": "prim2",
-      "source": "pb",
-      "sourceHandle": "out",
-      "target": "vw1",
-      "targetHandle": "ab",
-      "data": {
-        "kind": "flow",
-        "modes": [
-          "heat",
-          "dhw"
-        ],
-        "points": [],
-        "markers": []
+        "markers": [
+          {
+            "id": "m4",
+            "t": 0.5,
+            "label": "4",
+            "name": {
+              "en": "Safety valve and air vent",
+              "de": "Sicherheitsventil und Entlüfter"
+            },
+            "explanation": {
+              "en": "The safety valve releases water above about 3 bar. Nothing may shut it off from the heat source. A gauge shows the pressure, and a vent lets trapped air out.",
+              "de": "Das Sicherheitsventil lässt ab etwa 3 bar Wasser ab. Es darf vom Wärmeerzeuger nicht absperrbar sein. Ein Manometer zeigt den Druck, ein Entlüfter lässt eingeschlossene Luft heraus."
+            }
+          }
+        ]
       }
     },
     {
       "id": "hflow",
-      "source": "vw1",
-      "sourceHandle": "a",
+      "source": "js",
+      "sourceHandle": "r",
+      "target": "pch",
+      "targetHandle": "in",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "heat"
+        ],
+        "points": [],
+        "markers": []
+      }
+    },
+    {
+      "id": "lflow",
+      "source": "js",
+      "sourceHandle": "b",
+      "target": "pcl",
+      "targetHandle": "in",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "dhw"
+        ],
+        "points": [
+          [
+            390.0,
+            420.0
+          ]
+        ],
+        "markers": []
+      }
+    },
+    {
+      "id": "hflow2",
+      "source": "pch",
+      "sourceHandle": "out",
       "target": "radiators",
       "targetHandle": "in",
       "data": {
@@ -366,9 +409,22 @@
         "points": [],
         "markers": [
           {
-            "id": "m4",
-            "t": 0.6,
-            "label": "4",
+            "id": "m5",
+            "t": 0.25,
+            "label": "5",
+            "name": {
+              "en": "Check valve",
+              "de": "Rückschlagventil"
+            },
+            "explanation": {
+              "en": "The check valve lets water flow in one direction only. It stops water flowing backwards through an idle branch.",
+              "de": "Das Rückschlagventil lässt Wasser nur in eine Richtung fließen. Es verhindert, dass Wasser rückwärts durch einen stillstehenden Zweig fließt."
+            }
+          },
+          {
+            "id": "m6",
+            "t": 0.75,
+            "label": "6",
             "name": {
               "en": "Thermostatic valves",
               "de": "Thermostatventile"
@@ -396,9 +452,9 @@
         "points": [],
         "markers": [
           {
-            "id": "m5",
+            "id": "m7",
             "t": 0.5,
-            "label": "5",
+            "label": "7",
             "name": {
               "en": "Filter and magnet",
               "de": "Filter mit Magnet"
@@ -427,21 +483,7 @@
           "heat"
         ],
         "points": [],
-        "markers": [
-          {
-            "id": "m6",
-            "t": 0.5,
-            "label": "6",
-            "name": {
-              "en": "Safety valve and air vent",
-              "de": "Sicherheitsventil und Entlüfter"
-            },
-            "explanation": {
-              "en": "The safety valve releases water above about 3 bar. A pressure gauge shows the pressure, and an air vent lets trapped air out.",
-              "de": "Das Sicherheitsventil lässt ab etwa 3 bar Wasser ab. Ein Manometer zeigt den Druck, ein Entlüfter lässt eingeschlossene Luft heraus."
-            }
-          }
-        ]
+        "markers": []
       }
     },
     {
@@ -470,7 +512,7 @@
         ],
         "points": [
           [
-            690.0,
+            670.0,
             300.0
           ]
         ],
@@ -512,9 +554,9 @@
         "points": [],
         "markers": [
           {
-            "id": "m7",
+            "id": "m9",
             "t": 0.5,
-            "label": "7",
+            "label": "9",
             "name": {
               "en": "Safety group",
               "de": "Sicherheitsgruppe"
@@ -533,8 +575,8 @@
     },
     {
       "id": "charge",
-      "source": "vw1",
-      "sourceHandle": "b",
+      "source": "pcl",
+      "sourceHandle": "out",
       "target": "tank",
       "targetHandle": "coil_in",
       "data": {
@@ -544,19 +586,29 @@
         ],
         "points": [
           [
-            505,
-            420
+            525,
+            420.0
           ],
           [
-            340,
-            420
-          ],
-          [
-            340,
-            484
+            525,
+            484.0
           ]
         ],
-        "markers": [],
+        "markers": [
+          {
+            "id": "m8",
+            "t": 0.3,
+            "label": "8",
+            "name": {
+              "en": "Check valve",
+              "de": "Rückschlagventil"
+            },
+            "explanation": {
+              "en": "The check valve lets water flow in one direction only. It stops water flowing backwards through an idle branch.",
+              "de": "Das Rückschlagventil lässt Wasser nur in eine Richtung fließen. Es verhindert, dass Wasser rückwärts durch einen stillstehenden Zweig fließt."
+            }
+          }
+        ],
         "explanation": {
           "en": "Hot heating water to the coil in the tank.",
           "de": "Heißes Heizwasser zur Wendel im Speicher."
@@ -607,21 +659,20 @@
       },
       "focus": [
         "hx",
-        "pb",
-        "vw1",
+        "pch",
         "radiators"
       ],
       "mode": "heat"
     },
     {
       "text": {
-        "en": "For hot water VW1 switches to the tank.",
-        "de": "Für Warmwasser schaltet VW1 auf den Speicher um."
+        "en": "When the tank needs heat, the tank pump runs.",
+        "de": "Braucht der Speicher Wärme, läuft die Speicherladepumpe."
       },
       "focus": [
         "hx",
-        "pb",
-        "vw1",
+        "js",
+        "pcl",
         "tank"
       ],
       "mode": "dhw"

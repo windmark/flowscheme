@@ -1,0 +1,54 @@
+{
+  "status": "draft",
+  "prevalence": "occasional",
+  "upside": {
+    "en": "It saves floor space and needs one tank only.",
+    "de": "Das spart Stellfläche und braucht nur einen Speicher."
+  },
+  "downside": {
+    "en": "Mixing between the zones lowers efficiency and hot water comfort.",
+    "de": "Vermischung der Zonen senkt die Effizienz und den Warmwasserkomfort."
+  },
+  "fitsWhen": [
+    {
+      "en": "There is room for only one tank.",
+      "de": "Es ist nur Platz für einen Speicher."
+    },
+    {
+      "en": "Hot water demand is that of a small household.",
+      "de": "Der Warmwasserbedarf entspricht einem kleinen Haushalt."
+    }
+  ],
+  "avoidWhen": [
+    {
+      "en": "Many people shower one after another.",
+      "de": "Viele Personen duschen direkt nacheinander."
+    },
+    {
+      "en": "The quote shows no valve in the return.",
+      "de": "Im Angebot fehlt die Umschaltung im Rücklauf."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Warmwasser mit Wärmepumpen – gute Planung für hygienisch gute Anlagen",
+      "ref": "EnergieSchweiz / OST, 2022, section 3.5",
+      "url": "https://pubdb.bfe.admin.ch/de/publication/download/11170"
+    },
+    {
+      "title": "Viessmann Planungshandbuch Wärmepumpen",
+      "ref": "Viessmann, section Kombispeicher",
+      "url": "https://community.viessmann.de/viessmann/attachments/viessmann/customers-heatpump-hybrid/76669/1/Viessmann%20Planungshandbuch%20waermepumpen_Ladespeicher.pdf"
+    },
+    {
+      "title": "Factsheet Trinkwarmwasserkonzepte",
+      "ref": "Umweltbundesamt, sections 3.2.2 and 3.3",
+      "url": "https://www.umweltbundesamt.de/sites/default/files/medien/11850/publikationen/factsheet_trinkwarmwasserkonzepte.pdf"
+    },
+    {
+      "title": "BWP Leitfaden Hydraulik (July 2016)",
+      "ref": "schemes 1-7",
+      "url": "https://www.diekaelte.de/sites/default/files/ulmer/file_725238.pdf"
+    }
+  ]
+}

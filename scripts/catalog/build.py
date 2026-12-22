@@ -7,10 +7,16 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.dont_write_bytecode = True
 from base import CATALOG
-# The order of the imports is the order of the library.
-from setups import hp_air, hp_other, hybrid, gas, other  # noqa: F401
+import setups.gas, setups.hp_air, setups.hp_other, setups.hybrid, setups.other  # noqa: E401, F401
 
 DEFAULT = HERE.parent.parent / 'collections/heating-hydraulics'
+
+
+def order(e):
+    """The library lists setups in the order of the values in collection.json."""
+    facets = {f['key']: list(f['values']) for f in json.loads((DEFAULT / 'collection.json').read_text())['facets']}
+    return [facets['source'].index(e['source']), facets['hydraulics'].index(e['hydraulics']), len(e['emitters']),
+            facets['emitters'].index(e['emitters'][0]), facets['dhw'].index(e['dhw'])]
 
 
 def main(out):
@@ -18,12 +24,10 @@ def main(out):
     for f in out.glob('*--*.json'):
         f.unlink()
     index = []
-    for e in CATALOG:
+    for e in sorted(CATALOG, key=order):
         e['build'](e).write(out)
         row = {k: v for k, v in e.items() if k != 'build'} | {'file': f"{e['id']}.json"}
-        guide = DEFAULT / 'guides' / f"{e['id']}.json"
-        if guide.exists():
-            row['guide'] = json.loads(guide.read_text())
+        row['guide'] = json.loads((DEFAULT / 'guides' / f"{e['id']}.json").read_text())
         index.append(row)
     (out / 'index.json').write_text(json.dumps(index, ensure_ascii=False, indent=2) + '\n')
     print(len(index), 'diagrams')

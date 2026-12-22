@@ -1,0 +1,45 @@
+{
+  "status": "draft",
+  "prevalence": "occasional",
+  "upside": {
+    "en": "Wood replaces part of the gas.",
+    "de": "Holz ersetzt einen Teil des Gases."
+  },
+  "downside": {
+    "en": "Many safety parts, extra work and a large tank.",
+    "de": "Viele Sicherheitsteile, mehr Arbeit und ein großer Speicher."
+  },
+  "fitsWhen": [
+    {
+      "en": "The stove is lit often and there is room for a buffer.",
+      "de": "Der Ofen brennt oft und für einen Puffer ist Platz."
+    }
+  ],
+  "avoidWhen": [
+    {
+      "en": "The fire is only occasional decoration.",
+      "de": "Das Feuer dient nur selten der Gemütlichkeit."
+    },
+    {
+      "en": "No cold water and drain can reach the stove.",
+      "de": "Kaltwasser und Abfluss sind am Ofen nicht möglich."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Wasserführende Öfen mit Puffer und konventionellem Wärmeerzeuger",
+      "ref": "SBZ Monteur 2012, file 361768",
+      "url": "https://www.sbz-monteur.de/sites/default/files/sbzm_pdf/file_361768.pdf"
+    },
+    {
+      "title": "Heat from solid fuel with buffer",
+      "ref": "IKZ 2009",
+      "url": "https://www.ikz.de/uploads/media/IKZH_200908_2058_026-030.pdf"
+    },
+    {
+      "title": "Vitoligno with buffer and second generator",
+      "ref": "Viessmann 4802872_1909_01",
+      "url": "https://community.viessmann.de/viessmann/attachments/viessmann/customers-wood/2546/1/4802872_1909_01.pdf"
+    }
+  ]
+}

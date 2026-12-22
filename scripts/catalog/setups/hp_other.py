@@ -29,13 +29,15 @@ def b_split(e):
            points=[(155, 140), (155, 95), (280, 95)])
     d.pipe('liquid', 'cond', 'l', 'outdoor', 'in', 'refrigerant', HPM,
            T('Refrigerant pipe back to the outdoor unit, liquid when heating.', 'Kältemittelleitung zurück zur Außeneinheit, beim Heizen flüssig.'), points=[(195, 140), (195, 164)])
-    d.pipe('prim', 'cond', 'r', 'pc0', 'in', 'flow', HPM)
+    d.pipe('prim', 'cond', 'r', 'pc0', 'in', 'flow', HPM, markers=[mk(d, 'safety_heat')])
     d.pipe('prim2', 'pc0', 'out', 'heater', 'in', 'flow', HPM)
     d.pipe('prim3', 'heater', 'out', 'vw1', 'ab', 'flow', HPM)
     em = emitter(d, 'rad', 720, 112)
     d.pipe('hflow', 'vw1', 'a', em, 'in', 'flow', HEATING, markers=[mk(d, 'trv', 0.5)])
     back = ret_backbone(d, gen=('cond', 'b'), jret_x=274)
-    d.pipe('hret', em, 'out', *back, 'return', HEATING)
+    d.pipe('hret', em, 'out', *back, 'return', HEATING,
+           T('All the water flows through the radiators. Enough of them must stay open, or the system needs an overflow valve for the minimum flow.',
+             'Das ganze Wasser fließt durch die Heizkörper. Genug davon müssen offen bleiben, sonst braucht die Anlage ein Überströmventil für den Mindestvolumenstrom.'))
     dhw_tank(d, x=360, charge_from=('vw1', 'b'), charge_pts=[(595, 420), (340, 420), (340, 484)], ret_to=('jret', 'b'), ret_pts=[(280, 508)])
     d.step(T('The outdoor unit sends hot refrigerant through two copper pipes into the house.', 'Die Außeneinheit schickt heißes Kältemittel durch zwei Kupferleitungen ins Haus.'),
            ['outdoor', 'cond'], 'heat')
@@ -80,12 +82,13 @@ def b_ground(e):
     part(d, 'pc0', 'pc0', 'pump', 460, 104, expl=T('PC0 moves water through the heat pump. It must keep a minimum flow.',
                                                    'PC0 bewegt das Wasser durch die Wärmepumpe. Sie muss einen Mindestvolumenstrom halten.'))
     part(d, 'vw1', 'vw1', 'valve_3way', 560, 104)
-    d.pipe('prim', 'hp', 'r', 'pc0', 'in', 'flow', gm)
+    d.pipe('prim', 'hp', 'r', 'pc0', 'in', 'flow', gm, markers=[mk(d, 'safety_heat')])
     d.pipe('prim2', 'pc0', 'out', 'vw1', 'ab', 'flow', gm)
     em = emitter(d, 'ufh', 700, 92)
-    d.pipe('hflow', 'vw1', 'a', em, 'in', 'flow', ['heat'], markers=[mk(d, 'limiter', 0.6)])
+    d.pipe('hflow', 'vw1', 'a', em, 'in', 'flow', ['heat'], markers=[mk(d, 'limiter_direct', 0.6)])
     back = ret_backbone(d, gen=('hp', 'b'), modes_all=gm, jret_x=354, jv_x=494)
-    d.pipe('hret', em, 'out', *back, 'return', ['heat'])
+    d.pipe('hret', em, 'out', *back, 'return', ['heat'],
+           T('Enough floor loops must stay open for the minimum flow of the heat pump.', 'Genug Fußbodenkreise müssen für den Mindestvolumenstrom der Wärmepumpe offen bleiben.'))
     dhw_tank(d, x=420, charge_from=('vw1', 'b'), charge_pts=[(595, 420), (400, 420), (400, 484)], ret_to=('jret', 'b'), ret_pts=[(360, 508)])
     d.step(T('Brine flows through pipes in the ground and picks up heat. The ground stays much warmer than the air in winter.',
              'Sole fließt durch Rohre im Erdreich und nimmt Wärme auf. Das Erdreich bleibt auch im Winter deutlich wärmer als die Luft.'), ['ground', 'pb'], 'heat')

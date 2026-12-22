@@ -1,0 +1,42 @@
+{
+  "status": "draft",
+  "prevalence": "occasional",
+  "upside": {
+    "en": "Stored warm water secures defrost and softens the temperature drop.",
+    "de": "Gespeichertes warmes Wasser sichert das Abtauen und mildert den Temperaturabfall."
+  },
+  "downside": {
+    "en": "The buffer must warm up before the radiators get full heat.",
+    "de": "Der Puffer muss erst warm werden, bevor die Heizkörper voll heizen."
+  },
+  "fitsWhen": [
+    {
+      "en": "The heat pump maker prescribes a buffer in the flow.",
+      "de": "Der Hersteller schreibt einen Puffer im Vorlauf vor."
+    },
+    {
+      "en": "The radiators hold little water and defrost needs stored heat.",
+      "de": "Die Heizkörper enthalten wenig Wasser, und das Abtauen braucht gespeicherte Wärme."
+    }
+  ],
+  "avoidWhen": [
+    {
+      "en": "The maker's manual shows the buffer in the return only.",
+      "de": "Die Anleitung des Herstellers zeigt den Puffer nur im Rücklauf."
+    },
+    {
+      "en": "All radiator valves can close and no overflow valve is planned.",
+      "de": "Alle Heizkörperventile können schließen, und kein Überströmventil ist geplant."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Dimplex Projektierungshandbuch: Pufferspeicher",
+      "url": "https://dimplex.atlassian.net/wiki/spaces/PRO/pages/3226501123/Pufferspeicher"
+    },
+    {
+      "title": "42watt: Pufferspeicher für Wärmepumpen",
+      "url": "https://42watt.de/magazin/pufferspeicher-fur-warmepumpen"
+    }
+  ]
+}

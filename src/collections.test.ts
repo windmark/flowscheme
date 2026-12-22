@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { COLLECTIONS, filterEntries, loadDiagram } from './collections'
+import { COLLECTIONS, facetIcons, filterEntries, groupEntries, loadDiagram } from './collections'
 
 const heating = COLLECTIONS.find((c) => c.id === 'heating-hydraulics')!
 
@@ -14,7 +14,7 @@ test('a diagram without own tags gets the tags of its entry', async () => {
 })
 
 test('filters match single values and list values', () => {
-  expect(filterEntries(heating, '', { source: 'district' }).map((e) => e.id)).toEqual(['district--indirect--rad--tank-3way'])
+  expect(filterEntries(heating, '', { source: 'district' }).map((e) => e.id)).toContain('district--indirect--rad--tank-pump')
   const ufh = filterEntries(heating, '', { emitters: 'ufh' })
   expect(ufh.length).toBeGreaterThan(0)
   expect(ufh.every((e) => (e.emitters as string[]).includes('ufh'))).toBe(true)
@@ -22,8 +22,23 @@ test('filters match single values and list values', () => {
 
 test('search finds words in both languages, in tags and in facet labels', () => {
   const ids = (q: string) => filterEntries(heating, q, {}).map((e) => e.id)
-  expect(ids('Fernwärme')).toContain('district--indirect--rad--tank-3way')
-  expect(ids('district heating')).toContain('district--indirect--rad--tank-3way')
+  expect(ids('Fernwärme')).toContain('district--indirect--rad--tank-pump')
+  expect(ids('district heating')).toContain('district--indirect--rad--tank-pump')
   expect(ids('Parallelpuffer').length).toBeGreaterThan(0)
   expect(ids('zzz nothing')).toEqual([])
+})
+
+test('each heating setup has a guide with sources, all four pictures and a short name that is unique in its group', () => {
+  for (const { entries } of groupEntries(heating, heating.entries)) {
+    const names = entries.map((e) => e.name?.en)
+    expect(new Set(names).size).toBe(names.length)
+  }
+  for (const e of heating.entries) {
+    expect(e.guide?.sources.length, e.id).toBeGreaterThan(0)
+    expect(Object.keys(facetIcons(heating, e)).sort(), e.id).toEqual(['bottom', 'left', 'middle', 'right'])
+  }
+})
+
+test('a verified guide names the person and the date', () => {
+  for (const e of heating.entries) if (e.guide?.status === 'verified') expect(e.guide.verifiedBy && e.guide.verifiedOn, e.id).toBeTruthy()
 })

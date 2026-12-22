@@ -33,7 +33,7 @@ def hp_front(d, dhw=True, heater=True, modes_all=('heat', 'dhw', 'defrost'), fra
     d.node('indoor', 'frame', 210, 90, label=frame_label or T('Indoor unit', 'Inneneinheit'), w=right - 210 + 20, h=100)
     part(d, 'pc0', 'pc0', 'pump', 230, 124)
     d.pipe('prim', 'outdoor', 'out', 'pc0', 'in', 'flow', modes_all,
-           T('Water from the outdoor unit.', 'Wasser von der Außeneinheit.'), markers=[mk(d, 'flex', 0.4)])
+           T('Water from the outdoor unit.', 'Wasser von der Außeneinheit.'), markers=[mk(d, 'flex', 0.25), mk(d, 'safety_heat', 0.75)])
     last = ('pc0', 'out')
     if heater:
         part(d, 'heater', 'heater', 'heater', 320, 124)
@@ -56,8 +56,7 @@ def ret_backbone(d, gen=('outdoor', 'in'), modes_all=('heat', 'dhw', 'defrost'),
     if vessel:
         d.node('jv', 'junction', jv_x, 294)
         part(d, 'vessel', 'vessel', 'expansion_vessel', jv_x - 54, 330)
-        d.pipe('ret2', 'jv', 'l', 'jret', 'r', 'return', [m for m in modes_all if m != 'dhw'] if ret2_dhw is False else list(modes_all),
-               markers=[mk(d, 'safety_heat', 0.5)])
+        d.pipe('ret2', 'jv', 'l', 'jret', 'r', 'return', [m for m in modes_all if m != 'dhw'] if ret2_dhw is False else list(modes_all))
         d.pipe('exp', 'vessel', 'p', 'jv', 'b', 'other', [])
         return ('jv', 'r')
     return ('jret', 'r')

@@ -1,0 +1,49 @@
+{
+  "status": "draft",
+  "prevalence": "common",
+  "upside": {
+    "en": "Heat pump and radiators each get their own reliable flow.",
+    "de": "Wärmepumpe und Heizkörper bekommen jeweils ihren eigenen sicheren Durchfluss."
+  },
+  "downside": {
+    "en": "Mixing in the buffer can raise the heat pump temperature and power use.",
+    "de": "Mischung im Puffer kann die Temperatur der Wärmepumpe und den Stromverbrauch erhöhen."
+  },
+  "fitsWhen": [
+    {
+      "en": "Radiator flow varies a lot because many valves close.",
+      "de": "Der Durchfluss der Heizkörper schwankt stark, weil oft Ventile schließen."
+    },
+    {
+      "en": "The old pipes have an unknown or high flow resistance.",
+      "de": "Die alten Rohre haben einen unbekannten oder hohen Widerstand."
+    }
+  ],
+  "avoidWhen": [
+    {
+      "en": "Radiator valves can stay open and the pipes are suitable for direct operation.",
+      "de": "Die Ventile können offen bleiben und die Rohre eignen sich für den Direktbetrieb."
+    },
+    {
+      "en": "There is little space in the plant room.",
+      "de": "Im Heizraum ist wenig Platz."
+    }
+  ],
+  "sources": [
+    {
+      "title": "BWP Leitfaden Hydraulik (July 2016)",
+      "ref": "Schema 3, p. 10-11",
+      "url": "https://www.diekaelte.de/sites/default/files/ulmer/file_725238.pdf"
+    },
+    {
+      "title": "Viessmann Anlagenschema Vitocal 200-S/200-A",
+      "ref": "4802417_2104_06",
+      "url": "https://community.viessmann.de/viessmann/attachments/viessmann/customers-heatpump-hybrid/44806/2/4802417_2104_06.pdf"
+    },
+    {
+      "title": "VdZ Fachinformation Wärmepumpen",
+      "ref": "p. 7",
+      "url": "https://www.shk-profi.de/download/1918450/VdZ_Waermepumpen_WEB_Einzelseiten.pdf"
+    }
+  ]
+}

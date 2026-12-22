@@ -1,0 +1,48 @@
+{
+  "status": "draft",
+  "prevalence": "occasional",
+  "upside": {
+    "en": "Two temperature levels with independent, stable flow.",
+    "de": "Zwei Temperaturen mit unabhängigem, stabilem Durchfluss."
+  },
+  "downside": {
+    "en": "More pumps and parts. A badly set separator reduces condensing.",
+    "de": "Mehr Pumpen und Teile. Eine schlecht eingestellte Weiche mindert den Brennwerteffekt."
+  },
+  "fitsWhen": [
+    {
+      "en": "Radiators and floor heating need different temperatures.",
+      "de": "Heizkörper und Fußbodenheizung brauchen verschiedene Temperaturen."
+    },
+    {
+      "en": "The circuits need more flow than the boiler pump delivers.",
+      "de": "Die Heizkreise brauchen mehr Durchfluss, als die Kesselpumpe schafft."
+    }
+  ],
+  "avoidWhen": [
+    {
+      "en": "There is only one radiator circuit.",
+      "de": "Es gibt nur einen Heizkreis mit Heizkörpern."
+    },
+    {
+      "en": "A heat pump is planned soon and the piping would change.",
+      "de": "Bald kommt eine Wärmepumpe und die Rohre würden umgebaut."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Viessmann scheme: Vitodens with separator, direct and mixed circuit, DHW tank",
+      "ref": "4802645_2302_04",
+      "url": "https://community.viessmann.de/viessmann/attachments/viessmann/customers-gas/97803/1/4802645_2302_04.pdf"
+    },
+    {
+      "title": "Viessmann scheme: Vitodens with separator and tank",
+      "ref": "4802643_2005_03",
+      "url": "https://community.viessmann.de/viessmann/attachments/viessmann/customers-gas/75163/1/4802643_2005_03.pdf"
+    },
+    {
+      "title": "Haustechnikdialog SHK-Wissen: Sicherheitsventil",
+      "url": "https://www.haustechnikdialog.de/SHKwissen/1451/Sicherheitsventil"
+    }
+  ]
+}

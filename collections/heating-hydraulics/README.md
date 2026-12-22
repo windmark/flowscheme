@@ -1,59 +1,57 @@
-# Hydraulic catalog
+# Heating hydraulics
 
-This folder holds 22 example diagrams of common heating setups. Each file follows [`docs/diagram-format.md`](../../docs/diagram-format.md). `index.json` lists all diagrams with metadata for the library. `collection.json` gives the title and the filter labels. See [`docs/collections.md`](../../docs/collections.md).
+This collection holds heating setups that installers really build in German one and two family houses. A homeowner can find the setup from a quote here and check if it fits.
 
-## Ids
+## Rules for a setup
 
-Each id has four parts, joined by `--`:
+1. Add a setup only if a published document shows that the industry builds it. A manufacturer scheme or an association guide is best.
+2. Never invent a source. If no source exists, do not add the setup.
+3. Mark every new or changed guide as `draft`. Only a person with the right knowledge sets `verified`.
 
-```text
-<source>--<hydraulics>--<emitters>--<dhw>
+## Files
+
+| File | Written by | Contents |
+|---|---|---|
+| `collection.json` | hand | Title, filters and the picture for each filter value |
+| `guides/<id>.json` | hand | Who the setup suits, sources and review status |
+| `<id>.json`, `index.json` | generator | Diagrams and the list. Do not edit them by hand. |
+
+An id has four parts: `<source>--<hydraulics>--<emitters>--<dhw>`. `collection.json` lists the values with their meaning. Two kinds of heat emitters are joined with `-`, for example `rad-ufh`.
+
+## Add or change a setup
+
+1. Change or add the function in `scripts/catalog/setups/`. Copy a similar setup and reuse the helpers in `base.py`, `common.py` and `parts.py`.
+2. Use the same node id for the same part in every setup, for example `pc1` or `vw1`. The comparison matches parts by id and symbol.
+3. Write `guides/<id>.json`. Copy an existing guide for the fields.
+4. For a new filter value, add it to `collection.json` with an `icon`. The pictures are in `src/Fingerprint.tsx`.
+5. Run `npm run catalog`. It writes the files, finds layout problems and checks the format.
+6. Run `python3 scripts/catalog/check.py --png /tmp/setups` and look at the picture.
+7. Commit the generator and the generated files together. CI fails if they do not match.
+
+## Verify a setup
+
+Open the setup in the app and check these points:
+
+1. Every loop closes, and each pump pushes in the right direction.
+2. Each mode lights the right pipes.
+3. No necessary part is missing: safety valve, expansion vessel, minimum flow, mixing valve, floor temperature limiter.
+4. The explanations and the walkthrough are correct.
+5. The guide is correct: how common it is, main reason, main drawback, when it fits and when it does not.
+6. The sources show this hydraulic.
+
+Then change the guide and run `npm run catalog`:
+
+```json
+"status": "verified",
+"verifiedBy": "Name, role",
+"verifiedOn": "2027-01-31"
 ```
 
-| Part | Values |
-|---|---|
-| `source` | `hp-air` (air to water, monoblock), `hp-air-split` (air to water, split), `hp-ground` (brine to water), `hybrid` (heat pump and gas boiler), `gas-combi`, `gas-boiler`, `biomass`, `district` |
-| `hydraulics` | `direct`, `direct-overflow`, `buffer-series-return`, `buffer-series-flow`, `buffer-2pipe`, `buffer-parallel`, `separator`, `boiler-series`, `indirect` |
-| `emitters` | `rad` (radiators), `ufh` (floor heating), `rad-ufh` (both, floor heating mixed) |
-| `dhw` | `tank-3way` (tank, diverter valve), `tank-pump` (tank, charging pump), `instant` (combi boiler), `fresh-water-station`, `dhw-heat-pump` (separate hot-water heat pump) |
-
-The file name is `<id>.json`.
-
-## index.json
-
-Each entry has these fields:
-
-| Field | Meaning |
-|---|---|
-| `id`, `file` | Id and file name |
-| `title`, `summary` | Texts in English and German |
-| `source`, `hydraulics`, `emitters`, `dhw` | The four id parts as separate fields. `emitters` is a list. |
-| `tags` | Search words in English and German, for example `Trennpuffer` or `Kombitherme` |
+[REVIEW.md](REVIEW.md) lists the open questions. Remove a question when you have answered it.
 
 ## Conventions in the diagrams
 
-- Modes: heat pumps use `heat`, `dhw`, `defrost`, and `cool` where cooling applies. Gas, biomass and district heating use `heat` and `dhw`. Hybrids add `gas`.
-- Drinking water pipes (`hot`, `cold`) carry flow in every mode, because a tap can open at any time.
-- The app has no mixing valve symbol. A mixed circuit uses a junction `jmix` with a "Mixing valve" marker just before it, and a bypass pipe from the return junction `jby`.
-- Oil boilers use the same piping as the `gas-boiler` diagrams. Their tags say `oil (same piping)`.
-
-## Known gaps
-
-These setups are common but need symbols that the app does not have yet:
-
-| Setup | Missing symbol |
-|---|---|
-| Solar thermal for hot water or heating support | Solar collector, tank with two coils |
-| Combi store (tank in tank, or buffer with a hot-water coil) | Tank with zones or an internal coil |
-| PV surplus heater in the tank | Heating rod on a tank |
-| Mixed circuits drawn as real 3-way mixers | Mixing valve with a free port orientation |
-| Wood stove with a water jacket | Stove |
-
-## Change a setup
-
-The files `<id>.json` and `index.json` are generated. Do not edit them by hand.
-
-1. Change the setup in `scripts/catalog/setups/`.
-2. Run `npm run catalog`. It writes the files, finds overlapping parts and pipes that cross a part, and checks the format.
-3. Run `python3 scripts/catalog/check.py --png /tmp/setups` and look at the picture of the setup.
-4. Commit the generator and the generated files together. CI fails if they do not match.
+- Modes: heat pumps use `heat`, `dhw`, `defrost`, and `cool` where cooling applies. Boilers use `heat` and `dhw`. Hybrids add `gas`, solar setups add `solar`.
+- Tap water pipes (`hot`, `cold`) carry flow in every mode, because a tap can open at any time.
+- An overflow valve is a marker on a bypass pipe without a mode, because it opens only when room valves close.
+- Oil boilers without a mixing valve use the same piping as the `gas-boiler` setups.

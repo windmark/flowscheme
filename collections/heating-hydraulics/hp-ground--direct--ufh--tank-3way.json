@@ -142,8 +142,8 @@
           "de": "VW1"
         },
         "explanation": {
-          "en": "The 3-way valve sends the hot water either to the heating or to the hot-water tank. It never does both at the same time.",
-          "de": "Das 3-Wege-Ventil schickt das warme Wasser entweder in die Heizung oder in den Warmwasserspeicher. Es macht nie beides gleichzeitig."
+          "en": "The 3-way valve sends the warm heating water to the heating or to the coil in the hot-water tank. It never does both at once.",
+          "de": "Das 3-Wege-Ventil schickt das warme Heizwasser in die Heizung oder in die Wendel des Warmwasserspeichers. Es macht nie beides gleichzeitig."
         }
       }
     },
@@ -357,7 +357,21 @@
           "dhw"
         ],
         "points": [],
-        "markers": []
+        "markers": [
+          {
+            "id": "m2",
+            "t": 0.5,
+            "label": "2",
+            "name": {
+              "en": "Safety valve and air vent",
+              "de": "Sicherheitsventil und Entlüfter"
+            },
+            "explanation": {
+              "en": "The safety valve releases water above about 3 bar. Nothing may shut it off from the heat source. A gauge shows the pressure, and a vent lets trapped air out.",
+              "de": "Das Sicherheitsventil lässt ab etwa 3 bar Wasser ab. Es darf vom Wärmeerzeuger nicht absperrbar sein. Ein Manometer zeigt den Druck, ein Entlüfter lässt eingeschlossene Luft heraus."
+            }
+          }
+        ]
       }
     },
     {
@@ -390,16 +404,16 @@
         "points": [],
         "markers": [
           {
-            "id": "m2",
+            "id": "m3",
             "t": 0.6,
-            "label": "2",
+            "label": "3",
             "name": {
-              "en": "Safety temperature limiter",
-              "de": "Sicherheitstemperaturwächter"
+              "en": "Floor temperature limiter",
+              "de": "Temperaturwächter Fußboden"
             },
             "explanation": {
-              "en": "Switches off the pump of this circuit if the flow water gets too hot for the screed.",
-              "de": "Schaltet die Pumpe dieses Kreises ab, wenn das Vorlaufwasser für den Estrich zu heiß wird."
+              "en": "Stops the heat source, the backup heater and the pump if the water gets too hot for the floor.",
+              "de": "Stoppt Wärmeerzeuger, Heizstab und Pumpe, wenn das Wasser für den Boden zu heiß wird."
             }
           }
         ]
@@ -420,9 +434,9 @@
         "points": [],
         "markers": [
           {
-            "id": "m3",
+            "id": "m4",
             "t": 0.5,
-            "label": "3",
+            "label": "4",
             "name": {
               "en": "Filter and magnet",
               "de": "Filter mit Magnet"
@@ -451,21 +465,7 @@
           "heat"
         ],
         "points": [],
-        "markers": [
-          {
-            "id": "m4",
-            "t": 0.5,
-            "label": "4",
-            "name": {
-              "en": "Safety valve and air vent",
-              "de": "Sicherheitsventil und Entlüfter"
-            },
-            "explanation": {
-              "en": "The safety valve releases water above about 3 bar. A pressure gauge shows the pressure, and an air vent lets trapped air out.",
-              "de": "Das Sicherheitsventil lässt ab etwa 3 bar Wasser ab. Ein Manometer zeigt den Druck, ein Entlüfter lässt eingeschlossene Luft heraus."
-            }
-          }
-        ]
+        "markers": []
       }
     },
     {
@@ -498,7 +498,11 @@
             300.0
           ]
         ],
-        "markers": []
+        "markers": [],
+        "explanation": {
+          "en": "Enough floor loops must stay open for the minimum flow of the heat pump.",
+          "de": "Genug Fußbodenkreise müssen für den Mindestvolumenstrom der Wärmepumpe offen bleiben."
+        }
       }
     },
     {

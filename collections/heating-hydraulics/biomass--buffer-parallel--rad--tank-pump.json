@@ -98,8 +98,8 @@
           "de": "Groß"
         },
         "explanation": {
-          "en": "Pellet boilers need about 20 to 30 litres per kW, log boilers 50 litres or more. The buffer stores the heat of a whole burn and gives it to the house over hours.",
-          "de": "Pelletkessel brauchen etwa 20 bis 30 Liter pro kW, Scheitholzkessel 50 Liter oder mehr. Der Puffer speichert die Wärme eines ganzen Abbrands und gibt sie über Stunden an das Haus ab."
+          "en": "The German rules ask for at least 20 litres per kW for pellet boilers and 55 for log boilers. The buffer gives the stored heat to the house over hours.",
+          "de": "Vorgeschrieben sind mindestens 20 Liter pro kW für Pelletkessel und 55 für Scheitholzkessel. Der Puffer gibt die gespeicherte Wärme über Stunden an das Haus ab."
         }
       }
     },
@@ -308,8 +308,8 @@
               "de": "Sicherheitsventil und Entlüfter"
             },
             "explanation": {
-              "en": "The safety valve releases water above about 3 bar. A pressure gauge shows the pressure, and an air vent lets trapped air out.",
-              "de": "Das Sicherheitsventil lässt ab etwa 3 bar Wasser ab. Ein Manometer zeigt den Druck, ein Entlüfter lässt eingeschlossene Luft heraus."
+              "en": "The safety valve releases water above about 3 bar. Nothing may shut it off from the heat source. A gauge shows the pressure, and a vent lets trapped air out.",
+              "de": "Das Sicherheitsventil lässt ab etwa 3 bar Wasser ab. Es darf vom Wärmeerzeuger nicht absperrbar sein. Ein Manometer zeigt den Druck, ein Entlüfter lässt eingeschlossene Luft heraus."
             }
           }
         ]

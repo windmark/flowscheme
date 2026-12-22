@@ -44,10 +44,11 @@ def gas_system_front(d):
     """Boiler, boiler pump and diverter valve along y = 140. Returns ('vw1', 'a')."""
     gas_boiler(d)
     d.node('pb', 'pump', 230, 124, label=T('Pump', 'Pumpe'),
-           expl=T('The boiler pump moves water through the boiler and the system. In wall-hung boilers it is built in.',
-                  'Die Kesselpumpe bewegt das Wasser durch Kessel und Anlage. In Wandkesseln ist sie eingebaut.'))
+           expl=T('The boiler pump moves the heating water out of the boiler. In wall-hung boilers it is built in.',
+                  'Die Kesselpumpe fördert das Heizwasser aus dem Kessel. In Wandkesseln ist sie eingebaut.'))
     part(d, 'vw1', 'vw1', 'valve_3way', 320, 124)
-    d.pipe('prim', 'boiler', 'r', 'pb', 'in', 'flow', ['heat', 'dhw'], T('Hot water from the boiler.', 'Heißes Wasser vom Kessel.'))
+    d.pipe('prim', 'boiler', 'r', 'pb', 'in', 'flow', ['heat', 'dhw'], T('Hot heating water from the boiler.', 'Heißes Heizwasser vom Kessel.'),
+           markers=[mk(d, 'safety_heat')])
     d.pipe('prim2', 'pb', 'out', 'vw1', 'ab', 'flow', ['heat', 'dhw'])
     return ('vw1', 'a')
 
@@ -90,7 +91,8 @@ def b_gas_pump(e):
            expl=T('The tank charging pump runs only when the tank needs heat. The controller usually gives hot water priority.',
                   'Die Speicherladepumpe läuft nur, wenn der Speicher Wärme braucht. Die Regelung gibt meist dem Warmwasser Vorrang.'))
     em = emitter(d, 'rad', 400, 112)
-    d.pipe('prim', 'boiler', 'r', 'js', 'l', 'flow', ['heat', 'dhw'], T('Hot water from the boiler.', 'Heißes Wasser vom Kessel.'))
+    d.pipe('prim', 'boiler', 'r', 'js', 'l', 'flow', ['heat', 'dhw'], T('Hot heating water from the boiler.', 'Heißes Heizwasser vom Kessel.'),
+           markers=[mk(d, 'safety_heat')])
     d.pipe('hflow', 'js', 'r', 'pch', 'in', 'flow', ['heat'])
     d.pipe('hflow2', 'pch', 'out', em, 'in', 'flow', ['heat'], markers=[mk(d, 'check', 0.3), mk(d, 'trv_gen', 0.8)])
     d.pipe('lflow', 'js', 'b', 'pcl', 'in', 'flow', ['dhw'])
@@ -117,7 +119,7 @@ def b_gas_sep(e):
     modes(d, GAS_MODES, ('heat', 'dhw'))
     front = gas_system_front(d)
     back = ret_backbone(d, gen=('boiler', 'b'), modes_all=('heat', 'dhw'), jret_x=64, jv_x=194)
-    em, uf = parallel(d, front, ufh_mixed=True, separator=True, buffer_x=450, back=back, heat_modes=('heat',))
+    em, uf = parallel(d, front, ufh_mixed=True, separator=True, buffer_x=450, back=back, heat_modes=('heat',), trv='trv_gen')
     dhw_tank(d, charge_from=('vw1', 'b'), charge_pts=[(355, 420), (280, 420), (280, 484)], ret_to=('jret', 'b'), ret_pts=[(70, 508)])
     d.step(T('The boiler and its pump feed the separator.', 'Der Kessel und seine Pumpe speisen die Weiche.'), ['boiler', 'pb', 'vw1', 'separator'], 'heat')
     d.step(T('PC1 takes hot water to the radiators.', 'PC1 holt heißes Wasser zu den Heizkörpern.'), ['separator', 'pc1', em], 'heat')

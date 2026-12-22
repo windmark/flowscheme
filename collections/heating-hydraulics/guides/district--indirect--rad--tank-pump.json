@@ -1,0 +1,54 @@
+{
+  "status": "draft",
+  "prevalence": "rare",
+  "upside": {
+    "en": "No boiler, chimney or fuel store in the house.",
+    "de": "Kein Kessel, Schornstein oder Brennstofflager im Haus."
+  },
+  "downside": {
+    "en": "The home is tied to one supplier and its prices.",
+    "de": "Man ist an einen Versorger und seine Preise gebunden."
+  },
+  "fitsWhen": [
+    {
+      "en": "A district heating network runs in the street.",
+      "de": "In der Straße liegt ein Fernwärmenetz."
+    },
+    {
+      "en": "The utility's connection rules allow this station.",
+      "de": "Die Anschlussregeln des Versorgers erlauben diese Station."
+    }
+  ],
+  "avoidWhen": [
+    {
+      "en": "The offered price formula is unclear or very high.",
+      "de": "Die Preisformel ist unklar oder sehr hoch."
+    },
+    {
+      "en": "The radiators cannot keep the return temperature low enough.",
+      "de": "Die Heizkörper halten die geforderte Rücklauftemperatur nicht ein."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Danfoss VXe Solo HWS substation instructions",
+      "url": "https://assets.danfoss.com/documents/367218/AM440968191606de-000201.pdf"
+    },
+    {
+      "title": "Mainova TAB Heizwasser, annex HW3-2",
+      "url": "https://mainova.de/resource/blob/30354/faac38510f4fe3a57dde20b21ceea8ac/versorgungsbedingungen-tabhw-anhang-hw3-2-data.pdf"
+    },
+    {
+      "title": "enercity Handbuch Fernwärme-Kompaktstation",
+      "url": "https://www.enercity.de/assets/cms/enercity-de/Privatkunden/Produkte/Waerme/Fernwaerme/Downloads/Handbuch_Fernwarrme_Kompaktstation-04_2025.pdf"
+    },
+    {
+      "title": "BDEW: Beheizungsstruktur 2025",
+      "url": "https://www.bdew.de/media/documents/Wohnungsbestand_Beheizungsstruktur_2025_online_o_dw_jaehrlich_CMi_19062026.pdf"
+    },
+    {
+      "title": "Haustechnikdialog SHK-Wissen: Sicherheitsventil",
+      "url": "https://www.haustechnikdialog.de/SHKwissen/1451/Sicherheitsventil"
+    }
+  ]
+}

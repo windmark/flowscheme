@@ -147,8 +147,8 @@
           "de": "VW1"
         },
         "explanation": {
-          "en": "The 3-way valve sends the hot water either to the heating or to the hot-water tank. It never does both at the same time.",
-          "de": "Das 3-Wege-Ventil schickt das warme Wasser entweder in die Heizung oder in den Warmwasserspeicher. Es macht nie beides gleichzeitig."
+          "en": "The 3-way valve sends the warm heating water to the heating or to the coil in the hot-water tank. It never does both at once.",
+          "de": "Das 3-Wege-Ventil schickt das warme Heizwasser in die Heizung oder in die Wendel des Warmwasserspeichers. Es macht nie beides gleichzeitig."
         }
       }
     },
@@ -348,7 +348,21 @@
           "defrost"
         ],
         "points": [],
-        "markers": []
+        "markers": [
+          {
+            "id": "m1",
+            "t": 0.5,
+            "label": "1",
+            "name": {
+              "en": "Safety valve and air vent",
+              "de": "Sicherheitsventil und Entlüfter"
+            },
+            "explanation": {
+              "en": "The safety valve releases water above about 3 bar. Nothing may shut it off from the heat source. A gauge shows the pressure, and a vent lets trapped air out.",
+              "de": "Das Sicherheitsventil lässt ab etwa 3 bar Wasser ab. Es darf vom Wärmeerzeuger nicht absperrbar sein. Ein Manometer zeigt den Druck, ein Entlüfter lässt eingeschlossene Luft heraus."
+            }
+          }
+        ]
       }
     },
     {
@@ -400,9 +414,9 @@
         "points": [],
         "markers": [
           {
-            "id": "m1",
+            "id": "m2",
             "t": 0.5,
-            "label": "1",
+            "label": "2",
             "name": {
               "en": "Thermostatic valves",
               "de": "Thermostatventile"
@@ -431,9 +445,9 @@
         "points": [],
         "markers": [
           {
-            "id": "m2",
+            "id": "m3",
             "t": 0.5,
-            "label": "2",
+            "label": "3",
             "name": {
               "en": "Filter and magnet",
               "de": "Filter mit Magnet"
@@ -463,21 +477,7 @@
           "defrost"
         ],
         "points": [],
-        "markers": [
-          {
-            "id": "m3",
-            "t": 0.5,
-            "label": "3",
-            "name": {
-              "en": "Safety valve and air vent",
-              "de": "Sicherheitsventil und Entlüfter"
-            },
-            "explanation": {
-              "en": "The safety valve releases water above about 3 bar. A pressure gauge shows the pressure, and an air vent lets trapped air out.",
-              "de": "Das Sicherheitsventil lässt ab etwa 3 bar Wasser ab. Ein Manometer zeigt den Druck, ein Entlüfter lässt eingeschlossene Luft heraus."
-            }
-          }
-        ]
+        "markers": []
       }
     },
     {
@@ -511,7 +511,11 @@
             300.0
           ]
         ],
-        "markers": []
+        "markers": [],
+        "explanation": {
+          "en": "All the water flows through the radiators. Enough of them must stay open, or the system needs an overflow valve for the minimum flow.",
+          "de": "Das ganze Wasser fließt durch die Heizkörper. Genug davon müssen offen bleiben, sonst braucht die Anlage ein Überströmventil für den Mindestvolumenstrom."
+        }
       }
     },
     {

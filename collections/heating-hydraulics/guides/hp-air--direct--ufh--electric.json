@@ -1,0 +1,40 @@
+{
+  "status": "draft",
+  "prevalence": "occasional",
+  "upside": {
+    "en": "Cheap to install and no standing losses.",
+    "de": "Günstig im Einbau und ohne Speicherverluste."
+  },
+  "downside": {
+    "en": "Uses several times more power for hot water than a heat pump.",
+    "de": "Braucht für Warmwasser ein Mehrfaches an Strom gegenüber der Wärmepumpe."
+  },
+  "fitsWhen": [
+    {
+      "en": "Taps are far apart and little hot water is used.",
+      "de": "Die Zapfstellen liegen weit auseinander und der Verbrauch ist gering."
+    }
+  ],
+  "avoidWhen": [
+    {
+      "en": "A family uses much hot water.",
+      "de": "Eine Familie braucht viel Warmwasser."
+    },
+    {
+      "en": "The house connection cannot supply the heaters.",
+      "de": "Der Hausanschluss kann die Geräte nicht versorgen."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Factsheet Trinkwarmwasserkonzepte",
+      "ref": "Umweltbundesamt, sections 3.2.2 and 3.3",
+      "url": "https://www.umweltbundesamt.de/sites/default/files/medien/11850/publikationen/factsheet_trinkwarmwasserkonzepte.pdf"
+    },
+    {
+      "title": "Wie erzeuge ich Warmwasser, wenn ich mit einer Wärmepumpe heize?",
+      "ref": "Verbraucherzentrale NRW",
+      "url": "https://www.verbraucherzentrale.nrw/wissen/energie/heizen-und-warmwasser/wie-erzeuge-ich-warmwasser-wenn-ich-mit-einer-waermepumpe-heize-114880"
+    }
+  ]
+}

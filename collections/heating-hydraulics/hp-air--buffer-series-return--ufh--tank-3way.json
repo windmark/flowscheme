@@ -127,15 +127,25 @@
           "de": "VW1"
         },
         "explanation": {
-          "en": "The 3-way valve sends the hot water either to the heating or to the hot-water tank. It never does both at the same time.",
-          "de": "Das 3-Wege-Ventil schickt das warme Wasser entweder in die Heizung oder in den Warmwasserspeicher. Es macht nie beides gleichzeitig."
+          "en": "The 3-way valve sends the warm heating water to the heating or to the coil in the hot-water tank. It never does both at once.",
+          "de": "Das 3-Wege-Ventil schickt das warme Heizwasser in die Heizung oder in die Wendel des Warmwasserspeichers. Es macht nie beides gleichzeitig."
         }
+      }
+    },
+    {
+      "id": "jf",
+      "position": {
+        "x": 674,
+        "y": 134
+      },
+      "data": {
+        "symbol": "junction"
       }
     },
     {
       "id": "ufh",
       "position": {
-        "x": 620,
+        "x": 760,
         "y": 112
       },
       "data": {
@@ -170,6 +180,16 @@
           "en": "The buffer sits in the return pipe. All water flows through it in one direction, and there is no second pump. It adds water volume for defrost and fewer compressor starts.",
           "de": "Der Puffer sitzt im Rücklauf. Das ganze Wasser fließt in einer Richtung hindurch, es gibt keine zweite Pumpe. Er bringt Wasservolumen für das Abtauen und weniger Verdichterstarts."
         }
+      }
+    },
+    {
+      "id": "jr",
+      "position": {
+        "x": 674,
+        "y": 222
+      },
+      "data": {
+        "symbol": "junction"
       }
     },
     {
@@ -289,7 +309,7 @@
         "markers": [
           {
             "id": "m1",
-            "t": 0.4,
+            "t": 0.25,
             "label": "1",
             "name": {
               "en": "Flexible hoses",
@@ -298,6 +318,19 @@
             "explanation": {
               "en": "Flexible hoses stop compressor vibration from going into the house pipes.",
               "de": "Flexschläuche verhindern, dass Vibrationen des Verdichters in die Hausleitungen gehen."
+            }
+          },
+          {
+            "id": "m2",
+            "t": 0.75,
+            "label": "2",
+            "name": {
+              "en": "Safety valve and air vent",
+              "de": "Sicherheitsventil und Entlüfter"
+            },
+            "explanation": {
+              "en": "The safety valve releases water above about 3 bar. Nothing may shut it off from the heat source. A gauge shows the pressure, and a vent lets trapped air out.",
+              "de": "Das Sicherheitsventil lässt ab etwa 3 bar Wasser ab. Es darf vom Wärmeerzeuger nicht absperrbar sein. Ein Manometer zeigt den Druck, ein Entlüfter lässt eingeschlossene Luft heraus."
             }
           }
         ],
@@ -345,6 +378,22 @@
       "id": "hflow",
       "source": "vw1",
       "sourceHandle": "a",
+      "target": "jf",
+      "targetHandle": "l",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "heat",
+          "defrost"
+        ],
+        "points": [],
+        "markers": []
+      }
+    },
+    {
+      "id": "hflow2",
+      "source": "jf",
+      "sourceHandle": "r",
       "target": "ufh",
       "targetHandle": "in",
       "data": {
@@ -356,16 +405,16 @@
         "points": [],
         "markers": [
           {
-            "id": "m2",
-            "t": 0.6,
-            "label": "2",
+            "id": "m3",
+            "t": 0.5,
+            "label": "3",
             "name": {
-              "en": "Safety temperature limiter",
-              "de": "Sicherheitstemperaturwächter"
+              "en": "Floor temperature limiter",
+              "de": "Temperaturwächter Fußboden"
             },
             "explanation": {
-              "en": "Switches off the pump of this circuit if the flow water gets too hot for the screed.",
-              "de": "Schaltet die Pumpe dieses Kreises ab, wenn das Vorlaufwasser für den Estrich zu heiß wird."
+              "en": "Stops the heat source, the backup heater and the pump if the water gets too hot for the floor.",
+              "de": "Stoppt Wärmeerzeuger, Heizstab und Pumpe, wenn das Wasser für den Boden zu heiß wird."
             }
           }
         ]
@@ -375,8 +424,8 @@
       "id": "hret",
       "source": "ufh",
       "sourceHandle": "out",
-      "target": "buffer",
-      "targetHandle": "r1",
+      "target": "jr",
+      "targetHandle": "r",
       "data": {
         "kind": "return",
         "modes": [
@@ -385,14 +434,61 @@
         ],
         "points": [
           [
-            690.0,
+            830.0,
             228.0
           ]
         ],
+        "markers": []
+      }
+    },
+    {
+      "id": "hret2",
+      "source": "jr",
+      "sourceHandle": "l",
+      "target": "buffer",
+      "targetHandle": "r1",
+      "data": {
+        "kind": "return",
+        "modes": [
+          "heat",
+          "defrost"
+        ],
+        "points": [],
         "markers": [],
         "explanation": {
-          "en": "The return water enters the buffer at the top. A series buffer does not secure the minimum flow: keep one room fully open or fit an overflow valve.",
-          "de": "Das Rücklaufwasser tritt oben in den Puffer ein. Ein Reihenpuffer sichert nicht den Mindestvolumenstrom: einen Raum voll offen lassen oder ein Überströmventil einbauen."
+          "en": "The return water enters the buffer at the top. A series buffer adds water, but it does not secure the minimum flow. The overflow valve does that.",
+          "de": "Das Rücklaufwasser tritt oben in den Puffer ein. Ein Reihenpuffer bringt Wasser, sichert aber nicht den Mindestvolumenstrom. Das macht das Überströmventil."
+        }
+      }
+    },
+    {
+      "id": "bypass",
+      "source": "jf",
+      "sourceHandle": "b",
+      "target": "jr",
+      "targetHandle": "t",
+      "data": {
+        "kind": "flow",
+        "modes": [],
+        "points": [],
+        "markers": [
+          {
+            "id": "m4",
+            "t": 0.5,
+            "label": "4",
+            "name": {
+              "en": "Overflow valve",
+              "de": "Überströmventil"
+            },
+            "explanation": {
+              "en": "A spring-loaded valve between flow and return. It opens when too many room valves close, so water keeps moving through the heat pump. In normal operation it should stay closed.",
+              "de": "Ein federbelastetes Ventil zwischen Vor- und Rücklauf. Es öffnet, wenn zu viele Raumventile schließen, damit weiter Wasser durch die Wärmepumpe fließt. Im Normalbetrieb soll es geschlossen bleiben."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "This bypass only carries water when room valves close and the pressure rises. The buffer stays in the loop, so its water keeps moving too.",
+          "de": "Dieser Bypass führt nur Wasser, wenn Raumventile schließen und der Druck steigt. Der Puffer bleibt im Kreis, sein Wasser bewegt sich also mit."
         }
       }
     },
@@ -417,9 +513,9 @@
         ],
         "markers": [
           {
-            "id": "m3",
+            "id": "m5",
             "t": 0.5,
-            "label": "3",
+            "label": "5",
             "name": {
               "en": "Filter and magnet",
               "de": "Filter mit Magnet"
@@ -449,21 +545,7 @@
           "defrost"
         ],
         "points": [],
-        "markers": [
-          {
-            "id": "m4",
-            "t": 0.5,
-            "label": "4",
-            "name": {
-              "en": "Safety valve and air vent",
-              "de": "Sicherheitsventil und Entlüfter"
-            },
-            "explanation": {
-              "en": "The safety valve releases water above about 3 bar. A pressure gauge shows the pressure, and an air vent lets trapped air out.",
-              "de": "Das Sicherheitsventil lässt ab etwa 3 bar Wasser ab. Ein Manometer zeigt den Druck, ein Entlüfter lässt eingeschlossene Luft heraus."
-            }
-          }
-        ]
+        "markers": []
       }
     },
     {
@@ -536,9 +618,9 @@
         "points": [],
         "markers": [
           {
-            "id": "m5",
+            "id": "m6",
             "t": 0.5,
-            "label": "5",
+            "label": "6",
             "name": {
               "en": "Safety group",
               "de": "Sicherheitsgruppe"

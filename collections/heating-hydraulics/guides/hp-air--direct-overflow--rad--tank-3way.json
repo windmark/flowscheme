@@ -1,0 +1,48 @@
+{
+  "status": "draft",
+  "prevalence": "common",
+  "upside": {
+    "en": "A cheap safeguard for the minimum flow, without a buffer.",
+    "de": "Günstige Absicherung des Mindestdurchflusses ohne Puffer."
+  },
+  "downside": {
+    "en": "An open valve returns warm water and lowers efficiency.",
+    "de": "Ein offenes Ventil führt warmes Wasser zurück und senkt die Effizienz."
+  },
+  "fitsWhen": [
+    {
+      "en": "Some radiators always stay open, and valves close only now and then.",
+      "de": "Einige Heizkörper bleiben immer offen, Ventile schließen nur gelegentlich."
+    },
+    {
+      "en": "The open part of the system holds enough water for defrost.",
+      "de": "Der offene Teil der Anlage enthält genug Wasser zum Abtauen."
+    }
+  ],
+  "avoidWhen": [
+    {
+      "en": "The overflow valve would be open most of the time.",
+      "de": "Das Überströmventil wäre meistens offen."
+    },
+    {
+      "en": "The system holds very little water. Then a buffer is needed.",
+      "de": "Die Anlage enthält sehr wenig Wasser. Dann braucht es einen Puffer."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Vaillant aroTHERM plus system installation manual",
+      "ref": "schemes 0020283760 and 0020199448",
+      "url": "https://kontakt.vaillant.de/downloads-1/anleitungen-1/arotherm-plus-3/0020292278-01-2547045.pdf"
+    },
+    {
+      "title": "BWP Leitfaden Hydraulik (July 2016)",
+      "ref": "Schema 1, p. 6-7",
+      "url": "https://www.waermepumpe.de/uploads/media/BWP_LF_Hydraulik_final_web.pdf"
+    },
+    {
+      "title": "wp-check360: Einkreis-Hydraulik",
+      "url": "https://wp-check360.de/wissen/n/hydraulik-einkreis"
+    }
+  ]
+}

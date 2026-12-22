@@ -127,8 +127,8 @@
           "de": "VW1"
         },
         "explanation": {
-          "en": "The 3-way valve sends the hot water either to the heating or to the hot-water tank. It never does both at the same time.",
-          "de": "Das 3-Wege-Ventil schickt das warme Wasser entweder in die Heizung oder in den Warmwasserspeicher. Es macht nie beides gleichzeitig."
+          "en": "The 3-way valve sends the warm heating water to the heating or to the coil in the hot-water tank. It never does both at once.",
+          "de": "Das 3-Wege-Ventil schickt das warme Heizwasser in die Heizung oder in die Wendel des Warmwasserspeichers. Es macht nie beides gleichzeitig."
         }
       }
     },
@@ -267,7 +267,7 @@
         "markers": [
           {
             "id": "m1",
-            "t": 0.4,
+            "t": 0.25,
             "label": "1",
             "name": {
               "en": "Flexible hoses",
@@ -276,6 +276,19 @@
             "explanation": {
               "en": "Flexible hoses stop compressor vibration from going into the house pipes.",
               "de": "Flexschläuche verhindern, dass Vibrationen des Verdichters in die Hausleitungen gehen."
+            }
+          },
+          {
+            "id": "m2",
+            "t": 0.75,
+            "label": "2",
+            "name": {
+              "en": "Safety valve and air vent",
+              "de": "Sicherheitsventil und Entlüfter"
+            },
+            "explanation": {
+              "en": "The safety valve releases water above about 3 bar. Nothing may shut it off from the heat source. A gauge shows the pressure, and a vent lets trapped air out.",
+              "de": "Das Sicherheitsventil lässt ab etwa 3 bar Wasser ab. Es darf vom Wärmeerzeuger nicht absperrbar sein. Ein Manometer zeigt den Druck, ein Entlüfter lässt eingeschlossene Luft heraus."
             }
           }
         ],
@@ -334,9 +347,9 @@
         "points": [],
         "markers": [
           {
-            "id": "m2",
+            "id": "m3",
             "t": 0.6,
-            "label": "2",
+            "label": "3",
             "name": {
               "en": "Thermostatic valves",
               "de": "Thermostatventile"
@@ -374,9 +387,9 @@
         ],
         "markers": [
           {
-            "id": "m3",
+            "id": "m4",
             "t": 0.5,
-            "label": "3",
+            "label": "4",
             "name": {
               "en": "Filter and magnet",
               "de": "Filter mit Magnet"
@@ -406,21 +419,7 @@
           "defrost"
         ],
         "points": [],
-        "markers": [
-          {
-            "id": "m4",
-            "t": 0.5,
-            "label": "4",
-            "name": {
-              "en": "Safety valve and air vent",
-              "de": "Sicherheitsventil und Entlüfter"
-            },
-            "explanation": {
-              "en": "The safety valve releases water above about 3 bar. A pressure gauge shows the pressure, and an air vent lets trapped air out.",
-              "de": "Das Sicherheitsventil lässt ab etwa 3 bar Wasser ab. Ein Manometer zeigt den Druck, ein Entlüfter lässt eingeschlossene Luft heraus."
-            }
-          }
-        ]
+        "markers": []
       }
     },
     {
@@ -456,8 +455,8 @@
         ],
         "markers": [],
         "explanation": {
-          "en": "All the heat pump flow passes through the heating. At least one room or loop must always stay fully open, so enough water flows.",
-          "de": "Der ganze Volumenstrom der Wärmepumpe fließt durch die Heizung. Mindestens ein Raum oder Kreis muss immer voll offen bleiben, damit genug Wasser fließt."
+          "en": "All the water flows through the heating. Enough radiators or loops must stay open for the minimum flow of the heat pump. One small room may not be enough.",
+          "de": "Das ganze Wasser fließt durch die Heizung. Genug Heizkörper oder Kreise müssen offen bleiben, damit der Mindestvolumenstrom der Wärmepumpe reicht. Ein kleiner Raum genügt oft nicht."
         }
       }
     },

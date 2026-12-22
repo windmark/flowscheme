@@ -1,0 +1,53 @@
+{
+  "status": "draft",
+  "prevalence": "occasional",
+  "upside": {
+    "en": "Frost cannot damage water pipes outside.",
+    "de": "Frost kann draußen keine Wasserleitungen beschädigen."
+  },
+  "downside": {
+    "en": "Refrigerant pipes need a certified installer.",
+    "de": "Die Kältemittelleitungen brauchen einen zertifizierten Fachbetrieb."
+  },
+  "fitsWhen": [
+    {
+      "en": "No heating water pipe should run outdoors.",
+      "de": "Es soll keine Heizwasserleitung im Freien liegen."
+    },
+    {
+      "en": "Radiator flow is high enough and stays open.",
+      "de": "Der Durchfluss der Heizkörper ist hoch genug und bleibt offen."
+    }
+  ],
+  "avoidWhen": [
+    {
+      "en": "No installer with refrigerant certification is available.",
+      "de": "Kein Betrieb mit Kältemittel-Zertifikat ist verfügbar."
+    },
+    {
+      "en": "Many radiator valves close and no bypass is planned.",
+      "de": "Viele Ventile schließen und es ist keine Überströmung geplant."
+    }
+  ],
+  "sources": [
+    {
+      "title": "BWP Leitfaden Hydraulik (July 2016)",
+      "ref": "Schema 1, p. 6-7",
+      "url": "https://www.diekaelte.de/sites/default/files/ulmer/file_725238.pdf"
+    },
+    {
+      "title": "Daikin Altherma Installer reference guide EHVH/ERGA (split)",
+      "ref": "sections 6.4.3, 7.8.3",
+      "url": "https://www.daikin.co.uk/content/dam/document-library/Installer-reference-guide/heat/air-to-water-heat-pump-low-temperature/EHVH-UD6V,ERGA04-08DVA_4PEN618956-1_Installer%20reference%20guide_English.pdf"
+    },
+    {
+      "title": "Viessmann Anlagenschema Vitocal 200",
+      "ref": "4802415_2102_05",
+      "url": "https://community.viessmann.de/viessmann/attachments/viessmann/customers-heatpump-hybrid/63341/1/4802415_2102_05.pdf"
+    },
+    {
+      "title": "BWP Branchenstudie 2026",
+      "url": "https://www.tab.de/download/2354832/2026-03-30_BWP-Branchenstudie_2026_final.pdf"
+    }
+  ]
+}

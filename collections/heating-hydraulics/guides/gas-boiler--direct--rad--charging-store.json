@@ -1,0 +1,36 @@
+{
+  "status": "draft",
+  "prevalence": "common",
+  "upside": {
+    "en": "Much hot water from a small tank.",
+    "de": "Viel Warmwasser aus einem kleinen Speicher."
+  },
+  "downside": {
+    "en": "More parts inside. Limescale can block the exchanger.",
+    "de": "Mehr Teile im Gerät. Kalk kann den Wärmetauscher zusetzen."
+  },
+  "fitsWhen": [
+    {
+      "en": "Space is tight and no separate tank fits.",
+      "de": "Der Platz ist knapp und ein eigener Speicher passt nicht."
+    }
+  ],
+  "avoidWhen": [
+    {
+      "en": "The water is very hard and nobody maintains the plate exchanger.",
+      "de": "Das Wasser ist sehr hart und niemand wartet den Plattenwärmetauscher."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Vitodens 222-F/333-F hydraulic plan",
+      "ref": "Viessmann 4802673_2104_03",
+      "url": "https://community.viessmann.de/viessmann/attachments/viessmann/customers-gas/107651/1/4802673_03_2104.pdf"
+    },
+    {
+      "title": "Schichtenspeicherung",
+      "ref": "haustechnikdialog SHKwissen 1739",
+      "url": "https://www.haustechnikdialog.de/SHKwissen/1739/Schichtenspeicherung"
+    }
+  ]
+}

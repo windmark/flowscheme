@@ -1,0 +1,53 @@
+{
+  "status": "draft",
+  "prevalence": "common",
+  "upside": {
+    "en": "Very efficient and simple: the floor itself stores the heat.",
+    "de": "Sehr sparsam und einfach: Der Boden speichert selbst die Wärme."
+  },
+  "downside": {
+    "en": "Room-by-room control is limited because loops must stay open.",
+    "de": "Die Regelung je Raum ist begrenzt, weil Kreise offen bleiben müssen."
+  },
+  "fitsWhen": [
+    {
+      "en": "The whole house has floor heating.",
+      "de": "Das ganze Haus hat Fußbodenheizung."
+    },
+    {
+      "en": "Large loops can stay open without room thermostats closing them.",
+      "de": "Große Kreise können offen bleiben, ohne dass Raumthermostate sie schließen."
+    }
+  ],
+  "avoidWhen": [
+    {
+      "en": "Room thermostats can close almost all loops.",
+      "de": "Raumthermostate können fast alle Kreise schließen."
+    },
+    {
+      "en": "Some rooms have radiators that need hotter water.",
+      "de": "Einige Räume haben Heizkörper, die wärmeres Wasser brauchen."
+    }
+  ],
+  "sources": [
+    {
+      "title": "BWP Leitfaden Hydraulik (July 2016)",
+      "ref": "Schema 1, p. 6-7",
+      "url": "https://www.waermepumpe.de/uploads/media/BWP_LF_Hydraulik_final_web.pdf"
+    },
+    {
+      "title": "Wolf planning information, monoblock heat pump FHA",
+      "ref": "p. 24-25, configuration 01 p. 69-70",
+      "url": "https://www.heima24.de/shop/images/products/media/plan-wolf-fha-monoblock.pdf"
+    },
+    {
+      "title": "Viessmann planning manual Vitocal 250-A",
+      "ref": "about p. 164 and 179",
+      "url": "https://media.selfio.de/downloads/pdf/Planungsanleitung-Viessmann-Vitocal-250-A_compressed.pdf"
+    },
+    {
+      "title": "energieplusberatung: Pufferspeicher an der Wärmepumpe",
+      "url": "https://energieplusberatung.de/ratgeber-pufferspeicher-waermepumpe.html"
+    }
+  ]
+}
