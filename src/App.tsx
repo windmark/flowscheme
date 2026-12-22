@@ -81,6 +81,7 @@ export default function App() {
   const select = (s: Selection) => {
     setSel(s)
     setCardOff(!s)
+    setModeList(false)
     setStep(null)
     if (s) setPanelOpen(true)
   }
@@ -96,6 +97,7 @@ export default function App() {
   const [cardOff, setCardOff] = useState(false)
   const [cover, setCover] = useState(0)
   const [about, setAbout] = useState(false)
+  const [modeList, setModeList] = useState(false)
   // True while the app shows a diagram from a share link. Such a diagram is not saved.
   const [shared, setShared] = useState(false)
   // The collection list a diagram was opened from, and its place in that list. Such a diagram is not saved either.
@@ -364,6 +366,48 @@ export default function App() {
   const onEdgesChange: OnEdgesChange<FsEdge> = (changes) =>
     setDoc((d) => ({ ...d, edges: changes.applyTo(d.edges as FsEdge[]) as Diagram['edges'] }))
 
+  const activeMode = doc.modes.find((m) => m.id === mode)
+  const pickMode = (id: string | null) => {
+    setMode(id)
+    setStep(null)
+    setSel(null)
+    setCardOff(id === null)
+    setModeList(false)
+  }
+  // On a phone the modes sit in one button near the thumb. It stands above the card, so a person can switch modes without closing it.
+  const modeButton = small && step === null && !sel && (doc.modes.length > 0 || steps.length > 0) && (
+    <div className="mode-button" style={{ bottom: `calc(${Math.max(cover, 10)}px + env(safe-area-inset-bottom))` }}>
+      {modeList ? (
+        <div role="group" aria-label={t('modes')}>
+          {steps.length > 0 && (
+            <button
+              onClick={() => {
+                setModeList(false)
+                goTo(0)
+              }}
+            >
+              ▶ {t('walkthrough')}
+            </button>
+          )}
+          {[{ id: null, name: UI.all }, ...doc.modes].map((m) => (
+            <button key={m.id ?? ''} className={mode === m.id ? 'on' : ''} aria-pressed={mode === m.id} onClick={() => pickMode(m.id)}>
+              {tr(m.name, lang)}
+            </button>
+          ))}
+        </div>
+      ) : (
+        <button aria-label={`${t('modes')}: ${tr(activeMode?.name, lang) || t('all')}`} aria-expanded={false} onClick={() => setModeList(true)}>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+            <path d="M4 7h9M17 7h3M4 17h3M11 17h9" />
+            <circle cx="15" cy="7" r="2" />
+            <circle cx="9" cy="17" r="2" />
+          </svg>
+          {tr(activeMode?.name, lang) || t('all')}
+        </button>
+      )}
+    </div>
+  )
+
   // Over the canvas on a wide screen, in the panel on a phone.
   const legend = (
     <div className="legend">
@@ -430,7 +474,6 @@ export default function App() {
       </button>
     </p>
   )
-  const activeMode = doc.modes.find((m) => m.id === mode)
   const hasDetail = step !== null || sel !== null || activeMode !== undefined
   const card = small && !cardOff && !about && (hasDetail || notice) && (
     <Card
@@ -481,10 +524,11 @@ export default function App() {
                 {editing ? t('done') : t('edit')}
               </button>
             )}
-            <button onClick={() => setLang(lang === 'de' ? 'en' : 'de')}>{lang === 'de' ? 'EN' : 'DE'}</button>
+            {!smallScreen && <button onClick={() => setLang(lang === 'de' ? 'en' : 'de')}>{lang === 'de' ? 'EN' : 'DE'}</button>}
             <details className="menu">
               <summary aria-label="Menu">⋯</summary>
               <div onClick={(e) => (e.currentTarget.parentElement as HTMLDetailsElement).removeAttribute('open')}>
+                {smallScreen && <button onClick={() => setLang(lang === 'de' ? 'en' : 'de')}>{lang === 'de' ? 'English' : 'Deutsch'}</button>}
                 {(browse || compare) && (
                   <button
                     onClick={() => {
@@ -576,7 +620,7 @@ export default function App() {
               </button>
             </nav>
           )}
-          {(doc.modes.length > 0 || steps.length > 0) && (
+          {!small && (doc.modes.length > 0 || steps.length > 0) && (
             <nav className="modes">
               {steps.length > 0 && !editing && (
                 <button className={step !== null ? 'on' : ''} onClick={() => goTo(step === null ? 0 : null)}>
@@ -665,6 +709,7 @@ export default function App() {
                 snapToGrid={editing}
                 snapGrid={[5, 5]}
                 minZoom={0.2}
+                attributionPosition={small ? 'bottom-center' : 'bottom-right'}
                 fitView={!isTall}
                 fitViewOptions={{ padding: '4%' }}
               >
@@ -678,6 +723,7 @@ export default function App() {
               </ReactFlow>
               )}
               {!editing && !(compare && sideBySide) && legend}
+              {modeButton}
               {card}
               {adding && <SymbolSheet onPick={addNode} onClose={() => setAdding(false)} />}
             </main>

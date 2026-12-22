@@ -27,6 +27,7 @@ Later additions: walkthroughs (added), image export (added), more symbols, templ
 - Collections are folders in the repository. The app bundles their index and loads each diagram file when it opens. A diagram from a collection is read only, like a shared diagram. Edit a copy makes it the saved diagram. Shared collections and user-made collections come later.
 - The app starts with Explore: a diagram from the collection and its four places. It then starts with what was on screen last. The library stays as the second way in.
 - A phone in portrait shows each diagram from top to bottom. The whole diagram fits, and only the largest ones scroll. The app computes this view. Files, links, images and the editor keep the wide diagram.
+- A phone keeps a slim header, so people see where they are. The modes sit in a button at the bottom right, near the thumb.
 - A phone has no panel in view mode, because the diagram needs the space. A small card over the canvas explains one thing at a time. It never makes the canvas smaller. The About sheet holds the guide, the sources and the legend.
 - A diagram has one walkthrough. A step lists parts, and the app highlights the pipes between them. This keeps step editing simple on a phone.
 

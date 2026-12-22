@@ -27,12 +27,19 @@ const MIN_ZOOM = 0.62
 /** Zoom of a diagram that scrolls anyway. */
 const SCROLL_ZOOM = 0.8
 
-/** How far a finger can move a tall diagram. `cover` is the height of the card over the bottom of the canvas, in diagram units. */
+/** Size of the corner under the mode button and the room it gets, in diagram units. */
+const CORNER = { w: 200, h: 80, room: 60 }
+
+/** How far a finger can move a tall diagram. A part in the bottom right corner gets room to stand above the mode button. `cover` is the height of the card over the bottom of the canvas, in diagram units. */
 export function tallLimits(d: Diagram, cover = 0) {
   const b = boundsOf(d)
+  const [right, bottom] = [b.x + b.width + PAD, b.y + b.height + PAD]
+  const corner =
+    d.modes.length > 0 &&
+    d.nodes.some((n) => n.position.x + shapeOf(n).w > right - CORNER.w && n.position.y + shapeOf(n).h > bottom - CORNER.h)
   return [
     [b.x - PAD, b.y - PAD],
-    [b.x + b.width + PAD, b.y + b.height + PAD + cover],
+    [right, bottom + Math.max(cover, corner ? CORNER.room : 0)],
   ] as [[number, number], [number, number]]
 }
 
