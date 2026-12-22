@@ -30,7 +30,7 @@ export function MenuItem({ icon, label, onClick }: { icon: keyof typeof ICONS; l
 export function Menu({ children }: { children: ReactNode }) {
   const t = useTr()
   return (
-    <details className="menu" onKeyDown={(e) => e.key === 'Escape' && e.currentTarget.removeAttribute('open')}>
+    <details className="menu" onKeyDown={(e) => e.key === 'Escape' && e.currentTarget.open && (e.preventDefault(), e.currentTarget.removeAttribute('open'))}>
       <summary aria-label={t('menu')}>⋯</summary>
       <div className="menu-box" onClick={(e) => (e.target as Element).closest('button') && e.currentTarget.parentElement!.removeAttribute('open')}>
         {children}
