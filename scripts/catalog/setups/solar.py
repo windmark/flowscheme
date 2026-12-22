@@ -23,7 +23,7 @@ def pump(d, id, x, y, label_en, label_de, en, de):
 def gas_front(d, tank_en, tank_de, active=('heat', 'dhw')):
     """Gas boiler, boiler pump and diverter valve along y = 140."""
     gas_boiler(d)
-    pump(d, 'pb', 230, 124, 'Pump', 'Pumpe', 'The boiler pump keeps the heating water moving. In wall-hung boilers it is built in, usually on the return side.',
+    pump(d, 'pb', 230, 124, 'Boiler pump', 'Kesselpumpe', 'The boiler pump keeps the heating water moving. In wall-hung boilers it is built in, usually on the return side.',
          'Die Kesselpumpe hält das Heizwasser in Bewegung. In Wandkesseln ist sie eingebaut, meist im Rücklauf.')
     part(d, 'vw1', 'vw1', 'valve_3way', 320, 124,
          expl=T(f'The 3-way valve sends the heating water either to the radiators or to {tank_en}.',
@@ -108,8 +108,8 @@ def b_gas_solar(e):
              'Die Sonne erwärmt die Kollektoren. Die Solarpumpe bewegt die Flüssigkeit durch die untere Wendel.'), ['collector', 'sflow', 'tank', 'ps'], 'solar')
     d.step(T('Cold water enters the tank at the bottom. Hot water leaves at the top through the scald guard.',
              'Kaltwasser fließt unten in den Speicher. Warmwasser verlässt ihn oben über den Verbrühschutz.'), ['main', 'tank', 'tmv', 'taps'], 'solar')
-    d.step(T('If the top gets too cool, VW1 sends heating water into the upper coil. Only the top is reheated.',
-             'Wird es oben zu kühl, schickt VW1 Heizwasser in die obere Wendel. Nur der obere Teil wird nachgeheizt.'), ['boiler', 'pb', 'vw1', 'charge', 'tank', 'chargeret'], 'dhw')
+    d.step(T('If the top gets too cool, the 3-way valve sends heating water into the upper coil. Only the top is reheated.',
+             'Wird es oben zu kühl, schickt das 3-Wege-Ventil Heizwasser in die obere Wendel. Nur der obere Teil wird nachgeheizt.'), ['boiler', 'pb', 'vw1', 'charge', 'tank', 'chargeret'], 'dhw')
     d.step(T('Heating the rooms runs on the gas boiler alone.', 'Die Räume heizt allein der Gaskessel.'), ['boiler', 'pb', 'vw1', em, 'jv'], 'heat')
     return d
 
@@ -138,8 +138,8 @@ def b_gas_combisolar(e):
          expl=T('On sunny days the water from the tank can be much hotter than the radiators need. The mixing valve blends in return water.',
                 'An sonnigen Tagen kann das Wasser aus dem Speicher viel heißer sein, als die Heizkörper brauchen. Der Mischer mischt Rücklaufwasser bei.'))
     part(d, 'pc1', 'pc1', 'pump', 560, 124,
-         expl=T('PC1 pumps the mixed water to the radiators. It also moves the water through the boiler, which has no pump of its own.',
-                'PC1 pumpt das gemischte Wasser zu den Heizkörpern. Sie bewegt auch das Wasser durch den Kessel, der keine eigene Pumpe hat.'))
+         expl=T('The heating pump moves the mixed water to the radiators. It also moves the water through the boiler, which has no pump of its own.',
+                'Die Heizkreispumpe fördert das gemischte Wasser zu den Heizkörpern. Sie bewegt auch das Wasser durch den Kessel, der keine eigene Pumpe hat.'))
     em = emitter(d, 'rad', 760, 112)
     d.pipe('sec1', 'js', 'r', 'mixer', 'hot', 'flow', on)
     d.pipe('sec2', 'mixer', 'mix', 'pc1', 'in', 'flow', on)
@@ -147,7 +147,7 @@ def b_gas_combisolar(e):
     back = ret_backbone(d, gen=('boiler', 'b'), modes_all=('heat', 'heat-solar', 'dhw'), jret_x=64, jv_x=194, ret2_dhw=True)
     d.node('jchr', 'junction', 304, 294)
     d.node('jlift', 'junction', 414, 294)
-    d.node('lift', 'valve_3way', 640, 284, label=T('VW2', 'VW2'),
+    d.node('lift', 'valve_3way', 640, 284, label=T('Return valve', 'Rücklaufventil'),
            expl=T('This 3-way valve lifts the return temperature. A controller compares tank and return. If the tank is warmer, the return flows through the tank first.',
                   'Dieses 3-Wege-Ventil hebt die Rücklauftemperatur an. Eine Regelung vergleicht Speicher und Rücklauf. Ist der Speicher wärmer, fließt der Rücklauf zuerst durch den Speicher.'))
     d.node('combi', 'combi_tank', 470, 360, label=T('Combi tank', 'Kombispeicher'), detail=T('Heating water', 'Heizwasser'),
@@ -186,11 +186,11 @@ def b_gas_combisolar(e):
     d.pipe('coldmix', 'jc', 't', 'tmv', 'cold', 'cold', every)
     d.step(T('The sun warms the lower part of the combi tank through the solar coil.', 'Die Sonne erwärmt über die Solarwendel den unteren Teil des Kombispeichers.'),
            ['collector', 'sflow', 'combi', 'ps'], 'solar')
-    d.step(T('The return reaches the valve VW2. If the tank is warmer, it flows through the tank first.',
-             'Der Rücklauf erreicht das Ventil VW2. Ist der Speicher wärmer, fließt er zuerst hindurch.'), [em, 'lift', 'liftin', 'combi', 'liftout'], 'heat-solar')
+    d.step(T('The water from the radiators reaches the return valve. If the tank is warmer, the water flows through the tank first.',
+             'Der Rücklauf erreicht das Rücklaufventil. Ist der Speicher wärmer, fließt er zuerst hindurch.'), [em, 'lift', 'liftin', 'combi', 'liftout'], 'heat-solar')
     d.step(T('The boiler then adds only the missing heat.', 'Der Kessel ergänzt dann nur die fehlende Wärme.'), ['jlift', 'jv', 'boiler', 'js'], 'heat-solar')
-    d.step(T('The mixing valve blends in cool return water, so the radiators never get too hot. PC1 pumps the water on.',
-             'Der Mischer mischt kühles Rücklaufwasser bei, so werden die Heizkörper nie zu heiß. PC1 pumpt das Wasser weiter.'), ['js', 'mixer', 'jby', 'pc1', em], 'heat-solar')
+    d.step(T('The mixing valve blends in cool return water, so the radiators never get too hot. The heating pump moves the water on.',
+             'Der Mischer mischt kühles Rücklaufwasser bei, so werden die Heizkörper nie zu heiß. Die Heizkreispumpe fördert das Wasser weiter.'), ['js', 'mixer', 'jby', 'pc1', em], 'heat-solar')
     d.step(T('If the tank top gets too cool, the tank pump runs and the boiler reheats it.', 'Wird der Speicher oben zu kühl, läuft die Speicherladepumpe und der Kessel heizt nach.'), ['boiler', 'js', 'pcl', 'charge', 'combi', 'chargeret'], 'dhw')
     d.step(T('Tap water warms while it flows up through the coil. Tank water and tap water never mix.',
              'Trinkwasser erwärmt sich beim Aufsteigen in der Wendel. Speicherwasser und Trinkwasser mischen sich nie.'), ['main', 'combi', 'tmv', 'taps'], 'dhw')
@@ -239,7 +239,7 @@ def b_pellet_solar(e):
          expl=T('The tank can be much warmer than radiators need. The mixing valve blends in return water.',
                 'Der Speicher kann viel wärmer sein als für Heizkörper nötig. Der Mischer mischt Rücklaufwasser bei.'))
     part(d, 'pc1', 'pc1', 'pump', 660, 171,
-         expl=T('PC1 pumps mixed water from the tank to the radiators.', 'PC1 pumpt gemischtes Wasser aus dem Speicher zu den Heizkörpern.'))
+         expl=T('The heating pump moves mixed water from the tank to the radiators.', 'Die Heizkreispumpe fördert gemischtes Wasser aus dem Speicher zu den Heizkörpern.'))
     em = emitter(d, 'rad', 770, 159)
     d.node('jby', 'junction', 589, 254)
     d.pipe('sec2', 'combi', 'r2', 'mixer', 'hot', 'flow', ['heat'], T('Warm water from the upper part of the tank.', 'Warmes Wasser aus dem oberen Teil des Speichers.'))
@@ -264,7 +264,7 @@ def b_pellet_solar(e):
            ['boiler', 'pk', 'jf', 'bflow3', 'combi', 'bret'], 'boiler-on')
     d.step(T('While the return is cold, the bypass warms it. This protects the boiler.', 'Ist der Rücklauf kalt, wärmt ihn der Bypass an. Das schützt den Kessel.'),
            ['jf', 'raise', 'jrr', 'boiler'], 'boiler-on')
-    d.step(T('PC1 takes water from the tank to the radiators. The mixing valve sets the temperature.', 'PC1 pumpt Wasser aus dem Speicher zu den Heizkörpern. Der Mischer regelt die Temperatur.'),
+    d.step(T('The heating pump takes water from the tank to the radiators. The mixing valve sets the temperature.', 'Die Heizkreispumpe fördert Wasser aus dem Speicher zu den Heizkörpern. Der Mischer regelt die Temperatur.'),
            ['combi', 'mixer', 'pc1', em, 'jby'], 'heat')
     d.step(T('Tap water warms while it flows through the coil.', 'Trinkwasser erwärmt sich beim Durchfluss durch die Wendel.'), ['main', 'combi', 'tmv', 'taps'], 'dhw')
     return d
@@ -362,7 +362,7 @@ def b_stove_gas(e):
     d.step(T('While the return is cold, the bypass warms it. This protects the stove.', 'Ist der Rücklauf kalt, wärmt ihn der Bypass an. Das schützt den Ofen.'),
            ['jf', 'raise', 'jrr', 'stove'], 'stove-on')
     d.step(T('With no fire, the gas boiler reheats only the upper part.', 'Ohne Feuer heizt der Gaskessel nur den oberen Teil nach.'), ['boiler', 'bflow', 'jtop', 'buffer', 'bret'], 'boiler-on')
-    d.step(T('PC1 takes water from the buffer to the radiators. The mixing valve sets the temperature.', 'PC1 pumpt Wasser aus dem Puffer zu den Heizkörpern. Der Mischer regelt die Temperatur.'),
+    d.step(T('The heating pump takes water from the buffer to the radiators. The mixing valve sets the temperature.', 'Die Heizkreispumpe fördert Wasser aus dem Puffer zu den Heizkörpern. Der Mischer regelt die Temperatur.'),
            ['buffer', 'jh', 'mixer', 'pc1', em, 'jby'], 'heat')
     d.step(T('When a tap opens, the station warms tap water with buffer water.', 'Öffnet ein Hahn, erwärmt die Station das Trinkwasser mit Pufferwasser.'),
            ['jh', 'pfws', 'fws', 'taps', 'main'], 'dhw')

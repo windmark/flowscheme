@@ -12,8 +12,8 @@
         "de": "Heizen"
       },
       "description": {
-        "en": "The heat pump loads the buffer tank. PC1 takes water from the buffer to the radiators. The two loops meet in the buffer.",
-        "de": "Die Wärmepumpe lädt den Pufferspeicher. PC1 bringt Wasser aus dem Puffer zu den Heizkörpern. Die beiden Kreise treffen sich im Puffer."
+        "en": "The heat pump loads the buffer tank. The heating pump takes water from the buffer to the radiators. The two loops meet in the buffer.",
+        "de": "Die Wärmepumpe lädt den Pufferspeicher. Die Heizkreispumpe bringt Wasser aus dem Puffer zu den Heizkörpern. Die beiden Kreise treffen sich im Puffer."
       }
     },
     {
@@ -91,12 +91,12 @@
       "data": {
         "symbol": "pump",
         "label": {
-          "en": "PC0",
-          "de": "PC0"
+          "en": "Primary pump",
+          "de": "Primärpumpe"
         },
         "explanation": {
-          "en": "The primary pump moves water between the outdoor unit and the indoor unit. It runs when the heat pump produces heat, and during defrost.",
-          "de": "Die Primärpumpe bewegt das Wasser zwischen Außen- und Inneneinheit. Sie läuft, wenn die Wärmepumpe Wärme erzeugt, und beim Abtauen."
+          "en": "The primary pump moves water between the outdoor unit and the indoor unit. It runs when the heat pump produces heat, and during defrost. Some drawings call it PC0.",
+          "de": "Die Primärpumpe bewegt das Wasser zwischen Außen- und Inneneinheit. Sie läuft, wenn die Wärmepumpe Wärme erzeugt, und beim Abtauen. In manchen Plänen heißt sie PC0."
         }
       }
     },
@@ -127,12 +127,12 @@
       "data": {
         "symbol": "valve_3way",
         "label": {
-          "en": "VW1",
-          "de": "VW1"
+          "en": "3-way valve",
+          "de": "3-Wege-Ventil"
         },
         "explanation": {
-          "en": "The 3-way valve sends the hot water from the heat pump either to the buffer tank (heating) or to the coil in the hot-water tank. It can only do one at a time.",
-          "de": "Das 3-Wege-Ventil schickt das warme Wasser der Wärmepumpe entweder in den Pufferspeicher (Heizen) oder in die Heizschlange des Warmwasserspeichers. Es kann immer nur eins davon."
+          "en": "The 3-way valve sends the hot water from the heat pump either to the buffer tank (heating) or to the coil in the hot-water tank. It can only do one at a time. Some drawings call it VW1.",
+          "de": "Das 3-Wege-Ventil schickt das warme Wasser der Wärmepumpe entweder in den Pufferspeicher (Heizen) oder in die Heizschlange des Warmwasserspeichers. Es kann immer nur eins davon. In manchen Plänen heißt es VW1."
         }
       }
     },
@@ -149,8 +149,8 @@
           "de": "Puffer"
         },
         "explanation": {
-          "en": "The buffer tank is where the two loops meet. The heat pump loads it, and the heating pump PC1 takes water from it. This parallel layout lets both pumps run at their own flow rates. The buffer also supplies heat for defrost.",
-          "de": "Im Pufferspeicher treffen sich die zwei Kreise. Die Wärmepumpe lädt ihn, und die Heizungspumpe PC1 nimmt Wasser aus ihm. Durch diese Parallelschaltung kann jede Pumpe mit ihrem eigenen Volumenstrom laufen. Der Puffer liefert auch die Wärme zum Abtauen."
+          "en": "The buffer tank is where the two loops meet. The heat pump loads it, and the heating pump takes water from it. This parallel layout lets both pumps run at their own flow rates. The buffer also supplies heat for defrost.",
+          "de": "Im Pufferspeicher treffen sich die zwei Kreise. Die Wärmepumpe lädt ihn, und die Heizkreispumpe nimmt Wasser aus ihm. Durch diese Parallelschaltung kann jede Pumpe mit ihrem eigenen Volumenstrom laufen. Der Puffer liefert auch die Wärme zum Abtauen."
         },
         "detail": {
           "en": "70 l",
@@ -167,12 +167,12 @@
       "data": {
         "symbol": "pump",
         "label": {
-          "en": "PC1",
-          "de": "PC1"
+          "en": "Heating pump",
+          "de": "Heizkreispumpe"
         },
         "explanation": {
-          "en": "The heating pump moves water from the buffer tank to the radiators and back. It runs independently of the heat pump.",
-          "de": "Die Heizungspumpe bewegt Wasser vom Pufferspeicher zu den Heizkörpern und zurück. Sie läuft unabhängig von der Wärmepumpe."
+          "en": "The heating pump moves water from the buffer tank to the radiators and back. It runs independently of the heat pump. Some drawings call it PC1.",
+          "de": "Die Heizungspumpe bewegt Wasser vom Pufferspeicher zu den Heizkörpern und zurück. Sie läuft unabhängig von der Wärmepumpe. In manchen Plänen heißt sie PC1."
         }
       }
     },
@@ -340,8 +340,8 @@
           "defrost"
         ],
         "explanation": {
-          "en": "PC0 pushes the water through the backup heater.",
-          "de": "PC0 drückt das Wasser durch den Heizstab."
+          "en": "The primary pump pushes the water through the backup heater.",
+          "de": "Die Primärpumpe drückt das Wasser durch den Heizstab."
         }
       }
     },
@@ -528,8 +528,8 @@
           "defrost"
         ],
         "explanation": {
-          "en": "PC1 takes hot water from the top of the buffer.",
-          "de": "PC1 nimmt heißes Wasser oben aus dem Puffer."
+          "en": "The heating pump takes hot water from the top of the buffer.",
+          "de": "Die Heizkreispumpe nimmt heißes Wasser oben aus dem Puffer."
         }
       }
     },
@@ -683,8 +683,8 @@
     },
     {
       "text": {
-        "en": "PC0 pumps the warm water into the house. The backup heater switches on only when the heat pump alone is not enough.",
-        "de": "PC0 pumpt das warme Wasser ins Haus. Der Heizstab schaltet sich nur ein, wenn die Wärmepumpe allein nicht reicht."
+        "en": "The primary pump moves the warm water into the house. The backup heater switches on only when the heat pump alone is not enough.",
+        "de": "Die Primärpumpe fördert das warme Wasser ins Haus. Der Heizstab schaltet sich nur ein, wenn die Wärmepumpe allein nicht reicht."
       },
       "mode": "heat",
       "focus": [
@@ -696,8 +696,8 @@
     },
     {
       "text": {
-        "en": "In heating mode, VW1 sends the water into the buffer. Cooler water from the bottom of the buffer goes back to the outdoor unit.",
-        "de": "Im Heizbetrieb schickt VW1 das Wasser in den Puffer. Kühleres Wasser unten aus dem Puffer fließt zurück zur Außeneinheit."
+        "en": "In heating mode, the 3-way valve sends the water into the buffer. Cooler water from the bottom of the buffer goes back to the outdoor unit.",
+        "de": "Im Heizbetrieb schickt das 3-Wege-Ventil das Wasser in den Puffer. Kühleres Wasser unten aus dem Puffer fließt zurück zur Außeneinheit."
       },
       "mode": "heat",
       "focus": [
@@ -708,8 +708,8 @@
     },
     {
       "text": {
-        "en": "PC1 takes heat from the buffer to the radiators. This loop runs on its own, with its own flow rate.",
-        "de": "PC1 bringt Wärme aus dem Puffer zu den Heizkörpern. Dieser Kreis läuft eigenständig, mit seinem eigenen Volumenstrom."
+        "en": "The heating pump takes heat from the buffer to the radiators. This loop runs on its own, with its own flow rate.",
+        "de": "Die Heizkreispumpe bringt Wärme aus dem Puffer zu den Heizkörpern. Dieser Kreis läuft eigenständig, mit seinem eigenen Volumenstrom."
       },
       "mode": "heat",
       "focus": [
@@ -720,8 +720,8 @@
     },
     {
       "text": {
-        "en": "For hot water, VW1 switches to the coil in the hot-water tank. The radiators continue to get heat from the buffer.",
-        "de": "Für Warmwasser schaltet VW1 auf die Heizschlange im Warmwasserspeicher um. Die Heizkörper bekommen weiter Wärme aus dem Puffer."
+        "en": "For hot water, the 3-way valve switches to the coil in the hot-water tank. The radiators continue to get heat from the buffer.",
+        "de": "Für Warmwasser schaltet das 3-Wege-Ventil auf die Heizschlange im Warmwasserspeicher um. Die Heizkörper bekommen weiter Wärme aus dem Puffer."
       },
       "mode": "dhw",
       "focus": [

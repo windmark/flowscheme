@@ -78,8 +78,8 @@
       "data": {
         "symbol": "pump",
         "label": {
-          "en": "Pump",
-          "de": "Pumpe"
+          "en": "Boiler pump",
+          "de": "Kesselpumpe"
         },
         "explanation": {
           "en": "The boiler pump keeps the heating water moving. It is built into the unit.",
@@ -96,12 +96,12 @@
       "data": {
         "symbol": "valve_3way",
         "label": {
-          "en": "VW1",
-          "de": "VW1"
+          "en": "3-way valve",
+          "de": "3-Wege-Ventil"
         },
         "explanation": {
-          "en": "The 3-way valve sends the warm heating water to the radiators or to the plate exchanger. It never does both at once.",
-          "de": "Das 3-Wege-Ventil schickt das warme Heizwasser zu den Heizkörpern oder zum Plattenwärmetauscher. Es macht nie beides gleichzeitig."
+          "en": "The 3-way valve sends the warm heating water to the radiators or to the plate exchanger. It never does both at once. Some drawings call it VW1.",
+          "de": "Das 3-Wege-Ventil schickt das warme Heizwasser zu den Heizkörpern oder zum Plattenwärmetauscher. Es macht nie beides gleichzeitig. In manchen Plänen heißt es VW1."
         }
       }
     },
@@ -622,8 +622,8 @@
   "walkthrough": [
     {
       "text": {
-        "en": "For heating the boiler sends warm water through VW1 to the radiators.",
-        "de": "Zum Heizen schickt der Kessel warmes Wasser über VW1 zu den Heizkörpern."
+        "en": "For heating the boiler sends warm water through the 3-way valve to the radiators.",
+        "de": "Zum Heizen schickt der Kessel warmes Wasser über das 3-Wege-Ventil zu den Heizkörpern."
       },
       "focus": [
         "boiler",
@@ -649,8 +649,8 @@
     },
     {
       "text": {
-        "en": "When the store cools, VW1 sends the heating water to the plate exchanger.",
-        "de": "Kühlt der Speicher ab, schickt VW1 das Heizwasser zum Plattenwärmetauscher."
+        "en": "When the store cools, the 3-way valve sends the heating water to the plate exchanger.",
+        "de": "Kühlt der Speicher ab, schickt das 3-Wege-Ventil das Heizwasser zum Plattenwärmetauscher."
       },
       "focus": [
         "boiler",

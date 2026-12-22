@@ -87,12 +87,12 @@
       "data": {
         "symbol": "pump",
         "label": {
-          "en": "PC0",
-          "de": "PC0"
+          "en": "Primary pump",
+          "de": "Primärpumpe"
         },
         "explanation": {
-          "en": "PC0 moves water through the heat pump. It must keep a minimum flow, especially during defrost.",
-          "de": "PC0 bewegt das Wasser durch die Wärmepumpe. Sie muss einen Mindestvolumenstrom halten, besonders beim Abtauen."
+          "en": "The primary pump moves water through the heat pump. It must keep a minimum flow, especially during defrost. Some drawings call it PC0.",
+          "de": "Die Primärpumpe bewegt das Wasser durch die Wärmepumpe. Sie muss einen Mindestvolumenstrom halten, besonders beim Abtauen. In manchen Plänen heißt sie PC0."
         }
       }
     },
@@ -123,12 +123,12 @@
       "data": {
         "symbol": "valve_3way",
         "label": {
-          "en": "VW1",
-          "de": "VW1"
+          "en": "3-way valve",
+          "de": "3-Wege-Ventil"
         },
         "explanation": {
-          "en": "VW1 sends the heating water to the hot-water zone or to the heating zone of the buffer.",
-          "de": "VW1 schickt das Heizwasser in die Warmwasserzone oder in die Heizungszone des Puffers."
+          "en": "The 3-way valve sends the heating water to the hot-water zone or to the heating zone of the buffer. Some drawings call it VW1.",
+          "de": "Das 3-Wege-Ventil schickt das Heizwasser in die Warmwasserzone oder in die Heizungszone des Puffers. In manchen Plänen heißt es VW1."
         }
       }
     },
@@ -201,12 +201,12 @@
       "data": {
         "symbol": "valve_3way",
         "label": {
-          "en": "VW2",
-          "de": "VW2"
+          "en": "Return valve",
+          "de": "Rücklaufventil"
         },
         "explanation": {
-          "en": "VW2 switches together with VW1. It takes the return from the zone that is being heated, so the other zone keeps its layers.",
-          "de": "VW2 schaltet zusammen mit VW1. Es holt den Rücklauf aus der Zone, die gerade geladen wird. So bleibt die Schichtung der anderen Zone erhalten."
+          "en": "The return valve switches together with the 3-way valve. It takes the return from the zone that is being heated, so the other zone keeps its layers.",
+          "de": "Das Rücklaufventil schaltet zusammen mit dem 3-Wege-Ventil. Es holt den Rücklauf aus der Zone, die gerade geladen wird. So bleibt die Schichtung der anderen Zone erhalten."
         }
       }
     },
@@ -247,12 +247,12 @@
       "data": {
         "symbol": "pump",
         "label": {
-          "en": "PC1",
-          "de": "PC1"
+          "en": "Heating pump",
+          "de": "Heizkreispumpe"
         },
         "explanation": {
-          "en": "PC1 pumps water from the buffer to the radiators.",
-          "de": "PC1 pumpt Wasser vom Puffer zu den Heizkörpern."
+          "en": "The heating pump moves water from the buffer to the radiators. Some drawings call it PC1.",
+          "de": "Die Heizkreispumpe fördert Wasser vom Puffer zu den Heizkörpern. In manchen Plänen heißt sie PC1."
         }
       }
     },
@@ -900,8 +900,8 @@
   "walkthrough": [
     {
       "text": {
-        "en": "The heat pump warms the heating water. VW1 and VW2 choose which zone of the buffer it heats.",
-        "de": "Die Wärmepumpe erwärmt das Heizwasser. VW1 und VW2 wählen, welche Zone des Puffers sie lädt."
+        "en": "The heat pump warms the heating water. The 3-way valve and the return valve choose which zone of the buffer it heats.",
+        "de": "Die Wärmepumpe erwärmt das Heizwasser. Das 3-Wege-Ventil und das Rücklaufventil wählen, welche Zone des Puffers sie lädt."
       },
       "focus": [
         "outdoor",
@@ -914,8 +914,8 @@
     },
     {
       "text": {
-        "en": "PC1 takes water from the lower zone to the radiators. The mixing valve sets the temperature.",
-        "de": "PC1 pumpt Wasser aus der unteren Zone zu den Heizkörpern. Der Mischer stellt die Temperatur ein."
+        "en": "The heating pump takes water from the lower zone to the radiators. The mixing valve sets the temperature.",
+        "de": "Die Heizkreispumpe fördert Wasser aus der unteren Zone zu den Heizkörpern. Der Mischer stellt die Temperatur ein."
       },
       "focus": [
         "buffer",

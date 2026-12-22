@@ -65,7 +65,7 @@ def parallel(d, front, ufh_mixed=False, separator=False, buffer_x=560, heat_mode
     else:
         pc1_x = bx + 100
     part(d, 'pc1', 'pc1', 'pump', pc1_x, 124,
-         **({'expl': T('PC1 pumps water from the separator to the radiators.', 'PC1 pumpt Wasser von der Weiche zu den Heizkörpern.')} if separator else {}))
+         **({'expl': T('The heating pump moves water from the separator to the radiators.', 'Die Heizkreispumpe fördert Wasser von der Weiche zu den Heizkörpern.')} if separator else {}))
     em = emitter(d, 'rad', pc1_x + 150, 112)
     d.pipe('sec2', *(('jh', 'r') if ufh_mixed else (hub, 'r1')), 'pc1', 'in', 'flow', list(sec_modes))
     d.pipe('sec3', 'pc1', 'out', em, 'in', 'flow', list(sec_modes), markers=[mk(d, 'check', 0.25), mk(d, trv, 0.75)])
@@ -77,7 +77,7 @@ def parallel(d, front, ufh_mixed=False, separator=False, buffer_x=560, heat_mode
         part(d, 'mixer', 'mixer', 'mixing_valve', jx - 29, -36)
         d.node('jby', 'junction', jx, 34)
         part(d, 'pc2', 'pc2', 'pump', jx + 75, -36,
-             expl=T('PC2 pumps the mixed water through the floor heating.', 'PC2 pumpt das gemischte Wasser durch die Fußbodenheizung.'))
+             expl=T('The floor pump moves the mixed water through the floor heating.', 'Die Fußbodenpumpe fördert das gemischte Wasser durch die Fußbodenheizung.'))
         uf = emitter(d, 'ufh', jx + 225, -48)
         d.pipe('mix1', 'jh', 't', 'mixer', 'hot', 'flow', list(sec_modes),
                T('Hot water for the floor heating circuit.', 'Heißes Wasser für den Fußbodenheizkreis.'))

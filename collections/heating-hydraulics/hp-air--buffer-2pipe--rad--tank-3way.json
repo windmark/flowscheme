@@ -87,12 +87,12 @@
       "data": {
         "symbol": "pump",
         "label": {
-          "en": "PC0",
-          "de": "PC0"
+          "en": "Primary pump",
+          "de": "Primärpumpe"
         },
         "explanation": {
-          "en": "PC0 moves water through the heat pump. It must keep a minimum flow, especially during defrost.",
-          "de": "PC0 bewegt das Wasser durch die Wärmepumpe. Sie muss einen Mindestvolumenstrom halten, besonders beim Abtauen."
+          "en": "The primary pump moves water through the heat pump. It must keep a minimum flow, especially during defrost. Some drawings call it PC0.",
+          "de": "Die Primärpumpe bewegt das Wasser durch die Wärmepumpe. Sie muss einen Mindestvolumenstrom halten, besonders beim Abtauen. In manchen Plänen heißt sie PC0."
         }
       }
     },
@@ -123,12 +123,12 @@
       "data": {
         "symbol": "valve_3way",
         "label": {
-          "en": "VW1",
-          "de": "VW1"
+          "en": "3-way valve",
+          "de": "3-Wege-Ventil"
         },
         "explanation": {
-          "en": "The 3-way valve sends the warm heating water to the heating or to the coil in the hot-water tank. It never does both at once.",
-          "de": "Das 3-Wege-Ventil schickt das warme Heizwasser in die Heizung oder in die Wendel des Warmwasserspeichers. Es macht nie beides gleichzeitig."
+          "en": "The 3-way valve sends the warm heating water to the heating or to the coil in the hot-water tank. It never does both at once. Some drawings call it VW1.",
+          "de": "Das 3-Wege-Ventil schickt das warme Heizwasser in die Heizung oder in die Wendel des Warmwasserspeichers. Es macht nie beides gleichzeitig. In manchen Plänen heißt es VW1."
         }
       }
     },
@@ -151,12 +151,12 @@
       "data": {
         "symbol": "pump",
         "label": {
-          "en": "PC1",
-          "de": "PC1"
+          "en": "Heating pump",
+          "de": "Heizkreispumpe"
         },
         "explanation": {
-          "en": "PC1 pumps water to the radiators. It draws straight from the heat pump flow at the tee. Depending on the control it rests while the heat pump makes hot water.",
-          "de": "PC1 pumpt Wasser zu den Heizkörpern. Sie entnimmt direkt am T-Stück aus dem Wärmepumpen-Vorlauf. Je nach Regelung ruht sie, solange die Wärmepumpe Warmwasser bereitet."
+          "en": "The heating pump moves water to the radiators. It draws straight from the heat pump flow at the tee. Depending on the control it rests while the heat pump makes hot water. Some drawings call it PC1.",
+          "de": "Die Heizkreispumpe fördert Wasser zu den Heizkörpern. Sie entnimmt direkt am T-Stück aus dem Wärmepumpen-Vorlauf. Je nach Regelung ruht sie, solange die Wärmepumpe Warmwasser bereitet. In manchen Plänen heißt sie PC1."
         }
       }
     },
@@ -195,8 +195,8 @@
           "de": "Im Bypass"
         },
         "explanation": {
-          "en": "The buffer hangs between a tee in the flow and a tee in the return. Water only flows through it when PC0 and PC1 move different amounts. It also keeps the heat pump flow up when the radiator valves close.",
-          "de": "Der Puffer hängt zwischen einem T-Stück im Vorlauf und einem im Rücklauf. Wasser fließt nur hindurch, wenn PC0 und PC1 unterschiedlich viel fördern. Er hält außerdem den Volumenstrom der Wärmepumpe, wenn die Heizkörperventile schließen."
+          "en": "The buffer hangs between a tee in the flow and a tee in the return. Water only flows through it when the primary pump and the heating pump move different amounts. It also keeps the heat pump flow up when the radiator valves close.",
+          "de": "Der Puffer hängt zwischen einem T-Stück im Vorlauf und einem im Rücklauf. Wasser fließt nur hindurch, wenn die Primärpumpe und die Heizkreispumpe unterschiedlich viel fördern. Er hält außerdem den Volumenstrom der Wärmepumpe, wenn die Heizkörperventile schließen."
         }
       }
     },
@@ -594,8 +594,8 @@
         ],
         "markers": [],
         "explanation": {
-          "en": "If PC0 moves more water than PC1, the extra water flows into the buffer. If it moves less, the buffer gives water to the radiators.",
-          "de": "Fördert PC0 mehr Wasser als PC1, fließt der Überschuss in den Puffer. Fördert sie weniger, gibt der Puffer Wasser an die Heizkörper ab."
+          "en": "If the primary pump moves more water than the heating pump, the extra water flows into the buffer. If it moves less, the buffer gives water to the radiators.",
+          "de": "Fördert die Primärpumpe mehr Wasser als die Heizkreispumpe, fließt der Überschuss in den Puffer. Fördert sie weniger, gibt der Puffer Wasser an die Heizkörper ab."
         }
       }
     },
@@ -736,8 +736,8 @@
   "walkthrough": [
     {
       "text": {
-        "en": "The outdoor unit takes heat from the air. PC0 pumps the water through it.",
-        "de": "Die Außeneinheit nimmt Wärme aus der Luft auf. PC0 pumpt das Wasser hindurch."
+        "en": "The outdoor unit takes heat from the air. The primary pump moves the water through it.",
+        "de": "Die Außeneinheit nimmt Wärme aus der Luft auf. Die Primärpumpe fördert das Wasser hindurch."
       },
       "focus": [
         "outdoor",
@@ -747,8 +747,8 @@
     },
     {
       "text": {
-        "en": "PC1 draws straight from the heat pump flow. Only the difference between PC0 and PC1 passes through the buffer.",
-        "de": "PC1 entnimmt direkt aus dem Wärmepumpen-Vorlauf. Nur die Differenz zwischen PC0 und PC1 fließt durch den Puffer."
+        "en": "The heating pump draws straight from the heat pump flow. Only the difference between the primary pump and the heating pump passes through the buffer.",
+        "de": "Die Heizkreispumpe entnimmt direkt aus dem Wärmepumpen-Vorlauf. Nur die Differenz zwischen der Primärpumpe und der Heizkreispumpe fließt durch den Puffer."
       },
       "focus": [
         "jf",
@@ -770,8 +770,8 @@
     },
     {
       "text": {
-        "en": "For hot water the valve VW1 switches over. All heat goes into the tank coil for this time.",
-        "de": "Für Warmwasser schaltet das Ventil VW1 um. Die ganze Wärme geht dann in die Wendel des Speichers."
+        "en": "For hot water the 3-way valve switches over. All heat goes into the tank coil for this time.",
+        "de": "Für Warmwasser schaltet das 3-Wege-Ventil um. Die ganze Wärme geht dann in die Wendel des Speichers."
       },
       "focus": [
         "vw1",
@@ -781,8 +781,8 @@
     },
     {
       "text": {
-        "en": "In defrost the heat pump takes heat back from the water. The buffer only helps as far as PC0 and PC1 move different amounts.",
-        "de": "Beim Abtauen holt sich die Wärmepumpe Wärme aus dem Wasser zurück. Der Puffer hilft nur so weit, wie PC0 und PC1 unterschiedlich viel fördern."
+        "en": "In defrost the heat pump takes heat back from the water. The buffer only helps as far as the primary pump and the heating pump move different amounts.",
+        "de": "Beim Abtauen holt sich die Wärmepumpe Wärme aus dem Wasser zurück. Der Puffer hilft nur so weit, wie die Primärpumpe und die Heizkreispumpe unterschiedlich viel fördern."
       },
       "focus": [
         "outdoor",

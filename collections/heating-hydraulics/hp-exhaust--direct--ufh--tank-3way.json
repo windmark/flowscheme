@@ -126,12 +126,12 @@
       "data": {
         "symbol": "pump",
         "label": {
-          "en": "PC0",
-          "de": "PC0"
+          "en": "Primary pump",
+          "de": "Primärpumpe"
         },
         "explanation": {
-          "en": "The built-in pump moves the heating water.",
-          "de": "Die eingebaute Pumpe bewegt das Heizwasser."
+          "en": "The built-in pump moves the heating water. Some drawings call it PC0.",
+          "de": "Die eingebaute Pumpe bewegt das Heizwasser. In manchen Plänen heißt sie PC0."
         }
       }
     },
@@ -162,12 +162,12 @@
       "data": {
         "symbol": "valve_3way",
         "label": {
-          "en": "VW1",
-          "de": "VW1"
+          "en": "3-way valve",
+          "de": "3-Wege-Ventil"
         },
         "explanation": {
-          "en": "The built-in valve sends warm water to the floor heating or to the tank coil.",
-          "de": "Das eingebaute Ventil schickt warmes Wasser in die Fußbodenheizung oder in die Speicherwendel."
+          "en": "The built-in valve sends warm water to the floor heating or to the tank coil. Some drawings call it VW1.",
+          "de": "Das eingebaute Ventil schickt warmes Wasser in die Fußbodenheizung oder in die Speicherwendel. In manchen Plänen heißt es VW1."
         }
       }
     },

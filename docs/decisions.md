@@ -8,6 +8,7 @@ This file records the product and technical decisions for flowscheme. Add a line
 - The first target users are forum helpers. They explain heating systems of other people in forums.
 - The symbol library and examples are for heating systems. The data format and the code do not depend on heating.
 - Parts are plain boxes with a label, because most readers do not know DIN symbols.
+- Parts have plain names, for example Heating pump and not PC1. The text of the part has the code, for people who compare it with a drawing.
 - The UI and diagram texts are in English and German.
 - There are no accounts and no public gallery. Only people with the link can see a shared diagram.
 - Each diagram shows a disclaimer: a user made it and nobody checked it.

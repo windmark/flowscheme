@@ -73,8 +73,8 @@
       "data": {
         "symbol": "pump",
         "label": {
-          "en": "Pump",
-          "de": "Pumpe"
+          "en": "Boiler pump",
+          "de": "Kesselpumpe"
         },
         "explanation": {
           "en": "The boiler pump keeps the heating water moving. In wall-hung boilers it is built in, usually on the return side.",
@@ -91,12 +91,12 @@
       "data": {
         "symbol": "valve_3way",
         "label": {
-          "en": "VW1",
-          "de": "VW1"
+          "en": "3-way valve",
+          "de": "3-Wege-Ventil"
         },
         "explanation": {
-          "en": "The 3-way valve sends the heating water either to the radiators or to the upper tank coil.",
-          "de": "Das 3-Wege-Ventil schickt das Heizwasser entweder zu den Heizkörpern oder in die obere Speicherwendel."
+          "en": "The 3-way valve sends the heating water either to the radiators or to the upper tank coil. Some drawings call it VW1.",
+          "de": "Das 3-Wege-Ventil schickt das Heizwasser entweder zu den Heizkörpern oder in die obere Speicherwendel. In manchen Plänen heißt es VW1."
         }
       }
     },
@@ -816,8 +816,8 @@
     },
     {
       "text": {
-        "en": "If the top gets too cool, VW1 sends heating water into the upper coil. Only the top is reheated.",
-        "de": "Wird es oben zu kühl, schickt VW1 Heizwasser in die obere Wendel. Nur der obere Teil wird nachgeheizt."
+        "en": "If the top gets too cool, the 3-way valve sends heating water into the upper coil. Only the top is reheated.",
+        "de": "Wird es oben zu kühl, schickt das 3-Wege-Ventil Heizwasser in die obere Wendel. Nur der obere Teil wird nachgeheizt."
       },
       "focus": [
         "boiler",

@@ -112,12 +112,12 @@
       "data": {
         "symbol": "pump",
         "label": {
-          "en": "PC1",
-          "de": "PC1"
+          "en": "Heating pump",
+          "de": "Heizkreispumpe"
         },
         "explanation": {
-          "en": "PC1 pumps the mixed water to the radiators. It also moves the water through the boiler, which has no pump of its own.",
-          "de": "PC1 pumpt das gemischte Wasser zu den Heizkörpern. Sie bewegt auch das Wasser durch den Kessel, der keine eigene Pumpe hat."
+          "en": "The heating pump moves the mixed water to the radiators. It also moves the water through the boiler, which has no pump of its own. Some drawings call it PC1.",
+          "de": "Die Heizkreispumpe fördert das gemischte Wasser zu den Heizkörpern. Sie bewegt auch das Wasser durch den Kessel, der keine eigene Pumpe hat. In manchen Plänen heißt sie PC1."
         }
       }
     },
@@ -206,8 +206,8 @@
       "data": {
         "symbol": "valve_3way",
         "label": {
-          "en": "VW2",
-          "de": "VW2"
+          "en": "Return valve",
+          "de": "Rücklaufventil"
         },
         "explanation": {
           "en": "This 3-way valve lifts the return temperature. A controller compares tank and return. If the tank is warmer, the return flows through the tank first.",
@@ -1122,8 +1122,8 @@
     },
     {
       "text": {
-        "en": "The return reaches the valve VW2. If the tank is warmer, it flows through the tank first.",
-        "de": "Der Rücklauf erreicht das Ventil VW2. Ist der Speicher wärmer, fließt er zuerst hindurch."
+        "en": "The water from the radiators reaches the return valve. If the tank is warmer, the water flows through the tank first.",
+        "de": "Der Rücklauf erreicht das Rücklaufventil. Ist der Speicher wärmer, fließt er zuerst hindurch."
       },
       "focus": [
         "radiators",
@@ -1149,8 +1149,8 @@
     },
     {
       "text": {
-        "en": "The mixing valve blends in cool return water, so the radiators never get too hot. PC1 pumps the water on.",
-        "de": "Der Mischer mischt kühles Rücklaufwasser bei, so werden die Heizkörper nie zu heiß. PC1 pumpt das Wasser weiter."
+        "en": "The mixing valve blends in cool return water, so the radiators never get too hot. The heating pump moves the water on.",
+        "de": "Der Mischer mischt kühles Rücklaufwasser bei, so werden die Heizkörper nie zu heiß. Die Heizkreispumpe fördert das Wasser weiter."
       },
       "focus": [
         "js",
