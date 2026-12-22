@@ -223,8 +223,14 @@ export function mergeLayouts(ds: Diagram[]): Merged {
   return { doc, members, own, layouts: ds }
 }
 
-/** The merged diagram with the texts of one layout. */
-export const asLayout = (m: Merged, k: number): Diagram => ({ ...m.doc, title: m.layouts[k].title, nodes: m.doc.nodes.map((n) => ({ ...n, data: m.own[k].get(n.id) ?? n.data })) })
+/** The merged diagram with the texts of one layout. Each layout counts its own fittings, so no number appears twice. */
+export function asLayout(m: Merged, k: number): Diagram {
+  let count = 0
+  const edges = m.doc.edges.map((e) =>
+    m.members[e.id].includes(k) ? { ...e, data: { ...e.data, markers: e.data.markers.map((x) => ({ ...x, label: String(++count) })) } } : e,
+  )
+  return { ...m.doc, title: m.layouts[k].title, edges, nodes: m.doc.nodes.map((n) => ({ ...n, data: m.own[k].get(n.id) ?? n.data })) }
+}
 
 /** Share of parts that layouts must have in common to stand in one shared layout. Below it, the shared layout has large gaps and most parts differ. */
 const CLOSE = 0.6
@@ -245,7 +251,9 @@ export const idIn = (m: Merged, k: number, id: string) => (isClose(m) ? id : m.l
 export function spotlight(m: Merged, k: number) {
   const layouts = m.own.length
   const text = (d: DiagramNode['data'] | undefined) => JSON.stringify([d?.label, d?.detail])
-  const parts = m.doc.nodes.filter((n) => n.data.symbol !== 'frame' && !SYMBOLS[n.data.symbol].dot)
+  const parts = m.doc.nodes.filter(blocks)
+  // Fittings have no fixed ids, so their names count.
+  const fittings = m.layouts.map((d) => new Map(d.edges.flatMap((e) => e.data.markers.map((x) => [JSON.stringify(x.name), x.name] as const))))
   const here = (id: string) => m.members[id].includes(k)
   const shared = (id: string) => m.members[id].length === layouts
   /** Parts that not all layouts have, but this one does. */
@@ -254,10 +262,13 @@ export function spotlight(m: Merged, k: number) {
   const altered = parts.filter((n) => shared(n.id) && m.own.some((o) => text(o.get(n.id)) !== text(m.own[k].get(n.id)))).map((n) => n.id)
   /** Parts that only other layouts have. */
   const missing = parts.filter((n) => !here(n.id)).map((n) => n.id)
+  /** Names of fittings that not all layouts have: the ones of this layout, and the ones that only others have. */
+  const ownFittings = [...fittings[k]].filter(([key]) => fittings.some((f) => !f.has(key))).map(([, x]) => x)
+  const missingFittings = [...new Map(fittings.flatMap((f) => [...f]))].filter(([key]) => !fittings[k].has(key)).map(([, x]) => x)
   const pipes = m.doc.edges.filter((e) => here(e.id) && !shared(e.id))
   /** Everything to show in full colour: the changes, and the parts that changed pipes join. */
   const bright = new Set([...own, ...altered, ...pipes.flatMap((e) => [e.id, e.source, e.target, ...e.data.markers.map((x) => x.id)])])
   /** Everything in this layout. */
   const all = new Set(Object.keys(m.members).filter(here))
-  return { own, altered, missing, bright, all }
+  return { own, altered, missing, ownFittings, missingFittings, bright, all }
 }

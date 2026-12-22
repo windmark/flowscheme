@@ -71,3 +71,12 @@ test('junctions with different ids stay apart', () => {
   const dot = (id: string, y: number) => doc([node('src', 0, 0), { id, position: { x: 200, y }, data: { symbol: 'junction' } }], [])
   expect(mergeLayouts([dot('j1', 0), dot('j2', 200)]).doc.nodes.map((n) => n.id)).toEqual(['src', 'j1', 'j2'])
 })
+
+test('each setup in a comparison has its own numbers', async () => {
+  const load = async (id: string) => Diagram.parse((await import(`../../collections/heating-hydraulics/${id}.json`)).default)
+  const m = mergeLayouts([await load('hp-air--direct--rad--tank-3way'), await load('hp-air--direct-overflow--rad--tank-3way')])
+  for (const k of [0, 1]) {
+    const labels = asLayout(m, k).edges.filter((e) => m.members[e.id].includes(k)).flatMap((e) => e.data.markers.map((x) => x.label))
+    expect(new Set(labels).size).toBe(labels.length)
+  }
+})
