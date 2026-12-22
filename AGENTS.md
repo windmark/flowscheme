@@ -51,8 +51,8 @@ Run lint, typecheck, test, catalog and build before you open a pull request. CI 
 | `src/Explore.tsx`, `src/explore.ts` | Explore: swap one place of a setup and see what changed |
 | `src/Fingerprint.tsx` | The small picture of an entry, with fixed places for source, middle, rooms and hot water |
 | `src/EntryInfo.tsx` | Guide of an entry: fits when, sources, review status |
-| `src/Compare.tsx` | Compare helpers and the list of what differs |
-| `src/diagram/merge.ts` | Merges 2 or 3 layouts into one diagram: matching, places, pipes to route again |
+| `src/Compare.tsx` | The comparison in words: the card on a phone and the table |
+| `src/diagram/merge.ts` | Merges 2 or 3 layouts into one diagram: matching, places, pipes to route again, what sets each layout apart |
 | `src/collections.ts` | Loads collections from `collections/`, with search and filters |
 | `src/diagram/thumb.ts` | Small preview paths of a diagram |
 | `collections/` | Collections of diagrams. See `docs/collections.md`. |

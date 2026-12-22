@@ -52,9 +52,12 @@ test('a checked guide names a source with a drawing', () => {
   for (const e of heating.entries) if (e.guide?.status === 'checked') expect(e.guide.sources.some((s) => s.drawing), e.id).toBe(true)
 })
 
-test('names in a comparison hold only what differs', () => {
+test('names in a comparison are as short as possible', () => {
   const e = (id: string) => heating.entries.find((x) => x.id === id)!
   const [direct, parallel, both] = ['hp-air--direct--rad--tank-3way', 'hp-air--buffer-parallel--rad--tank-3way', 'hp-air--buffer-parallel--rad-ufh--tank-3way'].map(e)
   expect(compareNames(heating, [direct, parallel]).map((n) => n.en)).toEqual(['No buffer', 'Parallel buffer'])
+  // Heat source, hydraulics and hot water differ, but the heat source alone tells them apart.
+  expect(compareNames(heating, [parallel, e('gas-boiler--direct--rad--tank-pump')]).map((n) => n.en)).toEqual(['Air heat pump', 'Gas boiler'])
+  expect(compareNames(heating, [direct, parallel, both]).map((n) => n.en)).toEqual(['No buffer · Radiators', 'Parallel buffer · Radiators', 'Parallel buffer · Radiators + Floor heating'])
   expect(compareNames(heating, [parallel, both]).map((n) => n.de)).toEqual(['Heizkörper', 'Heizkörper + Fußbodenheizung'])
 })

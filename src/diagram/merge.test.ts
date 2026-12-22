@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { asLayout, differences, mergeLayouts } from './merge'
+import { asLayout, mergeLayouts, spotlight } from './merge'
 import { Diagram } from './schema'
 
 const node = (id: string, x: number, y: number, label = id) => ({ id, position: { x, y }, data: { symbol: 'pump', label: { en: label } } })
@@ -44,12 +44,12 @@ test('pipes whose ends moved get routed again, other pipes keep their bends', ()
   expect(m.doc.edges.find((e) => e.id === 'p1')!.data.route).toBeUndefined()
 })
 
-test('differences group what only some layouts have', () => {
+test('the spotlight holds what sets one layout apart', () => {
   const m = mergeLayouts([a, b])
-  expect(differences(m, 2)).toEqual([
-    { in: [0], nodes: [], edges: ['p'] },
-    { in: [1], nodes: ['mid'], edges: ['p1', 'p2'] },
-  ])
+  expect(spotlight(m, 0)).toMatchObject({ own: [], altered: [], missing: ['mid'] })
+  expect(spotlight(m, 1)).toMatchObject({ own: ['mid'], altered: [], missing: [] })
+  expect([...spotlight(m, 0).bright].sort()).toEqual(['dst', 'p', 'src'])
+  expect(spotlight(m, 1).all.has('p')).toBe(false)
 })
 
 test('fittings with the same id in two layouts stay apart, and fittings on a shared pipe belong to both', () => {
@@ -63,5 +63,11 @@ test('a shared part keeps the second line of each layout', () => {
   const tank = (detail: string) => doc([{ id: 't', position: { x: 0, y: 0 }, data: { symbol: 'buffer_tank', label: { en: 'Buffer' }, detail: { en: detail } } }], [])
   const m = mergeLayouts([tank('Series'), tank('Parallel')])
   expect(m.doc.nodes[0].data.detail.en).toBe('Series / Parallel')
+  expect(spotlight(m, 1).altered).toEqual(['t'])
   expect(asLayout(m, 1).nodes[0].data.detail.en).toBe('Parallel')
+})
+
+test('junctions with different ids stay apart', () => {
+  const dot = (id: string, y: number) => doc([node('src', 0, 0), { id, position: { x: 200, y }, data: { symbol: 'junction' } }], [])
+  expect(mergeLayouts([dot('j1', 0), dot('j2', 200)]).doc.nodes.map((n) => n.id)).toEqual(['src', 'j1', 'j2'])
 })

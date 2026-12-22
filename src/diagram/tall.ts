@@ -53,7 +53,7 @@ type Part = {
 type Pair = [Part, Part]
 
 /** The longest list of parts from top to bottom sets the height, so a phone scrolls down and not sideways. */
-function layout(doc: Diagram): Diagram {
+function layout(doc: Diagram, show?: Set<string>): Diagram {
   const parts: Part[] = doc.nodes
     .filter((n) => n.data.symbol !== 'frame')
     .map((n) => {
@@ -117,14 +117,14 @@ function layout(doc: Diagram): Diagram {
 
   // 2. Rows, from left to right in the wide diagram. A stacked pair has its own order.
   const byRow = [...parts].sort((a, b) => a.x0 + a.x1 - b.x0 - b.x1)
-  const rows = (stacked: Pair[]) => {
+  const rows = (stacked: Pair[], level = true): number => {
     const rules: { up: Part; down: Part; min: number }[] = []
     byRow.forEach((q, i) =>
       byRow.slice(i + 1).forEach((p) => {
         const step = (p.x0 + p.x1 - q.x0 - q.x1) / 2
         const [up, down] = stacked.find((s) => s.includes(p) && s.includes(q)) ?? [q, p]
         if (Math.abs(p.cx - q.cx) >= (p.w + q.w) / 2 + (p.dot || q.dot ? 12 : GAP_X - 1)) {
-          if (step < 3) rules.push({ up: q, down: p, min: 0 }, { up: p, down: q, min: 0 })
+          if (step < 3 && level) rules.push({ up: q, down: p, min: 0 }, { up: p, down: q, min: 0 })
           else if (p.dot || q.dot) rules.push({ up: q, down: p, min: Math.min(LANE, step) })
           return
         }
@@ -142,7 +142,8 @@ function layout(doc: Diagram): Diagram {
         }
       if (!moved) return Math.max(...parts.map((p) => p.cy + p.h / 2))
     }
-    return Infinity // Rules in a circle: this order is impossible.
+    // Rules in a circle. Without parts on the same level the order may still work.
+    return level ? rows(stacked, false) + 1000 : Infinity
   }
 
   // Put parts below each other instead of beside each other, as long as that makes the diagram narrower.
@@ -196,16 +197,16 @@ function layout(doc: Diagram): Diagram {
   return withAutoRoutes({
     ...doc,
     nodes: [...frames, ...nodes],
-    edges: doc.edges.map((e) => ({ ...e, data: { ...e.data, points: [], route: 'auto' as const } })),
+    edges: doc.edges.filter((e) => !show || show.has(e.id)).map((e) => ({ ...e, data: { ...e.data, points: [], route: 'auto' as const } })),
   }, SPACE)
 }
 
 let last: { key: string; view: Diagram } | undefined
 
-/** The tall view of a diagram. A tap changes the document too, but not the layout, so the last layout stays in memory. */
-export function tall(doc: Diagram): Diagram {
-  const key = JSON.stringify([doc.nodes.map((n) => [n.id, n.position, n.width, n.height, n.data]), doc.edges.map((e) => [e.id, e.source, e.target, e.sourceHandle, e.targetHandle, e.data])])
-  if (last?.key !== key) last = { key, view: layout(doc) }
+/** The tall view of a diagram. A tap changes the document too, but not the layout, so the last layout stays in memory. `show` leaves out other pipes, but every part keeps its place. */
+export function tall(doc: Diagram, show?: Set<string>): Diagram {
+  const key = JSON.stringify([[...(show ?? [])], doc.nodes.map((n) => [n.id, n.position, n.width, n.height, n.data]), doc.edges.map((e) => [e.id, e.source, e.target, e.sourceHandle, e.targetHandle, e.data])])
+  if (last?.key !== key) last = { key, view: layout(doc, show) }
   const { view } = last
   const now = <T extends { id: string }>(old: T[], fresh: T[], keep: (o: T) => Partial<T>) => {
     const by = new Map(fresh.map((x) => [x.id, x]))

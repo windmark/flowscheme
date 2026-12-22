@@ -237,18 +237,16 @@ button.link, .tools button.link { border: 0; background: transparent; color: var
 .segmented { display: flex; padding: 2px; border-radius: 10px; background: var(--line); }
 .tools .segmented button { min-height: 32px; border: 0; background: transparent; border-radius: 8px; }
 .tools .segmented button.on { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgb(0 0 0 / 0.15); }
-.badge {
-  position: absolute; top: -9px; right: -9px; min-width: 18px; height: 18px; padding: 0 4px; display: grid; place-items: center;
-  border-radius: 9px; background: var(--accent); color: #fff; font-size: 10px; font-weight: 700; line-height: 1;
-}
-.pipe-badge { top: 0; right: auto; left: 0; pointer-events: none; transition: opacity 0.15s; }
-.pipe-badge.dim { opacity: 0.15; }
-.sym.partial { position: relative; border-style: dashed; border-color: var(--accent); }
-.letter { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 6px; background: var(--accent); color: #fff; font-size: 12px; }
-.compare-info { margin: 12px 0; }
-.compare-info .layouts { list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
-.compare-info h3 { margin: 0 0 6px; font-size: 13px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
-.compare-info h4 { margin: 10px 0 6px; font-size: 14px; font-weight: 600; }
+/* A part that only the other setups have */
+.sym.ghost { border-style: dashed; border-color: var(--muted); background: transparent; opacity: 0.6; }
+.sym.ghost, .sym.ghost .detail { color: var(--muted); }
+.compare-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 14px; line-height: 1.4; }
+.compare-table th, .compare-table td { padding: 0 12px 0 0; text-align: left; vertical-align: top; overflow-wrap: break-word; hyphens: auto; }
+.compare-table thead th { padding-bottom: 6px; font-weight: 600; }
+.compare-table tbody th { padding-top: 10px; border-top: 1px solid var(--line); font-size: 12px; font-weight: 400; color: var(--muted); }
+.compare-table td { padding-bottom: 10px; }
+.compare-table ul { margin: 0; padding-left: 16px; }
+.panel .compare-table button { display: block; min-height: 32px; padding: 0; border: 0; background: transparent; color: light-dark(var(--accent), #a59cf5); text-align: left; }
 .side-by-side { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1px; background: var(--line); overflow-y: auto; }
 .side-by-side figure { position: relative; margin: 0; min-height: 260px; background: var(--bg); }
 .side-by-side figcaption { position: absolute; z-index: 5; top: 8px; left: 8px; right: 8px; font-size: 13px; font-weight: 500; }
@@ -340,4 +338,11 @@ button.link, .tools button.link { border: 0; background: transparent; color: var
 .filter-sheet .swap.more { border-style: dashed; }
 .also { font-size: 13px; line-height: 1.35; color: var(--muted); }
 .also b { font-weight: 500; color: var(--ink); }
-.modes .letter { margin-right: 4px; }
+
+/* Tabs of a comparison: all names stay in view. */
+@media (max-width: 899px) {
+  .modes.setups { overflow: visible; gap: 6px; }
+  .modes.setups button { flex: 1 1 0; min-width: 0; min-height: 44px; padding: 4px 6px; font-size: 13px; line-height: 1.2; hyphens: auto; }
+}
+
+.panel button.card-more { display: block; min-height: 40px; margin-bottom: -8px; padding: 0; border: 0; background: transparent; color: light-dark(var(--accent), #a59cf5); font-weight: 500; }
