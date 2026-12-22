@@ -197,7 +197,9 @@ export function nudge(paths: Pt[][]): Pt[][] {
       p.slice(1).flatMap((q, k) => {
         const a = p[k]
         if (a[axis] !== q[axis]) return []
-        return [{ pi, k, fixed: k === 0 || k === p.length - 2, line: a[axis], lo: Math.min(a[o], q[o]), hi: Math.max(a[o], q[o]) }]
+        // Where the pipe goes at each end of the segment: -1 or 1 along the other axis.
+        const turns = [p[k - 1], p[k + 2]].map((n, i) => (n ? { at: (i ? q : a)[o], dir: Math.sign(n[axis] - a[axis]) } : { at: NaN, dir: 0 }))
+        return [{ pi, k, turns, fixed: k === 0 || k === p.length - 2, line: a[axis], lo: Math.min(a[o], q[o]), hi: Math.max(a[o], q[o]) }]
       }),
     )
     type Seg = (typeof segs)[number]
@@ -206,13 +208,18 @@ export function nudge(paths: Pt[][]): Pt[][] {
       const slack = a.fixed || b.fixed ? 4 : 0
       return Math.abs(a.line - b.line) < GAP - 0.5 && a.pi !== b.pi && a.lo <= b.hi - slack && a.hi >= b.lo + slack
     }
+    /** Below 0 if a must lie before b, so that the two pipes neither cross nor touch. */
+    const order = (a: Seg, b: Seg) => {
+      const pull = (s: Seg, t: Seg) => s.turns.reduce((n, e) => n + (e.at > t.lo - 4 && e.at < t.hi + 4 ? e.dir : 0), 0)
+      return pull(a, b) - pull(b, a) || a.line - b.line
+    }
     const done = new Set<Seg>()
     for (const s of segs) {
       if (done.has(s) || s.fixed) continue
       const group = [s]
       for (const g of group) for (const t of segs) if (!group.includes(t) && !(g.fixed && t.fixed) && meet(g, t)) group.push(t)
       if (group.length < 2) continue
-      group.sort((a, b) => a.line - b.line)
+      group.sort(order)
       const anchor = group.findIndex((g) => g.fixed)
       const line = anchor < 0 ? group.reduce((sum, g) => sum + g.line, 0) / group.length : group[anchor].line
       group.forEach((g, n) => {
