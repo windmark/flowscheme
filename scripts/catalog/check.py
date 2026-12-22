@@ -1,7 +1,13 @@
-"""Layout checks and a PNG preview for each diagram. Usage: python3 check.py <dir> [--png]"""
-import json, sys, os, subprocess, glob, html
-sys.path.insert(0, os.path.dirname(__file__))
-from lib import SYM, RESIZABLE
+"""Layout checks, and with --png a picture of each diagram in <png_dir>. Usage: python3 check.py [--png <png_dir>]"""
+import html
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.dont_write_bytecode = True
+from lib import SYM
 
 COL = {'flow': '#d9534f', 'return': '#3a7bd5', 'dhw': '#e69a28', 'cold': '#3aa655', 'circulation': '#e69a28',
        'refrigerant': '#8e44ad', 'other': '#888888'}
@@ -139,19 +145,17 @@ def svg(doc):
 
 
 if __name__ == '__main__':
-    folder = sys.argv[1]
-    png = '--png' in sys.argv
+    folder = Path(__file__).resolve().parents[2] / 'collections/heating-hydraulics'
+    png = Path(sys.argv[sys.argv.index('--png') + 1]) if '--png' in sys.argv else None
     bad = 0
-    for f in sorted(glob.glob(f'{folder}/*.json')):
-        if f.endswith('index.json'): continue
-        doc = json.load(open(f))
-        iss = check(doc)
-        if iss:
+    for f in sorted(folder.glob('*--*.json')):
+        doc = json.loads(f.read_text())
+        issues = check(doc)
+        if issues:
             bad += 1
-            print(os.path.basename(f)); [print('   ', i) for i in iss]
+            print(f.name, *issues, sep='\n    ')
         if png:
-            s = f[:-5] + '.svg'
-            open(s, 'w').write(svg(doc))
-            subprocess.run(['rsvg-convert', s, '-o', f[:-5] + '.png'], check=True)
-            os.remove(s)
+            png.mkdir(parents=True, exist_ok=True)
+            subprocess.run(['rsvg-convert', '-o', str(png / f'{f.stem}.png')], input=svg(doc), text=True, check=True)
     print('files with layout issues:', bad)
+    sys.exit(bad > 0)
