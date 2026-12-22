@@ -54,16 +54,20 @@ const BOTTOM: Record<string, ReactNode> = {
   'in-tank-solar': <><Ink d="M69 45V66H100v5" /><Glyph name="sun" x={40} y={64} size={17} />{F('M49 64H59V45')}</>,
 }
 
-/** A small picture with four fixed places: source left, middle, rooms right, hot water below. The same place always means the same thing. */
-export function Fingerprint({ c, e, className = '' }: { c: Collection; e: Entry; className?: string }) {
+/** Where each place sits in the picture, as a viewBox. */
+const CROP = { left: '0 8 40 40', middle: '34 5 60 46', right: '90 2 38 52', bottom: '26 45 80 38' }
+
+/** A small picture with four fixed places: source left, middle, rooms right, hot water below. The same place always means the same thing. `only` crops it to one place. */
+export function Fingerprint({ c, e, className = '', only }: { c: Collection; e: Entry; className?: string; only?: keyof typeof CROP }) {
   const icons = facetIcons(c, e)
   const [left, middle, right, bottom] = [icons.left, icons.middle, icons.right, icons.bottom]
+  const show = (place: keyof typeof CROP) => !only || only === place
   return (
-    <svg className={`fp ${className}`} viewBox="0 0 128 82" aria-hidden="true">
-      <g transform="translate(0 3)">{BOTTOM[bottom?.[0] ?? '']}</g>
-      {MIDDLE[middle?.[0] ?? '']}
-      {left?.[0] && <Glyph name={left[0]} x={20} y={28} size={34} />}
-      {right?.map((g, i) => <Glyph key={g} name={g} x={109} y={right.length > 1 ? 15 + i * 25 : 28} size={right.length > 1 ? 24 : 34} />)}
+    <svg className={`fp ${className}`} viewBox={only ? CROP[only] : '0 0 128 82'} aria-hidden="true">
+      {show('bottom') && <g transform="translate(0 3)">{BOTTOM[bottom?.[0] ?? '']}</g>}
+      {show('middle') && MIDDLE[middle?.[0] ?? '']}
+      {show('left') && left?.[0] && <Glyph name={left[0]} x={20} y={28} size={34} />}
+      {show('right') && right?.map((g, i) => <Glyph key={g} name={g} x={109} y={right.length > 1 ? 15 + i * 25 : 28} size={right.length > 1 ? 24 : 34} />)}
     </svg>
   )
 }

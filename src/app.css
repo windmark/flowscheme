@@ -275,3 +275,35 @@ button.link, .tools button.link { border: 0; background: transparent; color: var
 .entry-info dt { font-weight: 600; }
 .entry-info dd { margin: 0 0 6px; }
 .entry-info a { color: var(--accent); }
+
+/* Explore */
+.body[hidden] { display: none; }
+.places { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; padding: 8px 12px; border-bottom: 1px solid var(--line); background: var(--surface); }
+.places button { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0; padding: 6px 4px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); text-align: center; cursor: pointer; }
+.places button[aria-expanded='true'] { border-color: var(--accent); }
+.places .fp { width: 48px; height: 26px; }
+.places span { display: flex; flex-direction: column; min-width: 0; width: 100%; }
+.places small { font-size: 11px; color: var(--muted); }
+.places b { font-size: 12px; font-weight: 500; line-height: 1.2; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; hyphens: auto; }
+.scrim { position: fixed; }
+.swaps section { display: flex; flex-direction: column; gap: 8px; }
+.filter-sheet .swap { display: flex; align-items: center; gap: 12px; padding: 8px 12px; border-radius: 14px; text-align: left; white-space: normal; }
+.filter-sheet .swap.current { border-color: var(--accent); }
+.swap .fp { width: 64px; height: 44px; }
+.change { display: flex; flex-direction: column; gap: 6px; }
+.change .chips { align-items: center; }
+@media (min-width: 900px) {
+  .places button { flex-direction: row; justify-content: flex-start; gap: 10px; padding: 6px 12px; text-align: left; }
+}
+@media (min-width: 900px) {
+  /* The choices open below their place. */
+  .scrim:has(.swaps) { justify-content: flex-start; }
+  .swaps { margin: 116px 0 0 calc(12px + (100% - 18px) / 4 * var(--place)); border-radius: 18px; }
+  .panel .legend { display: none; }
+}
+@media (max-width: 899px) {
+  .bar .wide-only, .canvas .legend { display: none; }
+  .panel .legend { position: static; margin: 0 0 12px; }
+}
+/* Fingers zoom with a pinch. */
+@media (pointer: coarse) { .react-flow__controls-zoomin, .react-flow__controls-zoomout { display: none; } }

@@ -1,6 +1,7 @@
 {
   "title": { "en": "Heating hydraulics", "de": "Heizungshydraulik" },
   "description": { "en": "Common heating setups: heat pumps, gas, biomass and district heating.", "de": "Übliche Heizungsanlagen: Wärmepumpen, Gas, Biomasse und Fernwärme." },
+  "start": "hp-air--buffer-parallel--rad--tank-3way",
   "facets": [
     {
       "key": "source",
@@ -18,7 +19,8 @@
         "stove-gas": { "en": "Stove and gas boiler", "de": "Kaminofen und Gaskessel", "icon": "stove" },
         "district": { "en": "District heating", "de": "Fernwärme", "icon": "network" }
       },
-      "slot": "left"
+      "slot": "left",
+      "parts": ["outdoor", "hp", "boiler", "stove", "network", "ground", "cond", "exhaust", "extract"]
     },
     {
       "key": "hydraulics",
@@ -38,7 +40,8 @@
         "two-sources": { "en": "Both on the same pipes", "de": "Beide an denselben Rohren", "icon": "two-sources" },
         "indirect": { "en": "Substation", "de": "Übergabestation", "icon": "exchanger" }
       },
-      "slot": "middle"
+      "slot": "middle",
+      "parts": ["buffer", "combi", "separator", "hx", "mixer", "pc1", "pc2", "vcool", "pcool"]
     },
     {
       "key": "emitters",
@@ -47,7 +50,8 @@
         "rad": { "en": "Radiators", "de": "Heizkörper", "icon": "radiator" },
         "ufh": { "en": "Floor heating", "de": "Fußbodenheizung", "icon": "floor" }
       },
-      "slot": "right"
+      "slot": "right",
+      "parts": ["radiators", "ufh"]
     },
     {
       "key": "dhw",
@@ -62,7 +66,8 @@
         "instant": { "en": "Instant hot water", "de": "Durchlauferhitzung", "icon": "instant" },
         "fresh-water-station": { "en": "Fresh-water station", "de": "Frischwasserstation", "icon": "from-tank" }
       },
-      "slot": "bottom"
+      "slot": "bottom",
+      "parts": ["tank", "taps", "main", "vw1", "pcl", "fws", "pfws", "hxdhw", "tmv", "collector", "ps", "svessel"]
     }
   ]
 }
