@@ -51,15 +51,18 @@ type Props = {
   ids: string[]
   /** Height of the card over the bottom of the canvas, in pixels. */
   cover: number
+  /** Diagrams with the same group keep their scroll position when one replaces the other. */
+  group: string
 }
 
 /** Shows a whole tall diagram, or as much as stays readable. It moves the diagram only if the card would hide an element in `ids`. */
-export function TallFit({ of, ids, cover }: Props) {
+export function TallFit({ of, ids, cover, group }: Props) {
   const t = useTr()
   const { setViewport, getViewport } = useReactFlow()
   const ready = useNodesInitialized()
   const box = useRef<HTMLSpanElement>(null)
   const seen = useRef('')
+  const last = useRef({ group: '', rest: 0 })
   const limits = useMemo(() => tallLimits(of), [of])
   const id = of.nodes.map((n) => n.id + n.position.x + n.position.y).join()
   const watch = ids.join()
@@ -82,9 +85,14 @@ export function TallFit({ of, ids, cover }: Props) {
       const keep = !to && seen.current === key
       const zoom = to ? z[to] : keep ? now.zoom : z.start
       const x = keep ? now.x : (z.W - (x1 - x0) * zoom) / 2 - x0 * zoom
-      // A short diagram stands in the middle. A long one stops at its ends.
-      const short = (y1 - y0) * zoom <= z.H + 1
-      let y = short ? (z.H - (y1 - y0) * zoom) / 2 - y0 * zoom : Math.min(-y0 * zoom, Math.max(z.H - y1 * zoom, keep ? now.y : Infinity))
+      // A short diagram starts in the middle and a long one at its top.
+      const rest = Math.max(-y0 * zoom, (z.H - (y1 - y0) * zoom) / 2 - y0 * zoom)
+      // Later it stays where the person moved it. Another setup of the same comparison starts just as far from its own start.
+      const moved = !to && seen.current && last.current.group === group && group ? now.y - last.current.rest : undefined
+      let y = keep ? now.y : rest + (moved ?? 0)
+      // Without a card it stays within the same limits as for a finger. An open card leaves room to scroll further.
+      if (!cover) y = Math.min(rest, Math.max(Math.min(rest, z.H - y1 * zoom), y))
+      last.current = { group, rest }
       const s = span(of, watch.split(','))
       const free = z.H - cover - 8
       if (s && s[1] * zoom + y > free) y = Math.max(free - s[1] * zoom, 8 - s[0] * zoom)
@@ -92,7 +100,7 @@ export function TallFit({ of, ids, cover }: Props) {
       seen.current = key
       setViewport({ x, y, zoom }, { duration: keep || to ? 200 : 0 })
     },
-    [of, id, watch, cover, limits, zooms, getViewport, setViewport],
+    [of, id, watch, cover, group, limits, zooms, getViewport, setViewport],
   )
 
   useEffect(() => {
