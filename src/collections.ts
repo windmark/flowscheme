@@ -131,3 +131,12 @@ export function filterEntries(c: Collection, query: string, filters: Filters): E
     return words.every((w) => hay.includes(w))
   })
 }
+
+/** A short name for each entry of a comparison: only the facet values that not all entries share. */
+export function compareNames(c: Collection, entries: Entry[]): Text[] {
+  const facets = c.facets.filter((f) => new Set(entries.map((e) => values(e, f.key).join())).size > 1)
+  return entries.map((e) => {
+    const name = (lang: 'en' | 'de') => facets.map((f) => facetLabels(f, e).map((l) => l[lang] ?? l.en).join(' + ')).join(' · ')
+    return facets.length ? { en: name('en'), de: name('de') } : (e.name ?? e.title)
+  })
+}

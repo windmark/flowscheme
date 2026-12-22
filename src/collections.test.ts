@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { COLLECTIONS, facetIcons, filterEntries, groupEntries, loadDiagram } from './collections'
+import { COLLECTIONS, compareNames, facetIcons, filterEntries, groupEntries, loadDiagram } from './collections'
 
 const heating = COLLECTIONS.find((c) => c.id === 'heating-hydraulics')!
 
@@ -50,4 +50,11 @@ test('no two heating setups have the same picture', () => {
 
 test('a checked guide names a source with a drawing', () => {
   for (const e of heating.entries) if (e.guide?.status === 'checked') expect(e.guide.sources.some((s) => s.drawing), e.id).toBe(true)
+})
+
+test('names in a comparison hold only what differs', () => {
+  const e = (id: string) => heating.entries.find((x) => x.id === id)!
+  const [direct, parallel, both] = ['hp-air--direct--rad--tank-3way', 'hp-air--buffer-parallel--rad--tank-3way', 'hp-air--buffer-parallel--rad-ufh--tank-3way'].map(e)
+  expect(compareNames(heating, [direct, parallel]).map((n) => n.en)).toEqual(['No buffer', 'Parallel buffer'])
+  expect(compareNames(heating, [parallel, both]).map((n) => n.de)).toEqual(['Heizkörper', 'Heizkörper + Fußbodenheizung'])
 })

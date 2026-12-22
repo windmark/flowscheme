@@ -8,18 +8,18 @@ import { focusOf, stepFocus } from './diagram/focus'
 import { frameMembers, moveMembers, type Members } from './diagram/frames'
 import { withAutoRoutes } from './diagram/avoid'
 import { tall } from './diagram/tall'
-import { TallFit, tallLimits, useSmallScreen, useTallScreen } from './TallView'
+import { EditZoom, TallFit, tallLimits, useSmallScreen, useTallScreen } from './TallView'
 import { fromFragment, LinkError, toFragment } from './diagram/share'
 import { exportPng, cssColor } from './exportImage'
 import { History, snapshot } from './history'
 import { initialLang, LangContext, tr, UI, type Lang } from './i18n'
 import { Card, describe, Detail, Panel } from './Panel'
-import { COLLECTIONS, loadDiagram, type Collection, type Entry, type Facet } from './collections'
+import { COLLECTIONS, compareNames, loadDiagram, type Collection, type Entry, type Facet } from './collections'
 import { EntryInfo } from './EntryInfo'
 import { ChangeInfo, Places, SwapSheet, type Before } from './Explore'
 import { Library } from './Library'
 import { newParts } from './explore'
-import { mergeLayouts, type Merged } from './diagram/merge'
+import { asLayout, mergeLayouts, type Merged } from './diagram/merge'
 import { badgesOf, CompareInfo, layoutIds, LETTERS } from './Compare'
 
 const nodeTypes = { component: ComponentNode }
@@ -91,7 +91,8 @@ export default function App() {
   const [exporting, setExporting] = useState(false)
   const tallScreen = useTallScreen()
   // A phone has no panel. A small card explains one thing at a time, and a sheet holds the rest.
-  const small = useSmallScreen() && !editing
+  const smallScreen = useSmallScreen()
+  const small = smallScreen && !editing
   const [cardOff, setCardOff] = useState(false)
   const [cover, setCover] = useState(0)
   const [about, setAbout] = useState(false)
@@ -110,6 +111,8 @@ export default function App() {
   const [sideBySide, setSideBySide] = useState(false)
   // The library mounts on first use and then stays, so its search and filters survive a look at a diagram.
   const [library, setLibrary] = useState<'closed' | 'open' | 'hidden'>('closed')
+  // Entries to compare with, picked before the library opens.
+  const [pick, setPick] = useState<{ c: Collection; entries: Entry[]; n: number }>()
   const rf = useRef<ReactFlowInstance<Diagram['nodes'][number], Diagram['edges'][number]>>(null)
   const history = useRef<History>(null)
   const fileInput = useRef<HTMLInputElement>(null)
@@ -313,6 +316,7 @@ export default function App() {
     setTimeout(() => rf.current?.fitView({ nodes: ids.length ? ids.map((id) => ({ id })) : undefined, padding: '12%', maxZoom: 1.5, duration: 300 }))
   }
   const watch = step !== null ? (steps[step]?.focus ?? []) : sel ? ['edgeId' in sel ? sel.edgeId : sel.id] : []
+  const names = compare ? compareNames(compare.c, compare.entries) : []
   const panelSummary =
     (step !== null && `${t('step')} ${step + 1} ${t('of')} ${steps.length}`) ||
     tr(describe(doc, sel)?.title, lang) || tr(doc.modes.find((m) => m.id === mode)?.name, lang) || tr(entry?.title, lang) || t(editing ? 'showPanel' : 'hint')
@@ -388,6 +392,7 @@ export default function App() {
   ) : (
     compare && (
       <CompareInfo
+        c={compare.c}
         merged={compare.merged}
         entries={compare.entries}
         select={(x) => {
@@ -429,7 +434,7 @@ export default function App() {
       <ViewContext value={{ sel, select, mode, editing, focus: editing ? null : focus, update: setDoc, badges, fresh }}>
         <div className={`app${editing ? ' is-editing' : ''}`}>
           <header className="bar">
-            <button className="icon" aria-label={t('openLibrary')} onClick={() => (setEditing(false), setLibrary('open'))}>
+            <button className="icon" aria-label={t('openLibrary')} onClick={() => (setEditing(false), setPick(undefined), setLibrary('open'))}>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M4 5h5v14H4zM10 5h5v14h-5zM16 6l4 1-3 13-4-1z" />
               </svg>
@@ -454,6 +459,17 @@ export default function App() {
             <details className="menu">
               <summary aria-label="Menu">⋯</summary>
               <div onClick={(e) => (e.currentTarget.parentElement as HTMLDetailsElement).removeAttribute('open')}>
+                {(browse || compare) && (
+                  <button
+                    onClick={() => {
+                      const n = (pick?.n ?? 0) + 1
+                      setPick(compare ? { c: compare.c, entries: compare.entries, n } : { c: browse!.c, entries: [entry!], n })
+                      setLibrary('open')
+                    }}
+                  >
+                    {t('compareWith')}
+                  </button>
+                )}
                 {browse && <button onClick={editCopy}>{t('editCopy')}</button>}
                 {(browse || shared || compare) && <button onClick={openMine}>{t('myDiagram')}</button>}
                 <button onClick={() => replace(EMPTY)}>{t('newDiagram')}</button>
@@ -508,12 +524,12 @@ export default function App() {
           )}
           {compare && !sideBySide && (
             <nav className="modes">
-              <button className={layout === null ? 'on' : ''} onClick={() => (setLayout(null), select(null))}>
+              <button className={layout === null ? 'on' : ''} onClick={() => (setLayout(null), setDoc(compare.merged.doc), select(null))}>
                 {t('all')}
               </button>
               {compare.entries.map((e, i) => (
-                <button key={e.id} className={layout === i ? 'on' : ''} title={tr(e.title, lang)} onClick={() => (setLayout(i), select(null))}>
-                  {t('layout')} {LETTERS[i]}
+                <button key={e.id} className={layout === i ? 'on' : ''} title={tr(e.title, lang)} onClick={() => (setLayout(i), setDoc(asLayout(compare.merged, i)), select(null))}>
+                  <b className="letter">{LETTERS[i]}</b> {tr(names[i], lang)}
                 </button>
               ))}
             </nav>
@@ -562,10 +578,10 @@ export default function App() {
                     return (
                       <figure key={e.id}>
                         <figcaption>
-                          <b className="letter">{LETTERS[i]}</b> {tr(e.title, lang)}
+                          <b className="letter">{LETTERS[i]}</b> {tr(names[i], lang)}
                         </figcaption>
                         <ReactFlow
-                          nodes={nodes.map((n) => (ids.has(n.id) ? n : { ...n, className: 'absent' }))}
+                          nodes={nodes.map((n) => (ids.has(n.id) ? { ...n, data: compare.merged.own[i].get(n.id) ?? n.data } : { ...n, className: 'absent' }))}
                           edges={routed.filter((x) => ids.has(x.id))}
                           nodeTypes={nodeTypes}
                           edgeTypes={edgeTypes}
@@ -627,7 +643,7 @@ export default function App() {
                 fitView={!isTall}
                 fitViewOptions={{ padding: '4%' }}
               >
-                {isTall ? <TallFit of={view} ids={watch} cover={cover} /> : <AutoFit of={editing || step !== null ? null : doc} />}
+                {isTall ? <TallFit of={view} ids={watch} cover={cover} /> : editing && smallScreen ? <EditZoom of={doc} sel={sel} /> : <AutoFit of={editing || step !== null ? null : doc} />}
                 <Background />
                 {!isTall && <Controls showInteractive={false} />}
                 {/* Inside the viewport, so image export copies the arrowheads too. */}
@@ -696,6 +712,9 @@ export default function App() {
         {library !== 'closed' && (
           <div className="library-layer" hidden={library === 'hidden'}>
             <Library
+              // A new pick starts the library again.
+              key={pick?.n ?? 0}
+              pick={pick}
               mine={shared || browse || compare ? loadSaved() : doc}
               onCompare={openCompare}
               onOpenMine={openMine}

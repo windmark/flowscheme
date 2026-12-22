@@ -1,4 +1,4 @@
-import type { Entry } from './collections'
+import { compareNames, type Collection, type Entry } from './collections'
 import { differences, type Merged } from './diagram/merge'
 import type { Selection } from './flow'
 import { useTr } from './i18n'
@@ -18,7 +18,7 @@ export const badgesOf = (m: Merged, layouts: number) =>
 export const layoutIds = (m: Merged, k: number) => new Set(Object.entries(m.members).flatMap(([id, ins]) => (ins.includes(k) ? [id] : [])))
 
 /** The layouts of a comparison and the list of what differs. A tap on an item selects it. */
-export function CompareInfo({ merged, entries, select }: { merged: Merged; entries: Entry[]; select: (s: Selection) => void }) {
+export function CompareInfo({ c, merged, entries, select }: { c: Collection; merged: Merged; entries: Entry[]; select: (s: Selection) => void }) {
   const t = useTr()
   const name = (id: string): string => {
     const n = merged.doc.nodes.find((x) => x.id === id)
@@ -26,6 +26,7 @@ export function CompareInfo({ merged, entries, select }: { merged: Merged; entri
     const e = merged.doc.edges.find((x) => x.id === id)!
     return `${name(e.source)} → ${name(e.target)}`
   }
+  const names = compareNames(c, entries).map(t)
   const groups = differences(merged, entries.length)
   return (
     <div className="compare-info">
@@ -41,7 +42,7 @@ export function CompareInfo({ merged, entries, select }: { merged: Merged; entri
         groups.map((g) => (
           <section key={g.in.join()}>
             <h4>
-              {t('onlyIn')} {g.in.map((i) => LETTERS[i]).join(` ${t('and')} `)}
+              {t('onlyIn')} {g.in.map((i) => names[i]).join(` ${t('and')} `)}
             </h4>
             <div className="chips">
               {g.nodes.map((id) => (

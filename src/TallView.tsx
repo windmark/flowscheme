@@ -2,6 +2,7 @@ import { ControlButton, Controls, useNodesInitialized, useReactFlow } from '@xyf
 import { useCallback, useEffect, useMemo, useRef, useSyncExternalStore } from 'react'
 import type { Diagram } from './diagram/schema'
 import { boundsOf, pipePoints } from './diagram/tall'
+import type { Selection } from './flow'
 import { useTr } from './i18n'
 import { shapeOf } from './symbols'
 
@@ -117,4 +118,41 @@ export function TallFit({ of, ids, cover }: Props) {
       </Controls>
     </>
   )
+}
+
+/** Zoom for editing on a phone: a finger can hit a part and miss its ports. */
+const EDIT_ZOOM = 0.9
+
+/** Editing on a phone starts close to the selected part, or to the first part on the left. Later it keeps the selected part in view when the panel opens. */
+export function EditZoom({ of, sel }: { of: Diagram; sel: Selection }) {
+  const { setCenter, getViewport } = useReactFlow()
+  const ready = useNodesInitialized()
+  const box = useRef<HTMLSpanElement>(null)
+  const started = useRef(false)
+  const doc = useRef(of)
+  useEffect(() => {
+    doc.current = of
+  })
+  const id = sel?.kind === 'node' ? sel.id : undefined
+  useEffect(() => {
+    if (!ready) return
+    const look = () => {
+      const c = box.current!.closest('.canvas')!
+      const parts = doc.current.nodes.filter((n) => n.data.symbol !== 'frame')
+      const n = parts.find((x) => x.id === id) ?? (started.current ? undefined : [...parts].sort((a, b) => a.position.x - b.position.x)[0])
+      if (!n) return
+      const { w, h } = shapeOf(n)
+      const { x, y, zoom } = getViewport()
+      const [left, top] = [n.position.x * zoom + x, n.position.y * zoom + y]
+      const hidden = left < 0 || top < 0 || left + w * zoom > c.clientWidth || top + h * zoom > c.clientHeight
+      // The first part stands on the left, so the view shows what comes after it.
+      const ahead = started.current || id ? 0 : c.clientWidth / 2 / EDIT_ZOOM - w / 2 - 24
+      if (!started.current || hidden) setCenter(n.position.x + w / 2 + ahead, n.position.y + h / 2, { zoom: started.current ? zoom : EDIT_ZOOM, duration: started.current ? 200 : 0 })
+      started.current = true
+    }
+    const size = new ResizeObserver(() => requestAnimationFrame(look))
+    size.observe(box.current!.closest('.canvas')!)
+    return () => size.disconnect()
+  }, [ready, id, setCenter, getViewport])
+  return <span ref={box} hidden />
 }
