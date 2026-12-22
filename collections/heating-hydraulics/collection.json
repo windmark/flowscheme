@@ -54,7 +54,7 @@
       "label": { "en": "Hot water", "de": "Warmwasser" },
       "values": {
         "tank-3way": { "en": "Tank, 3-way valve", "de": "Speicher, 3-Wege-Ventil", "icon": "tank" },
-        "tank-pump": { "en": "Tank, charging pump", "de": "Speicher, Ladepumpe", "icon": "tank" },
+        "tank-pump": { "en": "Tank, charging pump", "de": "Speicher, Ladepumpe", "icon": "tank-pump" },
         "tank-solar": { "en": "Tank with solar", "de": "Speicher mit Solar", "icon": "solar-tank" },
         "charging-store": { "en": "Layered store", "de": "Schichtladespeicher", "icon": "charging" },
         "combi-tank": { "en": "In the combi tank", "de": "Im Kombispeicher", "icon": "in-tank" },

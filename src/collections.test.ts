@@ -42,3 +42,8 @@ test('each heating setup has a guide with sources, all four pictures and a short
 test('a verified guide names the person and the date', () => {
   for (const e of heating.entries) if (e.guide?.status === 'verified') expect(e.guide.verifiedBy && e.guide.verifiedOn, e.id).toBeTruthy()
 })
+
+test('no two heating setups have the same picture', () => {
+  const pictures = heating.entries.map((e) => JSON.stringify(facetIcons(heating, e)))
+  expect(pictures.filter((p, i) => pictures.indexOf(p) !== i)).toEqual([])
+})

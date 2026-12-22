@@ -45,6 +45,7 @@ const MIDDLE: Record<string, ReactNode> = {
 /** How hot water is made. A line up to the pipes shows that the main system feeds it. */
 const BOTTOM: Record<string, ReactNode> = {
   tank: <>{F('M42 20V60H52')}<rect className="fp-hot" x={52} y={52} width={26} height={22} rx="4" /><Ink d={`M78 66h22v5`} /></>,
+  'tank-pump': <>{F('M42 20V60H52')}<rect className="fp-hot" x={52} y={52} width={26} height={22} rx="4" /><circle className="fp-sep" cx={42} cy={49} r={6} /><Ink d="M39.500 51.500l2.500-5l2.500 5Z M78 66h22v5" /></>,
   'solar-tank': <>{F('M42 20V58H52')}<rect className="fp-hot" x={52} y={52} width={26} height={22} rx="4" /><Ink d="M78 66h22v5" /><Glyph name="sun" x={36} y={71} size={15} />{F('M45 70H52')}</>,
   'own-heat-pump': <><rect className="fp-hot" x={52} y={52} width={26} height={22} rx="4" /><Glyph name="air" x={65} y={63} size={15} /><Ink d="M78 66h22v5" /></>,
   instant: <>{F('M42 20V66H56')}<Ink d="M56 66l4-6l5 12l5-12l4 6h26v5" /></>,
