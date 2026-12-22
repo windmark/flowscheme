@@ -26,7 +26,7 @@ A collection is a folder of diagrams under `collections/`. The app shows each co
 }
 ```
 
-A facet is a filter. A facet with a `slot` (`left`, `middle`, `right` or `bottom`) and values with an `icon` also draws the small picture of each entry. The icon names are in `src/Fingerprint.tsx`. These facets are also the places that a person can swap in Explore. `parts` lists the ids of the parts that belong to a place, so a tap on such a part offers the swap. `start` (optional) is the id of the entry that the app shows first.
+A facet is a filter. A facet with a `slot` (`left`, `middle`, `right` or `bottom`) and values with an `icon` also draws the small picture of each entry. The icon names are in `src/Fingerprint.tsx`. A value can have a `short` name (`en`, `de`) of up to about 14 characters for the narrow row on a phone. These facets are also the places that a person can swap in Explore. `parts` lists the ids of the parts that belong to a place, so a tap on such a part offers the swap. `start` (optional) is the id of the entry that the app shows first.
 
 Explore never builds a combination. Each choice leads to an entry of the collection. It names every other place that changes.
 

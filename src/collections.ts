@@ -17,7 +17,7 @@ const Meta = z.object({
         slot: z.enum(['left', 'middle', 'right', 'bottom']).optional(),
         /** Ids of the parts that belong to this place. A tap on one offers to change the place. */
         parts: z.array(z.string()).default([]),
-        values: z.record(z.string(), TextSchema.extend({ icon: z.string().optional() })),
+        values: z.record(z.string(), TextSchema.extend({ icon: z.string().optional(), short: TextSchema.optional() })),
       }),
     )
     .default([]),
@@ -99,6 +99,9 @@ export const values = (e: Entry, key: string) => {
 
 /** Labels of an entry's value for a facet, in both languages. */
 export const facetLabels = (f: Facet, e: Entry): Text[] => values(e, f.key).map((v) => f.values[v] ?? { en: v })
+
+/** Like facetLabels, but with the short names for narrow places. */
+export const shortLabels = (f: Facet, e: Entry): Text[] => values(e, f.key).map((v) => f.values[v]?.short ?? f.values[v] ?? { en: v })
 
 /** Icon names of an entry for each place of its small picture. */
 export function facetIcons(c: Collection, e: Entry): Partial<Record<NonNullable<Facet['slot']>, string[]>> {
