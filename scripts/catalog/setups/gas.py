@@ -1,4 +1,4 @@
-"""Gas boilers. Oil boilers use the same piping."""
+"""Gas and oil boilers."""
 from base import emitter, entry, gas_boiler, new, parallel
 from common import GAS_MODES, dhw_tank, modes, ret_backbone
 from lib import T
@@ -127,4 +127,165 @@ def b_gas_sep(e):
            ['separator', 'jh', 'mixer', 'jby', 'pc2', uf], 'heat')
     d.step(T('For hot water VW1 switches to the tank. Heating pauses for this time.', 'Für Warmwasser schaltet VW1 auf den Speicher um. Die Heizung pausiert so lange.'),
            ['boiler', 'pb', 'vw1', 'tank'], 'dhw')
+    return d
+
+
+@entry('oil-boiler--mixer--rad--tank-pump', T('Mixer and tank pump', 'Mischer und Speicherladepumpe'),
+       T('Oil boiler with mixing valve and tank charging pump', 'Ölkessel mit Heizungsmischer und Speicherladepumpe'),
+       T('A floor-standing oil boiler runs hot. A mixing valve cools the radiator water. A second pump loads the hot-water tank.',
+         'Ein stehender Ölkessel läuft heiß. Ein Mischer senkt die Temperatur für die Heizkörper. Eine zweite Pumpe lädt den Warmwasserspeicher.'),
+       'oil-boiler', 'mixer', ['rad'], 'tank-pump',
+       ['oil', 'Öl', 'Ölheizung', 'oil boiler', 'Ölkessel', 'mixing valve', 'Mischer', 'Speicherladepumpe', 'charging pump', 'Standkessel'])
+def b_oil(e):
+    d = new(e)
+    modes(d, GAS_MODES, ('heat', 'dhw'))
+    gas_boiler(d, label=T('Oil boiler', 'Ölkessel'), detail=T('Floor-standing', 'Standkessel'),
+               expl=T('The burner keeps the boiler at its set temperature. Oil comes from a separate tank and never enters the water pipes. The boiler control also reads an outdoor sensor.',
+                      'Der Brenner hält den Kessel auf seiner Solltemperatur. Das Öl kommt aus einem eigenen Tank und gelangt nie in die Wasserrohre. Die Kesselregelung liest auch einen Außenfühler.'))
+    d.node('js', 'junction', 194, 134)
+    part(d, 'mixer', 'mixer', 'mixing_valve', 265, 124,
+         expl=T('The motorised mixing valve blends hot boiler water with cool return water. This gives the radiators only the temperature they need.',
+                'Der Mischer mit Stellmotor mischt heißes Kesselwasser mit kühlem Rücklaufwasser. So bekommen die Heizkörper nur die nötige Temperatur.'))
+    d.node('pch', 'pump', 380, 124, label=T('Heating pump', 'Heizkreispumpe'),
+           expl=T('The heating pump moves the mixed water to the radiators.', 'Die Heizkreispumpe fördert das gemischte Wasser zu den Heizkörpern.'))
+    d.node('pcl', 'pump', 240, 404, label=T('Tank pump', 'Speicherladepumpe'),
+           expl=T('The tank charging pump runs when the tank sensor asks for heat. The controller usually stops the heating pump then.',
+                  'Die Speicherladepumpe läuft, wenn der Speicherfühler Wärme anfordert. Die Regelung schaltet dann meist die Heizkreispumpe ab.'))
+    em = emitter(d, 'rad', 570, 112)
+    d.node('jby', 'junction', 294, 214)
+    d.pipe('prim', 'boiler', 'r', 'js', 'l', 'flow', ['heat', 'dhw'], T('Hot heating water leaves the boiler.', 'Heißes Heizwasser verlässt den Kessel.'),
+           markers=[mk(d, 'safety_heat')])
+    d.pipe('hflow', 'js', 'r', 'mixer', 'hot', 'flow', ['heat'], T('Hot boiler water to the mixing valve.', 'Heißes Kesselwasser zum Mischer.'))
+    d.pipe('mix', 'mixer', 'mix', 'pch', 'in', 'flow', ['heat'], T('Mixed water at the temperature the radiators need.', 'Gemischtes Wasser mit der Temperatur, die die Heizkörper brauchen.'))
+    d.pipe('hflow2', 'pch', 'out', em, 'in', 'flow', ['heat'],
+           markers=[mk(d, 'check', 0.2),
+                    d.marker(T('Flow temperature sensor', 'Vorlauffühler'),
+                             T('Measures the mixed water. The control moves the mixing valve until the temperature fits.',
+                               'Misst das gemischte Wasser. Die Regelung verstellt den Mischer, bis die Temperatur passt.'), 0.5),
+                    mk(d, 'trv_gen', 0.8)])
+    d.pipe('secret', em, 'out', 'jby', 'r', 'return', ['heat'], T('Cool water from the radiators.', 'Abgekühltes Wasser aus den Heizkörpern.'))
+    d.pipe('bypass', 'jby', 't', 'mixer', 'cold', 'return', ['heat'],
+           T('The bypass gives the mixing valve cool return water.', 'Der Bypass liefert dem Mischer kühles Rücklaufwasser.'))
+    d.pipe('lflow', 'js', 'b', 'pcl', 'in', 'flow', ['dhw'], T('Hot boiler water to the tank pump.', 'Heißes Kesselwasser zur Speicherladepumpe.'))
+    ret_backbone(d, gen=('boiler', 'b'), modes_all=('heat', 'dhw'), jret_x=64, jv_x=294)
+    d.pipe('hret', 'jby', 'b', 'jv', 't', 'return', ['heat'], T('The rest of the return water goes back to the boiler.', 'Das übrige Rücklaufwasser fließt zurück zum Kessel.'))
+    dhw_tank(d, x=360, charge_from=('pcl', 'out'), ret_to=('jret', 'b'), ret_pts=[(70, 508)],
+             charge_markers=[mk(d, 'check', 0.3)])
+    d.step(T('The burner heats the boiler. The flow splits into one branch for the radiators and one for the tank.',
+             'Der Brenner heizt den Kessel. Der Vorlauf teilt sich in einen Zweig für Heizkörper und einen für den Speicher.'), ['boiler', 'prim', 'js'], 'heat')
+    d.step(T('The mixing valve blends hot boiler water with cool return water from the bypass.',
+             'Der Mischer mischt heißes Kesselwasser mit kühlem Rücklaufwasser aus dem Bypass.'), ['mixer', 'bypass', 'jby'], 'heat')
+    d.step(T('The heating pump sends this mix to the radiators.', 'Die Heizkreispumpe schickt diese Mischung zu den Heizkörpern.'), ['pch', em], 'heat')
+    d.step(T('The rest of the cool water flows back to the boiler.', 'Das übrige kühle Wasser fließt zurück zum Kessel.'), ['jby', 'jv', 'jret', 'boiler'], 'heat')
+    d.step(T('When the tank cools, the tank pump pushes boiler water through the coil.',
+             'Kühlt der Speicher ab, drückt die Speicherladepumpe Kesselwasser durch die Wendel.'), ['js', 'pcl', 'tank', 'jret', 'boiler'], 'dhw')
+    return d
+
+
+@entry('gas-boiler--mixer--rad-ufh--tank-3way', T('Mixed floor circuit, no separator', 'Fußbodenheizkreis mit Mischer, ohne Weiche'),
+       T('Gas boiler with radiators and mixed floor heating, no separator', 'Gaskessel mit Heizkörpern und gemischter Fußbodenheizung ohne Weiche'),
+       T('Radiators get boiler water directly. A mixing valve and own pump give the floor heating cooler water.',
+         'Die Heizkörper bekommen das Kesselwasser direkt. Ein Mischer mit eigener Pumpe versorgt die Fußbodenheizung kühler.'),
+       'gas-boiler', 'mixer', ['rad', 'ufh'], 'tank-3way',
+       ['gas', 'Brennwert', 'floor heating', 'Fußbodenheizung', 'mixing valve', 'Mischer', 'two circuits', 'zwei Heizkreise', 'no separator', 'ohne Weiche'])
+def b_gas_mixed(e):
+    d = new(e)
+    modes(d, GAS_MODES, ('heat', 'dhw'))
+    front = gas_system_front(d)
+    next(n for n in d.nodes if n['id'] == 'pb')['data']['explanation'] = T(
+        'The boiler pump feeds the radiators and the mixing valve. Some systems add an overflow valve to keep a minimum flow.',
+        'Die Kesselpumpe versorgt die Heizkörper und den Mischer. Manche Anlagen sichern den Mindestvolumenstrom mit einem Überströmventil.')
+    d.node('jh', 'junction', 444, 134)
+    em = emitter(d, 'rad', 620, 112)
+    part(d, 'mixer', 'mixer', 'mixing_valve', 481, -36)
+    d.node('jby', 'junction', 510, 34)
+    part(d, 'pc2', 'pc2', 'pump', 585, -36,
+         expl=T('PC2 pumps the mixed water through the floor heating.', 'PC2 pumpt das gemischte Wasser durch die Fußbodenheizung.'))
+    uf = emitter(d, 'ufh', 695, -48)
+    d.node('jr', 'junction', 474, 294)
+    d.pipe('sec1', *front, 'jh', 'l', 'flow', ['heat'])
+    d.pipe('sec2', 'jh', 'r', em, 'in', 'flow', ['heat'], T('Boiler water straight to the radiators.', 'Kesselwasser direkt zu den Heizkörpern.'),
+           markers=[mk(d, 'trv_gen', 0.6)])
+    d.pipe('mix1', 'jh', 't', 'mixer', 'hot', 'flow', ['heat'],
+           T('Boiler water for the floor heating circuit.', 'Kesselwasser für den Fußbodenheizkreis.'))
+    d.pipe('mix2', 'mixer', 'mix', 'pc2', 'in', 'flow', ['heat'])
+    d.pipe('mix3', 'pc2', 'out', uf, 'in', 'flow', ['heat'], T('Mixed, cooler water into the floor.', 'Gemischtes, kühleres Wasser in den Boden.'),
+           markers=[d.marker(T('Floor flow sensor', 'Vorlauffühler Fußboden'),
+                             T('Measures the mixed water. The control moves the mixing valve until the temperature fits.',
+                               'Misst das gemischte Wasser. Die Regelung verstellt den Mischer, bis die Temperatur passt.'), 0.25),
+                    mk(d, 'limiter', 0.65)])
+    d.pipe('mixret', uf, 'out', 'jby', 'r', 'return', ['heat'])
+    d.pipe('bypass', 'jby', 't', 'mixer', 'cold', 'return', ['heat'],
+           T('Part of the cool return water goes back to the mixing valve.', 'Ein Teil des kühlen Rücklaufwassers geht zurück zum Mischer.'))
+    d.pipe('mixret2', 'jby', 'l', 'jr', 't', 'return', ['heat'], T('The rest of the floor return flows back.', 'Der Rest des Fußbodenrücklaufs fließt zurück.'))
+    back = ret_backbone(d, gen=('boiler', 'b'), modes_all=('heat', 'dhw'), jret_x=64, jv_x=194)
+    d.pipe('secret', em, 'out', 'jr', 'r', 'return', ['heat'], T('Cool water from the radiators.', 'Abgekühltes Wasser aus den Heizkörpern.'))
+    d.pipe('secret2', 'jr', 'l', *back, 'return', ['heat'])
+    dhw_tank(d, charge_from=('vw1', 'b'), charge_pts=[(355, 420), (280, 420), (280, 484)], ret_to=('jret', 'b'), ret_pts=[(70, 508)])
+    d.step(T('The boiler heats the water and its pump moves it through the diverter valve.',
+             'Der Kessel erwärmt das Wasser und seine Pumpe fördert es durch das Umschaltventil.'), ['boiler', 'pb', 'vw1'], 'heat')
+    d.step(T('One part flows straight to the radiators.', 'Ein Teil fließt direkt zu den Heizkörpern.'), ['jh', em], 'heat')
+    d.step(T('The mixing valve blends the other part with floor return water. PC2 moves it through the floor.',
+             'Der Mischer mischt den anderen Teil mit Fußbodenrücklauf. PC2 fördert ihn durch den Boden.'), ['jh', 'mixer', 'jby', 'pc2', uf], 'heat')
+    d.step(T('Both circuits return to the boiler together.', 'Beide Kreise fließen gemeinsam zum Kessel zurück.'), ['jr', 'jv', 'jret', 'boiler'], 'heat')
+    d.step(T('For hot water VW1 switches to the tank coil. Heating pauses for this time.', 'Für Warmwasser schaltet VW1 auf die Speicherwendel. Die Heizung pausiert so lange.'),
+           ['boiler', 'pb', 'vw1', 'tank'], 'dhw')
+    return d
+
+
+@entry('gas-boiler--direct--rad--charging-store', T('Compact unit, layered store', 'Kompaktgerät mit Ladespeicher'),
+       T('Compact gas unit with layered hot-water store', 'Gas-Kompaktgerät mit Ladespeicher'),
+       T('One floor-standing cabinet holds boiler and tank. A small plate exchanger heats drinking water and fills the tank from the top.',
+         'Ein stehendes Gerät enthält Kessel und Speicher. Ein kleiner Plattenwärmetauscher füllt den Speicher von oben mit warmem Trinkwasser.'),
+       'gas-boiler', 'direct', ['rad'], 'charging-store',
+       ['gas', 'Brennwert', 'compact unit', 'Kompaktgerät', 'Ladespeicher', 'charging store', 'Schichtenspeicher', 'stratified', 'plate heat exchanger', 'Plattenwärmetauscher'])
+def b_charging(e):
+    d = new(e)
+    modes(d, GAS_MODES, ('heat', 'dhw'))
+    d.node('cabinet', 'frame', -20, 70, label=T('Compact unit', 'Kompaktgerät'), w=750, h=455)
+    front = gas_system_front(d)
+    next(n for n in d.nodes if n['id'] == 'boiler')['data']['explanation'] = T(
+        'The gas boiler burns gas and heats the heating water. It sits in one cabinet with the store. Its condensate flows into a drain.',
+        'Der Gaskessel verbrennt Gas und erwärmt das Heizwasser. Er sitzt mit dem Speicher in einem Gehäuse. Sein Kondensat fließt in den Abfluss.')
+    em = emitter(d, 'rad', 780, 112)
+    part(d, 'dhw', 'tank', 'buffer_tank', 330, 360, label=T('Store', 'Speicher'), detail=T('No coil', 'Ohne Wendel'),
+         expl=T('The layered store holds warm drinking water and has no coil. Warm water sits on top of cold water. Sensors at top and bottom control charging.',
+                'Der Ladespeicher bevorratet warmes Trinkwasser und hat keine Wendel. Warmes Wasser liegt über kaltem. Fühler oben und unten steuern die Ladung.'))
+    d.node('pcl', 'pump', 440, 440, label=T('Tank pump', 'Ladepumpe'),
+           expl=T('The charging pump takes cold drinking water from the store bottom and pushes it through the plate exchanger.',
+                  'Die Ladepumpe holt kaltes Trinkwasser unten aus dem Speicher und drückt es durch den Plattenwärmetauscher.'))
+    d.node('hxdhw', 'heat_exchanger', 560, 396, label=T('Plate exchanger', 'Plattentauscher'), detail=T('Drinking water', 'Trinkwasser'),
+           expl=T('Heating water and drinking water flow on two sides of thin plates. Heat passes, water does not. Limescale can block it.',
+                  'Heizwasser und Trinkwasser fließen auf zwei Seiten dünner Platten. Die Wärme geht hindurch, das Wasser nicht. Kalk kann ihn zusetzen.'))
+    d.pipe('hflow', *front, em, 'in', 'flow', ['heat'], markers=[mk(d, 'trv_gen', 0.8)])
+    back = ret_backbone(d, gen=('boiler', 'b'), modes_all=('heat', 'dhw'), jret_x=64, jv_x=194)
+    d.pipe('hret', em, 'out', *back, 'return', ['heat'])
+    d.pipe('charge', 'vw1', 'b', 'hxdhw', 'b1', 'flow', ['dhw'],
+           T('Hot heating water to the plate exchanger.', 'Heißes Heizwasser zum Plattenwärmetauscher.'), points=[(355, 250), (710, 250), (710, 416)])
+    d.pipe('chargeret', 'hxdhw', 'b2', 'jret', 'b', 'return', ['dhw'],
+           T('Cooled heating water flows back to the boiler.', 'Abgekühltes Heizwasser fließt zurück zum Kessel.'), points=[(710, 456), (710, 505), (70, 505)])
+    d.pipe('suction', 'tank', 'r2', 'pcl', 'in', 'cold', ['dhw'],
+           T('Cold drinking water from the store bottom to the pump.', 'Kaltes Trinkwasser von unten aus dem Speicher zur Pumpe.'))
+    d.pipe('secin', 'pcl', 'out', 'hxdhw', 'a2', 'cold', ['dhw'])
+    d.pipe('secout', 'hxdhw', 'a1', 'tank', 'r1', 'dhw', ['dhw'],
+           T('The warmed drinking water enters the store at the top. You can use it quickly.',
+             'Das erwärmte Trinkwasser tritt oben in den Speicher ein. Es ist schnell nutzbar.'), points=[(540, 416), (540, 384)])
+    part(d, 'taps', 'taps', 'tap', 420, 620)
+    part(d, 'main', 'main', 'box', 420, 550, w=120, h=48)
+    d.pipe('hot', 'tank', 'l1', 'taps', 'in', 'dhw', ['heat', 'dhw'],
+           T('Warm drinking water leaves the top of the store.', 'Warmes Trinkwasser verlässt den Speicher oben.'), points=[(300, 384), (300, 640)])
+    d.pipe('cold', 'main', 'l', 'tank', 'b', 'cold', ['heat', 'dhw'],
+           T('Cold water flows into the bottom of the store.', 'Kaltwasser fließt unten in den Speicher.'), points=[(365, 574)],
+           markers=[mk(d, 'safety_dhw', expl=T('Safety valve, check valve and shut-off protect the cold water inlet. Some homes add a small expansion vessel.',
+                                               'Sicherheitsventil, Rückflussverhinderer und Absperrung sichern den Kaltwasserzulauf. Manche Häuser haben zusätzlich ein kleines Ausdehnungsgefäß.'))])
+    d.step(T('For heating the boiler sends warm water through VW1 to the radiators.', 'Zum Heizen schickt der Kessel warmes Wasser über VW1 zu den Heizkörpern.'),
+           ['boiler', 'pb', 'vw1', em], 'heat')
+    d.step(T('A tap draws warm water from the top of the store. Cold water enters at the bottom.',
+             'Ein Hahn entnimmt oben warmes Wasser aus dem Speicher. Unten strömt Kaltwasser nach.'), ['taps', 'hot', 'tank', 'cold', 'main'], 'dhw')
+    d.step(T('When the store cools, VW1 sends the heating water to the plate exchanger.',
+             'Kühlt der Speicher ab, schickt VW1 das Heizwasser zum Plattenwärmetauscher.'), ['boiler', 'pb', 'vw1', 'hxdhw'], 'dhw')
+    d.step(T('The charging pump takes cold water from the store bottom through the exchanger.',
+             'Die Ladepumpe führt kaltes Wasser von unten durch den Wärmetauscher.'), ['suction', 'pcl', 'hxdhw'], 'dhw')
+    d.step(T('The warmed water returns to the top. The store fills from the top down.',
+             'Das erwärmte Wasser fließt oben zurück. Der Speicher füllt sich von oben nach unten.'), ['secout', 'tank'], 'dhw')
     return d

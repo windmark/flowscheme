@@ -1,0 +1,699 @@
+{
+  "version": 1,
+  "title": {
+    "en": "District heating with instant hot water",
+    "de": "Fernwärme mit Warmwasser im Durchlauf"
+  },
+  "modes": [
+    {
+      "id": "heat",
+      "name": {
+        "en": "Heating",
+        "de": "Heizen"
+      },
+      "description": {
+        "en": "District heat heats the rooms.",
+        "de": "Die Fernwärme heizt die Räume."
+      }
+    },
+    {
+      "id": "dhw",
+      "name": {
+        "en": "Hot water",
+        "de": "Warmwasser"
+      },
+      "description": {
+        "en": "A tap is open. District heat warms the tap water while it flows. Nothing is stored.",
+        "de": "Ein Hahn ist offen. Die Fernwärme erwärmt das Trinkwasser im Durchfluss. Nichts wird gespeichert."
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "id": "network",
+      "position": {
+        "x": 0,
+        "y": 110
+      },
+      "data": {
+        "symbol": "box",
+        "label": {
+          "en": "District heating",
+          "de": "Fernwärme"
+        },
+        "detail": {
+          "en": "Network",
+          "de": "Netz"
+        },
+        "explanation": {
+          "en": "Hot water from the district heating network, often 70 to 110 °C. The utility owns the network.",
+          "de": "Heißes Wasser aus dem Fernwärmenetz, oft 70 bis 110 °C. Das Netz gehört dem Versorger."
+        }
+      },
+      "width": 140,
+      "height": 60
+    },
+    {
+      "id": "jp",
+      "position": {
+        "x": 224,
+        "y": 134
+      },
+      "data": {
+        "symbol": "junction"
+      }
+    },
+    {
+      "id": "hx",
+      "position": {
+        "x": 320,
+        "y": 120
+      },
+      "data": {
+        "symbol": "heat_exchanger",
+        "label": {
+          "en": "Heat exchanger",
+          "de": "Wärmetauscher"
+        },
+        "detail": {
+          "en": "Heating",
+          "de": "Heizung"
+        },
+        "explanation": {
+          "en": "Network water and house water flow on two sides of thin plates. Heat passes, water does not.",
+          "de": "Netzwasser und Hauswasser fließen auf zwei Seiten dünner Platten. Die Wärme geht hindurch, das Wasser nicht."
+        }
+      }
+    },
+    {
+      "id": "hxdhw",
+      "position": {
+        "x": 320,
+        "y": 360
+      },
+      "data": {
+        "symbol": "heat_exchanger",
+        "label": {
+          "en": "Heat exchanger",
+          "de": "Wärmetauscher"
+        },
+        "detail": {
+          "en": "Tap water",
+          "de": "Trinkwasser"
+        },
+        "explanation": {
+          "en": "This plate exchanger warms drinking water only while a tap is open. Network water and drinking water never mix.",
+          "de": "Dieser Plattenwärmetauscher erwärmt Trinkwasser nur bei offenem Hahn. Netzwasser und Trinkwasser mischen sich nie."
+        }
+      }
+    },
+    {
+      "id": "jpr",
+      "position": {
+        "x": 174,
+        "y": 294
+      },
+      "data": {
+        "symbol": "junction"
+      }
+    },
+    {
+      "id": "pb",
+      "position": {
+        "x": 480,
+        "y": 124
+      },
+      "data": {
+        "symbol": "pump",
+        "label": {
+          "en": "Pump",
+          "de": "Pumpe"
+        },
+        "explanation": {
+          "en": "The heating pump moves the house heating water.",
+          "de": "Die Heizungspumpe fördert das Heizungswasser im Haus."
+        }
+      }
+    },
+    {
+      "id": "radiators",
+      "position": {
+        "x": 620,
+        "y": 112
+      },
+      "data": {
+        "symbol": "radiator",
+        "label": {
+          "en": "Radiators",
+          "de": "Heizkörper"
+        },
+        "explanation": {
+          "en": "The radiators give heat to the rooms. Larger radiators need a lower flow temperature for the same heat. That saves energy with every heat source.",
+          "de": "Die Heizkörper geben Wärme an die Räume ab. Größere Heizkörper brauchen für dieselbe Wärme eine niedrigere Vorlauftemperatur. Das spart Energie bei jedem Wärmeerzeuger."
+        }
+      }
+    },
+    {
+      "id": "jv",
+      "position": {
+        "x": 534,
+        "y": 234
+      },
+      "data": {
+        "symbol": "junction"
+      }
+    },
+    {
+      "id": "vessel",
+      "position": {
+        "x": 480,
+        "y": 270
+      },
+      "data": {
+        "symbol": "expansion_vessel",
+        "label": {
+          "en": "Expansion vessel",
+          "de": "Ausdehnungsgefäß"
+        },
+        "explanation": {
+          "en": "Water expands when it warms up. The vessel takes up the extra volume and keeps the pressure stable.",
+          "de": "Wasser dehnt sich beim Erwärmen aus. Das Gefäß nimmt das zusätzliche Volumen auf und hält den Druck stabil."
+        }
+      }
+    },
+    {
+      "id": "taps",
+      "position": {
+        "x": 600,
+        "y": 360
+      },
+      "data": {
+        "symbol": "tap",
+        "label": {
+          "en": "Taps",
+          "de": "Zapfstellen"
+        },
+        "explanation": {
+          "en": "Kitchen, bathroom and shower.",
+          "de": "Küche, Bad und Dusche."
+        }
+      }
+    },
+    {
+      "id": "main",
+      "position": {
+        "x": 600,
+        "y": 440
+      },
+      "data": {
+        "symbol": "box",
+        "label": {
+          "en": "Cold water main",
+          "de": "Kaltwasseranschluss"
+        },
+        "explanation": {
+          "en": "The mains water supply of the house.",
+          "de": "Der Trinkwasseranschluss des Hauses."
+        }
+      },
+      "width": 120,
+      "height": 48
+    }
+  ],
+  "edges": [
+    {
+      "id": "nflow",
+      "source": "network",
+      "sourceHandle": "r",
+      "target": "jp",
+      "targetHandle": "l",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "heat",
+          "dhw"
+        ],
+        "points": [],
+        "markers": [
+          {
+            "id": "m1",
+            "t": 0.25,
+            "label": "1",
+            "name": {
+              "en": "Shut-off and strainer",
+              "de": "Absperrung und Schmutzfänger"
+            },
+            "explanation": {
+              "en": "Shut-off valves and a strainer at the house entry. They belong to the utility.",
+              "de": "Absperrarmaturen und Schmutzfänger am Hauseintritt. Sie gehören dem Versorger."
+            }
+          },
+          {
+            "id": "m2",
+            "t": 0.7,
+            "label": "2",
+            "name": {
+              "en": "Differential pressure controller",
+              "de": "Differenzdruckregler"
+            },
+            "explanation": {
+              "en": "Keeps the pressure difference across the station constant, whatever the network pressure does.",
+              "de": "Hält den Differenzdruck über der Station konstant, egal wie sich der Netzdruck ändert."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Network supply.",
+          "de": "Netzvorlauf."
+        }
+      }
+    },
+    {
+      "id": "nheat",
+      "source": "jp",
+      "sourceHandle": "r",
+      "target": "hx",
+      "targetHandle": "a1",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "heat"
+        ],
+        "points": [],
+        "markers": [
+          {
+            "id": "m3",
+            "t": 0.5,
+            "label": "3",
+            "name": {
+              "en": "Heating control valve",
+              "de": "Regelventil Heizung"
+            },
+            "explanation": {
+              "en": "A motor valve sets how much network water flows, based on the outdoor temperature. It closes if house water gets too hot.",
+              "de": "Ein Motorventil bestimmt je nach Außentemperatur den Netzwasserstrom. Es schließt, wenn das Hauswasser zu heiß wird."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "ndhw",
+      "source": "jp",
+      "sourceHandle": "b",
+      "target": "hxdhw",
+      "targetHandle": "a1",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "dhw"
+        ],
+        "points": [
+          [
+            230,
+            380
+          ]
+        ],
+        "markers": [
+          {
+            "id": "m4",
+            "t": 0.4,
+            "label": "4",
+            "name": {
+              "en": "Hot-water regulator",
+              "de": "Warmwasserregler"
+            },
+            "explanation": {
+              "en": "Opens when a tap opens. It holds the tap water temperature steady.",
+              "de": "Öffnet, wenn ein Hahn geöffnet wird. Er hält die Zapftemperatur konstant."
+            }
+          },
+          {
+            "id": "m5",
+            "t": 0.7,
+            "label": "5",
+            "name": {
+              "en": "Standby bypass thermostat",
+              "de": "Warmhaltethermostat"
+            },
+            "explanation": {
+              "en": "Lets a little network water through in summer. This keeps the station warm, so warm water arrives faster.",
+              "de": "Lässt im Sommer etwas Netzwasser durch. So bleibt die Station warm und warmes Wasser kommt schneller."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Network water for the hot-water exchanger.",
+          "de": "Netzwasser für den Warmwasser-Wärmetauscher."
+        }
+      }
+    },
+    {
+      "id": "nheatret",
+      "source": "hx",
+      "sourceHandle": "a2",
+      "target": "jpr",
+      "targetHandle": "r",
+      "data": {
+        "kind": "return",
+        "modes": [
+          "heat"
+        ],
+        "points": [
+          [
+            290,
+            180
+          ],
+          [
+            290,
+            300
+          ]
+        ],
+        "markers": []
+      }
+    },
+    {
+      "id": "ndhwret",
+      "source": "hxdhw",
+      "sourceHandle": "a2",
+      "target": "jpr",
+      "targetHandle": "b",
+      "data": {
+        "kind": "return",
+        "modes": [
+          "dhw"
+        ],
+        "points": [
+          [
+            180,
+            420
+          ]
+        ],
+        "markers": []
+      }
+    },
+    {
+      "id": "nret",
+      "source": "jpr",
+      "sourceHandle": "l",
+      "target": "network",
+      "targetHandle": "b",
+      "data": {
+        "kind": "return",
+        "modes": [
+          "heat",
+          "dhw"
+        ],
+        "points": [
+          [
+            70,
+            300
+          ]
+        ],
+        "markers": [
+          {
+            "id": "m6",
+            "t": 0.5,
+            "label": "6",
+            "name": {
+              "en": "Heat meter",
+              "de": "Wärmezähler"
+            },
+            "explanation": {
+              "en": "Measures the heat taken from the network, for the bill. It sits on the network side.",
+              "de": "Misst für die Abrechnung die entnommene Wärme. Er sitzt auf der Netzseite."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Cooled network water goes back. Utilities want a low return temperature.",
+          "de": "Abgekühltes Netzwasser geht zurück. Versorger wollen eine niedrige Rücklauftemperatur."
+        }
+      }
+    },
+    {
+      "id": "prim",
+      "source": "hx",
+      "sourceHandle": "b1",
+      "target": "pb",
+      "targetHandle": "in",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "heat"
+        ],
+        "points": [],
+        "markers": [
+          {
+            "id": "m7",
+            "t": 0.5,
+            "label": "7",
+            "name": {
+              "en": "Safety valve and air vent",
+              "de": "Sicherheitsventil und Entlüfter"
+            },
+            "explanation": {
+              "en": "The safety valve releases water above about 3 bar. Nothing may shut it off from the heat source. A gauge shows the pressure, and a vent lets trapped air out.",
+              "de": "Das Sicherheitsventil lässt ab etwa 3 bar Wasser ab. Es darf vom Wärmeerzeuger nicht absperrbar sein. Ein Manometer zeigt den Druck, ein Entlüfter lässt eingeschlossene Luft heraus."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Warm heating water from the exchanger.",
+          "de": "Warmes Heizwasser aus dem Wärmetauscher."
+        }
+      }
+    },
+    {
+      "id": "hflow",
+      "source": "pb",
+      "sourceHandle": "out",
+      "target": "radiators",
+      "targetHandle": "in",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "heat"
+        ],
+        "points": [],
+        "markers": [
+          {
+            "id": "m8",
+            "t": 0.6,
+            "label": "8",
+            "name": {
+              "en": "Thermostatic valves",
+              "de": "Thermostatventile"
+            },
+            "explanation": {
+              "en": "Thermostatic valves on each radiator limit the room temperature.",
+              "de": "Thermostatventile an jedem Heizkörper begrenzen die Raumtemperatur."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hret",
+      "source": "radiators",
+      "sourceHandle": "out",
+      "target": "jv",
+      "targetHandle": "r",
+      "data": {
+        "kind": "return",
+        "modes": [
+          "heat"
+        ],
+        "points": [
+          [
+            690.0,
+            240.0
+          ]
+        ],
+        "markers": []
+      }
+    },
+    {
+      "id": "ret",
+      "source": "jv",
+      "sourceHandle": "l",
+      "target": "hx",
+      "targetHandle": "b2",
+      "data": {
+        "kind": "return",
+        "modes": [
+          "heat"
+        ],
+        "points": [
+          [
+            470,
+            240
+          ],
+          [
+            470,
+            180
+          ]
+        ],
+        "markers": [
+          {
+            "id": "m9",
+            "t": 0.5,
+            "label": "9",
+            "name": {
+              "en": "Filter and magnet",
+              "de": "Filter mit Magnet"
+            },
+            "explanation": {
+              "en": "A dirt filter with a magnet catches sludge and rust before they reach the heat source.",
+              "de": "Ein Schmutzfilter mit Magnet fängt Schlamm und Rost ab, bevor sie den Wärmeerzeuger erreichen."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Cool water back to the heat exchanger.",
+          "de": "Abgekühltes Wasser zurück zum Wärmetauscher."
+        }
+      }
+    },
+    {
+      "id": "exp",
+      "source": "vessel",
+      "sourceHandle": "p",
+      "target": "jv",
+      "targetHandle": "b",
+      "data": {
+        "kind": "other",
+        "modes": [],
+        "points": [],
+        "markers": []
+      }
+    },
+    {
+      "id": "hot",
+      "source": "hxdhw",
+      "sourceHandle": "b1",
+      "target": "taps",
+      "targetHandle": "in",
+      "data": {
+        "kind": "dhw",
+        "modes": [
+          "heat",
+          "dhw"
+        ],
+        "points": [],
+        "markers": [],
+        "explanation": {
+          "en": "Warm drinking water straight to the taps.",
+          "de": "Warmes Trinkwasser direkt zu den Zapfstellen."
+        }
+      }
+    },
+    {
+      "id": "cold",
+      "source": "main",
+      "sourceHandle": "l",
+      "target": "hxdhw",
+      "targetHandle": "b2",
+      "data": {
+        "kind": "cold",
+        "modes": [
+          "heat",
+          "dhw"
+        ],
+        "points": [
+          [
+            480,
+            464
+          ],
+          [
+            480,
+            420
+          ]
+        ],
+        "markers": [
+          {
+            "id": "m10",
+            "t": 0.5,
+            "label": "10",
+            "name": {
+              "en": "Safety group",
+              "de": "Sicherheitsgruppe"
+            },
+            "explanation": {
+              "en": "Check valve and safety valve protect the cold water inlet of the station.",
+              "de": "Rückflussverhinderer und Sicherheitsventil sichern den Kaltwasserzulauf der Station."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Cold drinking water into the hot-water exchanger.",
+          "de": "Kaltes Trinkwasser in den Warmwasser-Wärmetauscher."
+        }
+      }
+    }
+  ],
+  "walkthrough": [
+    {
+      "text": {
+        "en": "Hot network water flows through the heating exchanger and back to the network.",
+        "de": "Heißes Netzwasser fließt durch den Heizungs-Wärmetauscher und zurück ins Netz."
+      },
+      "focus": [
+        "network",
+        "jp",
+        "hx",
+        "jpr"
+      ],
+      "mode": "heat"
+    },
+    {
+      "text": {
+        "en": "On the house side a pump moves the heated water to the radiators.",
+        "de": "Auf der Hausseite fördert eine Pumpe das erwärmte Wasser zu den Heizkörpern."
+      },
+      "focus": [
+        "hx",
+        "pb",
+        "radiators"
+      ],
+      "mode": "heat"
+    },
+    {
+      "text": {
+        "en": "The cool water flows back to the exchanger. The vessel takes up expanding water.",
+        "de": "Das abgekühlte Wasser fließt zurück zum Wärmetauscher. Das Gefäß nimmt die Ausdehnung auf."
+      },
+      "focus": [
+        "radiators",
+        "jv",
+        "vessel",
+        "hx"
+      ],
+      "mode": "heat"
+    },
+    {
+      "text": {
+        "en": "A tap opens and the regulator lets network water into the second exchanger.",
+        "de": "Ein Hahn geht auf und der Regler lässt Netzwasser in den zweiten Wärmetauscher."
+      },
+      "focus": [
+        "jp",
+        "ndhw",
+        "hxdhw"
+      ],
+      "mode": "dhw"
+    },
+    {
+      "text": {
+        "en": "Tap water warms while it passes the plates. No warm water waits in a tank.",
+        "de": "Das Trinkwasser erwärmt sich beim Durchströmen der Platten. Kein warmes Wasser wartet in einem Speicher."
+      },
+      "focus": [
+        "main",
+        "hxdhw",
+        "taps"
+      ],
+      "mode": "dhw"
+    }
+  ]
+}

@@ -121,3 +121,85 @@ def b_district(e):
     d.step(T('A cool house return keeps the network return cool. Some utilities charge more for a warm return.',
              'Ein kühler Hausrücklauf hält den Netzrücklauf kühl. Manche Versorger berechnen mehr für einen warmen Rücklauf.'), ['jret', 'hx', 'network'], 'heat')
     return d
+
+
+@entry('district--indirect--rad--instant', T('Instant hot water', 'Warmwasser im Durchlauf'),
+       T('District heating with instant hot water', 'Fernwärme mit Warmwasser im Durchlauf'),
+       T('Two plate exchangers in one station. One heats the radiators. The other heats tap water while it flows.',
+         'Zwei Plattenwärmetauscher in einer Station. Einer heizt die Heizkörper. Der andere erwärmt Trinkwasser im Durchfluss.'),
+       'district', 'indirect', ['rad'], 'instant',
+       ['district heating', 'Fernwärme', 'substation', 'Übergabestation', 'indirect connection', 'instant hot water', 'Durchlauf', 'Frischwasser', 'no tank', 'ohne Speicher'])
+def b_district_instant(e):
+    d = new(e)
+    d.mode('heat', T('Heating', 'Heizen'), T('District heat heats the rooms.', 'Die Fernwärme heizt die Räume.'))
+    d.mode('dhw', T('Hot water', 'Warmwasser'), T('A tap is open. District heat warms the tap water while it flows. Nothing is stored.',
+                                                   'Ein Hahn ist offen. Die Fernwärme erwärmt das Trinkwasser im Durchfluss. Nichts wird gespeichert.'))
+    both = ['heat', 'dhw']
+    box(d, 'network', 0, 110, 140, 60, T('District heating', 'Fernwärme'), T('Network', 'Netz'),
+        T('Hot water from the district heating network, often 70 to 110 °C. The utility owns the network.',
+          'Heißes Wasser aus dem Fernwärmenetz, oft 70 bis 110 °C. Das Netz gehört dem Versorger.'))
+    d.node('jp', 'junction', 224, 134)
+    d.node('hx', 'heat_exchanger', 320, 120, label=T('Heat exchanger', 'Wärmetauscher'), detail=T('Heating', 'Heizung'),
+           expl=T('Network water and house water flow on two sides of thin plates. Heat passes, water does not.',
+                  'Netzwasser und Hauswasser fließen auf zwei Seiten dünner Platten. Die Wärme geht hindurch, das Wasser nicht.'))
+    d.node('hxdhw', 'heat_exchanger', 320, 360, label=T('Heat exchanger', 'Wärmetauscher'), detail=T('Tap water', 'Trinkwasser'),
+           expl=T('This plate exchanger warms drinking water only while a tap is open. Network water and drinking water never mix.',
+                  'Dieser Plattenwärmetauscher erwärmt Trinkwasser nur bei offenem Hahn. Netzwasser und Trinkwasser mischen sich nie.'))
+    d.node('jpr', 'junction', 174, 294)
+    d.pipe('nflow', 'network', 'r', 'jp', 'l', 'flow', both, T('Network supply.', 'Netzvorlauf.'),
+           markers=[d.marker(T('Shut-off and strainer', 'Absperrung und Schmutzfänger'),
+                             T('Shut-off valves and a strainer at the house entry. They belong to the utility.',
+                               'Absperrarmaturen und Schmutzfänger am Hauseintritt. Sie gehören dem Versorger.'), 0.25),
+                    d.marker(T('Differential pressure controller', 'Differenzdruckregler'),
+                             T('Keeps the pressure difference across the station constant, whatever the network pressure does.',
+                               'Hält den Differenzdruck über der Station konstant, egal wie sich der Netzdruck ändert.'), 0.7)])
+    d.pipe('nheat', 'jp', 'r', 'hx', 'a1', 'flow', ['heat'],
+           markers=[d.marker(T('Heating control valve', 'Regelventil Heizung'),
+                             T('A motor valve sets how much network water flows, based on the outdoor temperature. It closes if house water gets too hot.',
+                               'Ein Motorventil bestimmt je nach Außentemperatur den Netzwasserstrom. Es schließt, wenn das Hauswasser zu heiß wird.'), 0.5)])
+    d.pipe('ndhw', 'jp', 'b', 'hxdhw', 'a1', 'flow', ['dhw'],
+           T('Network water for the hot-water exchanger.', 'Netzwasser für den Warmwasser-Wärmetauscher.'),
+           markers=[d.marker(T('Hot-water regulator', 'Warmwasserregler'),
+                             T('Opens when a tap opens. It holds the tap water temperature steady.',
+                               'Öffnet, wenn ein Hahn geöffnet wird. Er hält die Zapftemperatur konstant.'), 0.4),
+                    d.marker(T('Standby bypass thermostat', 'Warmhaltethermostat'),
+                             T('Lets a little network water through in summer. This keeps the station warm, so warm water arrives faster.',
+                               'Lässt im Sommer etwas Netzwasser durch. So bleibt die Station warm und warmes Wasser kommt schneller.'), 0.7)],
+           points=[(230, 380)])
+    d.pipe('nheatret', 'hx', 'a2', 'jpr', 'r', 'return', ['heat'], points=[(290, 180), (290, 300)])
+    d.pipe('ndhwret', 'hxdhw', 'a2', 'jpr', 'b', 'return', ['dhw'], points=[(180, 420)])
+    d.pipe('nret', 'jpr', 'l', 'network', 'b', 'return', both,
+           T('Cooled network water goes back. Utilities want a low return temperature.', 'Abgekühltes Netzwasser geht zurück. Versorger wollen eine niedrige Rücklauftemperatur.'),
+           points=[(70, 300)],
+           markers=[d.marker(T('Heat meter', 'Wärmezähler'),
+                             T('Measures the heat taken from the network, for the bill. It sits on the network side.',
+                               'Misst für die Abrechnung die entnommene Wärme. Er sitzt auf der Netzseite.'), 0.5)])
+    d.node('pb', 'pump', 480, 124, label=T('Pump', 'Pumpe'), expl=T('The heating pump moves the house heating water.', 'Die Heizungspumpe fördert das Heizungswasser im Haus.'))
+    em = emitter(d, 'rad', 620, 112)
+    d.pipe('prim', 'hx', 'b1', 'pb', 'in', 'flow', ['heat'], T('Warm heating water from the exchanger.', 'Warmes Heizwasser aus dem Wärmetauscher.'),
+           markers=[mk(d, 'safety_heat')])
+    d.pipe('hflow', 'pb', 'out', em, 'in', 'flow', ['heat'], markers=[mk(d, 'trv_gen', 0.6)])
+    d.node('jv', 'junction', 534, 234)
+    part(d, 'vessel', 'vessel', 'expansion_vessel', 480, 270)
+    d.pipe('hret', em, 'out', 'jv', 'r', 'return', ['heat'])
+    d.pipe('ret', 'jv', 'l', 'hx', 'b2', 'return', ['heat'],
+           T('Cool water back to the heat exchanger.', 'Abgekühltes Wasser zurück zum Wärmetauscher.'),
+           points=[(470, 240), (470, 180)], markers=[mk(d, 'filter', 0.5)])
+    d.pipe('exp', 'vessel', 'p', 'jv', 'b', 'other', [])
+    part(d, 'taps', 'taps', 'tap', 600, 360)
+    part(d, 'main', 'main', 'box', 600, 440, w=120, h=48)
+    d.pipe('hot', 'hxdhw', 'b1', 'taps', 'in', 'dhw', both, T('Warm drinking water straight to the taps.', 'Warmes Trinkwasser direkt zu den Zapfstellen.'))
+    d.pipe('cold', 'main', 'l', 'hxdhw', 'b2', 'cold', both, T('Cold drinking water into the hot-water exchanger.', 'Kaltes Trinkwasser in den Warmwasser-Wärmetauscher.'),
+           points=[(480, 464), (480, 420)],
+           markers=[mk(d, 'safety_dhw', expl=T('Check valve and safety valve protect the cold water inlet of the station.',
+                                               'Rückflussverhinderer und Sicherheitsventil sichern den Kaltwasserzulauf der Station.'))])
+    d.step(T('Hot network water flows through the heating exchanger and back to the network.', 'Heißes Netzwasser fließt durch den Heizungs-Wärmetauscher und zurück ins Netz.'),
+           ['network', 'jp', 'hx', 'jpr'], 'heat')
+    d.step(T('On the house side a pump moves the heated water to the radiators.', 'Auf der Hausseite fördert eine Pumpe das erwärmte Wasser zu den Heizkörpern.'), ['hx', 'pb', em], 'heat')
+    d.step(T('The cool water flows back to the exchanger. The vessel takes up expanding water.',
+             'Das abgekühlte Wasser fließt zurück zum Wärmetauscher. Das Gefäß nimmt die Ausdehnung auf.'), [em, 'jv', 'vessel', 'hx'], 'heat')
+    d.step(T('A tap opens and the regulator lets network water into the second exchanger.',
+             'Ein Hahn geht auf und der Regler lässt Netzwasser in den zweiten Wärmetauscher.'), ['jp', 'ndhw', 'hxdhw'], 'dhw')
+    d.step(T('Tap water warms while it passes the plates. No warm water waits in a tank.',
+             'Das Trinkwasser erwärmt sich beim Durchströmen der Platten. Kein warmes Wasser wartet in einem Speicher.'), ['main', 'hxdhw', 'taps'], 'dhw')
+    return d
