@@ -1,4 +1,4 @@
-/* One palette for light and dark. light-dark() follows the system setting, like React Flow does. */
+/* One palette for light and dark. light-dark() follows the system setting, or the choice in the menu (Theme.tsx). */
 :root {
   color-scheme: light dark;
   --bg: light-dark(#f7f7f8, #161616);
@@ -26,6 +26,8 @@
 }
 
 html, body, #root { height: 100%; margin: 0; }
+/* React Flow sets its own colour scheme from the system. The page decides instead. */
+#root .react-flow { color-scheme: inherit; }
 button, input, textarea, select { font: inherit; color: inherit; }
 
 .app { height: 100dvh; display: flex; flex-direction: column; }
@@ -133,6 +135,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .menu summary { list-style: none; display: grid; place-items: center; padding: 0 10px; font-size: 18px; }
 .menu summary::-webkit-details-marker { display: none; }
 .menu div { position: absolute; right: 0; top: 42px; z-index: 20; display: flex; flex-direction: column; min-width: 190px; padding: 4px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 24px rgb(0 0 0 / 0.18); }
+.menu .segmented { margin: 6px; }
 .menu div button { border: 0; text-align: left; min-height: 44px; background: transparent; }
 
 /* Edit panel */
@@ -236,6 +239,8 @@ button.link, .tools button.link { border: 0; background: transparent; color: var
 .tray button.on:disabled { opacity: 0.4; }
 .segmented { display: flex; padding: 2px; border-radius: 10px; background: var(--line); }
 .tools .segmented button { min-height: 32px; border: 0; background: transparent; border-radius: 8px; }
+.menu .segmented button { flex: 1; min-height: 38px; padding: 0 10px; border-radius: 8px; font-size: 14px; text-align: center; }
+.menu .segmented button.on { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgb(0 0 0 / 0.15); }
 .tools .segmented button.on { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgb(0 0 0 / 0.15); }
 /* A part that only the other setups have */
 .sym.ghost { border-style: dashed; border-color: var(--muted); background: transparent; opacity: 0.6; }
