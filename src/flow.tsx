@@ -34,6 +34,8 @@ type View = {
   update: (f: (d: Diagram) => Diagram) => void
   /** In a comparison: the letters of the layouts for each part and pipe that only some layouts have. */
   badges?: Record<string, string>
+  /** Parts that the last swap added. */
+  fresh?: Set<string>
 }
 
 export const ViewContext = createContext<View>({ sel: null, select: () => {}, mode: null, editing: false, focus: null, update: () => {} })
@@ -51,14 +53,14 @@ const at = ([x, y]: Pt) => ({ transform: `translate(-50%, -50%) translate(${x}px
 
 export function ComponentNode({ id, data, width, height, selected }: NodeProps<FsNode>) {
   const t = useTr()
-  const { editing, focus, badges } = useContext(ViewContext)
+  const { editing, focus, badges, fresh } = useContext(ViewContext)
   const badge = badges?.[id]
   const def = SYMBOLS[data.symbol]
   const { w, h, ports } = shapeOf({ width, height, data })
   const label = def.dot ? '' : t(data.label) || (editing ? t(def.name) : '')
   const detail = def.dot ? '' : t(data.detail)
   return (
-    <div className={`sym sym-${data.symbol}${def.accent ? ' accent' : ''}${badge ? ' partial' : ''}${focus && !focus.has(id) && data.symbol !== 'frame' ? ' dim' : ''}`} style={{ width: w, height: h }}>
+    <div className={`sym sym-${data.symbol}${def.accent ? ' accent' : ''}${badge ? ' partial' : ''}${fresh?.has(id) ? ' fresh' : ''}${focus && !focus.has(id) && data.symbol !== 'frame' ? ' dim' : ''}`} style={{ width: w, height: h }}>
       {def.resizable && editing && <NodeResizer isVisible={selected} minWidth={40} minHeight={30} />}
       {label && <span className="label">{label}</span>}
       {detail && <span className="detail">{detail}</span>}

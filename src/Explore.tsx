@@ -92,7 +92,7 @@ export function ChangeInfo({ before, doc, select, onUndo, onCompare }: { before:
   const added = newParts(before.doc, doc)
   const gone = newParts(doc, before.doc)
   return (
-    <div className="notice change">
+    <div className="change">
       {added.length > 0 && (
         <div className="chips">
           <b>{t('added')}</b>
