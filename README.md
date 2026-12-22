@@ -58,6 +58,20 @@ The app saves the diagram in your browser. When a saved copy of the example is o
 
 **Share** in the **⋯** menu makes a link that contains the full diagram. The diagram does not go to a server. A person who opens the link sees the diagram and can tap **Edit a copy**.
 
+## Links
+
+Each setup, comparison and collection has its own address. Copy it from the address bar to link to that page. **Back** and **Forward** in the browser move between the pages.
+
+| Address | Page |
+|---|---|
+| `/heating-hydraulics` | The collection |
+| `/heating-hydraulics/<setup>` | One setup |
+| `/heating-hydraulics/compare?setups=<setup>,<setup>` | A comparison of 2 or 3 setups |
+| `/library` | All collections |
+| `/my-diagram` | The diagram saved in your browser |
+
+The address of a setup is its file name. When a file gets another name, old links go to the collection.
+
 ## Library
 
 Tap the library button at the top left. The library shows:
@@ -75,9 +89,9 @@ Tap a diagram to open it. Use **‹ ›** to go to the next diagram of the list.
 
 1. In a collection, tap **+** on 2 or 3 diagrams. Or open a diagram and tap **Compare** in the **⋯** menu.
 2. Tap **Compare** in the bar at the bottom.
-3. Tap a name to see that setup. The parts that differ stay bright. A dotted outline shows a part that only another setup has.
+3. Tap a name to see that setup. The parts that differ stay bright. On a phone, the setups share their places, and a dotted outline shows a part that only another setup has.
 4. Tap **Compare in words** for a table of the differences.
-5. Tap **Side by side** to see the setups next to each other, at the same scale.
+5. Tap **Side by side** to see the setups next to each other.
 
 [docs/collections.md](docs/collections.md) tells how to add a collection.
 

@@ -155,7 +155,9 @@ export function EditZoom({ of, sel }: { of: Diagram; sel: Selection }) {
   useEffect(() => {
     if (!ready) return
     const look = () => {
-      const c = box.current!.closest('.canvas')!
+      // The person can leave before the next frame.
+      const c = box.current?.closest('.canvas')
+      if (!c) return
       const parts = doc.current.nodes.filter((n) => n.data.symbol !== 'frame')
       const n = parts.find((x) => x.id === id) ?? (started.current ? undefined : [...parts].sort((a, b) => a.position.x - b.position.x)[0])
       if (!n) return

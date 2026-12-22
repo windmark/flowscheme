@@ -13,6 +13,8 @@ export type Merged = {
   members: Record<string, number[]>
   /** For each layout: its own texts for each part. A shared part can have another second line in each layout. */
   own: Map<string, DiagramNode['data']>[]
+  /** For each layout: the ids of its own parts, pipes and fittings, to the ids in doc. */
+  ids: Map<string, string>[]
   /** The layouts as they came in. */
   layouts: Diagram[]
 }
@@ -195,7 +197,10 @@ export function mergeLayouts(ds: Diagram[]): Merged {
       const hit = keys.get(key)
       if (hit) {
         members[hit].push(k)
-        for (const m of edges.find((x) => x.id === hit)!.data.markers) members[m.id].push(k)
+        const shared = edges.find((x) => x.id === hit)!.data.markers
+        for (const m of shared) members[m.id].push(k)
+        ids[k].set(e.id, hit)
+        e.data.markers.forEach((m, i) => ids[k].set(m.id, shared[i]?.id ?? `${m.id}~${k}`))
         continue
       }
       const id = members[e.id] ? `${e.id}~${k}` : e.id
@@ -204,6 +209,8 @@ export function mergeLayouts(ds: Diagram[]): Merged {
       // Each layout numbers its fittings from m1, so the layout becomes part of the id.
       const markers = e.data.markers.map((m) => ({ ...m, id: `${m.id}~${k}` }))
       for (const m of markers) members[m.id] = [k]
+      ids[k].set(e.id, id)
+      e.data.markers.forEach((m) => ids[k].set(m.id, `${m.id}~${k}`))
       // A pipe keeps its bends while both its ends stay where they were and it crosses no part.
       const [ns, nt] = [byId.get(s)!, byId.get(t)!]
       const stays = [[ns, own.get(e.source)!], [nt, own.get(e.target)!]].every(([a, b]) => a.position.x === b.position.x && a.position.y === b.position.y)
@@ -220,7 +227,7 @@ export function mergeLayouts(ds: Diagram[]): Merged {
   const both = (id: string, lang: 'en' | 'de') => [...new Set(own.flatMap((o) => o.get(id)?.detail[lang] ?? []))].join(' / ') || undefined
   const nodesOut = placed.map((n) => ({ ...n, data: { ...n.data, detail: { en: both(n.id, 'en'), de: both(n.id, 'de') } } }))
   const doc: Diagram = { version: 1, title: ds[0].title, modes, nodes: nodesOut, edges, walkthrough: [], tags: [] }
-  return { doc, members, own, layouts: ds }
+  return { doc, members, own, ids, layouts: ds }
 }
 
 /** The merged diagram with the texts of one layout. Each layout counts its own fittings, so no number appears twice. */
@@ -241,11 +248,20 @@ export function isClose(m: Merged) {
   return shared / Math.max(...m.layouts.map((d) => d.nodes.filter(blocks).length)) >= CLOSE
 }
 
-/** One layout to show: in the shared places if the layouts are close, or else as it came in. */
-export const layoutDoc = (m: Merged, k: number): Diagram => (isClose(m) ? asLayout(m, k) : m.layouts[k])
+/** One layout with its own places and bends. The ids are those of the merged diagram, so a spotlight and a selection fit both. */
+export function inOwnPlaces(m: Merged, k: number): Diagram {
+  const d = m.layouts[k]
+  const id = (x: string) => m.ids[k].get(x)!
+  return {
+    ...d,
+    walkthrough: [],
+    nodes: d.nodes.map((n) => ({ ...n, id: id(n.id) })),
+    edges: d.edges.map((e) => ({ ...e, id: id(e.id), source: id(e.source), target: id(e.target), data: { ...e.data, markers: e.data.markers.map((x) => ({ ...x, id: id(x.id) })) } })),
+  }
+}
 
-/** The id of a part in the diagram that layoutDoc gives. */
-export const idIn = (m: Merged, k: number, id: string) => (isClose(m) ? id : m.layouts[k].nodes.find((n) => n.data === m.own[k].get(id))?.id ?? id)
+/** One layout to show. The tall view computes all places, so close layouts share them and nothing jumps. In the wide view shared places would push pipes behind parts, so each layout keeps its own. */
+export const layoutDoc = (m: Merged, k: number, tall: boolean): Diagram => (tall && isClose(m) ? asLayout(m, k) : inOwnPlaces(m, k))
 
 /** What sets one layout apart from the others. */
 export function spotlight(m: Merged, k: number) {
