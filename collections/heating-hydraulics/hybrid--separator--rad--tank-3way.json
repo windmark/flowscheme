@@ -258,8 +258,8 @@
           "de": "Mit eigener Pumpe"
         },
         "explanation": {
-          "en": "The gas boiler burns gas and heats the water. A condensing boiler is most efficient when the return water is cool, below about 55 °C.",
-          "de": "Der Gaskessel verbrennt Gas und erwärmt das Wasser. Ein Brennwertkessel arbeitet am effizientesten, wenn das Rücklaufwasser kühl ist, unter etwa 55 °C."
+          "en": "The gas boiler helps on very cold days or takes over. It has its own pump and its own safety valve. Nothing may shut the valve off from the boiler.",
+          "de": "Der Gaskessel hilft an sehr kalten Tagen oder übernimmt ganz. Er hat eine eigene Pumpe und ein eigenes Sicherheitsventil. Es darf vom Kessel nicht absperrbar sein."
         }
       },
       "width": 120,

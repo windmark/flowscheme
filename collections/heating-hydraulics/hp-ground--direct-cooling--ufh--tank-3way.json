@@ -181,8 +181,8 @@
           "de": "PC0"
         },
         "explanation": {
-          "en": "PC0 moves heating water through the heat pump.",
-          "de": "PC0 bewegt das Heizwasser durch die Wärmepumpe."
+          "en": "PC0 moves heating water through the heat pump. Enough floor loops must stay open for its minimum flow.",
+          "de": "PC0 bewegt das Heizwasser durch die Wärmepumpe. Genug Bodenkreise müssen für den Mindestvolumenstrom offen bleiben."
         }
       }
     },
@@ -651,7 +651,7 @@
         "markers": [
           {
             "id": "m3",
-            "t": 0.4,
+            "t": 0.25,
             "label": "3",
             "name": {
               "en": "Humidity switch and flow sensor",
@@ -660,6 +660,19 @@
             "explanation": {
               "en": "They stop cooling before water condenses on pipes or floor. A room sensor helps with control.",
               "de": "Sie stoppen die Kühlung, bevor sich Wasser an Rohren oder Boden niederschlägt. Ein Raumfühler hilft beim Regeln."
+            }
+          },
+          {
+            "id": "m4",
+            "t": 0.8,
+            "label": "4",
+            "name": {
+              "en": "Floor temperature limiter",
+              "de": "Temperaturwächter Fußboden"
+            },
+            "explanation": {
+              "en": "Stops the heat source, any electric heater and the pump if the water gets too hot for the floor.",
+              "de": "Stoppt Wärmeerzeuger, Pumpe und einen vorhandenen Heizstab, wenn das Wasser für den Boden zu heiß wird."
             }
           }
         ],
@@ -684,9 +697,9 @@
         "points": [],
         "markers": [
           {
-            "id": "m4",
+            "id": "m5",
             "t": 0.5,
-            "label": "4",
+            "label": "5",
             "name": {
               "en": "Filter and magnet",
               "de": "Filter mit Magnet"
@@ -832,9 +845,9 @@
         "points": [],
         "markers": [
           {
-            "id": "m5",
+            "id": "m6",
             "t": 0.3,
-            "label": "5",
+            "label": "6",
             "name": {
               "en": "Frost thermostat",
               "de": "Frostschutzthermostat"
@@ -946,9 +959,9 @@
         "points": [],
         "markers": [
           {
-            "id": "m6",
+            "id": "m7",
             "t": 0.5,
-            "label": "6",
+            "label": "7",
             "name": {
               "en": "Safety group",
               "de": "Sicherheitsgruppe"

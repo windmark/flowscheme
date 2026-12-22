@@ -761,8 +761,8 @@
     },
     {
       "text": {
-        "en": "When the top sensor gets cold, both valves switch to the upper zone.",
-        "de": "Wird der obere Fühler kalt, schalten beide Ventile auf die obere Zone um."
+        "en": "When the upper zone gets too cold, both valves switch over to it.",
+        "de": "Wird die obere Zone zu kalt, schalten beide Ventile auf sie um."
       },
       "focus": [
         "vw1",

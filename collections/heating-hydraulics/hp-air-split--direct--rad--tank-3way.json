@@ -299,8 +299,8 @@
         ],
         "markers": [],
         "explanation": {
-          "en": "Refrigerant pipe between outdoor unit and house, hot gas when heating. A certified installer must fill and test these pipes.",
-          "de": "Kältemittelleitung zwischen Außeneinheit und Haus, beim Heizen heißes Gas. Ein zertifizierter Fachbetrieb muss diese Leitungen befüllen und prüfen."
+          "en": "Refrigerant pipe between outdoor unit and house, hot gas when heating. In defrost the flow turns around. A certified installer must fill and test these pipes.",
+          "de": "Kältemittelleitung zwischen Außeneinheit und Haus, beim Heizen heißes Gas. Beim Abtauen kehrt sich die Richtung um. Ein zertifizierter Fachbetrieb muss diese Leitungen befüllen und prüfen."
         }
       }
     },
@@ -329,8 +329,8 @@
         ],
         "markers": [],
         "explanation": {
-          "en": "Refrigerant pipe back to the outdoor unit, liquid when heating.",
-          "de": "Kältemittelleitung zurück zur Außeneinheit, beim Heizen flüssig."
+          "en": "Refrigerant pipe back to the outdoor unit, liquid when heating. In defrost the flow turns around.",
+          "de": "Kältemittelleitung zurück zur Außeneinheit, beim Heizen flüssig. Beim Abtauen kehrt sich die Richtung um."
         }
       }
     },

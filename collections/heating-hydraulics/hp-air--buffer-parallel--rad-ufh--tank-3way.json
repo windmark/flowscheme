@@ -23,8 +23,8 @@
         "de": "Warmwasser"
       },
       "description": {
-        "en": "The heat pump heats the hot-water tank. The radiators keep running from the buffer.",
-        "de": "Die Wärmepumpe lädt den Warmwasserspeicher. Die Heizkörper laufen weiter über den Puffer."
+        "en": "The heat pump heats the hot-water tank. Radiators and floor heating keep running from the buffer.",
+        "de": "Die Wärmepumpe lädt den Warmwasserspeicher. Heizkörper und Fußbodenheizung laufen weiter über den Puffer."
       }
     },
     {

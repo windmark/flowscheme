@@ -248,7 +248,7 @@
         },
         "explanation": {
           "en": "A small heat pump on the tank. It takes heat from the air of the room it stands in and cools that room. It needs a condensate drain. Many models also have a heating rod.",
-          "de": "Eine kleine Wärmepumpe am Speicher. Sie nimmt Wärme aus der Luft des Aufstellraums, oft dem Keller, und kühlt diesen Raum etwas ab. Sie hat einen eigenen Heizstab gegen Legionellen und braucht einen Kondensatablauf."
+          "de": "Eine kleine Wärmepumpe am Speicher. Sie nimmt Wärme aus der Luft des Aufstellraums, oft dem Keller, und kühlt diesen Raum etwas ab. Sie braucht einen Kondensatablauf. Viele Geräte haben zusätzlich einen Heizstab."
         }
       },
       "width": 140,

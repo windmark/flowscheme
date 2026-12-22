@@ -24,11 +24,11 @@ def b_split(e):
     part(d, 'heater', 'heater', 'heater', 450, 124)
     part(d, 'vw1', 'vw1', 'valve_3way', 560, 124)
     d.pipe('gas', 'outdoor', 'out', 'cond', 't', 'refrigerant', HPM,
-           T('Refrigerant pipe between outdoor unit and house, hot gas when heating. A certified installer must fill and test these pipes.',
-             'Kältemittelleitung zwischen Außeneinheit und Haus, beim Heizen heißes Gas. Ein zertifizierter Fachbetrieb muss diese Leitungen befüllen und prüfen.'),
+           T('Refrigerant pipe between outdoor unit and house, hot gas when heating. In defrost the flow turns around. A certified installer must fill and test these pipes.',
+             'Kältemittelleitung zwischen Außeneinheit und Haus, beim Heizen heißes Gas. Beim Abtauen kehrt sich die Richtung um. Ein zertifizierter Fachbetrieb muss diese Leitungen befüllen und prüfen.'),
            points=[(155, 140), (155, 95), (280, 95)])
     d.pipe('liquid', 'cond', 'l', 'outdoor', 'in', 'refrigerant', HPM,
-           T('Refrigerant pipe back to the outdoor unit, liquid when heating.', 'Kältemittelleitung zurück zur Außeneinheit, beim Heizen flüssig.'), points=[(195, 140), (195, 164)])
+           T('Refrigerant pipe back to the outdoor unit, liquid when heating. In defrost the flow turns around.', 'Kältemittelleitung zurück zur Außeneinheit, beim Heizen flüssig. Beim Abtauen kehrt sich die Richtung um.'), points=[(195, 140), (195, 164)])
     d.pipe('prim', 'cond', 'r', 'pc0', 'in', 'flow', HPM, markers=[mk(d, 'safety_heat')])
     d.pipe('prim2', 'pc0', 'out', 'heater', 'in', 'flow', HPM)
     d.pipe('prim3', 'heater', 'out', 'vw1', 'ab', 'flow', HPM)
@@ -143,7 +143,8 @@ def b_ground_cool(e):
            points=[(295, 220), (195, 220), (195, 380)])
     d.pipe('coolbrineret', 'hx', 'a2', 'jb', 'l', 'other', ['cool'], T('The slightly warmer brine goes back to the ground.', 'Die etwas wärmere Sole fließt zurück ins Erdreich.'),
            points=[(-30, 420), (-30, 55)])
-    part(d, 'pc0', 'pc0', 'pump', 540, 124, expl=T('PC0 moves heating water through the heat pump.', 'PC0 bewegt das Heizwasser durch die Wärmepumpe.'))
+    part(d, 'pc0', 'pc0', 'pump', 540, 124, expl=T('PC0 moves heating water through the heat pump. Enough floor loops must stay open for its minimum flow.',
+                                                    'PC0 bewegt das Heizwasser durch die Wärmepumpe. Genug Bodenkreise müssen für den Mindestvolumenstrom offen bleiben.'))
     part(d, 'vw1', 'vw1', 'valve_3way', 630, 124)
     d.pipe('prim', 'hp', 'r', 'pc0', 'in', 'flow', gm, markers=[mk(d, 'safety_heat')])
     d.pipe('prim2', 'pc0', 'out', 'vw1', 'ab', 'flow', gm)
@@ -156,7 +157,7 @@ def b_ground_cool(e):
            T('Warm water in winter, cool water in summer.', 'Im Winter warmes Wasser, im Sommer kühles Wasser.'),
            markers=[d.marker(T('Humidity switch and flow sensor', 'Feuchteschalter und Vorlauffühler'),
                              T('They stop cooling before water condenses on pipes or floor. A room sensor helps with control.',
-                               'Sie stoppen die Kühlung, bevor sich Wasser an Rohren oder Boden niederschlägt. Ein Raumfühler hilft beim Regeln.'), 0.4)])
+                               'Sie stoppen die Kühlung, bevor sich Wasser an Rohren oder Boden niederschlägt. Ein Raumfühler hilft beim Regeln.'), 0.25), mk(d, 'limiter_direct', 0.8)])
     d.node('jsp', 'junction', 934, 294)
     back = ret_backbone(d, gen=('hp', 'b'), modes_all=gm, jret_x=444, jv_x=834)
     d.pipe('floorret', em, 'out', 'jsp', 't', 'return', hc,
@@ -228,9 +229,9 @@ def b_exhaust(e):
     d.pipe('prim3', 'heater', 'out', 'vw1', 'ab', 'flow', hm)
     em = emitter(d, 'ufh', 780, 112)
     d.pipe('hflow', 'vw1', 'a', em, 'in', 'flow', ['heat'],
-           markers=[d.marker(T('One path always open', 'Ein Weg immer offen'),
-                             T('At least one room or loop has no closing valve. So the water can always flow.',
-                               'Mindestens ein Raum oder Kreis hat kein schließendes Ventil. So kann das Wasser immer fließen.'), 0.75)])
+           markers=[d.marker(T('Open loops', 'Offene Kreise'),
+                             T('Enough loops must stay open for the minimum flow of the heat pump.',
+                               'Genug Kreise müssen für den Mindestvolumenstrom der Wärmepumpe offen bleiben.'), 0.3), mk(d, 'limiter_direct', 0.75)])
     back = ret_backbone(d, gen=('hp', 'b'), modes_all=hm, jret_x=319, jv_x=499)
     d.pipe('hret', em, 'out', *back, 'return', ['heat'])
     dhw_tank(d, x=520, y=420, charge_from=('vw1', 'b'), charge_pts=[(665, 400), (500, 400), (500, 464)], ret_to=('jret', 'b'), ret_pts=[(325, 488)])

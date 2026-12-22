@@ -21,7 +21,6 @@ The texts and diagrams come from published documents. Most scheme documents were
 | `hp-exhaust--direct--ufh--tank-3way` | The piping inside the unit is simplified. |
 | `gas-boiler--mixer--rad-ufh--tank-3way` | Do the boiler pump and PC2 need a check valve or an overflow valve? |
 | `gas-boiler--direct--rad--charging-store` | Do hot-water draw-off and charging use separate connections at the top? |
-| `gas-boiler--combi-tank--rad--combi-tank-solar` | Check the direction of flow through the lift valve. |
 | `stove-gas--buffer-parallel--rad--fresh-water-station` | Which buffer size applies to stoves with a water jacket? Do both sources share one expansion vessel? |
 | `oil-boiler--mixer--rad--tank-pump` | No scheme was found that shows exactly this piping. |
 | `district--indirect--rad--instant` | Should the standby bypass be its own pipe? |

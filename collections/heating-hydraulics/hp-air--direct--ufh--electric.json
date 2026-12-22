@@ -284,6 +284,7 @@
         "kind": "flow",
         "modes": [
           "heat",
+          "dhw",
           "defrost"
         ],
         "points": [],
@@ -331,6 +332,7 @@
         "kind": "flow",
         "modes": [
           "heat",
+          "dhw",
           "defrost"
         ],
         "points": [],
@@ -347,6 +349,7 @@
         "kind": "flow",
         "modes": [
           "heat",
+          "dhw",
           "defrost"
         ],
         "points": [],
@@ -360,8 +363,8 @@
               "de": "Temperaturwächter Fußboden"
             },
             "explanation": {
-              "en": "Switches off the pump of this circuit if the flow water gets too hot for the screed.",
-              "de": "Schaltet die Pumpe dieses Kreises ab, wenn das Vorlaufwasser für den Estrich zu heiß wird."
+              "en": "Stops the heat source, any electric heater and the pump if the water gets too hot for the floor.",
+              "de": "Stoppt Wärmeerzeuger, Pumpe und einen vorhandenen Heizstab, wenn das Wasser für den Boden zu heiß wird."
             }
           }
         ],
@@ -381,6 +384,7 @@
         "kind": "return",
         "modes": [
           "heat",
+          "dhw",
           "defrost"
         ],
         "points": [
@@ -420,6 +424,7 @@
         "kind": "return",
         "modes": [
           "heat",
+          "dhw",
           "defrost"
         ],
         "points": [],
@@ -449,6 +454,7 @@
         "kind": "return",
         "modes": [
           "heat",
+          "dhw",
           "defrost"
         ],
         "points": [
@@ -459,8 +465,8 @@
         ],
         "markers": [],
         "explanation": {
-          "en": "At least one loop stays open, so enough water flows.",
-          "de": "Mindestens ein Kreis bleibt offen, damit genug Wasser fließt."
+          "en": "Enough loops must stay open for the minimum flow of the heat pump. One loop is often not enough.",
+          "de": "Genug Kreise müssen für den Mindestvolumenstrom der Wärmepumpe offen bleiben. Ein Kreis genügt oft nicht."
         }
       }
     },

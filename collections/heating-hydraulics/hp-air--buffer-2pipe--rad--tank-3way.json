@@ -781,8 +781,8 @@
     },
     {
       "text": {
-        "en": "In defrost the heat pump takes heat back from the water. The buffer adds water volume for this.",
-        "de": "Beim Abtauen holt sich die Wärmepumpe Wärme aus dem Wasser zurück. Der Puffer liefert dafür zusätzliches Wasservolumen."
+        "en": "In defrost the heat pump takes heat back from the water. The buffer only helps as far as PC0 and PC1 move different amounts.",
+        "de": "Beim Abtauen holt sich die Wärmepumpe Wärme aus dem Wasser zurück. Der Puffer hilft nur so weit, wie PC0 und PC1 unterschiedlich viel fördern."
       },
       "focus": [
         "outdoor",

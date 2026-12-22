@@ -190,8 +190,8 @@ def b_2pipe(e):
     d.pipe('bufout', 'buffer', 'l2', 'jr', 't', 'return', HEATING)
     std_dhw(d)
     std_hp_steps(d, [em], emit='rad', defrost_focus=('outdoor', 'pc0', 'buffer', 'pc1'),
-                 defrost_text=T('In defrost the heat pump takes heat back from the water. The buffer adds water volume for this.',
-                                'Beim Abtauen holt sich die Wärmepumpe Wärme aus dem Wasser zurück. Der Puffer liefert dafür zusätzliches Wasservolumen.'),
+                 defrost_text=T('In defrost the heat pump takes heat back from the water. The buffer only helps as far as PC0 and PC1 move different amounts.',
+                                'Beim Abtauen holt sich die Wärmepumpe Wärme aus dem Wasser zurück. Der Puffer hilft nur so weit, wie PC0 und PC1 unterschiedlich viel fördern.'),
                  extra=[(T('PC1 draws straight from the heat pump flow. Only the difference between PC0 and PC1 passes through the buffer.',
                                     'PC1 entnimmt direkt aus dem Wärmepumpen-Vorlauf. Nur die Differenz zwischen PC0 und PC1 fließt durch den Puffer.'),
                                   ['jf', 'jr', 'buffer', 'pc1'], 'heat')])
@@ -233,8 +233,8 @@ def b_parallel_mixed(e):
     back = ret_backbone(d)
     em, uf = parallel(d, front, ufh_mixed=True, back=back, sec_modes=HPM)
     std_dhw(d)
-    d.modes[1]['description'] = T('The heat pump heats the hot-water tank. The radiators keep running from the buffer.',
-                                  'Die Wärmepumpe lädt den Warmwasserspeicher. Die Heizkörper laufen weiter über den Puffer.')
+    d.modes[1]['description'] = T('The heat pump heats the hot-water tank. Radiators and floor heating keep running from the buffer.',
+                                  'Die Wärmepumpe lädt den Warmwasserspeicher. Heizkörper und Fußbodenheizung laufen weiter über den Puffer.')
     std_hp_steps(d, [em, uf], emit='both', defrost_focus=('outdoor', 'pc0', 'buffer'),
                  defrost_text=T('In defrost the heat pump takes heat back from the water, mostly from the buffer, to melt ice on the outdoor unit.',
                                 'Beim Abtauen holt sich die Wärmepumpe Wärme aus dem Wasser zurück, vor allem aus dem Puffer, um das Eis an der Außeneinheit zu schmelzen.'),
@@ -280,6 +280,8 @@ def b_fws(e):
                                                    'Die Wärmepumpe lädt den oberen Teil des Puffers. Öffnet ein Hahn, erwärmt die Station damit das Trinkwasser.'))
     d.mode('defrost', *HP_MODES['defrost'])
     front = hp_front(d)
+    d._n['heater']['data']['explanation'] = T('An electric heater in the flow pipe. It helps on very cold days. Its heat costs three to four times as much as heat pump heat.',
+                                              'Ein Elektro-Heizstab im Vorlauf. Er hilft an sehr kalten Tagen. Seine Wärme kostet drei- bis viermal so viel wie Wärmepumpenwärme.')
     back = ret_backbone(d, ret2_dhw=True)
     d.node('buffer', 'combi_tank', 640, 104, label=T('Buffer', 'Puffer'), detail=T('2 zones', '2 Zonen'),
            expl=T('The top zone stores heat for hot water, usually at 50 °C or more. The lower zone serves the heating at a lower temperature.',
@@ -360,7 +362,7 @@ def b_hpwh(e):
                                             'Der Speicher bevorratet Trinkwasser. Die Warmwasser-Wärmepumpe erwärmt es über einen Verflüssiger. Trinkwasser und Kältemittel mischen sich nie.')
     box(d, 'hpwh', 100, 440, 140, 60, T('Hot-water heat pump', 'Warmwasser-Wärmepumpe'), T('Uses room air', 'Nutzt Raumluft'),
         T('A small heat pump on the tank. It takes heat from the air of the room it stands in and cools that room. It needs a condensate drain. Many models also have a heating rod.',
-          'Eine kleine Wärmepumpe am Speicher. Sie nimmt Wärme aus der Luft des Aufstellraums, oft dem Keller, und kühlt diesen Raum etwas ab. Sie hat einen eigenen Heizstab gegen Legionellen und braucht einen Kondensatablauf.'))
+          'Eine kleine Wärmepumpe am Speicher. Sie nimmt Wärme aus der Luft des Aufstellraums, oft dem Keller, und kühlt diesen Raum etwas ab. Sie braucht einen Kondensatablauf. Viele Geräte haben zusätzlich einen Heizstab.'))
     d.pipe('wwhp1', 'hpwh', 'r', 'tank', 'coil_in', 'refrigerant', ['dhw'],
            T('Hot refrigerant to the condenser around or inside the tank.', 'Heißes Kältemittel zum Verflüssiger am oder im Speicher.'))
     d.pipe('wwhp2', 'tank', 'coil_out', 'hpwh', 'b', 'refrigerant', ['dhw'], points=[(270, 508), (270, 520), (170, 520)])
@@ -399,7 +401,7 @@ def b_direct_both(e):
            points=[(566, 75), (800, 75), (800, 140)],
            markers=[d.marker(T('Flow limiters', 'Durchflussmengenbegrenzer'),
                              T('Each loop gets its set amount of water. Some loops stay always open, so the heat pump keeps enough flow.',
-                               'Jeder Kreis bekommt seine eingestellte Wassermenge. Einige Kreise bleiben immer offen, damit die Wärmepumpe genug Durchfluss hat.'), 0.55)])
+                               'Jeder Kreis bekommt seine eingestellte Wassermenge. Einige Kreise bleiben immer offen, damit die Wärmepumpe genug Durchfluss hat.'), 0.55), mk(d, 'limiter_direct', 0.75)])
     back = ret_backbone(d)
     d.node('jr', 'junction', 704, 294)
     d.pipe('radret', em, 'out', 'jr', 't', 'return', HEATING,
@@ -480,8 +482,8 @@ def b_combi(e):
         (T('For heating, VW1 and VW2 connect the heat pump with the lower zone.',
            'Zum Heizen verbinden VW1 und VW2 die Wärmepumpe mit der unteren Zone.'), ['vw1', 'hflow', 'bufret', 'vw2'], 'heat'),
         (T('PC1 takes water from the lower zone to the radiators.', 'PC1 holt Wasser aus der unteren Zone zu den Heizkörpern.'), ['combi', 'pc1', em], 'heat'),
-        (T('When the top sensor gets cold, both valves switch to the upper zone.',
-           'Wird der obere Fühler kalt, schalten beide Ventile auf die obere Zone um.'), ['vw1', 'vw2', 'charge', 'chargeret'], 'dhw'),
+        (T('When the upper zone gets too cold, both valves switch over to it.',
+           'Wird die obere Zone zu kalt, schalten beide Ventile auf sie um.'), ['vw1', 'vw2', 'charge', 'chargeret'], 'dhw'),
         (T('Drinking water warms up in the inner tank and flows to the taps.',
            'Das Trinkwasser erwärmt sich im Innenspeicher und fließt zu den Zapfstellen.'), ['combi', 'hot', 'taps'], 'dhw'),
         (T('For defrost the heat pump takes heat from the lower zone. The water keeps its direction.',
@@ -548,8 +550,8 @@ def b_exchanger(e):
            ['pc1', 'vw1', em], 'heat')
     d.step(T('For hot water the valve VW1 switches over to the tank coil.', 'Für Warmwasser schaltet das Ventil VW1 auf die Speicherwendel um.'),
            ['vw1', 'tank'], 'dhw')
-    d.step(T('The pipes outside hold antifreeze. They cannot freeze, even if the power fails.',
-             'Die Leitungen draußen enthalten Frostschutz. Sie können nicht einfrieren, auch bei Stromausfall.'), ['outdoor', 'prim', 'primret2'], 'heat')
+    d.step(T('The pipes outside hold antifreeze. With the right mix they do not freeze, even if the power fails.',
+             'Die Leitungen draußen enthalten Frostschutz. Bei richtiger Mischung frieren sie auch bei Stromausfall nicht ein.'), ['outdoor', 'prim', 'primret2'], 'heat')
     d.step(T('In defrost the heat comes back through the exchanger from the heating water.',
              'Beim Abtauen kommt die Wärme über den Wärmetauscher aus dem Heizwasser zurück.'), ['outdoor', 'hx'], 'defrost')
     return d
@@ -567,16 +569,16 @@ def b_electric(e):
     d.mode('dhw', T('Hot water', 'Warmwasser'), T('An open tap starts the electric heater. Heating keeps running.',
                                                    'Ein offener Hahn startet den Durchlauferhitzer. Die Heizung läuft weiter.'))
     d.mode('defrost', *HP_MODES['defrost'])
-    start = hp_front(d, dhw=False, modes_all=HEATING)
+    start = hp_front(d, dhw=False, modes_all=HPM)
     d._n['heater']['data']['explanation'] = T('An electric heater in the flow pipe. It helps on very cold days.',
                                               'Ein Elektro-Heizstab im Vorlauf. Er hilft an sehr kalten Tagen.')
     em = emitter(d, 'ufh', 520, 112)
-    d.pipe('hflow', *start, em, 'in', 'flow', HEATING,
+    d.pipe('hflow', *start, em, 'in', 'flow', HPM,
            T('Water from the heat pump goes straight to the floor loops.', 'Das Wasser der Wärmepumpe fließt direkt in die Fußbodenkreise.'),
-           markers=[mk(d, 'limiter', 0.6)])
-    back = ret_backbone(d, modes_all=HEATING)
-    d.pipe('hret', em, 'out', *back, 'return', HEATING,
-           T('At least one loop stays open, so enough water flows.', 'Mindestens ein Kreis bleibt offen, damit genug Wasser fließt.'))
+           markers=[mk(d, 'limiter_direct', 0.6)])
+    back = ret_backbone(d, modes_all=HPM, ret2_dhw=True)
+    d.pipe('hret', em, 'out', *back, 'return', HPM,
+           T('Enough loops must stay open for the minimum flow of the heat pump. One loop is often not enough.', 'Genug Kreise müssen für den Mindestvolumenstrom der Wärmepumpe offen bleiben. Ein Kreis genügt oft nicht.'))
     part(d, 'main', 'main', 'box', 120, 420, w=120, h=48)
     d.node('jc', 'junction', 304, 438)
     d.node('dwh1', 'heater', 400, 428, label=T('Bath heater', 'DLE Bad'),

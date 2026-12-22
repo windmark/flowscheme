@@ -777,8 +777,8 @@
     },
     {
       "text": {
-        "en": "The pipes outside hold antifreeze. They cannot freeze, even if the power fails.",
-        "de": "Die Leitungen draußen enthalten Frostschutz. Sie können nicht einfrieren, auch bei Stromausfall."
+        "en": "The pipes outside hold antifreeze. With the right mix they do not freeze, even if the power fails.",
+        "de": "Die Leitungen draußen enthalten Frostschutz. Bei richtiger Mischung frieren sie auch bei Stromausfall nicht ein."
       },
       "focus": [
         "outdoor",

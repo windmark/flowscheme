@@ -20,7 +20,7 @@ def pump(d, id, x, y, label_en, label_de, en, de):
     return d.node(id, 'pump', x, y, label=T(label_en, label_de), expl=T(en, de))
 
 
-def gas_front(d, tank_en, tank_de):
+def gas_front(d, tank_en, tank_de, active=('heat', 'dhw')):
     """Gas boiler, boiler pump and diverter valve along y = 140."""
     gas_boiler(d)
     pump(d, 'pb', 230, 124, 'Pump', 'Pumpe', 'The boiler pump moves the heating water. In wall-hung boilers it is built in.',
@@ -28,9 +28,9 @@ def gas_front(d, tank_en, tank_de):
     part(d, 'vw1', 'vw1', 'valve_3way', 320, 124,
          expl=T(f'The 3-way valve sends the heating water either to the radiators or to {tank_en}.',
                 f'Das 3-Wege-Ventil schickt das Heizwasser entweder zu den Heizkörpern oder {tank_de}.'))
-    d.pipe('prim', 'boiler', 'r', 'pb', 'in', 'flow', ['heat', 'dhw'], T('Warm water from the boiler.', 'Warmes Wasser vom Kessel.'),
+    d.pipe('prim', 'boiler', 'r', 'pb', 'in', 'flow', active, T('Warm water from the boiler.', 'Warmes Wasser vom Kessel.'),
            markers=[mk(d, 'safety_heat')])
-    d.pipe('prim2', 'pb', 'out', 'vw1', 'ab', 'flow', ['heat', 'dhw'])
+    d.pipe('prim2', 'pb', 'out', 'vw1', 'ab', 'flow', active)
 
 
 def solar_loop(d, tank, hot_port, hot_pts, cold_port, cold_pts, cx, cy, px, py, out_pts, vx, vy):
@@ -122,15 +122,18 @@ def b_gas_solar(e):
        'gas-boiler', 'combi-tank', ['rad'], 'combi-tank-solar', ['gas', 'solar', 'Solarthermie', 'Kombispeicher', 'return lift', 'Rücklaufanhebung', 'heating support', 'Heizungsunterstützung'])
 def b_gas_combisolar(e):
     d = new(e)
-    mode(d, 'heat', 'Heating', 'Heizen', 'The boiler heats the rooms. The return takes the detour through the tank only when the tank is warmer.',
-         'Der Kessel heizt die Räume. Der Rücklauf nimmt den Umweg durch den Speicher nur, wenn dieser wärmer ist.')
+    mode(d, 'heat', 'Heating', 'Heizen', 'The boiler heats the rooms. The tank is not warmer than the return, so the return goes straight back.',
+         'Der Kessel heizt die Räume. Der Speicher ist nicht wärmer als der Rücklauf, also fließt dieser direkt zurück.')
+    mode(d, 'heat-solar', 'Heating with solar help', 'Heizen mit Solarhilfe',
+         'The tank is warmer than the return. The return flows through the tank first, and the boiler adds only the missing heat.',
+         'Der Speicher ist wärmer als der Rücklauf. Der Rücklauf fließt zuerst durch den Speicher, und der Kessel ergänzt nur die fehlende Wärme.')
     mode(d, 'dhw', 'Boiler reheating', 'Nachheizen', 'The boiler keeps the top of the tank warm for tap water. Heating pauses for this time.',
          'Der Kessel hält den Speicher oben für das Trinkwasser warm. Die Heizung pausiert so lange.')
     d.mode('solar', *SOLAR)
-    gas_front(d, 'the top of the combi tank', 'oben in den Kombispeicher')
+    gas_front(d, 'the top of the combi tank', 'oben in den Kombispeicher', active=['heat', 'heat-solar', 'dhw'])
     em = emitter(d, 'rad', 700, 112)
-    d.pipe('hflow', 'vw1', 'a', em, 'in', 'flow', ['heat'], markers=[mk(d, 'trv_gen', 0.6)])
-    back = ret_backbone(d, gen=('boiler', 'b'), modes_all=('heat', 'dhw'), jret_x=64, jv_x=194, ret2_dhw=True)
+    d.pipe('hflow', 'vw1', 'a', em, 'in', 'flow', ['heat', 'heat-solar'], markers=[mk(d, 'trv_gen', 0.6)])
+    back = ret_backbone(d, gen=('boiler', 'b'), modes_all=('heat', 'heat-solar', 'dhw'), jret_x=64, jv_x=194, ret2_dhw=True)
     d.node('jchr', 'junction', 304, 294)
     d.node('jlift', 'junction', 414, 294)
     d.node('lift', 'valve_3way', 640, 284, label=T('Lift valve', 'Umschaltventil'),
@@ -139,16 +142,16 @@ def b_gas_combisolar(e):
     d.node('combi', 'combi_tank', 470, 360, label=T('Combi tank', 'Kombispeicher'), detail=T('Heating water', 'Heizwasser'),
            expl=T('One large tank of heating water, often 600 to 1000 litres. Tap water warms in a coil inside. Sensors sit top, middle and bottom.',
                   'Ein großer Speicher mit Heizwasser, oft 600 bis 1000 Liter. Trinkwasser erwärmt sich in einer Wendel darin. Fühler sitzen oben, mittig und unten.'))
-    d.pipe('hret', em, 'out', 'lift', 'a', 'return', ['heat'], T('Cooled water comes back from the radiators.', 'Abgekühltes Wasser kommt von den Heizkörpern zurück.'))
+    d.pipe('hret', em, 'out', 'lift', 'a', 'return', ['heat', 'heat-solar'], T('Cooled water comes back from the radiators.', 'Abgekühltes Wasser kommt von den Heizkörpern zurück.'))
     d.pipe('direct', 'lift', 'ab', 'jlift', 'r', 'return', ['heat'],
            T('The direct way back. It is used when the tank is not warmer than the return.', 'Der direkte Rückweg. Er gilt, wenn der Speicher nicht wärmer als der Rücklauf ist.'))
-    d.pipe('liftin', 'lift', 'b', 'combi', 'r3', 'return', ['heat'],
+    d.pipe('liftin', 'lift', 'b', 'combi', 'r3', 'return', ['heat-solar'],
            T('The detour into the lower middle of the tank, only when the tank is warmer.', 'Der Umweg unten-mittig in den Speicher, nur wenn er wärmer ist.'), points=[(675, 471.6)])
-    d.pipe('liftout', 'combi', 'r2', 'jlift', 'b', 'return', ['heat'],
+    d.pipe('liftout', 'combi', 'r2', 'jlift', 'b', 'return', ['heat-solar'],
            T('Water warmed by the sun leaves the tank and goes on to the boiler.', 'Von der Sonne erwärmtes Wasser verlässt den Speicher und fließt weiter zum Kessel.'),
            points=[(640, 428.4), (640, 350), (420, 350)])
-    d.pipe('join', 'jlift', 'l', 'jchr', 'r', 'return', ['heat'])
-    d.pipe('join2', 'jchr', 'l', *back, 'return', ['heat', 'dhw'])
+    d.pipe('join', 'jlift', 'l', 'jchr', 'r', 'return', ['heat', 'heat-solar'])
+    d.pipe('join2', 'jchr', 'l', *back, 'return', ['heat', 'heat-solar', 'dhw'])
     d.pipe('charge', 'vw1', 'b', 'combi', 'l1', 'flow', ['dhw'],
            T('The boiler loads only the top of the tank.', 'Der Kessel lädt nur den oberen Teil des Speichers.'), points=[(355, 381.6)])
     d.pipe('chargeret', 'combi', 'l2', 'jchr', 'b', 'return', ['dhw'],
@@ -166,8 +169,8 @@ def b_gas_combisolar(e):
     d.step(T('The sun warms the lower part of the combi tank through the solar coil.', 'Die Sonne erwärmt über die Solarwendel den unteren Teil des Kombispeichers.'),
            ['collector', 'sflow', 'combi', 'ps'], 'solar')
     d.step(T('The return reaches the lift valve. If the tank is warmer, it flows through the tank first.',
-             'Der Rücklauf erreicht das Umschaltventil. Ist der Speicher wärmer, fließt er zuerst hindurch.'), [em, 'lift', 'liftin', 'combi', 'liftout'], 'heat')
-    d.step(T('The boiler then adds only the missing heat.', 'Der Kessel ergänzt dann nur die fehlende Wärme.'), ['jlift', 'jv', 'boiler', 'pb', 'vw1', em], 'heat')
+             'Der Rücklauf erreicht das Umschaltventil. Ist der Speicher wärmer, fließt er zuerst hindurch.'), [em, 'lift', 'liftin', 'combi', 'liftout'], 'heat-solar')
+    d.step(T('The boiler then adds only the missing heat.', 'Der Kessel ergänzt dann nur die fehlende Wärme.'), ['jlift', 'jv', 'boiler', 'pb', 'vw1', em], 'heat-solar')
     d.step(T('If the tank top gets too cool, the boiler reheats it.', 'Wird der Speicher oben zu kühl, heizt der Kessel nach.'), ['boiler', 'vw1', 'charge', 'combi', 'chargeret'], 'dhw')
     d.step(T('Tap water warms while it flows up through the coil. Tank water and tap water never mix.',
              'Trinkwasser erwärmt sich beim Aufsteigen in der Wendel. Speicherwasser und Trinkwasser mischen sich nie.'), ['main', 'combi', 'tmv', 'taps'], 'dhw')
@@ -196,8 +199,8 @@ def b_pellet_solar(e):
     d.node('jv', 'junction', 134, 224)
     part(d, 'vessel', 'vessel', 'expansion_vessel', 80, 255)
     d.node('combi', 'combi_tank', 340, 118.4, label=T('Combi tank', 'Kombispeicher'), detail=T('Heating water', 'Heizwasser'),
-           expl=T('The boiler heats the top, the sun heats the bottom. A coil inside warms tap water. German law asks at least 20 litres per kW for pellets.',
-                  'Der Kessel heizt oben, die Sonne unten. Eine Wendel darin erwärmt das Trinkwasser. Für Pellets verlangt das Gesetz mindestens 20 Liter pro kW.'))
+           expl=T('The boiler heats the top, the sun heats the bottom. A coil inside warms tap water. For pellet boilers, German law often asks for at least 20 litres per kW.',
+                  'Der Kessel heizt oben, die Sonne unten. Eine Wendel darin erwärmt das Trinkwasser. Für Pelletkessel verlangt das Gesetz oft mindestens 20 Liter pro kW.'))
     d.pipe('bflow', 'boiler', 'r', 'pk', 'in', 'flow', ['boiler-on'], markers=[mk(d, 'safety_heat', 0.5)])
     d.pipe('bflow2', 'pk', 'out', 'jf', 'l', 'flow', ['boiler-on'])
     d.pipe('bflow3', 'jf', 'r', 'combi', 'l1', 'flow', ['boiler-on'], T('Warm water from the boiler enters the top of the tank.', 'Warmes Wasser vom Kessel fließt oben in den Speicher.'))

@@ -24,7 +24,7 @@ An id has four parts: `<source>--<hydraulics>--<emitters>--<dhw>`. `collection.j
 2. Use the same node id for the same part in every setup, for example `pc1` or `vw1`. The comparison matches parts by id and symbol.
 3. Write `guides/<id>.json`. Copy an existing guide for the fields.
 4. For a new filter value, add it to `collection.json` with an `icon`. The pictures are in `src/Fingerprint.tsx`.
-5. Run `npm run catalog`. It writes the files, finds layout problems and checks the format.
+5. Run `npm run catalog`. It writes the files, finds layout problems, checks that water flows through every part in each mode, and checks the format.
 6. Run `python3 scripts/catalog/check.py --png /tmp/setups` and look at the picture.
 7. Commit the generator and the generated files together. CI fails if they do not match.
 
@@ -51,7 +51,7 @@ Then change the guide and run `npm run catalog`:
 
 ## Conventions in the diagrams
 
-- Modes: heat pumps use `heat`, `dhw`, `defrost`, and `cool` where cooling applies. Boilers use `heat` and `dhw`. Hybrids add `gas`, solar setups add `solar`. Setups with a wood or pellet fire add `stove-on` or `boiler-on`.
+- Modes: heat pumps use `heat`, `dhw`, `defrost`, and `cool` where cooling applies. Boilers use `heat` and `dhw`. Hybrids add `gas`, solar setups add `solar`. Setups with a wood or pellet fire add `stove-on` or `boiler-on`. The gas boiler with a combi tank adds `heat-solar`.
 - Tap water pipes (`hot`, `cold`) carry flow in every mode, because a tap can open at any time.
 - An overflow valve is a marker on a bypass pipe without a mode, because it opens only when room valves close.
 - Oil boilers without a mixing valve use the same piping as the `gas-boiler` setups.

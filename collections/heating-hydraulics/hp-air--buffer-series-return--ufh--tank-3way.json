@@ -413,8 +413,8 @@
               "de": "Temperaturwächter Fußboden"
             },
             "explanation": {
-              "en": "Stops the heat source, the backup heater and the pump if the water gets too hot for the floor.",
-              "de": "Stoppt Wärmeerzeuger, Heizstab und Pumpe, wenn das Wasser für den Boden zu heiß wird."
+              "en": "Stops the heat source, any electric heater and the pump if the water gets too hot for the floor.",
+              "de": "Stoppt Wärmeerzeuger, Pumpe und einen vorhandenen Heizstab, wenn das Wasser für den Boden zu heiß wird."
             }
           }
         ]

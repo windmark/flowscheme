@@ -411,15 +411,28 @@
         "markers": [
           {
             "id": "m2",
-            "t": 0.75,
+            "t": 0.3,
             "label": "2",
             "name": {
-              "en": "One path always open",
-              "de": "Ein Weg immer offen"
+              "en": "Open loops",
+              "de": "Offene Kreise"
             },
             "explanation": {
-              "en": "At least one room or loop has no closing valve. So the water can always flow.",
-              "de": "Mindestens ein Raum oder Kreis hat kein schließendes Ventil. So kann das Wasser immer fließen."
+              "en": "Enough loops must stay open for the minimum flow of the heat pump.",
+              "de": "Genug Kreise müssen für den Mindestvolumenstrom der Wärmepumpe offen bleiben."
+            }
+          },
+          {
+            "id": "m3",
+            "t": 0.75,
+            "label": "3",
+            "name": {
+              "en": "Floor temperature limiter",
+              "de": "Temperaturwächter Fußboden"
+            },
+            "explanation": {
+              "en": "Stops the heat source, any electric heater and the pump if the water gets too hot for the floor.",
+              "de": "Stoppt Wärmeerzeuger, Pumpe und einen vorhandenen Heizstab, wenn das Wasser für den Boden zu heiß wird."
             }
           }
         ]
@@ -440,9 +453,9 @@
         "points": [],
         "markers": [
           {
-            "id": "m3",
+            "id": "m4",
             "t": 0.5,
-            "label": "3",
+            "label": "4",
             "name": {
               "en": "Filter and magnet",
               "de": "Filter mit Magnet"
@@ -542,9 +555,9 @@
         "points": [],
         "markers": [
           {
-            "id": "m4",
+            "id": "m5",
             "t": 0.5,
-            "label": "4",
+            "label": "5",
             "name": {
               "en": "Safety group",
               "de": "Sicherheitsgruppe"

@@ -100,8 +100,8 @@
           "de": "VW1"
         },
         "explanation": {
-          "en": "The 3-way valve sends the warm heating water to the heating or to the coil in the hot-water tank. It never does both at once.",
-          "de": "Das 3-Wege-Ventil schickt das warme Heizwasser in die Heizung oder in die Wendel des Warmwasserspeichers. Es macht nie beides gleichzeitig."
+          "en": "The 3-way valve sends the warm heating water to the radiators or to the plate exchanger. It never does both at once.",
+          "de": "Das 3-Wege-Ventil schickt das warme Heizwasser zu den Heizkörpern oder zum Plattenwärmetauscher. Es macht nie beides gleichzeitig."
         }
       }
     },

@@ -25,7 +25,9 @@ def b_hybrid_sep(e):
     d.pipe('hpret', 'jbr', 'l', *back, 'return', hm)
     em, _ = parallel(d, ('jbf', 'r'), separator=True, back=('jbr', 'r'), heat_modes=hm, sec_modes=hm,
                      charge2_pts=[(545, 212), (545, 300)])
-    part(d, 'gas_boiler', 'boiler', 'box', 470, 330, w=120, h=60, detail=T('With own pump', 'Mit eigener Pumpe'))
+    part(d, 'gas_boiler', 'boiler', 'box', 470, 330, w=120, h=60, detail=T('With own pump', 'Mit eigener Pumpe'),
+         expl=T('The gas boiler helps on very cold days or takes over. It has its own pump and its own safety valve. Nothing may shut the valve off from the boiler.',
+                'Der Gaskessel hilft an sehr kalten Tagen oder übernimmt ganz. Er hat eine eigene Pumpe und ein eigenes Sicherheitsventil. Es darf vom Kessel nicht absperrbar sein.'))
     d.pipe('bflow', 'boiler', 't', 'jbf', 'b', 'flow', ['gas'], T('Hot water from the boiler.', 'Heißes Wasser vom Kessel.'),
            markers=[mk(d, 'check', 0.4)])
     d.pipe('bret', 'jbr', 'b', 'boiler', 'l', 'return', ['gas'], markers=[mk(d, 'filter', 0.5)])

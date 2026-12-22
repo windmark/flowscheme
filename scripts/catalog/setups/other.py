@@ -22,8 +22,8 @@ def b_biomass(e):
            expl=T('Moves water through the boiler loop and into the buffer.', 'Fördert Wasser durch den Kesselkreis und in den Puffer.'))
     d.node('jf', 'junction', 264, 134)
     part(d, 'buffer_parallel', 'buffer', 'buffer_tank', 360, 116, label=T('Buffer', 'Pufferspeicher'), detail=T('Large', 'Groß'),
-         expl=T('The German rules ask for at least 20 litres per kW for pellet boilers and 55 for log boilers. The buffer gives the stored heat to the house over hours.',
-                'Vorgeschrieben sind mindestens 20 Liter pro kW für Pelletkessel und 55 für Scheitholzkessel. Der Puffer gibt die gespeicherte Wärme über Stunden an das Haus ab.'))
+         expl=T('German law asks for at least 55 litres per kW for log boilers and often 20 for pellet boilers. Pellet boilers that burn clean at their lowest output are exempt. The buffer gives the stored heat to the house over hours.',
+                'Vorgeschrieben sind mindestens 55 Liter pro kW für Scheitholzkessel und oft 20 für Pelletkessel. Pelletkessel, die auch bei kleinster Leistung sauber brennen, sind ausgenommen. Der Puffer gibt die gespeicherte Wärme über Stunden an das Haus ab.'))
     d.node('jrr', 'junction', 264, 206)
     d.pipe('bflow', 'boiler', 'r', 'pk', 'in', 'flow', bm, markers=[mk(d, 'safety_heat', 0.5)])
     d.pipe('bflow2', 'pk', 'out', 'jf', 'l', 'flow', bm)

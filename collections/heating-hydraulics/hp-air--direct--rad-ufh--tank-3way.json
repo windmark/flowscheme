@@ -463,6 +463,19 @@
               "en": "Each loop gets its set amount of water. Some loops stay always open, so the heat pump keeps enough flow.",
               "de": "Jeder Kreis bekommt seine eingestellte Wassermenge. Einige Kreise bleiben immer offen, damit die Wärmepumpe genug Durchfluss hat."
             }
+          },
+          {
+            "id": "m5",
+            "t": 0.75,
+            "label": "5",
+            "name": {
+              "en": "Floor temperature limiter",
+              "de": "Temperaturwächter Fußboden"
+            },
+            "explanation": {
+              "en": "Stops the heat source, any electric heater and the pump if the water gets too hot for the floor.",
+              "de": "Stoppt Wärmeerzeuger, Pumpe und einen vorhandenen Heizstab, wenn das Wasser für den Boden zu heiß wird."
+            }
           }
         ],
         "explanation": {
@@ -492,9 +505,9 @@
         ],
         "markers": [
           {
-            "id": "m5",
+            "id": "m6",
             "t": 0.5,
-            "label": "5",
+            "label": "6",
             "name": {
               "en": "Filter and magnet",
               "de": "Filter mit Magnet"
@@ -580,9 +593,9 @@
         ],
         "markers": [
           {
-            "id": "m6",
+            "id": "m7",
             "t": 0.2,
-            "label": "6",
+            "label": "7",
             "name": {
               "en": "Return temperature limiter",
               "de": "Rücklauftemperaturbegrenzer"
@@ -656,9 +669,9 @@
         "points": [],
         "markers": [
           {
-            "id": "m7",
+            "id": "m8",
             "t": 0.5,
-            "label": "7",
+            "label": "8",
             "name": {
               "en": "Safety group",
               "de": "Sicherheitsgruppe"

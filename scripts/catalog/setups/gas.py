@@ -16,8 +16,8 @@ def b_combi(e):
     d.modes[1]['description'] = T('The combi boiler heats drinking water on demand. Heating pauses for this time.',
                                   'Die Kombitherme erwärmt das Trinkwasser bei Bedarf. Die Heizung pausiert so lange.')
     gas_boiler(d, label=T('Combi boiler', 'Kombitherme'), detail=T('Gas', 'Gas'), h=80,
-               expl=T('A gas boiler with a built-in pump, expansion vessel, diverter valve and a plate heat exchanger for hot water. When a tap opens, it stops heating and heats the drinking water.',
-                      'Ein Gaskessel mit eingebauter Pumpe, Ausdehnungsgefäß, Umschaltventil und Plattenwärmetauscher für Warmwasser. Wenn ein Warmwasserhahn geöffnet wird, unterbricht er die Heizung und erwärmt das Trinkwasser.'))
+               expl=T('A gas boiler with a built-in pump, expansion vessel, diverter valve and a plate heat exchanger for hot water. When a tap opens, it stops heating and heats the drinking water. It also has a safety valve.',
+                      'Ein Gaskessel mit eingebauter Pumpe, Ausdehnungsgefäß, Umschaltventil und Plattenwärmetauscher für Warmwasser. Wenn ein Warmwasserhahn geöffnet wird, unterbricht er die Heizung und erwärmt das Trinkwasser. Er hat auch ein Sicherheitsventil.'))
     em = emitter(d, 'rad', 300, 122)
     d.pipe('hflow', 'boiler', 'r', em, 'in', 'flow', ['heat'], T('Hot water to the radiators.', 'Heißes Wasser zu den Heizkörpern.'),
            markers=[mk(d, 'trv_gen', 0.6)])
@@ -247,6 +247,8 @@ def b_charging(e):
     next(n for n in d.nodes if n['id'] == 'boiler')['data']['explanation'] = T(
         'The gas boiler burns gas and heats the heating water. It sits in one cabinet with the store. Its condensate flows into a drain.',
         'Der Gaskessel verbrennt Gas und erwärmt das Heizwasser. Er sitzt mit dem Speicher in einem Gehäuse. Sein Kondensat fließt in den Abfluss.')
+    d._n['vw1']['data']['explanation'] = T('The 3-way valve sends the warm heating water to the radiators or to the plate exchanger. It never does both at once.',
+                                           'Das 3-Wege-Ventil schickt das warme Heizwasser zu den Heizkörpern oder zum Plattenwärmetauscher. Es macht nie beides gleichzeitig.')
     em = emitter(d, 'rad', 780, 112)
     part(d, 'dhw', 'tank', 'buffer_tank', 330, 360, label=T('Store', 'Speicher'), detail=T('No coil', 'Ohne Wendel'),
          expl=T('The layered store holds warm drinking water and has no coil. Warm water sits on top of cold water. Sensors at top and bottom control charging.',

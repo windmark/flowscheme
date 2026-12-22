@@ -158,8 +158,8 @@
           "de": "Heizwasser"
         },
         "explanation": {
-          "en": "The boiler heats the top, the sun heats the bottom. A coil inside warms tap water. German law asks at least 20 litres per kW for pellets.",
-          "de": "Der Kessel heizt oben, die Sonne unten. Eine Wendel darin erwärmt das Trinkwasser. Für Pellets verlangt das Gesetz mindestens 20 Liter pro kW."
+          "en": "The boiler heats the top, the sun heats the bottom. A coil inside warms tap water. For pellet boilers, German law often asks for at least 20 litres per kW.",
+          "de": "Der Kessel heizt oben, die Sonne unten. Eine Wendel darin erwärmt das Trinkwasser. Für Pelletkessel verlangt das Gesetz oft mindestens 20 Liter pro kW."
         }
       }
     },
