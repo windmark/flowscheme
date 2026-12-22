@@ -184,13 +184,13 @@
       }
     },
     {
-      "id": "buffer",
+      "id": "separator",
       "position": {
         "x": 560,
         "y": 116
       },
       "data": {
-        "symbol": "buffer_tank",
+        "symbol": "separator",
         "label": {
           "en": "Separator",
           "de": "Hydraulische Weiche"
@@ -518,7 +518,7 @@
       "id": "charge1",
       "source": "jbf",
       "sourceHandle": "r",
-      "target": "buffer",
+      "target": "separator",
       "targetHandle": "l1",
       "data": {
         "kind": "flow",
@@ -537,7 +537,7 @@
     },
     {
       "id": "charge2",
-      "source": "buffer",
+      "source": "separator",
       "sourceHandle": "l2",
       "target": "jbr",
       "targetHandle": "r",
@@ -567,7 +567,7 @@
     },
     {
       "id": "sec2",
-      "source": "buffer",
+      "source": "separator",
       "sourceHandle": "r1",
       "target": "pc1",
       "targetHandle": "in",
@@ -617,7 +617,7 @@
       "id": "secret",
       "source": "radiators",
       "sourceHandle": "out",
-      "target": "buffer",
+      "target": "separator",
       "targetHandle": "r2",
       "data": {
         "kind": "return",
@@ -826,7 +826,7 @@
       "focus": [
         "outdoor",
         "pc0",
-        "buffer"
+        "separator"
       ],
       "mode": "heat"
     },
@@ -836,7 +836,7 @@
         "de": "PC1 holt Wasser von der Weiche zu den Heizkörpern."
       },
       "focus": [
-        "buffer",
+        "separator",
         "pc1",
         "radiators"
       ],
@@ -851,7 +851,7 @@
         "boiler",
         "jbf",
         "jbr",
-        "buffer"
+        "separator"
       ],
       "mode": "gas"
     },
@@ -874,7 +874,7 @@
       "focus": [
         "outdoor",
         "pc0",
-        "buffer",
+        "separator",
         "pc1"
       ],
       "mode": "defrost"

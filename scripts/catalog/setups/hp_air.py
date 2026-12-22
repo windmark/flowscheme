@@ -232,7 +232,7 @@ def b_parallel_mixed(e):
            'PC0 lädt den Puffer. Der Puffer entkoppelt die Wärmepumpe von den beiden Heizkreisen.'), ['buffer', 'pc0'], 'heat'),
         (T('The mixing valve blends return water into the floor heating flow. The heat pump must still make the higher radiator temperature.',
            'Der Mischer mischt Rücklaufwasser in den Vorlauf der Fußbodenheizung. Die Wärmepumpe muss trotzdem die höhere Heizkörpertemperatur erzeugen.'),
-         ['jmix', 'jby', 'pc2', uf], 'heat')])
+         ['mixer', 'jby', 'pc2', uf], 'heat')])
     return d
 
 
@@ -248,12 +248,12 @@ def b_separator(e):
     back = ret_backbone(d)
     em, uf = parallel(d, front, ufh_mixed=True, separator=True, back=back, sec_modes=HEATING)
     std_dhw(d)
-    std_hp_steps(d, [em, uf], emit='both', defrost_focus=('outdoor', 'pc0', 'buffer'),
+    std_hp_steps(d, [em, uf], emit='both', defrost_focus=('outdoor', 'pc0', 'separator'),
                  defrost_text=T('In defrost the heat pump takes heat back from the water. The separator holds almost no water, so the heat comes from the circuits and the rooms may cool briefly.',
                                 'Beim Abtauen holt sich die Wärmepumpe Wärme aus dem Wasser zurück. Die Weiche speichert fast kein Wasser, die Wärme kommt also aus den Heizkreisen. Die Räume können kurz auskühlen.'),
                  extra=[
         (T('The separator connects the heat pump loop and the heating circuits with almost no pressure loss. Each side has its own pump.',
-           'Die Weiche verbindet Wärmepumpenkreis und Heizkreise fast ohne Druckverlust. Jede Seite hat eine eigene Pumpe.'), ['buffer', 'pc0', 'pc1', 'pc2'], 'heat')])
+           'Die Weiche verbindet Wärmepumpenkreis und Heizkreise fast ohne Druckverlust. Jede Seite hat eine eigene Pumpe.'), ['separator', 'pc0', 'pc1', 'pc2'], 'heat')])
     return d
 
 

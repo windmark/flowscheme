@@ -25,7 +25,7 @@ X = {
     'pc2': (T('PC2', 'PC2'), None,
             T('PC2 pumps water through the mixed floor heating circuit.',
               'PC2 pumpt Wasser durch den gemischten Fußbodenheizkreis.')),
-    'mixer': (T('Mixing valve', 'Mischer'), T('With actuator', 'Mit Stellmotor'),
+    'mixer': (T('Mixing valve', 'Mischer'), None,
               T('The mixing valve blends hot flow water with cool return water. This keeps the floor heating at a lower, safe temperature.',
                 'Der Mischer mischt heißes Vorlaufwasser mit kühlem Rücklaufwasser. So bleibt die Fußbodenheizung auf einer niedrigeren, sicheren Temperatur.')),
     # emitters

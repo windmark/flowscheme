@@ -142,19 +142,27 @@
       }
     },
     {
-      "id": "jmix",
+      "id": "mixer",
       "position": {
-        "x": 494,
-        "y": 134
+        "x": 485,
+        "y": 124
       },
       "data": {
-        "symbol": "junction"
+        "symbol": "mixing_valve",
+        "label": {
+          "en": "Mixing valve",
+          "de": "Mischer"
+        },
+        "explanation": {
+          "en": "The buffer top can be 70 to 90 °C. The mixing valve blends in return water, so the radiators get only the temperature they need.",
+          "de": "Oben im Puffer können 70 bis 90 °C sein. Der Mischer mischt Rücklaufwasser bei, so bekommen die Heizkörper nur die nötige Temperatur."
+        }
       }
     },
     {
       "id": "jby",
       "position": {
-        "x": 494,
+        "x": 514,
         "y": 206
       },
       "data": {
@@ -164,7 +172,7 @@
     {
       "id": "pc1",
       "position": {
-        "x": 530,
+        "x": 585,
         "y": 124
       },
       "data": {
@@ -182,7 +190,7 @@
     {
       "id": "radiators",
       "position": {
-        "x": 650,
+        "x": 705,
         "y": 112
       },
       "data": {
@@ -456,35 +464,21 @@
       "id": "sec2",
       "source": "jh",
       "sourceHandle": "r",
-      "target": "jmix",
-      "targetHandle": "l",
+      "target": "mixer",
+      "targetHandle": "hot",
       "data": {
         "kind": "flow",
         "modes": [
           "heat"
         ],
         "points": [],
-        "markers": [
-          {
-            "id": "m4",
-            "t": 0.8,
-            "label": "4",
-            "name": {
-              "en": "Mixing valve",
-              "de": "Mischer"
-            },
-            "explanation": {
-              "en": "The buffer top can be 70 to 90 °C. The 3-way mixing valve blends in return water, so the radiators get only the temperature they need.",
-              "de": "Oben im Puffer können 70 bis 90 °C sein. Der 3-Wege-Mischer mischt Rücklaufwasser bei, so bekommen die Heizkörper nur die nötige Temperatur."
-            }
-          }
-        ]
+        "markers": []
       }
     },
     {
       "id": "sec3",
-      "source": "jmix",
-      "sourceHandle": "r",
+      "source": "mixer",
+      "sourceHandle": "mix",
       "target": "pc1",
       "targetHandle": "in",
       "data": {
@@ -510,9 +504,9 @@
         "points": [],
         "markers": [
           {
-            "id": "m5",
+            "id": "m4",
             "t": 0.5,
-            "label": "5",
+            "label": "4",
             "name": {
               "en": "Thermostatic valves",
               "de": "Thermostatventile"
@@ -538,7 +532,7 @@
         ],
         "points": [
           [
-            720.0,
+            775.0,
             212.0
           ]
         ],
@@ -564,8 +558,8 @@
       "id": "bypass",
       "source": "jby",
       "sourceHandle": "t",
-      "target": "jmix",
-      "targetHandle": "b",
+      "target": "mixer",
+      "targetHandle": "cold",
       "data": {
         "kind": "return",
         "modes": [
@@ -634,9 +628,9 @@
         "points": [],
         "markers": [
           {
-            "id": "m7",
+            "id": "m6",
             "t": 0.5,
-            "label": "7",
+            "label": "6",
             "name": {
               "en": "Safety group",
               "de": "Sicherheitsgruppe"
@@ -676,9 +670,9 @@
         ],
         "markers": [
           {
-            "id": "m6",
+            "id": "m5",
             "t": 0.3,
-            "label": "6",
+            "label": "5",
             "name": {
               "en": "Check valve",
               "de": "Rückschlagventil"
@@ -755,7 +749,7 @@
       "focus": [
         "buffer",
         "jh",
-        "jmix",
+        "mixer",
         "jby",
         "pc1",
         "radiators"

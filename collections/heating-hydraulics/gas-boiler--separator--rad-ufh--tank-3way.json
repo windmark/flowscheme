@@ -128,13 +128,13 @@
       }
     },
     {
-      "id": "buffer",
+      "id": "separator",
       "position": {
         "x": 450,
         "y": 116
       },
       "data": {
-        "symbol": "buffer_tank",
+        "symbol": "separator",
         "label": {
           "en": "Separator",
           "de": "Hydraulische Weiche"
@@ -206,13 +206,21 @@
       }
     },
     {
-      "id": "jmix",
+      "id": "mixer",
       "position": {
-        "x": 610,
-        "y": -26
+        "x": 581,
+        "y": -36
       },
       "data": {
-        "symbol": "junction"
+        "symbol": "mixing_valve",
+        "label": {
+          "en": "Mixing valve",
+          "de": "Mischer"
+        },
+        "explanation": {
+          "en": "The mixing valve blends hot flow water with cool return water. This keeps the floor heating at a lower, safe temperature.",
+          "de": "Der Mischer mischt heißes Vorlaufwasser mit kühlem Rücklaufwasser. So bleibt die Fußbodenheizung auf einer niedrigeren, sicheren Temperatur."
+        }
       }
     },
     {
@@ -228,7 +236,7 @@
     {
       "id": "pc2",
       "position": {
-        "x": 650,
+        "x": 685,
         "y": -36
       },
       "data": {
@@ -246,7 +254,7 @@
     {
       "id": "ufh",
       "position": {
-        "x": 760,
+        "x": 795,
         "y": -48
       },
       "data": {
@@ -439,7 +447,7 @@
       "id": "charge1",
       "source": "vw1",
       "sourceHandle": "a",
-      "target": "buffer",
+      "target": "separator",
       "targetHandle": "l1",
       "data": {
         "kind": "flow",
@@ -456,7 +464,7 @@
     },
     {
       "id": "charge2",
-      "source": "buffer",
+      "source": "separator",
       "sourceHandle": "l2",
       "target": "jv",
       "targetHandle": "r",
@@ -484,7 +492,7 @@
     },
     {
       "id": "sec1",
-      "source": "buffer",
+      "source": "separator",
       "sourceHandle": "r1",
       "target": "jh",
       "targetHandle": "l",
@@ -565,7 +573,7 @@
       "id": "secret2",
       "source": "jr",
       "sourceHandle": "l",
-      "target": "buffer",
+      "target": "separator",
       "targetHandle": "r2",
       "data": {
         "kind": "return",
@@ -589,8 +597,8 @@
       "id": "mix1",
       "source": "jh",
       "sourceHandle": "t",
-      "target": "jmix",
-      "targetHandle": "l",
+      "target": "mixer",
+      "targetHandle": "hot",
       "data": {
         "kind": "flow",
         "modes": [
@@ -602,21 +610,7 @@
             -20.0
           ]
         ],
-        "markers": [
-          {
-            "id": "m4",
-            "t": 0.92,
-            "label": "4",
-            "name": {
-              "en": "Mixing valve",
-              "de": "Mischer"
-            },
-            "explanation": {
-              "en": "The 3-way mixing valve blends hot water with cool return water from the bypass. It keeps the floor at a lower, safe temperature.",
-              "de": "Der 3-Wege-Mischer mischt heißes Wasser mit kühlem Rücklaufwasser aus dem Bypass. So bleibt der Boden auf einer niedrigeren, sicheren Temperatur."
-            }
-          }
-        ],
+        "markers": [],
         "explanation": {
           "en": "Hot water for the floor heating circuit.",
           "de": "Heißes Wasser für den Fußbodenheizkreis."
@@ -625,8 +619,8 @@
     },
     {
       "id": "mix2",
-      "source": "jmix",
-      "sourceHandle": "r",
+      "source": "mixer",
+      "sourceHandle": "mix",
       "target": "pc2",
       "targetHandle": "in",
       "data": {
@@ -652,9 +646,9 @@
         "points": [],
         "markers": [
           {
-            "id": "m5",
+            "id": "m4",
             "t": 0.5,
-            "label": "5",
+            "label": "4",
             "name": {
               "en": "Safety temperature limiter",
               "de": "Sicherheitstemperaturwächter"
@@ -680,7 +674,7 @@
         ],
         "points": [
           [
-            830.0,
+            865.0,
             40.0
           ]
         ],
@@ -691,8 +685,8 @@
       "id": "bypass",
       "source": "jby",
       "sourceHandle": "t",
-      "target": "jmix",
-      "targetHandle": "b",
+      "target": "mixer",
+      "targetHandle": "cold",
       "data": {
         "kind": "return",
         "modes": [
@@ -761,9 +755,9 @@
         "points": [],
         "markers": [
           {
-            "id": "m6",
+            "id": "m5",
             "t": 0.5,
-            "label": "6",
+            "label": "5",
             "name": {
               "en": "Safety group",
               "de": "Sicherheitsgruppe"
@@ -847,7 +841,7 @@
         "boiler",
         "pb",
         "vw1",
-        "buffer"
+        "separator"
       ],
       "mode": "heat"
     },
@@ -857,7 +851,7 @@
         "de": "PC1 holt heißes Wasser zu den Heizkörpern."
       },
       "focus": [
-        "buffer",
+        "separator",
         "pc1",
         "radiators"
       ],
@@ -869,9 +863,9 @@
         "de": "PC2 und der Mischer geben der Fußbodenheizung eine niedrigere Temperatur."
       },
       "focus": [
-        "buffer",
+        "separator",
         "jh",
-        "jmix",
+        "mixer",
         "jby",
         "pc2",
         "ufh"

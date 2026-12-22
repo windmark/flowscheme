@@ -119,10 +119,10 @@ def b_gas_sep(e):
     back = ret_backbone(d, gen=('boiler', 'b'), modes_all=('heat', 'dhw'), jret_x=64, jv_x=194)
     em, uf = parallel(d, front, ufh_mixed=True, separator=True, buffer_x=450, back=back, heat_modes=('heat',))
     dhw_tank(d, charge_from=('vw1', 'b'), charge_pts=[(355, 420), (280, 420), (280, 484)], ret_to=('jret', 'b'), ret_pts=[(70, 508)])
-    d.step(T('The boiler and its pump feed the separator.', 'Der Kessel und seine Pumpe speisen die Weiche.'), ['boiler', 'pb', 'vw1', 'buffer'], 'heat')
-    d.step(T('PC1 takes hot water to the radiators.', 'PC1 holt heißes Wasser zu den Heizkörpern.'), ['buffer', 'pc1', em], 'heat')
+    d.step(T('The boiler and its pump feed the separator.', 'Der Kessel und seine Pumpe speisen die Weiche.'), ['boiler', 'pb', 'vw1', 'separator'], 'heat')
+    d.step(T('PC1 takes hot water to the radiators.', 'PC1 holt heißes Wasser zu den Heizkörpern.'), ['separator', 'pc1', em], 'heat')
     d.step(T('PC2 and the mixing valve give the floor heating a lower temperature.', 'PC2 und der Mischer geben der Fußbodenheizung eine niedrigere Temperatur.'),
-           ['buffer', 'jh', 'jmix', 'jby', 'pc2', uf], 'heat')
+           ['separator', 'jh', 'mixer', 'jby', 'pc2', uf], 'heat')
     d.step(T('For hot water VW1 switches to the tank. Heating pauses for this time.', 'Für Warmwasser schaltet VW1 auf den Speicher um. Die Heizung pausiert so lange.'),
            ['boiler', 'pb', 'vw1', 'tank'], 'dhw')
     return d

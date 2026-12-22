@@ -31,14 +31,14 @@ def b_hybrid_sep(e):
     d.pipe('bret', 'jbr', 'b', 'boiler', 'l', 'return', ['gas'], markers=[mk(d, 'filter', 0.5)])
     std_dhw(d)
     d.step(T('On most days the heat pump heats alone. It feeds the separator.', 'An den meisten Tagen heizt die Wärmepumpe allein. Sie speist die Weiche.'),
-           ['outdoor', 'pc0', 'buffer'], 'heat')
-    d.step(T('PC1 takes water from the separator to the radiators.', 'PC1 holt Wasser von der Weiche zu den Heizkörpern.'), ['buffer', 'pc1', em], 'heat')
+           ['outdoor', 'pc0', 'separator'], 'heat')
+    d.step(T('PC1 takes water from the separator to the radiators.', 'PC1 holt Wasser von der Weiche zu den Heizkörpern.'), ['separator', 'pc1', em], 'heat')
     d.step(T('On very cold days the boiler starts and feeds the separator too. Check valves stop water from flowing back through the idle source.',
              'An sehr kalten Tagen startet der Kessel und speist ebenfalls die Weiche. Rückschlagventile verhindern, dass Wasser rückwärts durch den stillstehenden Erzeuger fließt.'),
-           ['boiler', 'jbf', 'jbr', 'buffer'], 'gas')
+           ['boiler', 'jbf', 'jbr', 'separator'], 'gas')
     d.step(T('The heat pump heats the hot water through VW1.', 'Die Wärmepumpe bereitet das Warmwasser über VW1.'), ['vw1', 'tank'], 'dhw')
     d.step(T('In defrost the heat pump takes heat back from the water. The radiators keep running from the separator.',
-             'Beim Abtauen holt sich die Wärmepumpe Wärme aus dem Wasser zurück. Die Heizkörper laufen über die Weiche weiter.'), ['outdoor', 'pc0', 'buffer', 'pc1'], 'defrost')
+             'Beim Abtauen holt sich die Wärmepumpe Wärme aus dem Wasser zurück. Die Heizkörper laufen über die Weiche weiter.'), ['outdoor', 'pc0', 'separator', 'pc1'], 'defrost')
     return d
 
 

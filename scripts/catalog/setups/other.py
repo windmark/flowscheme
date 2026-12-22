@@ -40,22 +40,21 @@ def b_biomass(e):
     part(d, 'vessel', 'vessel', 'expansion_vessel', 210, 250)
     d.pipe('exp', 'vessel', 'p', 'jrr', 'b', 'other', [])
     d.node('jh', 'junction', 460, 134)
-    d.node('jmix', 'junction', 494, 134)
-    d.node('jby', 'junction', 494, 206)
-    part(d, 'pc1', 'pc1', 'pump', 530, 124, label=T('PC1', 'PC1'),
+    part(d, 'mixer', 'mixer', 'mixing_valve', 485, 124,
+         expl=T('The buffer top can be 70 to 90 °C. The mixing valve blends in return water, so the radiators get only the temperature they need.',
+                'Oben im Puffer können 70 bis 90 °C sein. Der Mischer mischt Rücklaufwasser bei, so bekommen die Heizkörper nur die nötige Temperatur.'))
+    d.node('jby', 'junction', 514, 206)
+    part(d, 'pc1', 'pc1', 'pump', 585, 124,
          expl=T('The heating pump moves mixed water from the buffer to the radiators.', 'Die Heizkreispumpe fördert gemischtes Wasser aus dem Puffer zu den Heizkörpern.'))
-    em = emitter(d, 'rad', 650, 112, expl=T('The radiators give heat to the rooms. The mixing valve sets their flow temperature.',
+    em = emitter(d, 'rad', 705, 112, expl=T('The radiators give heat to the rooms. The mixing valve sets their flow temperature.',
                                              'Die Heizkörper geben Wärme an die Räume ab. Der Mischer regelt ihre Vorlauftemperatur.'))
     d.pipe('sec1', 'buffer', 'r1', 'jh', 'l', 'flow', bm)
-    d.pipe('sec2', 'jh', 'r', 'jmix', 'l', 'flow', ['heat'],
-           markers=[d.marker(T('Mixing valve', 'Mischer'),
-                             T('The buffer top can be 70 to 90 °C. The 3-way mixing valve blends in return water, so the radiators get only the temperature they need.',
-                               'Oben im Puffer können 70 bis 90 °C sein. Der 3-Wege-Mischer mischt Rücklaufwasser bei, so bekommen die Heizkörper nur die nötige Temperatur.'), 0.8)])
-    d.pipe('sec3', 'jmix', 'r', 'pc1', 'in', 'flow', ['heat'])
+    d.pipe('sec2', 'jh', 'r', 'mixer', 'hot', 'flow', ['heat'])
+    d.pipe('sec3', 'mixer', 'mix', 'pc1', 'in', 'flow', ['heat'])
     d.pipe('sec4', 'pc1', 'out', em, 'in', 'flow', ['heat'], markers=[mk(d, 'trv_gen', 0.5)])
     d.pipe('secret', em, 'out', 'jby', 'r', 'return', ['heat'])
     d.pipe('secret2', 'jby', 'l', 'buffer', 'r2', 'return', ['heat'])
-    d.pipe('bypass', 'jby', 't', 'jmix', 'b', 'return', ['heat'], T('Return water for the mixing valve.', 'Rücklaufwasser für den Mischer.'))
+    d.pipe('bypass', 'jby', 't', 'mixer', 'cold', 'return', ['heat'], T('Return water for the mixing valve.', 'Rücklaufwasser für den Mischer.'))
     d.node('pcl', 'pump', 500, 284, label=T('Tank pump', 'Ladepumpe'),
            expl=T('The tank charging pump loads the hot-water tank with hot water from the top of the buffer.', 'Die Speicherladepumpe lädt den Warmwasserspeicher mit heißem Wasser aus dem oberen Teil des Puffers.'))
     d.pipe('lflow', 'jh', 'b', 'pcl', 'in', 'flow', ['dhw'])
@@ -66,7 +65,7 @@ def b_biomass(e):
            ['boiler', 'pk', 'jf', 'jrr', 'raise'], 'heat')
     d.step(T('PC1 takes water from the buffer to the radiators, also when the fire is out. The mixing valve sets the temperature.',
              'PC1 holt Wasser aus dem Puffer zu den Heizkörpern, auch wenn das Feuer aus ist. Der Mischer regelt die Temperatur.'),
-           ['buffer', 'jh', 'jmix', 'jby', 'pc1', em], 'heat')
+           ['buffer', 'jh', 'mixer', 'jby', 'pc1', em], 'heat')
     d.step(T('The tank pump loads the hot-water tank from the top of the buffer.', 'Die Ladepumpe lädt den Warmwasserspeicher aus dem oberen Teil des Puffers.'),
            ['jh', 'pcl', 'tank', 'buffer'], 'dhw')
     return d
