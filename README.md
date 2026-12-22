@@ -21,9 +21,10 @@ npm run lint       # ESLint
 npm run typecheck  # TypeScript
 npm test           # Vitest
 npm run build      # production build in dist/
+npm run catalog    # write and check the heating collection (needs Python 3)
 ```
 
-CI runs lint, typecheck, test and build on each pull request. A push to `main` deploys `dist/` to GitHub Pages.
+CI runs all these checks on each pull request. A push to `main` deploys `dist/` to GitHub Pages.
 
 ## Use
 

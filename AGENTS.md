@@ -19,8 +19,10 @@ Stack: TypeScript, React, [React Flow](https://reactflow.dev) (`@xyflow/react`),
 | Test | `npm test` |
 | Build | `npm run build` |
 | Update JSON Schema | `npm run schema` |
+| Write and check the heating collection | `npm run catalog` |
+| Draw each setup as a PNG | `python3 scripts/catalog/check.py --png <folder>` |
 
-Run lint, typecheck, test and build before you open a pull request. CI runs the same four steps.
+Run lint, typecheck, test, catalog and build before you open a pull request. CI runs the same five steps. It fails if the heating collection differs from the output of its generator.
 
 ## Project map
 
@@ -49,6 +51,9 @@ Run lint, typecheck, test and build before you open a pull request. CI runs the 
 | `src/collections.ts` | Loads collections from `collections/`, with search and filters |
 | `src/diagram/thumb.ts` | Small preview paths of a diagram |
 | `collections/` | Collections of diagrams. See `docs/collections.md`. |
+| `scripts/catalog/` | Python generator of `collections/heating-hydraulics/`. Do not edit the diagram files there by hand. |
+| `scripts/catalog/setups/` | The setups, one file for each kind of heat source |
+| `scripts/catalog/base.py`, `common.py`, `parts.py` | Building blocks and standard texts that the setups share |
 | `src/examples/heat-pump.json` | Example diagram and acceptance test |
 | `src/examples/index.ts` | Parsed example and its version, to offer updates of saved copies |
 | `public/diagram.schema.json` | Generated JSON Schema. Run `npm run schema` after a schema change. |
