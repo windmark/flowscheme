@@ -1,0 +1,41 @@
+{
+  "status": "draft",
+  "prevalence": "occasional",
+  "upside": {
+    "en": "Sun also helps to heat the rooms in spring and autumn.",
+    "de": "Die Sonne hilft im Frühling und Herbst auch beim Heizen."
+  },
+  "downside": {
+    "en": "Little sun in deep winter. Large tank and more complex control.",
+    "de": "Im tiefen Winter wenig Sonne. Großer Speicher und aufwendigere Regelung."
+  },
+  "fitsWhen": [
+    {
+      "en": "Floor heating or low flow temperatures and a large south roof.",
+      "de": "Fußbodenheizung oder niedrige Vorlauftemperaturen und ein großes Süddach."
+    }
+  ],
+  "avoidWhen": [
+    {
+      "en": "A large tank does not fit through the doors.",
+      "de": "Ein großer Speicher passt nicht durch die Türen."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Vitodens with multivalent buffer and solar support",
+      "ref": "Viessmann 4802729_2004_02",
+      "url": "https://community.viessmann.de/viessmann/attachments/viessmann/customers-solar/6502/1/4802729_2004_02.pdf"
+    },
+    {
+      "title": "Kombispeicher",
+      "ref": "BauNetz Wissen",
+      "url": "https://www.baunetzwissen.de/solar/fachwissen/solarspeicher/kombispeicher-2333527"
+    },
+    {
+      "title": "Solarthermie brochure",
+      "ref": "Verbraucherzentrale RLP",
+      "url": "https://verbraucherzentrale-rlp.de/node/54932"
+    }
+  ]
+}

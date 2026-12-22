@@ -120,8 +120,8 @@
           "de": "VW1"
         },
         "explanation": {
-          "en": "The 3-way valve sends the hot water either to the heating or to the hot-water tank. It never does both at the same time.",
-          "de": "Das 3-Wege-Ventil schickt das warme Wasser entweder in die Heizung oder in den Warmwasserspeicher. Es macht nie beides gleichzeitig."
+          "en": "The 3-way valve sends the warm heating water to the heating or to the coil in the hot-water tank. It never does both at once.",
+          "de": "Das 3-Wege-Ventil schickt das warme Heizwasser in die Heizung oder in die Wendel des Warmwasserspeichers. Es macht nie beides gleichzeitig."
         }
       }
     },
@@ -184,13 +184,13 @@
       }
     },
     {
-      "id": "buffer",
+      "id": "separator",
       "position": {
         "x": 560,
         "y": 116
       },
       "data": {
-        "symbol": "buffer_tank",
+        "symbol": "separator",
         "label": {
           "en": "Separator",
           "de": "Hydraulische Weiche"
@@ -258,8 +258,8 @@
           "de": "Mit eigener Pumpe"
         },
         "explanation": {
-          "en": "The gas boiler burns gas and heats the water. A condensing boiler is most efficient when the return water is cool, below about 55 °C.",
-          "de": "Der Gaskessel verbrennt Gas und erwärmt das Wasser. Ein Brennwertkessel arbeitet am effizientesten, wenn das Rücklaufwasser kühl ist, unter etwa 55 °C."
+          "en": "The gas boiler helps on very cold days or takes over. It has its own pump and its own safety valve. Nothing may shut the valve off from the boiler.",
+          "de": "Der Gaskessel hilft an sehr kalten Tagen oder übernimmt ganz. Er hat eine eigene Pumpe und ein eigenes Sicherheitsventil. Es darf vom Kessel nicht absperrbar sein."
         }
       },
       "width": 120,
@@ -345,7 +345,7 @@
         "markers": [
           {
             "id": "m1",
-            "t": 0.4,
+            "t": 0.25,
             "label": "1",
             "name": {
               "en": "Flexible hoses",
@@ -354,6 +354,19 @@
             "explanation": {
               "en": "Flexible hoses stop compressor vibration from going into the house pipes.",
               "de": "Flexschläuche verhindern, dass Vibrationen des Verdichters in die Hausleitungen gehen."
+            }
+          },
+          {
+            "id": "m2",
+            "t": 0.75,
+            "label": "2",
+            "name": {
+              "en": "Safety valve and air vent",
+              "de": "Sicherheitsventil und Entlüfter"
+            },
+            "explanation": {
+              "en": "The safety valve releases water above about 3 bar. Nothing may shut it off from the heat source. A gauge shows the pressure, and a vent lets trapped air out.",
+              "de": "Das Sicherheitsventil lässt ab etwa 3 bar Wasser ab. Es darf vom Wärmeerzeuger nicht absperrbar sein. Ein Manometer zeigt den Druck, ein Entlüfter lässt eingeschlossene Luft heraus."
             }
           }
         ],
@@ -403,9 +416,9 @@
         ],
         "markers": [
           {
-            "id": "m2",
+            "id": "m3",
             "t": 0.5,
-            "label": "2",
+            "label": "3",
             "name": {
               "en": "Filter and magnet",
               "de": "Filter mit Magnet"
@@ -436,21 +449,7 @@
           "defrost"
         ],
         "points": [],
-        "markers": [
-          {
-            "id": "m3",
-            "t": 0.5,
-            "label": "3",
-            "name": {
-              "en": "Safety valve and air vent",
-              "de": "Sicherheitsventil und Entlüfter"
-            },
-            "explanation": {
-              "en": "The safety valve releases water above about 3 bar. A pressure gauge shows the pressure, and an air vent lets trapped air out.",
-              "de": "Das Sicherheitsventil lässt ab etwa 3 bar Wasser ab. Ein Manometer zeigt den Druck, ein Entlüfter lässt eingeschlossene Luft heraus."
-            }
-          }
-        ]
+        "markers": []
       }
     },
     {
@@ -518,7 +517,7 @@
       "id": "charge1",
       "source": "jbf",
       "sourceHandle": "r",
-      "target": "buffer",
+      "target": "separator",
       "targetHandle": "l1",
       "data": {
         "kind": "flow",
@@ -537,7 +536,7 @@
     },
     {
       "id": "charge2",
-      "source": "buffer",
+      "source": "separator",
       "sourceHandle": "l2",
       "target": "jbr",
       "targetHandle": "r",
@@ -567,7 +566,7 @@
     },
     {
       "id": "sec2",
-      "source": "buffer",
+      "source": "separator",
       "sourceHandle": "r1",
       "target": "pc1",
       "targetHandle": "in",
@@ -617,7 +616,7 @@
       "id": "secret",
       "source": "radiators",
       "sourceHandle": "out",
-      "target": "buffer",
+      "target": "separator",
       "targetHandle": "r2",
       "data": {
         "kind": "return",
@@ -826,7 +825,7 @@
       "focus": [
         "outdoor",
         "pc0",
-        "buffer"
+        "separator"
       ],
       "mode": "heat"
     },
@@ -836,7 +835,7 @@
         "de": "PC1 holt Wasser von der Weiche zu den Heizkörpern."
       },
       "focus": [
-        "buffer",
+        "separator",
         "pc1",
         "radiators"
       ],
@@ -851,7 +850,7 @@
         "boiler",
         "jbf",
         "jbr",
-        "buffer"
+        "separator"
       ],
       "mode": "gas"
     },
@@ -868,13 +867,13 @@
     },
     {
       "text": {
-        "en": "In defrost the heat pump takes heat back from the water. The radiators keep running from the separator.",
-        "de": "Beim Abtauen holt sich die Wärmepumpe Wärme aus dem Wasser zurück. Die Heizkörper laufen über die Weiche weiter."
+        "en": "In defrost the heat pump takes heat back from the water. The separator stores almost none, so the heat comes from the radiator water. Some planners use a small buffer instead.",
+        "de": "Beim Abtauen holt sich die Wärmepumpe Wärme aus dem Wasser zurück. Die Weiche speichert fast nichts, die Wärme kommt also aus dem Heizkörperwasser. Manche Planer nehmen deshalb einen kleinen Puffer."
       },
       "focus": [
         "outdoor",
         "pc0",
-        "buffer",
+        "separator",
         "pc1"
       ],
       "mode": "defrost"

@@ -1,0 +1,799 @@
+{
+  "version": 1,
+  "title": {
+    "en": "Heat pump with combi tank for heating and hot water",
+    "de": "Wärmepumpe mit Kombispeicher für Heizung und Warmwasser"
+  },
+  "modes": [
+    {
+      "id": "heat",
+      "name": {
+        "en": "Heating",
+        "de": "Heizen"
+      },
+      "description": {
+        "en": "The heat pump heats the rooms.",
+        "de": "Die Wärmepumpe heizt die Räume."
+      }
+    },
+    {
+      "id": "dhw",
+      "name": {
+        "en": "Hot water",
+        "de": "Warmwasser"
+      },
+      "description": {
+        "en": "The heat pump heats only the upper zone of the combi tank. The radiators can keep drawing from below.",
+        "de": "Die Wärmepumpe lädt nur die obere Zone im Kombispeicher. Die Heizkörper können unten weiter Wärme entnehmen."
+      }
+    },
+    {
+      "id": "defrost",
+      "name": {
+        "en": "Defrost",
+        "de": "Abtauen"
+      },
+      "description": {
+        "en": "Ice on the outdoor unit melts. The heat pump takes heat from the water for a few minutes.",
+        "de": "Das Eis an der Außeneinheit taut ab. Die Wärmepumpe nimmt dafür einige Minuten Wärme aus dem Wasser."
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "id": "outdoor",
+      "position": {
+        "x": 0,
+        "y": 122
+      },
+      "data": {
+        "symbol": "heat_pump",
+        "label": {
+          "en": "Outdoor unit",
+          "de": "Außeneinheit"
+        },
+        "detail": {
+          "en": "Air to water, monoblock",
+          "de": "Luft/Wasser, Monoblock"
+        },
+        "explanation": {
+          "en": "The outdoor unit takes heat from the outside air and gives it to the heating water. It works best with low flow temperatures.",
+          "de": "Die Außeneinheit nimmt Wärme aus der Außenluft auf und gibt sie an das Heizwasser ab. Sie arbeitet am besten mit niedrigen Vorlauftemperaturen."
+        }
+      }
+    },
+    {
+      "id": "indoor",
+      "position": {
+        "x": 210,
+        "y": 90
+      },
+      "data": {
+        "symbol": "frame",
+        "label": {
+          "en": "Indoor unit",
+          "de": "Inneneinheit"
+        }
+      },
+      "width": 310,
+      "height": 100
+    },
+    {
+      "id": "pc0",
+      "position": {
+        "x": 230,
+        "y": 124
+      },
+      "data": {
+        "symbol": "pump",
+        "label": {
+          "en": "PC0",
+          "de": "PC0"
+        },
+        "explanation": {
+          "en": "PC0 moves water through the heat pump. It must keep a minimum flow, especially during defrost.",
+          "de": "PC0 bewegt das Wasser durch die Wärmepumpe. Sie muss einen Mindestvolumenstrom halten, besonders beim Abtauen."
+        }
+      }
+    },
+    {
+      "id": "heater",
+      "position": {
+        "x": 320,
+        "y": 124
+      },
+      "data": {
+        "symbol": "heater",
+        "label": {
+          "en": "Backup heater",
+          "de": "Heizstab"
+        },
+        "explanation": {
+          "en": "An electric heater in the flow pipe. It helps on very cold days and for hot-water disinfection. Its heat costs three to four times as much as heat pump heat.",
+          "de": "Ein Elektro-Heizstab im Vorlauf. Er hilft an sehr kalten Tagen und bei der thermischen Desinfektion. Seine Wärme kostet drei- bis viermal so viel wie Wärmepumpenwärme."
+        }
+      }
+    },
+    {
+      "id": "vw1",
+      "position": {
+        "x": 430,
+        "y": 124
+      },
+      "data": {
+        "symbol": "valve_3way",
+        "label": {
+          "en": "VW1",
+          "de": "VW1"
+        },
+        "explanation": {
+          "en": "This 3-way valve in the flow picks the zone. It switches together with VW2.",
+          "de": "Dieses 3-Wege-Ventil im Vorlauf wählt die Zone. Es schaltet gemeinsam mit VW2 um."
+        }
+      }
+    },
+    {
+      "id": "combi",
+      "position": {
+        "x": 600,
+        "y": 150
+      },
+      "data": {
+        "symbol": "combi_tank",
+        "label": {
+          "en": "Combi tank",
+          "de": "Kombispeicher"
+        },
+        "detail": {
+          "en": "Tank in tank",
+          "de": "Tank-in-Tank"
+        },
+        "explanation": {
+          "en": "An inner drinking water tank sits in the upper part. Heating water surrounds it. The lower part is the heating buffer.",
+          "de": "Im oberen Teil sitzt ein Innenspeicher für Trinkwasser. Heizwasser umgibt ihn. Der untere Teil ist der Heizungspuffer."
+        }
+      }
+    },
+    {
+      "id": "vw2",
+      "position": {
+        "x": 450,
+        "y": 344
+      },
+      "data": {
+        "symbol": "valve_3way",
+        "label": {
+          "en": "VW2",
+          "de": "VW2"
+        },
+        "explanation": {
+          "en": "This valve in the return switches together with VW1. It stops cold water from the bottom mixing the hot zone.",
+          "de": "Dieses Ventil im Rücklauf schaltet gemeinsam mit VW1 um. So durchmischt kein kaltes Wasser von unten die heiße Zone."
+        }
+      }
+    },
+    {
+      "id": "jret",
+      "position": {
+        "x": 164,
+        "y": 294
+      },
+      "data": {
+        "symbol": "junction"
+      }
+    },
+    {
+      "id": "jv",
+      "position": {
+        "x": 344,
+        "y": 294
+      },
+      "data": {
+        "symbol": "junction"
+      }
+    },
+    {
+      "id": "vessel",
+      "position": {
+        "x": 290,
+        "y": 330
+      },
+      "data": {
+        "symbol": "expansion_vessel",
+        "label": {
+          "en": "Expansion vessel",
+          "de": "Ausdehnungsgefäß"
+        },
+        "explanation": {
+          "en": "Water expands when it warms up. The vessel takes up the extra volume and keeps the pressure stable.",
+          "de": "Wasser dehnt sich beim Erwärmen aus. Das Gefäß nimmt das zusätzliche Volumen auf und hält den Druck stabil."
+        }
+      }
+    },
+    {
+      "id": "pc1",
+      "position": {
+        "x": 780,
+        "y": 245.6
+      },
+      "data": {
+        "symbol": "pump",
+        "label": {
+          "en": "PC1",
+          "de": "PC1"
+        },
+        "explanation": {
+          "en": "PC1 pumps water from the lower zone to the radiators.",
+          "de": "PC1 pumpt Wasser aus der unteren Zone zu den Heizkörpern."
+        }
+      }
+    },
+    {
+      "id": "radiators",
+      "position": {
+        "x": 890,
+        "y": 233.6
+      },
+      "data": {
+        "symbol": "radiator",
+        "label": {
+          "en": "Radiators",
+          "de": "Heizkörper"
+        },
+        "explanation": {
+          "en": "The radiators give heat to the rooms. Larger radiators need a lower flow temperature for the same heat. That saves energy with every heat source.",
+          "de": "Die Heizkörper geben Wärme an die Räume ab. Größere Heizkörper brauchen für dieselbe Wärme eine niedrigere Vorlauftemperatur. Das spart Energie bei jedem Wärmeerzeuger."
+        }
+      }
+    },
+    {
+      "id": "taps",
+      "position": {
+        "x": 890,
+        "y": 151.6
+      },
+      "data": {
+        "symbol": "tap",
+        "label": {
+          "en": "Taps",
+          "de": "Zapfstellen"
+        },
+        "explanation": {
+          "en": "Kitchen, bathroom and shower.",
+          "de": "Küche, Bad und Dusche."
+        }
+      }
+    },
+    {
+      "id": "main",
+      "position": {
+        "x": 760,
+        "y": 390
+      },
+      "data": {
+        "symbol": "box",
+        "label": {
+          "en": "Cold water main",
+          "de": "Kaltwasseranschluss"
+        },
+        "explanation": {
+          "en": "The mains water supply of the house.",
+          "de": "Der Trinkwasseranschluss des Hauses."
+        }
+      },
+      "width": 120,
+      "height": 48
+    }
+  ],
+  "edges": [
+    {
+      "id": "prim",
+      "source": "outdoor",
+      "sourceHandle": "out",
+      "target": "pc0",
+      "targetHandle": "in",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "heat",
+          "dhw",
+          "defrost"
+        ],
+        "points": [],
+        "markers": [
+          {
+            "id": "m1",
+            "t": 0.25,
+            "label": "1",
+            "name": {
+              "en": "Flexible hoses",
+              "de": "Flexschläuche"
+            },
+            "explanation": {
+              "en": "Flexible hoses stop compressor vibration from going into the house pipes.",
+              "de": "Flexschläuche verhindern, dass Vibrationen des Verdichters in die Hausleitungen gehen."
+            }
+          },
+          {
+            "id": "m2",
+            "t": 0.75,
+            "label": "2",
+            "name": {
+              "en": "Safety valve and air vent",
+              "de": "Sicherheitsventil und Entlüfter"
+            },
+            "explanation": {
+              "en": "The safety valve releases water above about 3 bar. Nothing may shut it off from the heat source. A gauge shows the pressure, and a vent lets trapped air out.",
+              "de": "Das Sicherheitsventil lässt ab etwa 3 bar Wasser ab. Es darf vom Wärmeerzeuger nicht absperrbar sein. Ein Manometer zeigt den Druck, ein Entlüfter lässt eingeschlossene Luft heraus."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Water from the outdoor unit.",
+          "de": "Wasser von der Außeneinheit."
+        }
+      }
+    },
+    {
+      "id": "prim2",
+      "source": "pc0",
+      "sourceHandle": "out",
+      "target": "heater",
+      "targetHandle": "in",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "heat",
+          "dhw",
+          "defrost"
+        ],
+        "points": [],
+        "markers": []
+      }
+    },
+    {
+      "id": "prim3",
+      "source": "heater",
+      "sourceHandle": "out",
+      "target": "vw1",
+      "targetHandle": "ab",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "heat",
+          "dhw",
+          "defrost"
+        ],
+        "points": [],
+        "markers": []
+      }
+    },
+    {
+      "id": "charge",
+      "source": "vw1",
+      "sourceHandle": "b",
+      "target": "combi",
+      "targetHandle": "l1",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "dhw"
+        ],
+        "points": [
+          [
+            465,
+            171.6
+          ]
+        ],
+        "markers": [],
+        "explanation": {
+          "en": "Hot heating water flows into the top and warms the inner tank.",
+          "de": "Heißes Heizwasser fließt oben ein und erwärmt den Innenspeicher."
+        }
+      }
+    },
+    {
+      "id": "hflow",
+      "source": "vw1",
+      "sourceHandle": "a",
+      "target": "combi",
+      "targetHandle": "l3",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "heat",
+          "defrost"
+        ],
+        "points": [
+          [
+            530,
+            140
+          ],
+          [
+            530,
+            261.6
+          ]
+        ],
+        "markers": [],
+        "explanation": {
+          "en": "Heating water from the heat pump enters the top of the lower zone.",
+          "de": "Heizwasser von der Wärmepumpe tritt oben in die untere Zone ein."
+        }
+      }
+    },
+    {
+      "id": "ret",
+      "source": "jret",
+      "sourceHandle": "t",
+      "target": "outdoor",
+      "targetHandle": "in",
+      "data": {
+        "kind": "return",
+        "modes": [
+          "heat",
+          "dhw",
+          "defrost"
+        ],
+        "points": [
+          [
+            170.0,
+            164.0
+          ]
+        ],
+        "markers": [
+          {
+            "id": "m3",
+            "t": 0.5,
+            "label": "3",
+            "name": {
+              "en": "Filter and magnet",
+              "de": "Filter mit Magnet"
+            },
+            "explanation": {
+              "en": "A dirt filter with a magnet catches sludge and rust before they reach the heat source.",
+              "de": "Ein Schmutzfilter mit Magnet fängt Schlamm und Rost ab, bevor sie den Wärmeerzeuger erreichen."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Cool water back to the heat source.",
+          "de": "Abgekühltes Wasser zurück zum Wärmeerzeuger."
+        }
+      }
+    },
+    {
+      "id": "ret2",
+      "source": "jv",
+      "sourceHandle": "l",
+      "target": "jret",
+      "targetHandle": "r",
+      "data": {
+        "kind": "return",
+        "modes": [
+          "heat",
+          "dhw",
+          "defrost"
+        ],
+        "points": [],
+        "markers": []
+      }
+    },
+    {
+      "id": "exp",
+      "source": "vessel",
+      "sourceHandle": "p",
+      "target": "jv",
+      "targetHandle": "b",
+      "data": {
+        "kind": "other",
+        "modes": [],
+        "points": [],
+        "markers": []
+      }
+    },
+    {
+      "id": "chargeret",
+      "source": "combi",
+      "sourceHandle": "l2",
+      "target": "vw2",
+      "targetHandle": "a",
+      "data": {
+        "kind": "return",
+        "modes": [
+          "dhw"
+        ],
+        "points": [
+          [
+            575,
+            218.4
+          ],
+          [
+            575,
+            360
+          ]
+        ],
+        "markers": [],
+        "explanation": {
+          "en": "During hot water heating the return leaves above the heating zone.",
+          "de": "Beim Warmwasserladen verlässt der Rücklauf den Speicher oberhalb der Heizzone."
+        }
+      }
+    },
+    {
+      "id": "bufret",
+      "source": "combi",
+      "sourceHandle": "l4",
+      "target": "vw2",
+      "targetHandle": "b",
+      "data": {
+        "kind": "return",
+        "modes": [
+          "heat",
+          "defrost"
+        ],
+        "points": [
+          [
+            590,
+            308.4
+          ],
+          [
+            590,
+            400
+          ],
+          [
+            485,
+            400
+          ]
+        ],
+        "markers": [],
+        "explanation": {
+          "en": "During heating the return leaves at the very bottom.",
+          "de": "Beim Heizen verlässt der Rücklauf den Speicher ganz unten."
+        }
+      }
+    },
+    {
+      "id": "hret",
+      "source": "vw2",
+      "sourceHandle": "ab",
+      "target": "jv",
+      "targetHandle": "r",
+      "data": {
+        "kind": "return",
+        "modes": [
+          "heat",
+          "dhw",
+          "defrost"
+        ],
+        "points": [
+          [
+            420,
+            360
+          ],
+          [
+            420,
+            300
+          ]
+        ],
+        "markers": [],
+        "explanation": {
+          "en": "Water flows from VW2 back to the heat pump.",
+          "de": "Das Wasser fließt von VW2 zurück zur Wärmepumpe."
+        }
+      }
+    },
+    {
+      "id": "sec1",
+      "source": "combi",
+      "sourceHandle": "r3",
+      "target": "pc1",
+      "targetHandle": "in",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "heat",
+          "dhw",
+          "defrost"
+        ],
+        "points": [],
+        "markers": [],
+        "explanation": {
+          "en": "The heating takes water from the top of the lower zone, never from the hot top.",
+          "de": "Die Heizung entnimmt oben aus der unteren Zone, nie aus der heißen Zone."
+        }
+      }
+    },
+    {
+      "id": "sec2",
+      "source": "pc1",
+      "sourceHandle": "out",
+      "target": "radiators",
+      "targetHandle": "in",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "heat",
+          "dhw",
+          "defrost"
+        ],
+        "points": [],
+        "markers": [
+          {
+            "id": "m4",
+            "t": 0.5,
+            "label": "4",
+            "name": {
+              "en": "Thermostatic valves",
+              "de": "Thermostatventile"
+            },
+            "explanation": {
+              "en": "Thermostatic valves on each radiator. With a heat pump, keep them mostly open and set the flow temperature with the heating curve.",
+              "de": "Thermostatventile an jedem Heizkörper. Bei einer Wärmepumpe bleiben sie am besten weit offen. Die Vorlauftemperatur regelt die Heizkurve."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "secret",
+      "source": "radiators",
+      "sourceHandle": "out",
+      "target": "combi",
+      "targetHandle": "r4",
+      "data": {
+        "kind": "return",
+        "modes": [
+          "heat",
+          "dhw",
+          "defrost"
+        ],
+        "points": [
+          [
+            960,
+            308.4
+          ]
+        ],
+        "markers": [],
+        "explanation": {
+          "en": "Cooled radiator water returns into the bottom of the tank.",
+          "de": "Abgekühltes Heizkörperwasser fließt unten in den Speicher zurück."
+        }
+      }
+    },
+    {
+      "id": "hot",
+      "source": "combi",
+      "sourceHandle": "r1",
+      "target": "taps",
+      "targetHandle": "in",
+      "data": {
+        "kind": "dhw",
+        "modes": [
+          "heat",
+          "dhw",
+          "defrost"
+        ],
+        "points": [],
+        "markers": [],
+        "explanation": {
+          "en": "Warm drinking water leaves the top of the inner tank.",
+          "de": "Warmes Trinkwasser verlässt den Innenspeicher oben."
+        }
+      }
+    },
+    {
+      "id": "cold",
+      "source": "main",
+      "sourceHandle": "l",
+      "target": "combi",
+      "targetHandle": "b1",
+      "data": {
+        "kind": "cold",
+        "modes": [
+          "heat",
+          "dhw",
+          "defrost"
+        ],
+        "points": [
+          [
+            642,
+            414
+          ]
+        ],
+        "markers": [
+          {
+            "id": "m5",
+            "t": 0.5,
+            "label": "5",
+            "name": {
+              "en": "Safety group",
+              "de": "Sicherheitsgruppe"
+            },
+            "explanation": {
+              "en": "Safety valve, check valve and shut-off for the cold water inlet of the tank.",
+              "de": "Sicherheitsventil, Rückflussverhinderer und Absperrung im Kaltwasserzulauf des Speichers."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Cold water flows into the bottom of the inner tank.",
+          "de": "Kaltwasser fließt unten in den Innenspeicher."
+        }
+      }
+    }
+  ],
+  "walkthrough": [
+    {
+      "text": {
+        "en": "The outdoor unit takes heat from the air. PC0 pumps the water through it.",
+        "de": "Die Außeneinheit nimmt Wärme aus der Luft auf. PC0 pumpt das Wasser hindurch."
+      },
+      "focus": [
+        "outdoor",
+        "pc0"
+      ],
+      "mode": "heat"
+    },
+    {
+      "text": {
+        "en": "For heating, VW1 and VW2 connect the heat pump with the lower zone.",
+        "de": "Zum Heizen verbinden VW1 und VW2 die Wärmepumpe mit der unteren Zone."
+      },
+      "focus": [
+        "vw1",
+        "hflow",
+        "bufret",
+        "vw2"
+      ],
+      "mode": "heat"
+    },
+    {
+      "text": {
+        "en": "PC1 takes water from the lower zone to the radiators.",
+        "de": "PC1 holt Wasser aus der unteren Zone zu den Heizkörpern."
+      },
+      "focus": [
+        "combi",
+        "pc1",
+        "radiators"
+      ],
+      "mode": "heat"
+    },
+    {
+      "text": {
+        "en": "When the upper zone gets too cold, both valves switch over to it.",
+        "de": "Wird die obere Zone zu kalt, schalten beide Ventile auf sie um."
+      },
+      "focus": [
+        "vw1",
+        "vw2",
+        "charge",
+        "chargeret"
+      ],
+      "mode": "dhw"
+    },
+    {
+      "text": {
+        "en": "Drinking water warms up in the inner tank and flows to the taps.",
+        "de": "Das Trinkwasser erwärmt sich im Innenspeicher und fließt zu den Zapfstellen."
+      },
+      "focus": [
+        "combi",
+        "hot",
+        "taps"
+      ],
+      "mode": "dhw"
+    },
+    {
+      "text": {
+        "en": "For defrost the heat pump takes heat from the lower zone. The water keeps its direction.",
+        "de": "Zum Abtauen nimmt die Wärmepumpe Wärme aus der unteren Zone. Die Fließrichtung bleibt gleich."
+      },
+      "focus": [
+        "outdoor",
+        "combi"
+      ],
+      "mode": "defrost"
+    }
+  ]
+}

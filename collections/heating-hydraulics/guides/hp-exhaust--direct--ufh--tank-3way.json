@@ -1,0 +1,36 @@
+{
+  "status": "draft",
+  "prevalence": "rare",
+  "upside": {
+    "en": "One device for ventilation, heating and hot water. No outdoor unit.",
+    "de": "Ein Gerät für Lüftung, Heizung und Warmwasser. Keine Außeneinheit."
+  },
+  "downside": {
+    "en": "Heat output is limited by the air flow. Power use can rise in winter.",
+    "de": "Der Luftstrom begrenzt die Leistung. Im Winter kann der Stromverbrauch steigen."
+  },
+  "fitsWhen": [
+    {
+      "en": "The house is very well insulated and airtight.",
+      "de": "Das Haus ist sehr gut gedämmt und luftdicht."
+    }
+  ],
+  "avoidWhen": [
+    {
+      "en": "The house loses much heat. The electric heater would then run often.",
+      "de": "Das Haus verliert viel Wärme. Dann läuft der Heizstab oft."
+    }
+  ],
+  "sources": [
+    {
+      "title": "NIBE F730 installer manual",
+      "ref": "NIBE IH F730",
+      "url": "https://installer.nibe.eu/download/18.c2951eb1802fcbf62d1b060/1652175228709/IH%20F730.pdf"
+    },
+    {
+      "title": "Nibe hat in Deutschland 10.000 Abluft-Wärmepumpen installiert",
+      "ref": "baulinks 2012/1255",
+      "url": "https://www.baulinks.de/webplugin/2012/1255.php4"
+    }
+  ]
+}

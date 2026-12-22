@@ -189,12 +189,15 @@ export function mergeLayouts(ds: Diagram[]): Merged {
       const hit = keys.get(key)
       if (hit) {
         members[hit].push(k)
+        for (const m of edges.find((x) => x.id === hit)!.data.markers) members[m.id].push(k)
         continue
       }
       const id = members[e.id] ? `${e.id}~${k}` : e.id
       keys.set(key, id)
       members[id] = [k]
-      for (const m of e.data.markers) members[m.id] ??= [k]
+      // Each layout numbers its fittings from m1, so the layout becomes part of the id.
+      const markers = e.data.markers.map((m) => ({ ...m, id: `${m.id}~${k}` }))
+      for (const m of markers) members[m.id] = [k]
       // A pipe keeps its bends while both its ends stay where they were and it crosses no part.
       const [ns, nt] = [byId.get(s)!, byId.get(t)!]
       const stays = [[ns, own.get(e.source)!], [nt, own.get(e.target)!]].every(([a, b]) => a.position.x === b.position.x && a.position.y === b.position.y)
@@ -202,11 +205,10 @@ export function mergeLayouts(ds: Diagram[]): Merged {
       const pts: Pt[] = ps && pt ? [ps.pt, ...e.data.points, pt.pt] : []
       const free = placed.every((n) => !blocks(n) || pts.every((p, i) => !i || !crosses(pts[i - 1], p, box(n))))
       const keep = e.data.route !== 'auto' && stays && free
-      edges.push({ ...e, id, source: s, target: t, data: { ...e.data, route: keep ? undefined : 'auto', points: keep ? e.data.points : [] } })
+      edges.push({ ...e, id, source: s, target: t, data: { ...e.data, markers, route: keep ? undefined : 'auto', points: keep ? e.data.points : [] } })
     }
   })
   const modes = ds.flatMap((d) => d.modes).filter((m, i, a) => a.findIndex((x) => x.id === m.id) === i)
-  for (const m of modes) members[m.id] = ds.flatMap((d, k) => (d.modes.some((x) => x.id === m.id) ? [k] : []))
   const doc: Diagram = { version: 1, title: ds[0].title, modes, nodes: placed, edges, walkthrough: [], tags: [] }
   return { doc, members }
 }

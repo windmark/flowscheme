@@ -46,12 +46,14 @@ Run lint, typecheck, test, catalog and build before you open a pull request. CI 
 | `src/diagram/avoid.ts` | Pipe routing around parts, for pipes with `route: "auto"` |
 | `src/diagram/share.ts` | Share links: the compressed diagram in the URL fragment |
 | `src/Library.tsx` | Library screens: collections, search, filters, previews, compare picks |
+| `src/Fingerprint.tsx` | The small picture of an entry, with fixed places for source, middle, rooms and hot water |
+| `src/EntryInfo.tsx` | Guide of an entry: fits when, sources, review status |
 | `src/Compare.tsx` | Compare helpers and the list of what differs |
 | `src/diagram/merge.ts` | Merges 2 or 3 layouts into one diagram: matching, places, pipes to route again |
 | `src/collections.ts` | Loads collections from `collections/`, with search and filters |
 | `src/diagram/thumb.ts` | Small preview paths of a diagram |
 | `collections/` | Collections of diagrams. See `docs/collections.md`. |
-| `scripts/catalog/` | Python generator of `collections/heating-hydraulics/`. Do not edit the diagram files there by hand. |
+| `scripts/catalog/` | Python generator of `collections/heating-hydraulics/`. Do not edit the diagram files there by hand. See `collections/heating-hydraulics/README.md`. |
 | `scripts/catalog/setups/` | The setups, one file for each kind of heat source |
 | `scripts/catalog/base.py`, `common.py`, `parts.py` | Building blocks and standard texts that the setups share |
 | `src/examples/heat-pump.json` | Example diagram and acceptance test |
@@ -73,6 +75,12 @@ Run lint, typecheck, test, catalog and build before you open a pull request. CI 
 7. Mark a known limit with a comment in this form: `shortcut: <the limit>, <when to upgrade>`.
 8. Write comments only to explain why. The code shows what.
 9. Put pipe styles that must appear in the PNG export inline. html-to-image does not copy CSS class styles of SVG paths.
+
+## Rules for technical content
+
+- Do not state a technical fact in a setup or guide without a source. Add only URLs that you opened.
+- Never set a guide to `verified`. Only a person does that.
+- Write open doubts into `collections/heating-hydraulics/REVIEW.md`.
 
 ## Writing rules
 

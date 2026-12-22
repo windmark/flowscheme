@@ -51,3 +51,10 @@ test('differences group what only some layouts have', () => {
     { in: [1], nodes: ['mid'], edges: ['p1', 'p2'] },
   ])
 })
+
+test('fittings with the same id in two layouts stay apart, and fittings on a shared pipe belong to both', () => {
+  const fitting = (d: Diagram) => ({ ...d, edges: d.edges.map((e) => ({ ...e, data: { ...e.data, markers: [{ id: `m-${e.id === 'p1' ? 'p' : e.id}`, t: 0.5, label: '1', name: {}, explanation: {} }] } })) })
+  const m = mergeLayouts([fitting(a), fitting(b)])
+  expect(m.members).toMatchObject({ 'm-p~0': [0], 'm-p~1': [1] })
+  expect(mergeLayouts([fitting(a), fitting(a)]).members['m-p~0']).toEqual([0, 1])
+})

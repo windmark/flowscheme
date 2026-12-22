@@ -1,0 +1,48 @@
+{
+  "status": "draft",
+  "prevalence": "common",
+  "upside": {
+    "en": "Simple and proven, with a tank for comfortable hot water.",
+    "de": "Einfach und bewährt, mit Speicher für komfortables Warmwasser."
+  },
+  "downside": {
+    "en": "Heating pauses while the tank loads, and the tank loses some heat.",
+    "de": "Die Heizung pausiert beim Laden, und der Speicher verliert etwas Wärme."
+  },
+  "fitsWhen": [
+    {
+      "en": "The house has radiators on one circuit.",
+      "de": "Das Haus hat Heizkörper an einem Heizkreis."
+    },
+    {
+      "en": "Several people need more hot water than a combi delivers.",
+      "de": "Mehrere Personen brauchen mehr Warmwasser als eine Kombitherme liefert."
+    }
+  ],
+  "avoidWhen": [
+    {
+      "en": "Floor heating and radiators need different temperatures.",
+      "de": "Fußbodenheizung und Heizkörper brauchen verschiedene Temperaturen."
+    },
+    {
+      "en": "There is no room for a tank.",
+      "de": "Für einen Speicher ist kein Platz."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Viessmann scheme: gas wall boiler up to 35 kW",
+      "ref": "4802080_01_1804",
+      "url": "https://community.viessmann.de/viessmann/attachments/viessmann/customers-gas/114274/1/4802080_01_1804.pdf"
+    },
+    {
+      "title": "Viessmann scheme: Vitodens with diverter valve",
+      "ref": "4802645_2302_04",
+      "url": "https://community.viessmann.de/viessmann/attachments/viessmann/customers-gas/97803/1/4802645_2302_04.pdf"
+    },
+    {
+      "title": "Haustechnikdialog SHK-Wissen: Sicherheitsventil",
+      "url": "https://www.haustechnikdialog.de/SHKwissen/1451/Sicherheitsventil"
+    }
+  ]
+}

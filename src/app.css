@@ -254,3 +254,24 @@ button.link, .tools button.link { border: 0; background: transparent; color: var
 .side-by-side figure { position: relative; margin: 0; min-height: 260px; background: var(--bg); }
 .side-by-side figcaption { position: absolute; z-index: 5; top: 8px; left: 8px; right: 8px; font-size: 13px; font-weight: 500; }
 .react-flow__node.absent { opacity: 0; pointer-events: none; }
+
+/* The four-place picture and the guide of an entry */
+.fp { flex: none; width: 128px; height: 80px; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.fp-ink { stroke: var(--ink); stroke-width: 1.6; }
+.fp path { vector-effect: non-scaling-stroke; }
+.fp-flow { stroke: var(--flow); stroke-width: 2; }
+.fp-ret { stroke: var(--return); stroke-width: 2; }
+.fp-tank { fill: var(--tank); stroke: var(--tank-line); stroke-width: 1.4; }
+.fp-sep { fill: var(--surface); stroke: var(--ink); stroke-width: 1.6; }
+.fp-hot { fill: var(--surface); stroke: var(--dhw); stroke-width: 1.8; }
+.fp-hot-line { stroke: var(--dhw); stroke-width: 1.8; }
+.card-freq { font-size: 12px; font-weight: 500; color: var(--muted); }
+.card-freq.common { color: var(--accent); }
+.section-title .count { font-weight: 400; color: var(--muted); }
+.entry-info { display: flex; flex-direction: column; gap: 10px; font-size: 14px; line-height: 1.45; }
+.entry-info h3 { margin: 0 0 4px; font-size: 14px; font-weight: 600; }
+.entry-info ul { margin: 0; padding-left: 18px; }
+.entry-info dl, .entry-info p { margin: 0; }
+.entry-info dt { font-weight: 600; }
+.entry-info dd { margin: 0 0 6px; }
+.entry-info a { color: var(--accent); }

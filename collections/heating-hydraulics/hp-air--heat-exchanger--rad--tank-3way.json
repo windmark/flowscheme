@@ -1,0 +1,802 @@
+{
+  "version": 1,
+  "title": {
+    "en": "Heat pump with plate heat exchanger (glycol circuit)",
+    "de": "Wärmepumpe mit Systemtrennung (Glykolkreis und Wärmetauscher)"
+  },
+  "modes": [
+    {
+      "id": "heat",
+      "name": {
+        "en": "Heating",
+        "de": "Heizen"
+      },
+      "description": {
+        "en": "The heat pump heats the rooms.",
+        "de": "Die Wärmepumpe heizt die Räume."
+      }
+    },
+    {
+      "id": "dhw",
+      "name": {
+        "en": "Hot water",
+        "de": "Warmwasser"
+      },
+      "description": {
+        "en": "The heat pump heats the hot-water tank. Heating pauses for this time.",
+        "de": "Die Wärmepumpe lädt den Warmwasserspeicher. Die Heizung pausiert so lange."
+      }
+    },
+    {
+      "id": "defrost",
+      "name": {
+        "en": "Defrost",
+        "de": "Abtauen"
+      },
+      "description": {
+        "en": "Ice on the outdoor unit melts. The heat pump takes heat from the water for a few minutes.",
+        "de": "Das Eis an der Außeneinheit taut ab. Die Wärmepumpe nimmt dafür einige Minuten Wärme aus dem Wasser."
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "id": "outdoor",
+      "position": {
+        "x": 0,
+        "y": 122
+      },
+      "data": {
+        "symbol": "heat_pump",
+        "label": {
+          "en": "Outdoor unit",
+          "de": "Außeneinheit"
+        },
+        "detail": {
+          "en": "Air to water, monoblock",
+          "de": "Luft/Wasser, Monoblock"
+        },
+        "explanation": {
+          "en": "The outdoor unit takes heat from the air. Its built-in pump moves the water with antifreeze.",
+          "de": "Die Außeneinheit nimmt Wärme aus der Luft auf. Ihre eingebaute Pumpe bewegt das Wasser mit Frostschutz."
+        }
+      }
+    },
+    {
+      "id": "indoor",
+      "position": {
+        "x": 225,
+        "y": 80
+      },
+      "data": {
+        "symbol": "frame",
+        "label": {
+          "en": "Indoor module",
+          "de": "Innenmodul"
+        }
+      },
+      "width": 465,
+      "height": 140
+    },
+    {
+      "id": "hx",
+      "position": {
+        "x": 240,
+        "y": 120
+      },
+      "data": {
+        "symbol": "heat_exchanger",
+        "label": {
+          "en": "Heat exchanger",
+          "de": "Wärmetauscher"
+        },
+        "detail": {
+          "en": "Plates",
+          "de": "Platten"
+        },
+        "explanation": {
+          "en": "Heat passes through thin metal plates. The glycol mix and the heating water never mix.",
+          "de": "Die Wärme geht durch dünne Metallplatten. Glykolgemisch und Heizwasser mischen sich nie."
+        }
+      }
+    },
+    {
+      "id": "jg",
+      "position": {
+        "x": 184,
+        "y": 174
+      },
+      "data": {
+        "symbol": "junction"
+      }
+    },
+    {
+      "id": "vessel_glycol",
+      "position": {
+        "x": 130,
+        "y": 240
+      },
+      "data": {
+        "symbol": "expansion_vessel",
+        "label": {
+          "en": "Glycol vessel",
+          "de": "Gefäß Glykol"
+        },
+        "explanation": {
+          "en": "The glycol circuit has its own expansion vessel. It takes up the extra volume when the mix warms up.",
+          "de": "Der Glykolkreis hat ein eigenes Ausdehnungsgefäß. Es nimmt das zusätzliche Volumen beim Erwärmen auf."
+        }
+      }
+    },
+    {
+      "id": "pc1",
+      "position": {
+        "x": 390,
+        "y": 124
+      },
+      "data": {
+        "symbol": "pump",
+        "label": {
+          "en": "PC1",
+          "de": "PC1"
+        },
+        "explanation": {
+          "en": "This second pump moves the heating water. Without it nothing flows behind the heat exchanger.",
+          "de": "Diese zweite Pumpe bewegt das Heizwasser. Ohne sie fließt hinter dem Wärmetauscher nichts."
+        }
+      }
+    },
+    {
+      "id": "heater",
+      "position": {
+        "x": 490,
+        "y": 124
+      },
+      "data": {
+        "symbol": "heater",
+        "label": {
+          "en": "Backup heater",
+          "de": "Heizstab"
+        },
+        "explanation": {
+          "en": "An electric heater in the flow pipe. It helps on very cold days and for hot-water disinfection. Its heat costs three to four times as much as heat pump heat.",
+          "de": "Ein Elektro-Heizstab im Vorlauf. Er hilft an sehr kalten Tagen und bei der thermischen Desinfektion. Seine Wärme kostet drei- bis viermal so viel wie Wärmepumpenwärme."
+        }
+      }
+    },
+    {
+      "id": "vw1",
+      "position": {
+        "x": 610,
+        "y": 124
+      },
+      "data": {
+        "symbol": "valve_3way",
+        "label": {
+          "en": "VW1",
+          "de": "VW1"
+        },
+        "explanation": {
+          "en": "The 3-way valve sends the warm heating water to the heating or to the coil in the hot-water tank. It never does both at once.",
+          "de": "Das 3-Wege-Ventil schickt das warme Heizwasser in die Heizung oder in die Wendel des Warmwasserspeichers. Es macht nie beides gleichzeitig."
+        }
+      }
+    },
+    {
+      "id": "radiators",
+      "position": {
+        "x": 730,
+        "y": 112
+      },
+      "data": {
+        "symbol": "radiator",
+        "label": {
+          "en": "Radiators",
+          "de": "Heizkörper"
+        },
+        "explanation": {
+          "en": "The radiators give heat to the rooms. Larger radiators need a lower flow temperature for the same heat. That saves energy with every heat source.",
+          "de": "Die Heizkörper geben Wärme an die Räume ab. Größere Heizkörper brauchen für dieselbe Wärme eine niedrigere Vorlauftemperatur. Das spart Energie bei jedem Wärmeerzeuger."
+        }
+      }
+    },
+    {
+      "id": "jret",
+      "position": {
+        "x": 374,
+        "y": 294
+      },
+      "data": {
+        "symbol": "junction"
+      }
+    },
+    {
+      "id": "jv",
+      "position": {
+        "x": 524,
+        "y": 294
+      },
+      "data": {
+        "symbol": "junction"
+      }
+    },
+    {
+      "id": "vessel",
+      "position": {
+        "x": 470,
+        "y": 330
+      },
+      "data": {
+        "symbol": "expansion_vessel",
+        "label": {
+          "en": "Expansion vessel",
+          "de": "Ausdehnungsgefäß"
+        },
+        "explanation": {
+          "en": "Water expands when it warms up. The vessel takes up the extra volume and keeps the pressure stable.",
+          "de": "Wasser dehnt sich beim Erwärmen aus. Das Gefäß nimmt das zusätzliche Volumen auf und hält den Druck stabil."
+        }
+      }
+    },
+    {
+      "id": "tank",
+      "position": {
+        "x": 500,
+        "y": 440
+      },
+      "data": {
+        "symbol": "dhw_tank",
+        "label": {
+          "en": "Hot-water tank",
+          "de": "Warmwasserspeicher"
+        },
+        "detail": {
+          "en": "Indirect, with coil",
+          "de": "Indirekt, mit Heizwendel"
+        },
+        "explanation": {
+          "en": "The tank stores drinking water. Heating water flows through a coil inside and heats it. Drinking water and heating water never mix.",
+          "de": "Der Speicher bevorratet Trinkwasser. Heizwasser fließt durch eine Wendel im Inneren und erwärmt es. Trinkwasser und Heizwasser mischen sich nie."
+        }
+      }
+    },
+    {
+      "id": "taps",
+      "position": {
+        "x": 740,
+        "y": 432
+      },
+      "data": {
+        "symbol": "tap",
+        "label": {
+          "en": "Taps",
+          "de": "Zapfstellen"
+        },
+        "explanation": {
+          "en": "Kitchen, bathroom and shower.",
+          "de": "Küche, Bad und Dusche."
+        }
+      }
+    },
+    {
+      "id": "main",
+      "position": {
+        "x": 740,
+        "y": 488
+      },
+      "data": {
+        "symbol": "box",
+        "label": {
+          "en": "Cold water main",
+          "de": "Kaltwasseranschluss"
+        },
+        "explanation": {
+          "en": "The mains water supply of the house.",
+          "de": "Der Trinkwasseranschluss des Hauses."
+        }
+      },
+      "width": 120,
+      "height": 48
+    }
+  ],
+  "edges": [
+    {
+      "id": "prim",
+      "source": "outdoor",
+      "sourceHandle": "out",
+      "target": "hx",
+      "targetHandle": "a1",
+      "data": {
+        "kind": "other",
+        "modes": [
+          "heat",
+          "dhw",
+          "defrost"
+        ],
+        "points": [],
+        "markers": [
+          {
+            "id": "m1",
+            "t": 0.25,
+            "label": "1",
+            "name": {
+              "en": "Flexible hoses",
+              "de": "Flexschläuche"
+            },
+            "explanation": {
+              "en": "Flexible hoses stop compressor vibration from going into the house pipes.",
+              "de": "Flexschläuche verhindern, dass Vibrationen des Verdichters in die Hausleitungen gehen."
+            }
+          },
+          {
+            "id": "m2",
+            "t": 0.7,
+            "label": "2",
+            "name": {
+              "en": "Safety valve and air vent (glycol)",
+              "de": "Sicherheitsventil und Entlüfter (Glykol)"
+            },
+            "explanation": {
+              "en": "The glycol circuit is closed and needs its own safety parts. Check the maker manual.",
+              "de": "Der Glykolkreis ist geschlossen und braucht eigene Sicherheitsteile. Die Herstelleranleitung zeigt welche."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Warm water with antifreeze flows into the house.",
+          "de": "Warmes Wasser mit Frostschutz fließt ins Haus."
+        }
+      }
+    },
+    {
+      "id": "primret",
+      "source": "hx",
+      "sourceHandle": "a2",
+      "target": "jg",
+      "targetHandle": "r",
+      "data": {
+        "kind": "other",
+        "modes": [
+          "heat",
+          "dhw",
+          "defrost"
+        ],
+        "points": [],
+        "markers": [],
+        "explanation": {
+          "en": "Cooled mix leaves the heat exchanger.",
+          "de": "Das abgekühlte Gemisch verlässt den Wärmetauscher."
+        }
+      }
+    },
+    {
+      "id": "primret2",
+      "source": "jg",
+      "sourceHandle": "l",
+      "target": "outdoor",
+      "targetHandle": "in",
+      "data": {
+        "kind": "other",
+        "modes": [
+          "heat",
+          "dhw",
+          "defrost"
+        ],
+        "points": [
+          [
+            165,
+            180
+          ],
+          [
+            165,
+            164
+          ]
+        ],
+        "markers": [
+          {
+            "id": "m3",
+            "t": 0.5,
+            "label": "3",
+            "name": {
+              "en": "Fill and drain taps",
+              "de": "Füll- und Entleerhähne"
+            },
+            "explanation": {
+              "en": "The installer fills the glycol mix here. The mix needs a check from time to time.",
+              "de": "Hier füllt der Fachbetrieb das Glykolgemisch ein. Das Gemisch muss man ab und zu prüfen."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "The cooled mix returns to the outdoor unit.",
+          "de": "Das abgekühlte Gemisch fließt zurück zur Außeneinheit."
+        }
+      }
+    },
+    {
+      "id": "expg",
+      "source": "vessel_glycol",
+      "sourceHandle": "p",
+      "target": "jg",
+      "targetHandle": "b",
+      "data": {
+        "kind": "other",
+        "modes": [],
+        "points": [],
+        "markers": []
+      }
+    },
+    {
+      "id": "sec1",
+      "source": "hx",
+      "sourceHandle": "b1",
+      "target": "pc1",
+      "targetHandle": "in",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "heat",
+          "dhw",
+          "defrost"
+        ],
+        "points": [],
+        "markers": [
+          {
+            "id": "m4",
+            "t": 0.5,
+            "label": "4",
+            "name": {
+              "en": "Safety valve and air vent",
+              "de": "Sicherheitsventil und Entlüfter"
+            },
+            "explanation": {
+              "en": "The safety valve releases water above about 3 bar. Nothing may shut it off from the heat source. A gauge shows the pressure, and a vent lets trapped air out.",
+              "de": "Das Sicherheitsventil lässt ab etwa 3 bar Wasser ab. Es darf vom Wärmeerzeuger nicht absperrbar sein. Ein Manometer zeigt den Druck, ein Entlüfter lässt eingeschlossene Luft heraus."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Warmed heating water leaves the heat exchanger.",
+          "de": "Erwärmtes Heizwasser verlässt den Wärmetauscher."
+        }
+      }
+    },
+    {
+      "id": "sec2",
+      "source": "pc1",
+      "sourceHandle": "out",
+      "target": "heater",
+      "targetHandle": "in",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "heat",
+          "dhw",
+          "defrost"
+        ],
+        "points": [],
+        "markers": []
+      }
+    },
+    {
+      "id": "sec3",
+      "source": "heater",
+      "sourceHandle": "out",
+      "target": "vw1",
+      "targetHandle": "ab",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "heat",
+          "dhw",
+          "defrost"
+        ],
+        "points": [],
+        "markers": []
+      }
+    },
+    {
+      "id": "hflow",
+      "source": "vw1",
+      "sourceHandle": "a",
+      "target": "radiators",
+      "targetHandle": "in",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "heat",
+          "defrost"
+        ],
+        "points": [],
+        "markers": [
+          {
+            "id": "m5",
+            "t": 0.5,
+            "label": "5",
+            "name": {
+              "en": "Thermostatic valves",
+              "de": "Thermostatventile"
+            },
+            "explanation": {
+              "en": "Thermostatic valves on each radiator. With a heat pump, keep them mostly open and set the flow temperature with the heating curve.",
+              "de": "Thermostatventile an jedem Heizkörper. Bei einer Wärmepumpe bleiben sie am besten weit offen. Die Vorlauftemperatur regelt die Heizkurve."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "ret",
+      "source": "jret",
+      "sourceHandle": "t",
+      "target": "hx",
+      "targetHandle": "b2",
+      "data": {
+        "kind": "return",
+        "modes": [
+          "heat",
+          "dhw",
+          "defrost"
+        ],
+        "points": [
+          [
+            380.0,
+            180.0
+          ]
+        ],
+        "markers": [
+          {
+            "id": "m6",
+            "t": 0.5,
+            "label": "6",
+            "name": {
+              "en": "Filter and magnet",
+              "de": "Filter mit Magnet"
+            },
+            "explanation": {
+              "en": "A dirt filter with a magnet catches sludge and rust before they reach the heat source.",
+              "de": "Ein Schmutzfilter mit Magnet fängt Schlamm und Rost ab, bevor sie den Wärmeerzeuger erreichen."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Cool water back to the heat source.",
+          "de": "Abgekühltes Wasser zurück zum Wärmeerzeuger."
+        }
+      }
+    },
+    {
+      "id": "ret2",
+      "source": "jv",
+      "sourceHandle": "l",
+      "target": "jret",
+      "targetHandle": "r",
+      "data": {
+        "kind": "return",
+        "modes": [
+          "heat",
+          "defrost"
+        ],
+        "points": [],
+        "markers": []
+      }
+    },
+    {
+      "id": "exp",
+      "source": "vessel",
+      "sourceHandle": "p",
+      "target": "jv",
+      "targetHandle": "b",
+      "data": {
+        "kind": "other",
+        "modes": [],
+        "points": [],
+        "markers": []
+      }
+    },
+    {
+      "id": "hret",
+      "source": "radiators",
+      "sourceHandle": "out",
+      "target": "jv",
+      "targetHandle": "r",
+      "data": {
+        "kind": "return",
+        "modes": [
+          "heat",
+          "defrost"
+        ],
+        "points": [
+          [
+            800.0,
+            300.0
+          ]
+        ],
+        "markers": []
+      }
+    },
+    {
+      "id": "hot",
+      "source": "tank",
+      "sourceHandle": "hot",
+      "target": "taps",
+      "targetHandle": "in",
+      "data": {
+        "kind": "dhw",
+        "modes": [
+          "heat",
+          "dhw",
+          "defrost"
+        ],
+        "points": [],
+        "markers": [],
+        "explanation": {
+          "en": "Hot drinking water to the taps.",
+          "de": "Warmes Trinkwasser zu den Zapfstellen."
+        }
+      }
+    },
+    {
+      "id": "cold",
+      "source": "main",
+      "sourceHandle": "l",
+      "target": "tank",
+      "targetHandle": "cold",
+      "data": {
+        "kind": "cold",
+        "modes": [
+          "heat",
+          "dhw",
+          "defrost"
+        ],
+        "points": [],
+        "markers": [
+          {
+            "id": "m7",
+            "t": 0.5,
+            "label": "7",
+            "name": {
+              "en": "Safety group",
+              "de": "Sicherheitsgruppe"
+            },
+            "explanation": {
+              "en": "Safety valve, check valve and shut-off for the cold water inlet of the tank.",
+              "de": "Sicherheitsventil, Rückflussverhinderer und Absperrung im Kaltwasserzulauf des Speichers."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Cold water flows into the bottom of the tank.",
+          "de": "Kaltwasser fließt unten in den Speicher."
+        }
+      }
+    },
+    {
+      "id": "charge",
+      "source": "vw1",
+      "sourceHandle": "b",
+      "target": "tank",
+      "targetHandle": "coil_in",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "dhw"
+        ],
+        "points": [
+          [
+            645,
+            420
+          ],
+          [
+            480,
+            420
+          ],
+          [
+            480,
+            484
+          ]
+        ],
+        "markers": [],
+        "explanation": {
+          "en": "Hot heating water to the coil in the tank.",
+          "de": "Heißes Heizwasser zur Wendel im Speicher."
+        }
+      }
+    },
+    {
+      "id": "chargeret",
+      "source": "tank",
+      "sourceHandle": "coil_out",
+      "target": "jret",
+      "targetHandle": "b",
+      "data": {
+        "kind": "return",
+        "modes": [
+          "dhw"
+        ],
+        "points": [
+          [
+            380,
+            508
+          ]
+        ],
+        "markers": [],
+        "explanation": {
+          "en": "Cooled water from the coil back to the heat source.",
+          "de": "Abgekühltes Wasser von der Wendel zurück zum Wärmeerzeuger."
+        }
+      }
+    }
+  ],
+  "walkthrough": [
+    {
+      "text": {
+        "en": "The outdoor unit heats a closed circuit filled with water and antifreeze.",
+        "de": "Die Außeneinheit erwärmt einen geschlossenen Kreis mit Wasser und Frostschutz."
+      },
+      "focus": [
+        "outdoor",
+        "prim"
+      ],
+      "mode": "heat"
+    },
+    {
+      "text": {
+        "en": "The plate heat exchanger passes the heat to the heating water. The two liquids never mix.",
+        "de": "Der Plattenwärmetauscher übergibt die Wärme an das Heizwasser. Die beiden Flüssigkeiten mischen sich nie."
+      },
+      "focus": [
+        "hx",
+        "primret",
+        "primret2"
+      ],
+      "mode": "heat"
+    },
+    {
+      "text": {
+        "en": "The second pump PC1 moves the heating water to the radiators.",
+        "de": "Die zweite Pumpe PC1 bewegt das Heizwasser zu den Heizkörpern."
+      },
+      "focus": [
+        "pc1",
+        "vw1",
+        "radiators"
+      ],
+      "mode": "heat"
+    },
+    {
+      "text": {
+        "en": "For hot water the valve VW1 switches over to the tank coil.",
+        "de": "Für Warmwasser schaltet das Ventil VW1 auf die Speicherwendel um."
+      },
+      "focus": [
+        "vw1",
+        "tank"
+      ],
+      "mode": "dhw"
+    },
+    {
+      "text": {
+        "en": "The pipes outside hold antifreeze. With the right mix they do not freeze, even if the power fails.",
+        "de": "Die Leitungen draußen enthalten Frostschutz. Bei richtiger Mischung frieren sie auch bei Stromausfall nicht ein."
+      },
+      "focus": [
+        "outdoor",
+        "prim",
+        "primret2"
+      ],
+      "mode": "heat"
+    },
+    {
+      "text": {
+        "en": "In defrost the heat comes back through the exchanger from the heating water.",
+        "de": "Beim Abtauen kommt die Wärme über den Wärmetauscher aus dem Heizwasser zurück."
+      },
+      "focus": [
+        "outdoor",
+        "hx"
+      ],
+      "mode": "defrost"
+    }
+  ]
+}

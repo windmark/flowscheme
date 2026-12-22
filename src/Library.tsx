@@ -1,7 +1,9 @@
 import { Suspense, use, useState } from 'react'
-import { COLLECTIONS, facetLabels, filterEntries, loadDiagram, type Collection, type Entry, type Filters } from './collections'
+import { COLLECTIONS, facetIcons, facetLabels, filterEntries, groupEntries, loadDiagram, type Collection, type Entry, type Filters } from './collections'
 import type { Diagram } from './diagram/schema'
 import { THUMB_H, THUMB_W, thumbPaths } from './diagram/thumb'
+import { EntryInfo } from './EntryInfo'
+import { Fingerprint } from './Fingerprint'
 import { useTr } from './i18n'
 import { LETTERS, MAX_COMPARE } from './Compare'
 
@@ -30,6 +32,11 @@ function EntryThumb(props: { c: Collection; e: Entry; className?: string }) {
       <EntryThumbInner {...props} />
     </Suspense>
   )
+}
+
+/** The four-place picture of an entry, or a preview of its diagram if the collection has no icons. */
+function EntryPicture({ c, e }: { c: Collection; e: Entry }) {
+  return Object.keys(facetIcons(c, e)).length ? <Fingerprint c={c} e={e} /> : <EntryThumb c={c} e={e} />
 }
 
 const ChevronLeft = () => (
@@ -92,7 +99,7 @@ export function Library({ mine, onOpenMine, onOpen, onClose, onCompare }: Props)
             <section>
               {hits.map(({ col, e }) => (
                 <button key={col.id + e.id} className="card" onClick={() => onOpen(col, [e], 0)}>
-                  <EntryThumb c={col} e={e} />
+                  <EntryPicture c={col} e={e} />
                   <span className="card-text">
                     <span className="eyebrow">{t(col.title)}</span>
                     <span className="card-title">{t(e.title)}</span>
@@ -136,7 +143,8 @@ export function Library({ mine, onOpenMine, onOpen, onClose, onCompare }: Props)
   }
 
   const [first, ...rest] = c.facets
-  const list = filterEntries(c, query, filters)
+  const groups = groupEntries(c, filterEntries(c, query, filters))
+  const list = groups.flatMap((g) => g.entries)
   const active = rest.filter((f) => filters[f.key]).length
   const sel = list.find((e) => e.id === picked) ?? list[0]
   const setFilter = (key: string, v: string | undefined) => setFilters((fs) => ({ ...fs, [key]: v }))
@@ -188,31 +196,41 @@ export function Library({ mine, onOpenMine, onOpen, onClose, onCompare }: Props)
             </div>
           </div>
           <div className="lib-scroll">
-            {list.map((e, i) => {
-              const k = compare.indexOf(e)
-              return (
-                <div key={e.id} className="card-row">
-                  <button className={`card${sel?.id === e.id ? ' picked' : ''}`} onClick={() => tap(e, i)} onDoubleClick={() => onOpen(c, list, i)}>
-                    <EntryThumb c={c} e={e} />
-                    <span className="card-text">
-                      {first && <span className="eyebrow">{facetLabels(first, e).map(t).join(', ')}</span>}
-                      <span className="card-title">{t(e.title)}</span>
-                      <span className="card-sub">{rest.flatMap((f) => facetLabels(f, e)).map(t).join(' · ')}</span>
-                    </span>
-                  </button>
-                  <button
-                    className={`pick${k >= 0 ? ' on' : ''}`}
-                    aria-pressed={k >= 0}
-                    aria-label={t('compare')}
-                    title={t(k >= 0 ? 'inCompare' : compare.length >= MAX_COMPARE ? 'compareFull' : 'compare')}
-                    disabled={k < 0 && compare.length >= MAX_COMPARE}
-                    onClick={() => toggleCompare(e)}
-                  >
-                    {k >= 0 ? LETTERS[k] : '+'}
-                  </button>
-                </div>
-              )
-            })}
+            {groups.map((g, gi) => (
+              <section key={gi}>
+                {g.label && (
+                  <h2 className="section-title">
+                    {t(g.label)} <span className="count">{g.entries.length}</span>
+                  </h2>
+                )}
+                {g.entries.map((e) => {
+                  const k = compare.indexOf(e)
+                  const i = list.indexOf(e)
+                  return (
+                    <div key={e.id} className="card-row">
+                      <button className={`card${sel?.id === e.id ? ' picked' : ''}`} onClick={() => tap(e, i)} onDoubleClick={() => onOpen(c, list, i)}>
+                        <EntryPicture c={c} e={e} />
+                        <span className="card-text">
+                          <span className="card-title">{t(e.name ?? e.title)}</span>
+                          <span className="card-sub">{rest.filter((f) => !e.name || f.slot !== 'middle').map((f) => facetLabels(f, e).map(t).join(' + ')).join(' · ')}</span>
+                          {e.guide && <span className={`card-freq ${e.guide.prevalence}`}>{t(e.guide.prevalence)}</span>}
+                        </span>
+                      </button>
+                      <button
+                        className={`pick${k >= 0 ? ' on' : ''}`}
+                        aria-pressed={k >= 0}
+                        aria-label={t('compare')}
+                        title={t(k >= 0 ? 'inCompare' : compare.length >= MAX_COMPARE ? 'compareFull' : 'compare')}
+                        disabled={k < 0 && compare.length >= MAX_COMPARE}
+                        onClick={() => toggleCompare(e)}
+                      >
+                        {k >= 0 ? LETTERS[k] : '+'}
+                      </button>
+                    </div>
+                  )
+                })}
+              </section>
+            ))}
             {!list.length && (
               <div className="empty">
                 <p>{t('noMatch')}</p>
@@ -244,6 +262,7 @@ export function Library({ mine, onOpenMine, onOpen, onClose, onCompare }: Props)
                 </div>
               ))}
             </dl>
+            <EntryInfo e={sel} />
           </aside>
         )}
       </div>

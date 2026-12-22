@@ -1,0 +1,687 @@
+{
+  "version": 1,
+  "title": {
+    "en": "Compact gas unit with layered hot-water store",
+    "de": "Gas-Kompaktgerät mit Ladespeicher"
+  },
+  "modes": [
+    {
+      "id": "heat",
+      "name": {
+        "en": "Heating",
+        "de": "Heizen"
+      },
+      "description": {
+        "en": "The boiler heats the rooms.",
+        "de": "Der Kessel heizt die Räume."
+      }
+    },
+    {
+      "id": "dhw",
+      "name": {
+        "en": "Hot water",
+        "de": "Warmwasser"
+      },
+      "description": {
+        "en": "The boiler heats the hot water. Heating pauses for this time.",
+        "de": "Der Kessel bereitet Warmwasser. Die Heizung pausiert so lange."
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "id": "cabinet",
+      "position": {
+        "x": -20,
+        "y": 70
+      },
+      "data": {
+        "symbol": "frame",
+        "label": {
+          "en": "Compact unit",
+          "de": "Kompaktgerät"
+        }
+      },
+      "width": 750,
+      "height": 455
+    },
+    {
+      "id": "boiler",
+      "position": {
+        "x": 0,
+        "y": 110
+      },
+      "data": {
+        "symbol": "box",
+        "label": {
+          "en": "Gas boiler",
+          "de": "Gaskessel"
+        },
+        "detail": {
+          "en": "Condensing",
+          "de": "Brennwert"
+        },
+        "explanation": {
+          "en": "The gas boiler burns gas and heats the heating water. It sits in one cabinet with the store. Its condensate flows into a drain.",
+          "de": "Der Gaskessel verbrennt Gas und erwärmt das Heizwasser. Er sitzt mit dem Speicher in einem Gehäuse. Sein Kondensat fließt in den Abfluss."
+        }
+      },
+      "width": 140,
+      "height": 60
+    },
+    {
+      "id": "pb",
+      "position": {
+        "x": 230,
+        "y": 124
+      },
+      "data": {
+        "symbol": "pump",
+        "label": {
+          "en": "Pump",
+          "de": "Pumpe"
+        },
+        "explanation": {
+          "en": "The boiler pump moves the heating water out of the boiler. In wall-hung boilers it is built in.",
+          "de": "Die Kesselpumpe fördert das Heizwasser aus dem Kessel. In Wandkesseln ist sie eingebaut."
+        }
+      }
+    },
+    {
+      "id": "vw1",
+      "position": {
+        "x": 320,
+        "y": 124
+      },
+      "data": {
+        "symbol": "valve_3way",
+        "label": {
+          "en": "VW1",
+          "de": "VW1"
+        },
+        "explanation": {
+          "en": "The 3-way valve sends the warm heating water to the radiators or to the plate exchanger. It never does both at once.",
+          "de": "Das 3-Wege-Ventil schickt das warme Heizwasser zu den Heizkörpern oder zum Plattenwärmetauscher. Es macht nie beides gleichzeitig."
+        }
+      }
+    },
+    {
+      "id": "radiators",
+      "position": {
+        "x": 780,
+        "y": 112
+      },
+      "data": {
+        "symbol": "radiator",
+        "label": {
+          "en": "Radiators",
+          "de": "Heizkörper"
+        },
+        "explanation": {
+          "en": "The radiators give heat to the rooms. Larger radiators need a lower flow temperature for the same heat. That saves energy with every heat source.",
+          "de": "Die Heizkörper geben Wärme an die Räume ab. Größere Heizkörper brauchen für dieselbe Wärme eine niedrigere Vorlauftemperatur. Das spart Energie bei jedem Wärmeerzeuger."
+        }
+      }
+    },
+    {
+      "id": "tank",
+      "position": {
+        "x": 330,
+        "y": 360
+      },
+      "data": {
+        "symbol": "buffer_tank",
+        "label": {
+          "en": "Store",
+          "de": "Speicher"
+        },
+        "detail": {
+          "en": "No coil",
+          "de": "Ohne Wendel"
+        },
+        "explanation": {
+          "en": "The layered store holds warm drinking water and has no coil. Warm water sits on top of cold water. Sensors at top and bottom control charging.",
+          "de": "Der Ladespeicher bevorratet warmes Trinkwasser und hat keine Wendel. Warmes Wasser liegt über kaltem. Fühler oben und unten steuern die Ladung."
+        }
+      }
+    },
+    {
+      "id": "pcl",
+      "position": {
+        "x": 440,
+        "y": 440
+      },
+      "data": {
+        "symbol": "pump",
+        "label": {
+          "en": "Tank pump",
+          "de": "Ladepumpe"
+        },
+        "explanation": {
+          "en": "The charging pump takes cold drinking water from the store bottom and pushes it through the plate exchanger.",
+          "de": "Die Ladepumpe holt kaltes Trinkwasser unten aus dem Speicher und drückt es durch den Plattenwärmetauscher."
+        }
+      }
+    },
+    {
+      "id": "hxdhw",
+      "position": {
+        "x": 560,
+        "y": 396
+      },
+      "data": {
+        "symbol": "heat_exchanger",
+        "label": {
+          "en": "Plate exchanger",
+          "de": "Plattentauscher"
+        },
+        "detail": {
+          "en": "Drinking water",
+          "de": "Trinkwasser"
+        },
+        "explanation": {
+          "en": "Heating water and drinking water flow on two sides of thin plates. Heat passes, water does not. Limescale can block it.",
+          "de": "Heizwasser und Trinkwasser fließen auf zwei Seiten dünner Platten. Die Wärme geht hindurch, das Wasser nicht. Kalk kann ihn zusetzen."
+        }
+      }
+    },
+    {
+      "id": "jret",
+      "position": {
+        "x": 64,
+        "y": 294
+      },
+      "data": {
+        "symbol": "junction"
+      }
+    },
+    {
+      "id": "jv",
+      "position": {
+        "x": 194,
+        "y": 294
+      },
+      "data": {
+        "symbol": "junction"
+      }
+    },
+    {
+      "id": "vessel",
+      "position": {
+        "x": 140,
+        "y": 330
+      },
+      "data": {
+        "symbol": "expansion_vessel",
+        "label": {
+          "en": "Expansion vessel",
+          "de": "Ausdehnungsgefäß"
+        },
+        "explanation": {
+          "en": "Water expands when it warms up. The vessel takes up the extra volume and keeps the pressure stable.",
+          "de": "Wasser dehnt sich beim Erwärmen aus. Das Gefäß nimmt das zusätzliche Volumen auf und hält den Druck stabil."
+        }
+      }
+    },
+    {
+      "id": "taps",
+      "position": {
+        "x": 420,
+        "y": 620
+      },
+      "data": {
+        "symbol": "tap",
+        "label": {
+          "en": "Taps",
+          "de": "Zapfstellen"
+        },
+        "explanation": {
+          "en": "Kitchen, bathroom and shower.",
+          "de": "Küche, Bad und Dusche."
+        }
+      }
+    },
+    {
+      "id": "main",
+      "position": {
+        "x": 420,
+        "y": 550
+      },
+      "data": {
+        "symbol": "box",
+        "label": {
+          "en": "Cold water main",
+          "de": "Kaltwasseranschluss"
+        },
+        "explanation": {
+          "en": "The mains water supply of the house.",
+          "de": "Der Trinkwasseranschluss des Hauses."
+        }
+      },
+      "width": 120,
+      "height": 48
+    }
+  ],
+  "edges": [
+    {
+      "id": "prim",
+      "source": "boiler",
+      "sourceHandle": "r",
+      "target": "pb",
+      "targetHandle": "in",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "heat",
+          "dhw"
+        ],
+        "points": [],
+        "markers": [
+          {
+            "id": "m1",
+            "t": 0.5,
+            "label": "1",
+            "name": {
+              "en": "Safety valve and air vent",
+              "de": "Sicherheitsventil und Entlüfter"
+            },
+            "explanation": {
+              "en": "The safety valve releases water above about 3 bar. Nothing may shut it off from the heat source. A gauge shows the pressure, and a vent lets trapped air out.",
+              "de": "Das Sicherheitsventil lässt ab etwa 3 bar Wasser ab. Es darf vom Wärmeerzeuger nicht absperrbar sein. Ein Manometer zeigt den Druck, ein Entlüfter lässt eingeschlossene Luft heraus."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Hot heating water from the boiler.",
+          "de": "Heißes Heizwasser vom Kessel."
+        }
+      }
+    },
+    {
+      "id": "prim2",
+      "source": "pb",
+      "sourceHandle": "out",
+      "target": "vw1",
+      "targetHandle": "ab",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "heat",
+          "dhw"
+        ],
+        "points": [],
+        "markers": []
+      }
+    },
+    {
+      "id": "hflow",
+      "source": "vw1",
+      "sourceHandle": "a",
+      "target": "radiators",
+      "targetHandle": "in",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "heat"
+        ],
+        "points": [],
+        "markers": [
+          {
+            "id": "m2",
+            "t": 0.8,
+            "label": "2",
+            "name": {
+              "en": "Thermostatic valves",
+              "de": "Thermostatventile"
+            },
+            "explanation": {
+              "en": "Thermostatic valves on each radiator limit the room temperature.",
+              "de": "Thermostatventile an jedem Heizkörper begrenzen die Raumtemperatur."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "ret",
+      "source": "jret",
+      "sourceHandle": "t",
+      "target": "boiler",
+      "targetHandle": "b",
+      "data": {
+        "kind": "return",
+        "modes": [
+          "heat",
+          "dhw"
+        ],
+        "points": [],
+        "markers": [
+          {
+            "id": "m3",
+            "t": 0.5,
+            "label": "3",
+            "name": {
+              "en": "Filter and magnet",
+              "de": "Filter mit Magnet"
+            },
+            "explanation": {
+              "en": "A dirt filter with a magnet catches sludge and rust before they reach the heat source.",
+              "de": "Ein Schmutzfilter mit Magnet fängt Schlamm und Rost ab, bevor sie den Wärmeerzeuger erreichen."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Cool water back to the heat source.",
+          "de": "Abgekühltes Wasser zurück zum Wärmeerzeuger."
+        }
+      }
+    },
+    {
+      "id": "ret2",
+      "source": "jv",
+      "sourceHandle": "l",
+      "target": "jret",
+      "targetHandle": "r",
+      "data": {
+        "kind": "return",
+        "modes": [
+          "heat"
+        ],
+        "points": [],
+        "markers": []
+      }
+    },
+    {
+      "id": "exp",
+      "source": "vessel",
+      "sourceHandle": "p",
+      "target": "jv",
+      "targetHandle": "b",
+      "data": {
+        "kind": "other",
+        "modes": [],
+        "points": [],
+        "markers": []
+      }
+    },
+    {
+      "id": "hret",
+      "source": "radiators",
+      "sourceHandle": "out",
+      "target": "jv",
+      "targetHandle": "r",
+      "data": {
+        "kind": "return",
+        "modes": [
+          "heat"
+        ],
+        "points": [
+          [
+            850.0,
+            300.0
+          ]
+        ],
+        "markers": []
+      }
+    },
+    {
+      "id": "charge",
+      "source": "vw1",
+      "sourceHandle": "b",
+      "target": "hxdhw",
+      "targetHandle": "b1",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "dhw"
+        ],
+        "points": [
+          [
+            355,
+            250
+          ],
+          [
+            710,
+            250
+          ],
+          [
+            710,
+            416
+          ]
+        ],
+        "markers": [],
+        "explanation": {
+          "en": "Hot heating water to the plate exchanger.",
+          "de": "Heißes Heizwasser zum Plattenwärmetauscher."
+        }
+      }
+    },
+    {
+      "id": "chargeret",
+      "source": "hxdhw",
+      "sourceHandle": "b2",
+      "target": "jret",
+      "targetHandle": "b",
+      "data": {
+        "kind": "return",
+        "modes": [
+          "dhw"
+        ],
+        "points": [
+          [
+            710,
+            456
+          ],
+          [
+            710,
+            505
+          ],
+          [
+            70,
+            505
+          ]
+        ],
+        "markers": [],
+        "explanation": {
+          "en": "Cooled heating water flows back to the boiler.",
+          "de": "Abgekühltes Heizwasser fließt zurück zum Kessel."
+        }
+      }
+    },
+    {
+      "id": "suction",
+      "source": "tank",
+      "sourceHandle": "r2",
+      "target": "pcl",
+      "targetHandle": "in",
+      "data": {
+        "kind": "cold",
+        "modes": [
+          "dhw"
+        ],
+        "points": [],
+        "markers": [],
+        "explanation": {
+          "en": "Cold drinking water from the store bottom to the pump.",
+          "de": "Kaltes Trinkwasser von unten aus dem Speicher zur Pumpe."
+        }
+      }
+    },
+    {
+      "id": "secin",
+      "source": "pcl",
+      "sourceHandle": "out",
+      "target": "hxdhw",
+      "targetHandle": "a2",
+      "data": {
+        "kind": "cold",
+        "modes": [
+          "dhw"
+        ],
+        "points": [],
+        "markers": []
+      }
+    },
+    {
+      "id": "secout",
+      "source": "hxdhw",
+      "sourceHandle": "a1",
+      "target": "tank",
+      "targetHandle": "r1",
+      "data": {
+        "kind": "dhw",
+        "modes": [
+          "dhw"
+        ],
+        "points": [
+          [
+            540,
+            416
+          ],
+          [
+            540,
+            384
+          ]
+        ],
+        "markers": [],
+        "explanation": {
+          "en": "The warmed drinking water enters the store at the top. You can use it quickly.",
+          "de": "Das erwärmte Trinkwasser tritt oben in den Speicher ein. Es ist schnell nutzbar."
+        }
+      }
+    },
+    {
+      "id": "hot",
+      "source": "tank",
+      "sourceHandle": "l1",
+      "target": "taps",
+      "targetHandle": "in",
+      "data": {
+        "kind": "dhw",
+        "modes": [
+          "heat",
+          "dhw"
+        ],
+        "points": [
+          [
+            300,
+            384
+          ],
+          [
+            300,
+            640
+          ]
+        ],
+        "markers": [],
+        "explanation": {
+          "en": "Warm drinking water leaves the top of the store.",
+          "de": "Warmes Trinkwasser verlässt den Speicher oben."
+        }
+      }
+    },
+    {
+      "id": "cold",
+      "source": "main",
+      "sourceHandle": "l",
+      "target": "tank",
+      "targetHandle": "b",
+      "data": {
+        "kind": "cold",
+        "modes": [
+          "heat",
+          "dhw"
+        ],
+        "points": [
+          [
+            365,
+            574
+          ]
+        ],
+        "markers": [
+          {
+            "id": "m4",
+            "t": 0.5,
+            "label": "4",
+            "name": {
+              "en": "Safety group",
+              "de": "Sicherheitsgruppe"
+            },
+            "explanation": {
+              "en": "Safety valve, check valve and shut-off protect the cold water inlet. Some homes add a small expansion vessel.",
+              "de": "Sicherheitsventil, Rückflussverhinderer und Absperrung sichern den Kaltwasserzulauf. Manche Häuser haben zusätzlich ein kleines Ausdehnungsgefäß."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Cold water flows into the bottom of the store.",
+          "de": "Kaltwasser fließt unten in den Speicher."
+        }
+      }
+    }
+  ],
+  "walkthrough": [
+    {
+      "text": {
+        "en": "For heating the boiler sends warm water through VW1 to the radiators.",
+        "de": "Zum Heizen schickt der Kessel warmes Wasser über VW1 zu den Heizkörpern."
+      },
+      "focus": [
+        "boiler",
+        "pb",
+        "vw1",
+        "radiators"
+      ],
+      "mode": "heat"
+    },
+    {
+      "text": {
+        "en": "A tap draws warm water from the top of the store. Cold water enters at the bottom.",
+        "de": "Ein Hahn entnimmt oben warmes Wasser aus dem Speicher. Unten strömt Kaltwasser nach."
+      },
+      "focus": [
+        "taps",
+        "hot",
+        "tank",
+        "cold",
+        "main"
+      ],
+      "mode": "dhw"
+    },
+    {
+      "text": {
+        "en": "When the store cools, VW1 sends the heating water to the plate exchanger.",
+        "de": "Kühlt der Speicher ab, schickt VW1 das Heizwasser zum Plattenwärmetauscher."
+      },
+      "focus": [
+        "boiler",
+        "pb",
+        "vw1",
+        "hxdhw"
+      ],
+      "mode": "dhw"
+    },
+    {
+      "text": {
+        "en": "The charging pump takes cold water from the store bottom through the exchanger.",
+        "de": "Die Ladepumpe führt kaltes Wasser von unten durch den Wärmetauscher."
+      },
+      "focus": [
+        "suction",
+        "pcl",
+        "hxdhw"
+      ],
+      "mode": "dhw"
+    },
+    {
+      "text": {
+        "en": "The warmed water returns to the top. The store fills from the top down.",
+        "de": "Das erwärmte Wasser fließt oben zurück. Der Speicher füllt sich von oben nach unten."
+      },
+      "focus": [
+        "secout",
+        "tank"
+      ],
+      "mode": "dhw"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "status": "draft",
+  "prevalence": "common",
+  "upside": {
+    "en": "Heating and tank each have their own pump, sized separately.",
+    "de": "Heizung und Speicher haben eigene, passend ausgelegte Pumpen."
+  },
+  "downside": {
+    "en": "Two pumps and check valves are more parts that can fail.",
+    "de": "Zwei Pumpen und Rückschlagventile sind mehr Teile, die ausfallen können."
+  },
+  "fitsWhen": [
+    {
+      "en": "A floor-standing boiler has no built-in diverter valve.",
+      "de": "Ein Standkessel hat kein eingebautes Umschaltventil."
+    },
+    {
+      "en": "The boiler is replaced but tank and pumps stay.",
+      "de": "Der Kessel wird ersetzt, Speicher und Pumpen bleiben."
+    }
+  ],
+  "avoidWhen": [
+    {
+      "en": "A wall boiler already has a built-in diverter valve.",
+      "de": "Eine Wandtherme hat schon ein Umschaltventil."
+    },
+    {
+      "en": "Old uncontrolled pumps would be kept.",
+      "de": "Alte ungeregelte Pumpen sollen weiterlaufen."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Viessmann scheme: gas wall boiler up to 35 kW",
+      "ref": "4802080_01_1804",
+      "url": "https://community.viessmann.de/viessmann/attachments/viessmann/customers-gas/114274/1/4802080_01_1804.pdf"
+    },
+    {
+      "title": "Haustechnikdialog SHK-Wissen: Sicherheitsventil",
+      "url": "https://www.haustechnikdialog.de/SHKwissen/1451/Sicherheitsventil"
+    }
+  ]
+}

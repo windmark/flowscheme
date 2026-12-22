@@ -65,7 +65,7 @@ export function Panel({ doc, sel, mode, notice, tour, children }: Props) {
       ) : (
         <>
           <p className="hint">{t('hint')}</p>
-          {doc.tags.length > 0 && (
+          {!children && doc.tags.length > 0 && (
             <p className="tags">
               {doc.tags.map((tag) => (
                 <span key={tag}>{tag}</span>

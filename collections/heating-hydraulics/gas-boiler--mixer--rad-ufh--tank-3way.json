@@ -1,0 +1,817 @@
+{
+  "version": 1,
+  "title": {
+    "en": "Gas boiler with radiators and mixed floor heating, no separator",
+    "de": "Gaskessel mit Heizkörpern und gemischter Fußbodenheizung ohne Weiche"
+  },
+  "modes": [
+    {
+      "id": "heat",
+      "name": {
+        "en": "Heating",
+        "de": "Heizen"
+      },
+      "description": {
+        "en": "The boiler heats the rooms.",
+        "de": "Der Kessel heizt die Räume."
+      }
+    },
+    {
+      "id": "dhw",
+      "name": {
+        "en": "Hot water",
+        "de": "Warmwasser"
+      },
+      "description": {
+        "en": "The boiler heats the hot water. Heating pauses for this time.",
+        "de": "Der Kessel bereitet Warmwasser. Die Heizung pausiert so lange."
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "id": "boiler",
+      "position": {
+        "x": 0,
+        "y": 110
+      },
+      "data": {
+        "symbol": "box",
+        "label": {
+          "en": "Gas boiler",
+          "de": "Gaskessel"
+        },
+        "detail": {
+          "en": "Condensing",
+          "de": "Brennwert"
+        },
+        "explanation": {
+          "en": "The gas boiler burns gas and heats the water. A condensing boiler is most efficient when the return water is cool, below about 55 °C.",
+          "de": "Der Gaskessel verbrennt Gas und erwärmt das Wasser. Ein Brennwertkessel arbeitet am effizientesten, wenn das Rücklaufwasser kühl ist, unter etwa 55 °C."
+        }
+      },
+      "width": 140,
+      "height": 60
+    },
+    {
+      "id": "pb",
+      "position": {
+        "x": 230,
+        "y": 124
+      },
+      "data": {
+        "symbol": "pump",
+        "label": {
+          "en": "Pump",
+          "de": "Pumpe"
+        },
+        "explanation": {
+          "en": "The boiler pump feeds the radiators and the mixing valve. Some systems add an overflow valve to keep a minimum flow.",
+          "de": "Die Kesselpumpe versorgt die Heizkörper und den Mischer. Manche Anlagen sichern den Mindestvolumenstrom mit einem Überströmventil."
+        }
+      }
+    },
+    {
+      "id": "vw1",
+      "position": {
+        "x": 320,
+        "y": 124
+      },
+      "data": {
+        "symbol": "valve_3way",
+        "label": {
+          "en": "VW1",
+          "de": "VW1"
+        },
+        "explanation": {
+          "en": "The 3-way valve sends the warm heating water to the heating or to the coil in the hot-water tank. It never does both at once.",
+          "de": "Das 3-Wege-Ventil schickt das warme Heizwasser in die Heizung oder in die Wendel des Warmwasserspeichers. Es macht nie beides gleichzeitig."
+        }
+      }
+    },
+    {
+      "id": "jh",
+      "position": {
+        "x": 444,
+        "y": 134
+      },
+      "data": {
+        "symbol": "junction"
+      }
+    },
+    {
+      "id": "radiators",
+      "position": {
+        "x": 620,
+        "y": 112
+      },
+      "data": {
+        "symbol": "radiator",
+        "label": {
+          "en": "Radiators",
+          "de": "Heizkörper"
+        },
+        "explanation": {
+          "en": "The radiators give heat to the rooms. Larger radiators need a lower flow temperature for the same heat. That saves energy with every heat source.",
+          "de": "Die Heizkörper geben Wärme an die Räume ab. Größere Heizkörper brauchen für dieselbe Wärme eine niedrigere Vorlauftemperatur. Das spart Energie bei jedem Wärmeerzeuger."
+        }
+      }
+    },
+    {
+      "id": "mixer",
+      "position": {
+        "x": 481,
+        "y": -36
+      },
+      "data": {
+        "symbol": "mixing_valve",
+        "label": {
+          "en": "Mixing valve",
+          "de": "Mischer"
+        },
+        "explanation": {
+          "en": "The mixing valve blends hot flow water with cool return water. This keeps the floor heating at a lower, safe temperature.",
+          "de": "Der Mischer mischt heißes Vorlaufwasser mit kühlem Rücklaufwasser. So bleibt die Fußbodenheizung auf einer niedrigeren, sicheren Temperatur."
+        }
+      }
+    },
+    {
+      "id": "jby",
+      "position": {
+        "x": 510,
+        "y": 34
+      },
+      "data": {
+        "symbol": "junction"
+      }
+    },
+    {
+      "id": "pc2",
+      "position": {
+        "x": 585,
+        "y": -36
+      },
+      "data": {
+        "symbol": "pump",
+        "label": {
+          "en": "PC2",
+          "de": "PC2"
+        },
+        "explanation": {
+          "en": "PC2 pumps the mixed water through the floor heating.",
+          "de": "PC2 pumpt das gemischte Wasser durch die Fußbodenheizung."
+        }
+      }
+    },
+    {
+      "id": "ufh",
+      "position": {
+        "x": 695,
+        "y": -48
+      },
+      "data": {
+        "symbol": "floor_heating",
+        "label": {
+          "en": "Floor heating",
+          "de": "Fußbodenheizung"
+        },
+        "explanation": {
+          "en": "Pipes in the screed heat the floor. The large surface works with low flow temperatures, often 30 to 35 °C.",
+          "de": "Rohre im Estrich erwärmen den Boden. Die große Fläche arbeitet mit niedrigen Vorlauftemperaturen, oft 30 bis 35 °C."
+        }
+      }
+    },
+    {
+      "id": "jr",
+      "position": {
+        "x": 474,
+        "y": 294
+      },
+      "data": {
+        "symbol": "junction"
+      }
+    },
+    {
+      "id": "jret",
+      "position": {
+        "x": 64,
+        "y": 294
+      },
+      "data": {
+        "symbol": "junction"
+      }
+    },
+    {
+      "id": "jv",
+      "position": {
+        "x": 194,
+        "y": 294
+      },
+      "data": {
+        "symbol": "junction"
+      }
+    },
+    {
+      "id": "vessel",
+      "position": {
+        "x": 140,
+        "y": 330
+      },
+      "data": {
+        "symbol": "expansion_vessel",
+        "label": {
+          "en": "Expansion vessel",
+          "de": "Ausdehnungsgefäß"
+        },
+        "explanation": {
+          "en": "Water expands when it warms up. The vessel takes up the extra volume and keeps the pressure stable.",
+          "de": "Wasser dehnt sich beim Erwärmen aus. Das Gefäß nimmt das zusätzliche Volumen auf und hält den Druck stabil."
+        }
+      }
+    },
+    {
+      "id": "tank",
+      "position": {
+        "x": 300,
+        "y": 440
+      },
+      "data": {
+        "symbol": "dhw_tank",
+        "label": {
+          "en": "Hot-water tank",
+          "de": "Warmwasserspeicher"
+        },
+        "detail": {
+          "en": "Indirect, with coil",
+          "de": "Indirekt, mit Heizwendel"
+        },
+        "explanation": {
+          "en": "The tank stores drinking water. Heating water flows through a coil inside and heats it. Drinking water and heating water never mix.",
+          "de": "Der Speicher bevorratet Trinkwasser. Heizwasser fließt durch eine Wendel im Inneren und erwärmt es. Trinkwasser und Heizwasser mischen sich nie."
+        }
+      }
+    },
+    {
+      "id": "taps",
+      "position": {
+        "x": 540,
+        "y": 432
+      },
+      "data": {
+        "symbol": "tap",
+        "label": {
+          "en": "Taps",
+          "de": "Zapfstellen"
+        },
+        "explanation": {
+          "en": "Kitchen, bathroom and shower.",
+          "de": "Küche, Bad und Dusche."
+        }
+      }
+    },
+    {
+      "id": "main",
+      "position": {
+        "x": 540,
+        "y": 488
+      },
+      "data": {
+        "symbol": "box",
+        "label": {
+          "en": "Cold water main",
+          "de": "Kaltwasseranschluss"
+        },
+        "explanation": {
+          "en": "The mains water supply of the house.",
+          "de": "Der Trinkwasseranschluss des Hauses."
+        }
+      },
+      "width": 120,
+      "height": 48
+    }
+  ],
+  "edges": [
+    {
+      "id": "prim",
+      "source": "boiler",
+      "sourceHandle": "r",
+      "target": "pb",
+      "targetHandle": "in",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "heat",
+          "dhw"
+        ],
+        "points": [],
+        "markers": [
+          {
+            "id": "m1",
+            "t": 0.5,
+            "label": "1",
+            "name": {
+              "en": "Safety valve and air vent",
+              "de": "Sicherheitsventil und Entlüfter"
+            },
+            "explanation": {
+              "en": "The safety valve releases water above about 3 bar. Nothing may shut it off from the heat source. A gauge shows the pressure, and a vent lets trapped air out.",
+              "de": "Das Sicherheitsventil lässt ab etwa 3 bar Wasser ab. Es darf vom Wärmeerzeuger nicht absperrbar sein. Ein Manometer zeigt den Druck, ein Entlüfter lässt eingeschlossene Luft heraus."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Hot heating water from the boiler.",
+          "de": "Heißes Heizwasser vom Kessel."
+        }
+      }
+    },
+    {
+      "id": "prim2",
+      "source": "pb",
+      "sourceHandle": "out",
+      "target": "vw1",
+      "targetHandle": "ab",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "heat",
+          "dhw"
+        ],
+        "points": [],
+        "markers": []
+      }
+    },
+    {
+      "id": "sec1",
+      "source": "vw1",
+      "sourceHandle": "a",
+      "target": "jh",
+      "targetHandle": "l",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "heat"
+        ],
+        "points": [],
+        "markers": []
+      }
+    },
+    {
+      "id": "sec2",
+      "source": "jh",
+      "sourceHandle": "r",
+      "target": "radiators",
+      "targetHandle": "in",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "heat"
+        ],
+        "points": [],
+        "markers": [
+          {
+            "id": "m2",
+            "t": 0.6,
+            "label": "2",
+            "name": {
+              "en": "Thermostatic valves",
+              "de": "Thermostatventile"
+            },
+            "explanation": {
+              "en": "Thermostatic valves on each radiator limit the room temperature.",
+              "de": "Thermostatventile an jedem Heizkörper begrenzen die Raumtemperatur."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Boiler water straight to the radiators.",
+          "de": "Kesselwasser direkt zu den Heizkörpern."
+        }
+      }
+    },
+    {
+      "id": "mix1",
+      "source": "jh",
+      "sourceHandle": "t",
+      "target": "mixer",
+      "targetHandle": "hot",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "heat"
+        ],
+        "points": [
+          [
+            450.0,
+            -20.0
+          ]
+        ],
+        "markers": [],
+        "explanation": {
+          "en": "Boiler water for the floor heating circuit.",
+          "de": "Kesselwasser für den Fußbodenheizkreis."
+        }
+      }
+    },
+    {
+      "id": "mix2",
+      "source": "mixer",
+      "sourceHandle": "mix",
+      "target": "pc2",
+      "targetHandle": "in",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "heat"
+        ],
+        "points": [],
+        "markers": []
+      }
+    },
+    {
+      "id": "mix3",
+      "source": "pc2",
+      "sourceHandle": "out",
+      "target": "ufh",
+      "targetHandle": "in",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "heat"
+        ],
+        "points": [],
+        "markers": [
+          {
+            "id": "m3",
+            "t": 0.25,
+            "label": "3",
+            "name": {
+              "en": "Floor flow sensor",
+              "de": "Vorlauffühler Fußboden"
+            },
+            "explanation": {
+              "en": "Measures the mixed water. The control moves the mixing valve until the temperature fits.",
+              "de": "Misst das gemischte Wasser. Die Regelung verstellt den Mischer, bis die Temperatur passt."
+            }
+          },
+          {
+            "id": "m4",
+            "t": 0.65,
+            "label": "4",
+            "name": {
+              "en": "Floor temperature limiter",
+              "de": "Temperaturwächter Fußboden"
+            },
+            "explanation": {
+              "en": "Switches off the pump of this circuit if the flow water gets too hot for the screed.",
+              "de": "Schaltet die Pumpe dieses Kreises ab, wenn das Vorlaufwasser für den Estrich zu heiß wird."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Mixed, cooler water into the floor.",
+          "de": "Gemischtes, kühleres Wasser in den Boden."
+        }
+      }
+    },
+    {
+      "id": "mixret",
+      "source": "ufh",
+      "sourceHandle": "out",
+      "target": "jby",
+      "targetHandle": "r",
+      "data": {
+        "kind": "return",
+        "modes": [
+          "heat"
+        ],
+        "points": [
+          [
+            765.0,
+            40.0
+          ]
+        ],
+        "markers": []
+      }
+    },
+    {
+      "id": "bypass",
+      "source": "jby",
+      "sourceHandle": "t",
+      "target": "mixer",
+      "targetHandle": "cold",
+      "data": {
+        "kind": "return",
+        "modes": [
+          "heat"
+        ],
+        "points": [],
+        "markers": [],
+        "explanation": {
+          "en": "Part of the cool return water goes back to the mixing valve.",
+          "de": "Ein Teil des kühlen Rücklaufwassers geht zurück zum Mischer."
+        }
+      }
+    },
+    {
+      "id": "mixret2",
+      "source": "jby",
+      "sourceHandle": "l",
+      "target": "jr",
+      "targetHandle": "t",
+      "data": {
+        "kind": "return",
+        "modes": [
+          "heat"
+        ],
+        "points": [
+          [
+            480.0,
+            40.0
+          ]
+        ],
+        "markers": [],
+        "explanation": {
+          "en": "The rest of the floor return flows back.",
+          "de": "Der Rest des Fußbodenrücklaufs fließt zurück."
+        }
+      }
+    },
+    {
+      "id": "ret",
+      "source": "jret",
+      "sourceHandle": "t",
+      "target": "boiler",
+      "targetHandle": "b",
+      "data": {
+        "kind": "return",
+        "modes": [
+          "heat",
+          "dhw"
+        ],
+        "points": [],
+        "markers": [
+          {
+            "id": "m5",
+            "t": 0.5,
+            "label": "5",
+            "name": {
+              "en": "Filter and magnet",
+              "de": "Filter mit Magnet"
+            },
+            "explanation": {
+              "en": "A dirt filter with a magnet catches sludge and rust before they reach the heat source.",
+              "de": "Ein Schmutzfilter mit Magnet fängt Schlamm und Rost ab, bevor sie den Wärmeerzeuger erreichen."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Cool water back to the heat source.",
+          "de": "Abgekühltes Wasser zurück zum Wärmeerzeuger."
+        }
+      }
+    },
+    {
+      "id": "ret2",
+      "source": "jv",
+      "sourceHandle": "l",
+      "target": "jret",
+      "targetHandle": "r",
+      "data": {
+        "kind": "return",
+        "modes": [
+          "heat"
+        ],
+        "points": [],
+        "markers": []
+      }
+    },
+    {
+      "id": "exp",
+      "source": "vessel",
+      "sourceHandle": "p",
+      "target": "jv",
+      "targetHandle": "b",
+      "data": {
+        "kind": "other",
+        "modes": [],
+        "points": [],
+        "markers": []
+      }
+    },
+    {
+      "id": "secret",
+      "source": "radiators",
+      "sourceHandle": "out",
+      "target": "jr",
+      "targetHandle": "r",
+      "data": {
+        "kind": "return",
+        "modes": [
+          "heat"
+        ],
+        "points": [
+          [
+            690.0,
+            300.0
+          ]
+        ],
+        "markers": [],
+        "explanation": {
+          "en": "Cool water from the radiators.",
+          "de": "Abgekühltes Wasser aus den Heizkörpern."
+        }
+      }
+    },
+    {
+      "id": "secret2",
+      "source": "jr",
+      "sourceHandle": "l",
+      "target": "jv",
+      "targetHandle": "r",
+      "data": {
+        "kind": "return",
+        "modes": [
+          "heat"
+        ],
+        "points": [],
+        "markers": []
+      }
+    },
+    {
+      "id": "hot",
+      "source": "tank",
+      "sourceHandle": "hot",
+      "target": "taps",
+      "targetHandle": "in",
+      "data": {
+        "kind": "dhw",
+        "modes": [
+          "heat",
+          "dhw"
+        ],
+        "points": [],
+        "markers": [],
+        "explanation": {
+          "en": "Hot drinking water to the taps.",
+          "de": "Warmes Trinkwasser zu den Zapfstellen."
+        }
+      }
+    },
+    {
+      "id": "cold",
+      "source": "main",
+      "sourceHandle": "l",
+      "target": "tank",
+      "targetHandle": "cold",
+      "data": {
+        "kind": "cold",
+        "modes": [
+          "heat",
+          "dhw"
+        ],
+        "points": [],
+        "markers": [
+          {
+            "id": "m6",
+            "t": 0.5,
+            "label": "6",
+            "name": {
+              "en": "Safety group",
+              "de": "Sicherheitsgruppe"
+            },
+            "explanation": {
+              "en": "Safety valve, check valve and shut-off for the cold water inlet of the tank.",
+              "de": "Sicherheitsventil, Rückflussverhinderer und Absperrung im Kaltwasserzulauf des Speichers."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Cold water flows into the bottom of the tank.",
+          "de": "Kaltwasser fließt unten in den Speicher."
+        }
+      }
+    },
+    {
+      "id": "charge",
+      "source": "vw1",
+      "sourceHandle": "b",
+      "target": "tank",
+      "targetHandle": "coil_in",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "dhw"
+        ],
+        "points": [
+          [
+            355,
+            420
+          ],
+          [
+            280,
+            420
+          ],
+          [
+            280,
+            484
+          ]
+        ],
+        "markers": [],
+        "explanation": {
+          "en": "Hot heating water to the coil in the tank.",
+          "de": "Heißes Heizwasser zur Wendel im Speicher."
+        }
+      }
+    },
+    {
+      "id": "chargeret",
+      "source": "tank",
+      "sourceHandle": "coil_out",
+      "target": "jret",
+      "targetHandle": "b",
+      "data": {
+        "kind": "return",
+        "modes": [
+          "dhw"
+        ],
+        "points": [
+          [
+            70,
+            508
+          ]
+        ],
+        "markers": [],
+        "explanation": {
+          "en": "Cooled water from the coil back to the heat source.",
+          "de": "Abgekühltes Wasser von der Wendel zurück zum Wärmeerzeuger."
+        }
+      }
+    }
+  ],
+  "walkthrough": [
+    {
+      "text": {
+        "en": "The boiler heats the water and its pump moves it through the diverter valve.",
+        "de": "Der Kessel erwärmt das Wasser und seine Pumpe fördert es durch das Umschaltventil."
+      },
+      "focus": [
+        "boiler",
+        "pb",
+        "vw1"
+      ],
+      "mode": "heat"
+    },
+    {
+      "text": {
+        "en": "One part flows straight to the radiators.",
+        "de": "Ein Teil fließt direkt zu den Heizkörpern."
+      },
+      "focus": [
+        "jh",
+        "radiators"
+      ],
+      "mode": "heat"
+    },
+    {
+      "text": {
+        "en": "The mixing valve blends the other part with floor return water. PC2 moves it through the floor.",
+        "de": "Der Mischer mischt den anderen Teil mit Fußbodenrücklauf. PC2 fördert ihn durch den Boden."
+      },
+      "focus": [
+        "jh",
+        "mixer",
+        "jby",
+        "pc2",
+        "ufh"
+      ],
+      "mode": "heat"
+    },
+    {
+      "text": {
+        "en": "Both circuits return to the boiler together.",
+        "de": "Beide Kreise fließen gemeinsam zum Kessel zurück."
+      },
+      "focus": [
+        "jr",
+        "jv",
+        "jret",
+        "boiler"
+      ],
+      "mode": "heat"
+    },
+    {
+      "text": {
+        "en": "For hot water VW1 switches to the tank coil. Heating pauses for this time.",
+        "de": "Für Warmwasser schaltet VW1 auf die Speicherwendel. Die Heizung pausiert so lange."
+      },
+      "focus": [
+        "boiler",
+        "pb",
+        "vw1",
+        "tank"
+      ],
+      "mode": "dhw"
+    }
+  ]
+}

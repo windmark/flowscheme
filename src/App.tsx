@@ -1,4 +1,4 @@
-import { Background, ConnectionMode, Controls, ReactFlow, ViewportPortal, type OnEdgesChange, type OnNodesChange, type ReactFlowInstance } from '@xyflow/react'
+import { Background, ConnectionMode, Controls, ReactFlow, useNodesInitialized, useReactFlow, ViewportPortal, type OnEdgesChange, type OnNodesChange, type ReactFlowInstance } from '@xyflow/react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Diagram, PIPE_KINDS, type SymbolId } from './diagram/schema'
 import { EditPanel, SymbolSheet, uid } from './Editor'
@@ -13,6 +13,7 @@ import { History, snapshot } from './history'
 import { initialLang, LangContext, tr, UI, type Lang } from './i18n'
 import { describe, Panel } from './Panel'
 import { loadDiagram, type Collection, type Entry } from './collections'
+import { EntryInfo } from './EntryInfo'
 import { Library } from './Library'
 import { mergeLayouts, type Merged } from './diagram/merge'
 import { badgesOf, CompareInfo, layoutIds, LETTERS } from './Compare'
@@ -33,6 +34,21 @@ function loadSaved(): Diagram {
   }
   localStorage.setItem(EXAMPLE_KEY, EXAMPLE_VERSION)
   return EXAMPLE
+}
+
+/** Shows the whole diagram when another one opens and when the canvas changes its size, for example because the panel grows. */
+function AutoFit({ of }: { of: Diagram | null }) {
+  const { fitView } = useReactFlow()
+  const ready = useNodesInitialized()
+  const ref = useRef<HTMLSpanElement>(null)
+  useEffect(() => {
+    if (!of || !ready) return
+    // React Flow measures the canvas too. The next frame is after that.
+    const fit = new ResizeObserver(() => requestAnimationFrame(() => fitView({ padding: '4%' })))
+    fit.observe(ref.current!.closest('.canvas')!)
+    return () => fit.disconnect()
+  }, [of, ready, fitView])
+  return <span ref={ref} hidden />
 }
 
 export default function App() {
@@ -85,7 +101,6 @@ export default function App() {
           setShared(true)
           setEditing(false)
           select(null)
-          setTimeout(() => rf.current?.fitView())
         })
         .catch((e) =>
           alert(e instanceof LinkError && e.message !== 'broken' ? `${tr(UI.invalidLink, lang)} ${e.message}` : tr(UI.brokenLink, lang)),
@@ -119,7 +134,6 @@ export default function App() {
     setStep(null)
     setSel(null)
     setMode(null)
-    setTimeout(() => rf.current?.fitView())
   }
   const openEntry = (c: Collection, list: Entry[], i: number) =>
     loadDiagram(c, list[i]).then((d) => {
@@ -152,7 +166,6 @@ export default function App() {
     setDoc(d)
     select(null)
     setMode(null)
-    setTimeout(() => rf.current?.fitView())
   }
 
   const importFile = async (file: File) => {
@@ -462,6 +475,7 @@ export default function App() {
                 fitView
                 fitViewOptions={{ padding: '4%' }}
               >
+                <AutoFit of={editing || step !== null ? null : doc} />
                 <Background />
                 <Controls showInteractive={false} />
                 {/* Inside the viewport, so image export copies the arrowheads too. */}
@@ -481,7 +495,7 @@ export default function App() {
               {adding && <SymbolSheet onPick={addNode} onClose={() => setAdding(false)} />}
             </main>
             <section className={`sheet-panel${panelOpen ? '' : ' collapsed'}`}>
-              <button className="sheet-toggle" aria-expanded={panelOpen} onClick={() => (setPanelOpen(!panelOpen), setTimeout(() => rf.current?.fitView({ padding: '4%', duration: 200 })))}>
+              <button className="sheet-toggle" aria-expanded={panelOpen} onClick={() => setPanelOpen(!panelOpen)}>
                 <span className="grip" aria-hidden="true" />
                 <span className="sheet-title">{panelOpen ? t('hidePanel') : panelSummary}</span>
                 <span aria-hidden="true">{panelOpen ? '⌄' : '⌃'}</span>
@@ -514,6 +528,13 @@ export default function App() {
                   }
                   tour={step === null ? undefined : { step, goTo }}
                 >
+                  {browse && !sel && step === null && (
+                    <>
+                      <h2>{tr(browse.list[browse.i].title, lang)}</h2>
+                      <p>{tr(browse.list[browse.i].summary, lang)}</p>
+                      <EntryInfo e={browse.list[browse.i]} />
+                    </>
+                  )}
                   {compare && <CompareInfo merged={compare.merged} entries={compare.entries} select={select} />}
                 </Panel>
               )}

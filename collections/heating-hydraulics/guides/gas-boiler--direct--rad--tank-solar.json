@@ -1,0 +1,46 @@
+{
+  "status": "draft",
+  "prevalence": "common",
+  "upside": {
+    "en": "Sun covers a large part of hot water, mostly in summer.",
+    "de": "Die Sonne deckt einen großen Teil des Warmwassers, vor allem im Sommer."
+  },
+  "downside": {
+    "en": "Extra pipes to the roof and regular checks of the solar fluid.",
+    "de": "Zusätzliche Rohre zum Dach und regelmäßige Prüfung der Solarflüssigkeit."
+  },
+  "fitsWhen": [
+    {
+      "en": "The roof has a sunny area and hot water use is regular.",
+      "de": "Das Dach hat eine sonnige Fläche und Warmwasser wird regelmäßig gebraucht."
+    }
+  ],
+  "avoidWhen": [
+    {
+      "en": "PV with an electric hot-water solution is cheaper for this house.",
+      "de": "Eine PV-Anlage mit elektrischer Warmwasserlösung ist für dieses Haus günstiger."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Vitodens with bivalent tank, direct and mixed circuit",
+      "ref": "Viessmann 4802633_2302_04",
+      "url": "https://community.viessmann.de/viessmann/attachments/viessmann/customers-gas/97804/1/4802633_2302_04.pdf"
+    },
+    {
+      "title": "Funktionsweise von Solarspeichern",
+      "ref": "BauNetz Wissen",
+      "url": "https://www.baunetzwissen.de/solar/fachwissen/solarspeicher/funktionsweise-von-solarspeichern-165856"
+    },
+    {
+      "title": "Solarthermie brochure",
+      "ref": "Verbraucherzentrale RLP",
+      "url": "https://verbraucherzentrale-rlp.de/node/54932"
+    },
+    {
+      "title": "Faktenblatt Solarwärme",
+      "ref": "BSW-Solar, 2025",
+      "url": "https://www.solarwirtschaft.de/datawall/uploads/2025/10/BSW-Solar_Faktenblatt_Solarwaerme.pdf"
+    }
+  ]
+}

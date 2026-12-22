@@ -1,0 +1,41 @@
+{
+  "status": "draft",
+  "prevalence": "common",
+  "upside": {
+    "en": "Two temperatures with few parts.",
+    "de": "Zwei Temperaturen mit wenigen Bauteilen."
+  },
+  "downside": {
+    "en": "The two pumps can disturb each other if sized badly.",
+    "de": "Die beiden Pumpen können sich bei falscher Auslegung stören."
+  },
+  "fitsWhen": [
+    {
+      "en": "A small floor area joins existing radiators.",
+      "de": "Eine kleine Bodenfläche ergänzt vorhandene Heizkörper."
+    }
+  ],
+  "avoidWhen": [
+    {
+      "en": "The boiler maker requires a separator for this flow rate.",
+      "de": "Der Kesselhersteller verlangt bei diesem Volumenstrom eine hydraulische Weiche."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Vitodens, one circuit without and one with mixer",
+      "ref": "Viessmann 4802633_2302_04",
+      "url": "https://community.viessmann.de/viessmann/attachments/viessmann/customers-gas/97804/1/4802633_2302_04.pdf"
+    },
+    {
+      "title": "3-Wege-Mischer",
+      "ref": "haustechnikdialog SHKwissen 1454",
+      "url": "https://www.haustechnikdialog.de/SHKwissen/1454/3-Wege-Mischer"
+    },
+    {
+      "title": "Wolf hydraulic scheme with mixer circuits",
+      "ref": "Wolf 47-52-014-006",
+      "url": "https://konfig.wolf.eu/hydraulik/resources/pdf/47-52-014-006.pdf"
+    }
+  ]
+}

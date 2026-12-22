@@ -1,6 +1,10 @@
 [
   {
     "id": "hp-air--direct--rad--tank-3way",
+    "name": {
+      "en": "No buffer",
+      "de": "Ohne Puffer"
+    },
     "title": {
       "en": "Heat pump direct to radiators, hot-water tank",
       "de": "Wärmepumpe direkt auf Heizkörper, Warmwasserspeicher"
@@ -18,20 +22,152 @@
     "tags": [
       "monoblock",
       "no-buffer",
-      "reference room",
-      "BWP Leitfaden Hydraulik, Schema 1"
+      "reference room"
     ],
-    "file": "hp-air--direct--rad--tank-3way.json"
+    "file": "hp-air--direct--rad--tank-3way.json",
+    "guide": {
+      "status": "draft",
+      "prevalence": "occasional",
+      "upside": {
+        "en": "Simple and efficient, with no buffer losses and only one pump.",
+        "de": "Einfach und sparsam: keine Pufferverluste und nur eine Pumpe."
+      },
+      "downside": {
+        "en": "The open radiators must always secure enough water flow.",
+        "de": "Offene Heizkörper müssen immer genug Wasserdurchfluss sichern."
+      },
+      "fitsWhen": [
+        {
+          "en": "Several large radiators stay fully open all day.",
+          "de": "Mehrere große Heizkörper bleiben den ganzen Tag voll offen."
+        },
+        {
+          "en": "The house needs only one flow temperature.",
+          "de": "Das Haus braucht nur eine Vorlauftemperatur."
+        }
+      ],
+      "avoidWhen": [
+        {
+          "en": "Most radiator valves close often.",
+          "de": "Die meisten Heizkörperventile schließen oft."
+        },
+        {
+          "en": "The radiators are few or small and hold little water.",
+          "de": "Es gibt wenige oder kleine Heizkörper mit wenig Wasserinhalt."
+        },
+        {
+          "en": "Radiators and floor heating need different temperatures.",
+          "de": "Heizkörper und Fußbodenheizung brauchen verschiedene Temperaturen."
+        }
+      ],
+      "sources": [
+        {
+          "title": "BWP Leitfaden Hydraulik (July 2016)",
+          "ref": "Schema 1, p. 6-7",
+          "url": "https://www.waermepumpe.de/uploads/media/BWP_LF_Hydraulik_final_web.pdf"
+        },
+        {
+          "title": "wp-check360: Einkreis-Hydraulik",
+          "url": "https://wp-check360.de/wissen/n/hydraulik-einkreis"
+        },
+        {
+          "title": "Vaillant aroTHERM plus system installation manual",
+          "ref": "scheme 0020283760",
+          "url": "https://kontakt.vaillant.de/downloads-1/anleitungen-1/arotherm-plus-3/0020292278-01-2547045.pdf"
+        }
+      ]
+    }
+  },
+  {
+    "id": "hp-air--direct--rad--dhw-heat-pump",
+    "name": {
+      "en": "Heating only, own hot-water heat pump",
+      "de": "Nur Heizung, eigene Warmwasser-Wärmepumpe"
+    },
+    "title": {
+      "en": "Heat pump for heating only, separate hot-water heat pump",
+      "de": "Wärmepumpe nur für Heizung, separate Warmwasser-Wärmepumpe"
+    },
+    "summary": {
+      "en": "The main heat pump only heats the rooms. A small heat pump on the hot-water tank heats the water with air from the room it stands in.",
+      "de": "Die große Wärmepumpe heizt nur die Räume. Eine kleine Wärmepumpe auf dem Speicher erwärmt das Wasser mit Luft aus dem Aufstellraum."
+    },
+    "source": "hp-air",
+    "hydraulics": "direct",
+    "emitters": [
+      "rad"
+    ],
+    "dhw": "dhw-heat-pump",
+    "tags": [
+      "monoblock",
+      "no-buffer",
+      "Brauchwasserwärmepumpe",
+      "Warmwasser-Wärmepumpe",
+      "heat pump water heater"
+    ],
+    "file": "hp-air--direct--rad--dhw-heat-pump.json",
+    "guide": {
+      "status": "draft",
+      "prevalence": "rare",
+      "upside": {
+        "en": "Heating never pauses or runs hotter for hot water.",
+        "de": "Die Heizung pausiert nie und läuft nicht heißer für Warmwasser."
+      },
+      "downside": {
+        "en": "A second compressor costs money, space and service.",
+        "de": "Ein zweiter Verdichter kostet Geld, Platz und Wartung."
+      },
+      "fitsWhen": [
+        {
+          "en": "The basement is frost-free and has waste heat.",
+          "de": "Der Keller ist frostfrei und hat Abwärme."
+        },
+        {
+          "en": "A working hot-water heat pump already exists.",
+          "de": "Eine funktionierende Warmwasser-Wärmepumpe ist schon vorhanden."
+        }
+      ],
+      "avoidWhen": [
+        {
+          "en": "The unit would take air from heated living space.",
+          "de": "Das Gerät würde Luft aus beheizten Räumen nutzen."
+        },
+        {
+          "en": "A new heating heat pump could easily make the hot water too.",
+          "de": "Eine neue Heizungs-Wärmepumpe könnte das Warmwasser leicht mitmachen."
+        }
+      ],
+      "sources": [
+        {
+          "title": "BWP Leitfaden Hydraulik (July 2016)",
+          "ref": "Schema 1, p. 6-7",
+          "url": "https://www.diekaelte.de/sites/default/files/ulmer/file_725238.pdf"
+        },
+        {
+          "title": "co2online: Warmwasser-Wärmepumpe",
+          "ref": "FAQ zwei Wärmepumpen",
+          "url": "https://www.co2online.de/modernisieren-und-bauen/waermepumpe/warmwasser-waermepumpe/"
+        },
+        {
+          "title": "Verbraucherzentrale: Warmwasser mit Wärmepumpe",
+          "url": "https://www.verbraucherzentrale.de/wissen/energie/heizen-und-warmwasser/wie-erzeuge-ich-warmwasser-wenn-ich-mit-einer-waermepumpe-heize-114880"
+        }
+      ]
+    }
   },
   {
     "id": "hp-air--direct--ufh--tank-3way",
+    "name": {
+      "en": "No buffer, floor heating",
+      "de": "Ohne Puffer, Fußbodenheizung"
+    },
     "title": {
       "en": "Heat pump direct to floor heating, hot-water tank",
       "de": "Wärmepumpe direkt auf Fußbodenheizung, Warmwasserspeicher"
     },
     "summary": {
-      "en": "No buffer. The floor heating has a large water volume and works as the buffer. Cooling through the floor is possible.",
-      "de": "Kein Puffer. Die Fußbodenheizung hat viel Wasserinhalt und wirkt selbst als Puffer. Kühlen über den Boden ist möglich."
+      "en": "No buffer. Open floor loops hold much water and act as the buffer. Cooling through the floor is possible.",
+      "de": "Kein Puffer. Offene Fußbodenkreise enthalten viel Wasser und wirken als Puffer. Kühlen über den Boden ist möglich."
     },
     "source": "hp-air",
     "hydraulics": "direct",
@@ -44,13 +180,213 @@
       "no-buffer",
       "cooling",
       "floor heating",
-      "Fußbodenheizung",
-      "BWP Leitfaden Hydraulik, Schema 1"
+      "Fußbodenheizung"
     ],
-    "file": "hp-air--direct--ufh--tank-3way.json"
+    "file": "hp-air--direct--ufh--tank-3way.json",
+    "guide": {
+      "status": "draft",
+      "prevalence": "common",
+      "upside": {
+        "en": "Very efficient and simple: the floor itself stores the heat.",
+        "de": "Sehr sparsam und einfach: Der Boden speichert selbst die Wärme."
+      },
+      "downside": {
+        "en": "Room-by-room control is limited because loops must stay open.",
+        "de": "Die Regelung je Raum ist begrenzt, weil Kreise offen bleiben müssen."
+      },
+      "fitsWhen": [
+        {
+          "en": "The whole house has floor heating.",
+          "de": "Das ganze Haus hat Fußbodenheizung."
+        },
+        {
+          "en": "Large loops can stay open without room thermostats closing them.",
+          "de": "Große Kreise können offen bleiben, ohne dass Raumthermostate sie schließen."
+        }
+      ],
+      "avoidWhen": [
+        {
+          "en": "Room thermostats can close almost all loops.",
+          "de": "Raumthermostate können fast alle Kreise schließen."
+        },
+        {
+          "en": "Some rooms have radiators that need hotter water.",
+          "de": "Einige Räume haben Heizkörper, die wärmeres Wasser brauchen."
+        }
+      ],
+      "sources": [
+        {
+          "title": "BWP Leitfaden Hydraulik (July 2016)",
+          "ref": "Schema 1, p. 6-7",
+          "url": "https://www.waermepumpe.de/uploads/media/BWP_LF_Hydraulik_final_web.pdf"
+        },
+        {
+          "title": "Wolf planning information, monoblock heat pump FHA",
+          "ref": "p. 24-25, configuration 01 p. 69-70",
+          "url": "https://www.heima24.de/shop/images/products/media/plan-wolf-fha-monoblock.pdf"
+        },
+        {
+          "title": "Viessmann planning manual Vitocal 250-A",
+          "ref": "about p. 164 and 179",
+          "url": "https://media.selfio.de/downloads/pdf/Planungsanleitung-Viessmann-Vitocal-250-A_compressed.pdf"
+        },
+        {
+          "title": "energieplusberatung: Pufferspeicher an der Wärmepumpe",
+          "url": "https://energieplusberatung.de/ratgeber-pufferspeicher-waermepumpe.html"
+        }
+      ]
+    }
+  },
+  {
+    "id": "hp-air--direct--ufh--electric",
+    "name": {
+      "en": "Heating only, electric water heaters",
+      "de": "Nur Heizung, Durchlauferhitzer"
+    },
+    "title": {
+      "en": "Heat pump for heating only, electric instant water heaters",
+      "de": "Wärmepumpe nur für Heizung, Warmwasser mit elektrischen Durchlauferhitzern"
+    },
+    "summary": {
+      "en": "The heat pump only heats the rooms. Electric heaters near the taps warm the drinking water. There is no hot water tank.",
+      "de": "Die Wärmepumpe heizt nur die Räume. Elektrogeräte nahe den Zapfstellen erwärmen das Trinkwasser. Es gibt keinen Warmwasserspeicher."
+    },
+    "source": "hp-air",
+    "hydraulics": "direct",
+    "emitters": [
+      "ufh"
+    ],
+    "dhw": "electric",
+    "tags": [
+      "monoblock",
+      "no-buffer",
+      "instant water heater",
+      "Durchlauferhitzer",
+      "no tank",
+      "ohne Warmwasserspeicher",
+      "Fußbodenheizung"
+    ],
+    "file": "hp-air--direct--ufh--electric.json",
+    "guide": {
+      "status": "draft",
+      "prevalence": "occasional",
+      "upside": {
+        "en": "Cheap to install and no standing losses.",
+        "de": "Günstig im Einbau und ohne Speicherverluste."
+      },
+      "downside": {
+        "en": "Uses several times more power for hot water than a heat pump.",
+        "de": "Braucht für Warmwasser ein Mehrfaches an Strom gegenüber der Wärmepumpe."
+      },
+      "fitsWhen": [
+        {
+          "en": "Taps are far apart and little hot water is used.",
+          "de": "Die Zapfstellen liegen weit auseinander und der Verbrauch ist gering."
+        }
+      ],
+      "avoidWhen": [
+        {
+          "en": "A family uses much hot water.",
+          "de": "Eine Familie braucht viel Warmwasser."
+        },
+        {
+          "en": "The house connection cannot supply the heaters.",
+          "de": "Der Hausanschluss kann die Geräte nicht versorgen."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Factsheet Trinkwarmwasserkonzepte",
+          "ref": "Umweltbundesamt, sections 3.2.2 and 3.3",
+          "url": "https://www.umweltbundesamt.de/sites/default/files/medien/11850/publikationen/factsheet_trinkwarmwasserkonzepte.pdf"
+        },
+        {
+          "title": "Wie erzeuge ich Warmwasser, wenn ich mit einer Wärmepumpe heize?",
+          "ref": "Verbraucherzentrale NRW",
+          "url": "https://www.verbraucherzentrale.nrw/wissen/energie/heizen-und-warmwasser/wie-erzeuge-ich-warmwasser-wenn-ich-mit-einer-waermepumpe-heize-114880"
+        }
+      ]
+    }
+  },
+  {
+    "id": "hp-air--direct--rad-ufh--tank-3way",
+    "name": {
+      "en": "No buffer, radiators and floor heating",
+      "de": "Ohne Puffer, Heizkörper und Fußbodenheizung"
+    },
+    "title": {
+      "en": "Heat pump direct to radiators and floor heating, one temperature",
+      "de": "Wärmepumpe direkt auf Heizkörper und Fußbodenheizung, eine Temperatur"
+    },
+    "summary": {
+      "en": "Radiators and floor loops share one circuit and one flow temperature. There is no mixing valve and no second pump.",
+      "de": "Heizkörper und Fußbodenkreise teilen sich einen Kreis und eine Vorlauftemperatur. Es gibt keinen Mischer und keine zweite Pumpe."
+    },
+    "source": "hp-air",
+    "hydraulics": "direct",
+    "emitters": [
+      "rad",
+      "ufh"
+    ],
+    "dhw": "tank-3way",
+    "tags": [
+      "monoblock",
+      "no-buffer",
+      "one heating circuit",
+      "ein Heizkreis",
+      "floor heating",
+      "Fußbodenheizung",
+      "radiators",
+      "Heizkörper"
+    ],
+    "file": "hp-air--direct--rad-ufh--tank-3way.json",
+    "guide": {
+      "status": "draft",
+      "prevalence": "common",
+      "upside": {
+        "en": "Simple and efficient, with few parts.",
+        "de": "Einfach und effizient, mit wenigen Teilen."
+      },
+      "downside": {
+        "en": "Both parts must work with one temperature. Balancing matters a lot.",
+        "de": "Beide müssen mit einer Temperatur auskommen. Der hydraulische Abgleich ist sehr wichtig."
+      },
+      "fitsWhen": [
+        {
+          "en": "The radiators already work with low flow temperature.",
+          "de": "Die Heizkörper kommen mit niedriger Vorlauftemperatur aus."
+        },
+        {
+          "en": "Enough loops stay open all the time.",
+          "de": "Genug Kreise bleiben immer offen."
+        }
+      ],
+      "avoidWhen": [
+        {
+          "en": "The radiators need much hotter water than the floor allows.",
+          "de": "Die Heizkörper brauchen viel heißeres Wasser, als der Boden verträgt."
+        }
+      ],
+      "sources": [
+        {
+          "title": "aroTHERM plus system schematics and wiring notes",
+          "ref": "Vaillant UK 1799366",
+          "url": "https://professional.vaillant.co.uk/downloads/aproducts/renewables-1/arotherm-plus/arotherm-plus-1/quick-guides/all-schematics-wiring-notes-1799366-2626556.pdf"
+        },
+        {
+          "title": "BWP Leitfaden Hydraulik (July 2016)",
+          "ref": "schemes 1-7",
+          "url": "https://www.diekaelte.de/sites/default/files/ulmer/file_725238.pdf"
+        }
+      ]
+    }
   },
   {
     "id": "hp-air--direct-overflow--rad--tank-3way",
+    "name": {
+      "en": "No buffer, with overflow valve",
+      "de": "Ohne Puffer, mit Überströmventil"
+    },
     "title": {
       "en": "Heat pump direct with overflow valve",
       "de": "Wärmepumpe direkt mit Überströmventil"
@@ -72,17 +408,137 @@
       "overflow valve",
       "Überströmventil"
     ],
-    "file": "hp-air--direct-overflow--rad--tank-3way.json"
+    "file": "hp-air--direct-overflow--rad--tank-3way.json",
+    "guide": {
+      "status": "draft",
+      "prevalence": "common",
+      "upside": {
+        "en": "A cheap safeguard for the minimum flow, without a buffer.",
+        "de": "Günstige Absicherung des Mindestdurchflusses ohne Puffer."
+      },
+      "downside": {
+        "en": "An open valve returns warm water and lowers efficiency.",
+        "de": "Ein offenes Ventil führt warmes Wasser zurück und senkt die Effizienz."
+      },
+      "fitsWhen": [
+        {
+          "en": "Some radiators always stay open, and valves close only now and then.",
+          "de": "Einige Heizkörper bleiben immer offen, Ventile schließen nur gelegentlich."
+        },
+        {
+          "en": "The open part of the system holds enough water for defrost.",
+          "de": "Der offene Teil der Anlage enthält genug Wasser zum Abtauen."
+        }
+      ],
+      "avoidWhen": [
+        {
+          "en": "The overflow valve would be open most of the time.",
+          "de": "Das Überströmventil wäre meistens offen."
+        },
+        {
+          "en": "The system holds very little water. Then a buffer is needed.",
+          "de": "Die Anlage enthält sehr wenig Wasser. Dann braucht es einen Puffer."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Vaillant aroTHERM plus system installation manual",
+          "ref": "schemes 0020283760 and 0020199448",
+          "url": "https://kontakt.vaillant.de/downloads-1/anleitungen-1/arotherm-plus-3/0020292278-01-2547045.pdf"
+        },
+        {
+          "title": "BWP Leitfaden Hydraulik (July 2016)",
+          "ref": "Schema 1, p. 6-7",
+          "url": "https://www.waermepumpe.de/uploads/media/BWP_LF_Hydraulik_final_web.pdf"
+        },
+        {
+          "title": "wp-check360: Einkreis-Hydraulik",
+          "url": "https://wp-check360.de/wissen/n/hydraulik-einkreis"
+        }
+      ]
+    }
+  },
+  {
+    "id": "hp-air--heat-exchanger--rad--tank-3way",
+    "name": {
+      "en": "Glycol circuit with heat exchanger",
+      "de": "Glykolkreis mit Wärmetauscher"
+    },
+    "title": {
+      "en": "Heat pump with plate heat exchanger (glycol circuit)",
+      "de": "Wärmepumpe mit Systemtrennung (Glykolkreis und Wärmetauscher)"
+    },
+    "summary": {
+      "en": "Water with antifreeze runs between outdoor unit and house. A plate heat exchanger passes the heat to the heating water.",
+      "de": "Zwischen Außeneinheit und Haus fließt Wasser mit Frostschutz. Ein Plattenwärmetauscher übergibt die Wärme an das Heizwasser."
+    },
+    "source": "hp-air",
+    "hydraulics": "heat-exchanger",
+    "emitters": [
+      "rad"
+    ],
+    "dhw": "tank-3way",
+    "tags": [
+      "monoblock",
+      "glycol",
+      "Glykol",
+      "antifreeze",
+      "Frostschutz",
+      "system separation",
+      "Systemtrennung",
+      "Plattenwärmetauscher"
+    ],
+    "file": "hp-air--heat-exchanger--rad--tank-3way.json",
+    "guide": {
+      "status": "draft",
+      "prevalence": "occasional",
+      "upside": {
+        "en": "Frost safe without draining water.",
+        "de": "Frostsicher ohne Entleeren von Wasser."
+      },
+      "downside": {
+        "en": "The heat pump must run a bit hotter. A second pump uses power.",
+        "de": "Die Wärmepumpe muss etwas heißer laufen. Eine zweite Pumpe braucht Strom."
+      },
+      "fitsWhen": [
+        {
+          "en": "Long outdoor pipes or frequent power cuts make freezing a concern.",
+          "de": "Lange Außenleitungen oder häufige Stromausfälle machen Frost zum Risiko."
+        }
+      ],
+      "avoidWhen": [
+        {
+          "en": "Frost protection valves solve the problem and the maker allows them.",
+          "de": "Frostschutzventile lösen das Problem und der Hersteller erlaubt sie."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Vaillant heat exchanger module VWZ MWT 150 installation manual",
+          "ref": "Vaillant VWZ MWT 150",
+          "url": "https://midsummerwholesale.co.uk/pdfs/vaillantheatexchangermodule.pdf"
+        },
+        {
+          "title": "aroTHERM plus system schematics and wiring notes",
+          "ref": "Vaillant UK 1799366",
+          "url": "https://professional.vaillant.co.uk/downloads/aproducts/renewables-1/arotherm-plus/arotherm-plus-1/quick-guides/all-schematics-wiring-notes-1799366-2626556.pdf"
+        }
+      ]
+    }
   },
   {
     "id": "hp-air--buffer-series-return--rad--tank-3way",
+    "name": {
+      "en": "Series buffer in the return",
+      "de": "Reihenpuffer im Rücklauf"
+    },
     "title": {
       "en": "Heat pump with series buffer in the return, radiators",
       "de": "Wärmepumpe mit Reihenpuffer im Rücklauf, Heizkörper"
     },
     "summary": {
-      "en": "One pump, no second circuit. The buffer in the return adds water volume for defrost and fewer starts. Popular in forums for radiator systems.",
-      "de": "Eine Pumpe, kein zweiter Kreis. Der Puffer im Rücklauf bringt Wasservolumen für das Abtauen und weniger Starts. In Foren beliebt für Heizkörperanlagen."
+      "en": "One pump only. The buffer in the return adds water for defrost and fewer starts. An overflow valve secures the minimum flow.",
+      "de": "Nur eine Pumpe. Der Puffer im Rücklauf bringt Wasser für das Abtauen und weniger Starts. Ein Überströmventil sichert den Mindestvolumenstrom."
     },
     "source": "hp-air",
     "hydraulics": "buffer-series-return",
@@ -93,20 +549,76 @@
     "tags": [
       "monoblock",
       "series buffer",
-      "Reihenpuffer",
-      "BWP Leitfaden Hydraulik, Schema 2"
+      "Reihenpuffer"
     ],
-    "file": "hp-air--buffer-series-return--rad--tank-3way.json"
+    "file": "hp-air--buffer-series-return--rad--tank-3way.json",
+    "guide": {
+      "status": "draft",
+      "prevalence": "common",
+      "upside": {
+        "en": "More water in the system, without mixing and without a second pump.",
+        "de": "Mehr Wasser in der Anlage, ohne Vermischung und ohne zweite Pumpe."
+      },
+      "downside": {
+        "en": "It needs space and money, and alone does not secure flow.",
+        "de": "Er braucht Platz und Geld und sichert allein nicht den Durchfluss."
+      },
+      "fitsWhen": [
+        {
+          "en": "The radiator system holds too little water.",
+          "de": "Die Heizkörperanlage enthält zu wenig Wasser."
+        },
+        {
+          "en": "Some radiators stay open, or an overflow valve is fitted.",
+          "de": "Einige Heizkörper bleiben offen, oder es gibt ein Überströmventil."
+        }
+      ],
+      "avoidWhen": [
+        {
+          "en": "Radiators and floor heating need separate circuits and pumps.",
+          "de": "Heizkörper und Fußbodenheizung brauchen getrennte Kreise und Pumpen."
+        },
+        {
+          "en": "The open radiators already hold enough water.",
+          "de": "Die offenen Heizkörper enthalten schon genug Wasser."
+        }
+      ],
+      "sources": [
+        {
+          "title": "DUH Factsheet 7: heat pumps with buffer, solar, heat recovery",
+          "ref": "Abb. 3",
+          "url": "https://www.duh.de/fileadmin/user_upload/download/Projektinformation/Energieeffizienz/W%C3%A4rmepumpen/Factsheet_7_Ratgeber_f%C3%BCr_W%C3%A4rmepumpen_Kopplung_mit_Pufferspeicher_Solarthermie_W%C3%A4rmer%C3%BCckgewinnung.pdf"
+        },
+        {
+          "title": "BWP Leitfaden Hydraulik (July 2016)",
+          "ref": "Schema 2, p. 8-9",
+          "url": "https://www.waermepumpe.de/uploads/media/BWP_LF_Hydraulik_final_web.pdf"
+        },
+        {
+          "title": "Wolf planning information, monoblock heat pump FHA",
+          "ref": "p. 24-25, configuration 01 p. 69-70",
+          "url": "https://www.heima24.de/shop/images/products/media/plan-wolf-fha-monoblock.pdf"
+        },
+        {
+          "title": "energieplusberatung: Pufferspeicher an der Wärmepumpe",
+          "url": "https://energieplusberatung.de/ratgeber-pufferspeicher-waermepumpe.html"
+        }
+      ]
+    }
   },
   {
     "id": "hp-air--buffer-series-return--ufh--tank-3way",
+    "name": {
+      "en": "Series buffer in the return, floor heating",
+      "de": "Reihenpuffer im Rücklauf, Fußbodenheizung"
+    },
     "title": {
       "en": "Heat pump with series buffer in the return, floor heating",
       "de": "Wärmepumpe mit Reihenpuffer im Rücklauf, Fußbodenheizung"
     },
     "summary": {
-      "en": "One pump, no second circuit. Used when the floor heating has room thermostats that can close many loops.",
-      "de": "Eine Pumpe, kein zweiter Kreis. Für Fußbodenheizungen mit Raumthermostaten, die viele Kreise schließen können."
+      "en": "One pump only. For floor heating with room thermostats that can close many loops. An overflow valve secures the minimum flow.",
+      "de": "Nur eine Pumpe. Für Fußbodenheizungen mit Raumthermostaten, die viele Kreise schließen können. Ein Überströmventil sichert den Mindestvolumenstrom."
     },
     "source": "hp-air",
     "hydraulics": "buffer-series-return",
@@ -121,17 +633,70 @@
       "floor heating",
       "Fußbodenheizung"
     ],
-    "file": "hp-air--buffer-series-return--ufh--tank-3way.json"
+    "file": "hp-air--buffer-series-return--ufh--tank-3way.json",
+    "guide": {
+      "status": "draft",
+      "prevalence": "occasional",
+      "upside": {
+        "en": "Extra water for defrost and fewer starts, with one pump.",
+        "de": "Zusätzliches Wasser zum Abtauen und weniger Starts, mit einer Pumpe."
+      },
+      "downside": {
+        "en": "A buffer and overflow valve add cost and need space.",
+        "de": "Puffer und Überströmventil kosten Geld und Platz."
+      },
+      "fitsWhen": [
+        {
+          "en": "The open floor loops hold too little water.",
+          "de": "Die offenen Fußbodenkreise enthalten zu wenig Wasser."
+        },
+        {
+          "en": "Room thermostats stay, and an overflow valve is fitted.",
+          "de": "Raumthermostate bleiben, und ein Überströmventil wird eingebaut."
+        }
+      ],
+      "avoidWhen": [
+        {
+          "en": "Large floor loops stay open anyway.",
+          "de": "Große Fußbodenkreise bleiben ohnehin offen."
+        },
+        {
+          "en": "The quote has closing thermostats but no overflow valve.",
+          "de": "Das Angebot hat schließende Thermostate, aber kein Überströmventil."
+        }
+      ],
+      "sources": [
+        {
+          "title": "DUH Factsheet 7: heat pumps with buffer, solar, heat recovery",
+          "ref": "Abb. 3",
+          "url": "https://www.duh.de/fileadmin/user_upload/download/Projektinformation/Energieeffizienz/W%C3%A4rmepumpen/Factsheet_7_Ratgeber_f%C3%BCr_W%C3%A4rmepumpen_Kopplung_mit_Pufferspeicher_Solarthermie_W%C3%A4rmer%C3%BCckgewinnung.pdf"
+        },
+        {
+          "title": "BWP Leitfaden Hydraulik (July 2016)",
+          "ref": "Schema 2, p. 8-9",
+          "url": "https://www.waermepumpe.de/uploads/media/BWP_LF_Hydraulik_final_web.pdf"
+        },
+        {
+          "title": "Wolf planning information, monoblock heat pump FHA",
+          "ref": "p. 24-25, configuration 01 p. 69-70",
+          "url": "https://www.heima24.de/shop/images/products/media/plan-wolf-fha-monoblock.pdf"
+        }
+      ]
+    }
   },
   {
     "id": "hp-air--buffer-series-flow--rad--tank-3way",
+    "name": {
+      "en": "Series buffer in the flow",
+      "de": "Reihenpuffer im Vorlauf"
+    },
     "title": {
       "en": "Heat pump with series buffer in the flow, radiators",
       "de": "Wärmepumpe mit Reihenpuffer im Vorlauf, Heizkörper"
     },
     "summary": {
-      "en": "One pump, no second circuit. The warm buffer in the flow softens the temperature drop during defrost.",
-      "de": "Eine Pumpe, kein zweiter Kreis. Der warme Puffer im Vorlauf mildert beim Abtauen den Temperaturabfall."
+      "en": "One pump only. The warm buffer in the flow gives water for defrost. An overflow valve secures the minimum flow.",
+      "de": "Nur eine Pumpe. Der warme Puffer im Vorlauf liefert Wasser für das Abtauen. Ein Überströmventil sichert den Mindestvolumenstrom."
     },
     "source": "hp-air",
     "hydraulics": "buffer-series-flow",
@@ -144,10 +709,56 @@
       "series buffer",
       "Reihenpuffer"
     ],
-    "file": "hp-air--buffer-series-flow--rad--tank-3way.json"
+    "file": "hp-air--buffer-series-flow--rad--tank-3way.json",
+    "guide": {
+      "status": "draft",
+      "prevalence": "occasional",
+      "upside": {
+        "en": "Stored warm water secures defrost and softens the temperature drop.",
+        "de": "Gespeichertes warmes Wasser sichert das Abtauen und mildert den Temperaturabfall."
+      },
+      "downside": {
+        "en": "The buffer must warm up before the radiators get full heat.",
+        "de": "Der Puffer muss erst warm werden, bevor die Heizkörper voll heizen."
+      },
+      "fitsWhen": [
+        {
+          "en": "The heat pump maker prescribes a buffer in the flow.",
+          "de": "Der Hersteller schreibt einen Puffer im Vorlauf vor."
+        },
+        {
+          "en": "The radiators hold little water and defrost needs stored heat.",
+          "de": "Die Heizkörper enthalten wenig Wasser, und das Abtauen braucht gespeicherte Wärme."
+        }
+      ],
+      "avoidWhen": [
+        {
+          "en": "The maker's manual shows the buffer in the return only.",
+          "de": "Die Anleitung des Herstellers zeigt den Puffer nur im Rücklauf."
+        },
+        {
+          "en": "All radiator valves can close and no overflow valve is planned.",
+          "de": "Alle Heizkörperventile können schließen, und kein Überströmventil ist geplant."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Dimplex Projektierungshandbuch: Pufferspeicher",
+          "url": "https://dimplex.atlassian.net/wiki/spaces/PRO/pages/3226501123/Pufferspeicher"
+        },
+        {
+          "title": "42watt: Pufferspeicher für Wärmepumpen",
+          "url": "https://42watt.de/magazin/pufferspeicher-fur-warmepumpen"
+        }
+      ]
+    }
   },
   {
     "id": "hp-air--buffer-2pipe--rad--tank-3way",
+    "name": {
+      "en": "2-pipe buffer, second pump",
+      "de": "2-Rohr-Puffer, zweite Pumpe"
+    },
     "title": {
       "en": "Heat pump with 2-pipe buffer (buffer in bypass)",
       "de": "Wärmepumpe mit Parallelpuffer im Bypass (2-Rohr-Anschluss)"
@@ -170,10 +781,57 @@
       "two pumps",
       "Siegenthaler"
     ],
-    "file": "hp-air--buffer-2pipe--rad--tank-3way.json"
+    "file": "hp-air--buffer-2pipe--rad--tank-3way.json",
+    "guide": {
+      "status": "draft",
+      "prevalence": "occasional",
+      "upside": {
+        "en": "Most heat goes straight to the radiators, so the buffer mixes little.",
+        "de": "Die meiste Wärme geht direkt in die Heizkörper, daher mischt der Puffer wenig."
+      },
+      "downside": {
+        "en": "A second pump, a tank and careful pump settings are needed.",
+        "de": "Es braucht eine zweite Pumpe, einen Speicher und sorgfältig eingestellte Pumpen."
+      },
+      "fitsWhen": [
+        {
+          "en": "Radiator valves often close and the heat pump needs a steady flow.",
+          "de": "Heizkörperventile schließen oft und die Wärmepumpe braucht einen gleichmäßigen Durchfluss."
+        },
+        {
+          "en": "Less mixing is wanted than with a 4-pipe buffer.",
+          "de": "Es soll weniger Mischung entstehen als bei einem Puffer mit vier Anschlüssen."
+        }
+      ],
+      "avoidWhen": [
+        {
+          "en": "All radiators stay open and enough water volume exists.",
+          "de": "Alle Heizkörper bleiben offen und es gibt genug Wasservolumen."
+        },
+        {
+          "en": "The installer cannot name a manufacturer scheme or explain the control.",
+          "de": "Der Betrieb kann weder ein Herstellerschema nennen noch die Regelung erklären."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Siegenthaler: Combining heat pumps with buffer tanks",
+          "ref": "PM Magazine",
+          "url": "https://www.pmmag.com/articles/103227-john-siegenthaler-combining-heat-pumps-with-buffer-tanks"
+        },
+        {
+          "title": "HaustechnikDialog SHKwissen: Wärmepumpen-Puffer",
+          "url": "https://www.haustechnikdialog.de/SHKwissen/3464/Waermepumpen-Puffer"
+        }
+      ]
+    }
   },
   {
     "id": "hp-air--buffer-parallel--rad--tank-3way",
+    "name": {
+      "en": "Parallel buffer, second pump",
+      "de": "Parallelpuffer, zweite Pumpe"
+    },
     "title": {
       "en": "Heat pump with parallel buffer, radiators",
       "de": "Wärmepumpe mit Parallelpuffer (Trennpuffer), Heizkörper"
@@ -195,10 +853,142 @@
       "4-pipe",
       "two pumps"
     ],
-    "file": "hp-air--buffer-parallel--rad--tank-3way.json"
+    "file": "hp-air--buffer-parallel--rad--tank-3way.json",
+    "guide": {
+      "status": "draft",
+      "prevalence": "common",
+      "upside": {
+        "en": "Heat pump and radiators each get their own reliable flow.",
+        "de": "Wärmepumpe und Heizkörper bekommen jeweils ihren eigenen sicheren Durchfluss."
+      },
+      "downside": {
+        "en": "Mixing in the buffer can raise the heat pump temperature and power use.",
+        "de": "Mischung im Puffer kann die Temperatur der Wärmepumpe und den Stromverbrauch erhöhen."
+      },
+      "fitsWhen": [
+        {
+          "en": "Radiator flow varies a lot because many valves close.",
+          "de": "Der Durchfluss der Heizkörper schwankt stark, weil oft Ventile schließen."
+        },
+        {
+          "en": "The old pipes have an unknown or high flow resistance.",
+          "de": "Die alten Rohre haben einen unbekannten oder hohen Widerstand."
+        }
+      ],
+      "avoidWhen": [
+        {
+          "en": "Radiator valves can stay open and the pipes are suitable for direct operation.",
+          "de": "Die Ventile können offen bleiben und die Rohre eignen sich für den Direktbetrieb."
+        },
+        {
+          "en": "There is little space in the plant room.",
+          "de": "Im Heizraum ist wenig Platz."
+        }
+      ],
+      "sources": [
+        {
+          "title": "BWP Leitfaden Hydraulik (July 2016)",
+          "ref": "Schema 3, p. 10-11",
+          "url": "https://www.diekaelte.de/sites/default/files/ulmer/file_725238.pdf"
+        },
+        {
+          "title": "Viessmann Anlagenschema Vitocal 200-S/200-A",
+          "ref": "4802417_2104_06",
+          "url": "https://community.viessmann.de/viessmann/attachments/viessmann/customers-heatpump-hybrid/44806/2/4802417_2104_06.pdf"
+        },
+        {
+          "title": "VdZ Fachinformation Wärmepumpen",
+          "ref": "p. 7",
+          "url": "https://www.shk-profi.de/download/1918450/VdZ_Waermepumpen_WEB_Einzelseiten.pdf"
+        }
+      ]
+    }
+  },
+  {
+    "id": "hp-air--buffer-parallel--rad--fresh-water-station",
+    "name": {
+      "en": "Buffer with fresh-water station",
+      "de": "Puffer mit Frischwasserstation"
+    },
+    "title": {
+      "en": "Heat pump with buffer and fresh-water station",
+      "de": "Wärmepumpe mit Puffer und Frischwasserstation"
+    },
+    "summary": {
+      "en": "No hot-water tank. A station heats drinking water on demand with heat from the hot top of the buffer. The cooler lower zone feeds the radiators.",
+      "de": "Kein Warmwasserspeicher. Eine Station erwärmt Trinkwasser bei Bedarf mit Wärme aus dem heißen oberen Teil des Puffers. Die kühlere untere Zone versorgt die Heizkörper."
+    },
+    "source": "hp-air",
+    "hydraulics": "buffer-parallel",
+    "emitters": [
+      "rad"
+    ],
+    "dhw": "fresh-water-station",
+    "tags": [
+      "monoblock",
+      "parallel buffer",
+      "Pufferspeicher",
+      "Frischwasserstation",
+      "fresh water station",
+      "hygienic"
+    ],
+    "file": "hp-air--buffer-parallel--rad--fresh-water-station.json",
+    "guide": {
+      "status": "draft",
+      "prevalence": "occasional",
+      "upside": {
+        "en": "Drinking water is heated fresh and not stored warm.",
+        "de": "Trinkwasser wird frisch erwärmt und nicht warm gespeichert."
+      },
+      "downside": {
+        "en": "A hot buffer zone raises power use and the parts cost more.",
+        "de": "Eine heiße Pufferzone erhöht den Stromverbrauch und die Technik kostet mehr."
+      },
+      "fitsWhen": [
+        {
+          "en": "Hot water should not stand in a tank for hygiene reasons.",
+          "de": "Aus Hygienegründen soll kein Warmwasser im Speicher stehen."
+        },
+        {
+          "en": "There is space for a large or divided buffer.",
+          "de": "Es gibt Platz für einen großen oder geteilten Puffer."
+        }
+      ],
+      "avoidWhen": [
+        {
+          "en": "Space is tight or the budget is small.",
+          "de": "Der Platz ist knapp oder das Budget klein."
+        },
+        {
+          "en": "The water is very hard and nobody services the heat exchanger.",
+          "de": "Das Wasser ist sehr hart und niemand wartet den Wärmetauscher."
+        }
+      ],
+      "sources": [
+        {
+          "title": "BWP Leitfaden Hydraulik (July 2016)",
+          "ref": "Schema 7, p. 18-19",
+          "url": "https://www.diekaelte.de/sites/default/files/ulmer/file_725238.pdf"
+        },
+        {
+          "title": "Windhager Hydraulikschemen Evolution",
+          "ref": "S301, p. 20-21",
+          "url": "https://www.windhager.com/fileadmin/PDF_Documents/Landingpage_Waermepumpe/Hydraulikschemen_Evolution.pdf"
+        },
+        {
+          "title": "VdZ Fachinformation Wärmepumpen",
+          "ref": "p. 11",
+          "url": "https://www.shk-profi.de/download/1918450/VdZ_Waermepumpen_WEB_Einzelseiten.pdf"
+        }
+      ]
+    }
   },
   {
     "id": "hp-air--buffer-parallel--rad-ufh--tank-3way",
+    "name": {
+      "en": "Parallel buffer, 2 circuits",
+      "de": "Parallelpuffer, 2 Heizkreise"
+    },
     "title": {
       "en": "Heat pump with parallel buffer, radiators and mixed floor heating",
       "de": "Wärmepumpe mit Parallelpuffer, Heizkörper und gemischte Fußbodenheizung"
@@ -218,13 +1008,60 @@
       "monoblock",
       "parallel buffer",
       "two circuits",
-      "mixing valve",
-      "BWP schema 3"
+      "mixing valve"
     ],
-    "file": "hp-air--buffer-parallel--rad-ufh--tank-3way.json"
+    "file": "hp-air--buffer-parallel--rad-ufh--tank-3way.json",
+    "guide": {
+      "status": "draft",
+      "prevalence": "common",
+      "upside": {
+        "en": "Each circuit gets the temperature it needs.",
+        "de": "Jeder Kreis bekommt die passende Temperatur."
+      },
+      "downside": {
+        "en": "More parts cost more, and the heat pump still follows the radiator temperature.",
+        "de": "Mehr Bauteile kosten mehr, und die Wärmepumpe richtet sich nach den Heizkörpern."
+      },
+      "fitsWhen": [
+        {
+          "en": "The house has radiators and floor heating with different temperatures.",
+          "de": "Das Haus hat Heizkörper und Fußbodenheizung mit verschiedenen Temperaturen."
+        },
+        {
+          "en": "Both circuits need their own pump and control.",
+          "de": "Beide Kreise brauchen eine eigene Pumpe und Regelung."
+        }
+      ],
+      "avoidWhen": [
+        {
+          "en": "The radiators can run at floor heating temperature.",
+          "de": "Die Heizkörper kommen mit der Temperatur der Fußbodenheizung aus."
+        },
+        {
+          "en": "The house has only one kind of heat emitter.",
+          "de": "Das Haus hat nur eine Art von Heizflächen."
+        }
+      ],
+      "sources": [
+        {
+          "title": "BWP Leitfaden Hydraulik (July 2016)",
+          "ref": "Schema 3, p. 10-11",
+          "url": "https://www.diekaelte.de/sites/default/files/ulmer/file_725238.pdf"
+        },
+        {
+          "title": "Viessmann Anlagenschema Vitocal 200-S/200-A",
+          "ref": "4802417_2104_06",
+          "url": "https://community.viessmann.de/viessmann/attachments/viessmann/customers-heatpump-hybrid/44806/2/4802417_2104_06.pdf"
+        }
+      ]
+    }
   },
   {
     "id": "hp-air--separator--rad-ufh--tank-3way",
+    "name": {
+      "en": "Separator, 2 circuits",
+      "de": "Hydraulische Weiche, 2 Heizkreise"
+    },
     "title": {
       "en": "Heat pump with hydraulic separator, two circuits",
       "de": "Wärmepumpe mit hydraulischer Weiche, zwei Heizkreise"
@@ -246,61 +1083,143 @@
       "hydraulische Weiche",
       "two circuits"
     ],
-    "file": "hp-air--separator--rad-ufh--tank-3way.json"
+    "file": "hp-air--separator--rad-ufh--tank-3way.json",
+    "guide": {
+      "status": "draft",
+      "prevalence": "occasional",
+      "upside": {
+        "en": "It separates the pump flows and needs little space.",
+        "de": "Sie trennt die Volumenströme und braucht wenig Platz."
+      },
+      "downside": {
+        "en": "It mixes water and adds no useful volume for defrost.",
+        "de": "Sie mischt Wasser und bringt kein nutzbares Volumen zum Abtauen."
+      },
+      "fitsWhen": [
+        {
+          "en": "Several circuits need their own pumps and enough water volume exists elsewhere.",
+          "de": "Mehrere Kreise brauchen eigene Pumpen und das Wasservolumen ist anderswo vorhanden."
+        },
+        {
+          "en": "The manufacturer shows this separator for the exact heat pump.",
+          "de": "Der Hersteller zeigt diese Weiche für genau diese Wärmepumpe."
+        }
+      ],
+      "avoidWhen": [
+        {
+          "en": "Room valves can close most circuits and defrost water gets scarce.",
+          "de": "Raumventile können die meisten Kreise schließen und zum Abtauen fehlt Wasser."
+        },
+        {
+          "en": "A single circuit can run directly on the heat pump.",
+          "de": "Ein einzelner Kreis kann direkt an der Wärmepumpe laufen."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wolf Planungsunterlage BWL-1",
+          "ref": "p. 16, 25-27",
+          "url": "https://www.heizungsdiscount24.de/pdf/Wolf-BWL-1-12-A-9145391_40_Planungsunterlage-Wolf-BWL-A.pdf"
+        },
+        {
+          "title": "HaustechnikDialog SHKwissen: Wärmepumpen-Puffer",
+          "url": "https://www.haustechnikdialog.de/SHKwissen/3464/Waermepumpen-Puffer"
+        }
+      ]
+    }
   },
   {
-    "id": "hp-air--buffer-parallel--rad--fresh-water-station",
+    "id": "hp-air--combi-tank--rad--combi-tank",
+    "name": {
+      "en": "Combi tank for heating and hot water",
+      "de": "Kombispeicher für Heizung und Warmwasser"
+    },
     "title": {
-      "en": "Heat pump with buffer and fresh-water station",
-      "de": "Wärmepumpe mit Puffer und Frischwasserstation"
+      "en": "Heat pump with combi tank for heating and hot water",
+      "de": "Wärmepumpe mit Kombispeicher für Heizung und Warmwasser"
     },
     "summary": {
-      "en": "No hot-water tank. Drinking water is heated on demand in a plate heat exchanger, with heat from the top of the buffer.",
-      "de": "Kein Warmwasserspeicher. Trinkwasser wird bei Bedarf in einem Plattenwärmetauscher erwärmt, mit Wärme aus dem oberen Teil des Puffers."
+      "en": "One tall tank does both jobs. An inner tank at the top holds drinking water. Heating water around the bottom works as buffer.",
+      "de": "Ein hoher Speicher erfüllt beide Aufgaben. Oben sitzt ein Innenspeicher mit Trinkwasser. Unten dient Heizwasser als Puffer."
     },
     "source": "hp-air",
-    "hydraulics": "buffer-parallel",
+    "hydraulics": "combi-tank",
     "emitters": [
       "rad"
     ],
-    "dhw": "fresh-water-station",
+    "dhw": "combi-tank",
     "tags": [
       "monoblock",
-      "parallel buffer",
-      "Pufferspeicher",
-      "Frischwasserstation",
-      "fresh water station",
-      "hygienic"
+      "combi tank",
+      "tank-in-tank",
+      "Kombispeicher",
+      "Tank-in-Tank",
+      "Kombipuffer",
+      "two valves",
+      "zwei Umschaltventile"
     ],
-    "file": "hp-air--buffer-parallel--rad--fresh-water-station.json"
-  },
-  {
-    "id": "hp-air--direct--rad--dhw-heat-pump",
-    "title": {
-      "en": "Heat pump for heating only, separate hot-water heat pump",
-      "de": "Wärmepumpe nur für Heizung, separate Warmwasser-Wärmepumpe"
-    },
-    "summary": {
-      "en": "The main heat pump only heats the rooms. A small heat pump on the hot-water tank heats the water with air from the room it stands in.",
-      "de": "Die große Wärmepumpe heizt nur die Räume. Eine kleine Wärmepumpe auf dem Speicher erwärmt das Wasser mit Luft aus dem Aufstellraum."
-    },
-    "source": "hp-air",
-    "hydraulics": "direct",
-    "emitters": [
-      "rad"
-    ],
-    "dhw": "dhw-heat-pump",
-    "tags": [
-      "monoblock",
-      "no-buffer",
-      "Brauchwasserwärmepumpe",
-      "Warmwasser-Wärmepumpe",
-      "heat pump water heater"
-    ],
-    "file": "hp-air--direct--rad--dhw-heat-pump.json"
+    "file": "hp-air--combi-tank--rad--combi-tank.json",
+    "guide": {
+      "status": "draft",
+      "prevalence": "occasional",
+      "upside": {
+        "en": "It saves floor space and needs one tank only.",
+        "de": "Das spart Stellfläche und braucht nur einen Speicher."
+      },
+      "downside": {
+        "en": "Mixing between the zones lowers efficiency and hot water comfort.",
+        "de": "Vermischung der Zonen senkt die Effizienz und den Warmwasserkomfort."
+      },
+      "fitsWhen": [
+        {
+          "en": "There is room for only one tank.",
+          "de": "Es ist nur Platz für einen Speicher."
+        },
+        {
+          "en": "Hot water demand is that of a small household.",
+          "de": "Der Warmwasserbedarf entspricht einem kleinen Haushalt."
+        }
+      ],
+      "avoidWhen": [
+        {
+          "en": "Many people shower one after another.",
+          "de": "Viele Personen duschen direkt nacheinander."
+        },
+        {
+          "en": "The quote shows no valve in the return.",
+          "de": "Im Angebot fehlt die Umschaltung im Rücklauf."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Warmwasser mit Wärmepumpen – gute Planung für hygienisch gute Anlagen",
+          "ref": "EnergieSchweiz / OST, 2022, section 3.5",
+          "url": "https://pubdb.bfe.admin.ch/de/publication/download/11170"
+        },
+        {
+          "title": "Viessmann Planungshandbuch Wärmepumpen",
+          "ref": "Viessmann, section Kombispeicher",
+          "url": "https://community.viessmann.de/viessmann/attachments/viessmann/customers-heatpump-hybrid/76669/1/Viessmann%20Planungshandbuch%20waermepumpen_Ladespeicher.pdf"
+        },
+        {
+          "title": "Factsheet Trinkwarmwasserkonzepte",
+          "ref": "Umweltbundesamt, sections 3.2.2 and 3.3",
+          "url": "https://www.umweltbundesamt.de/sites/default/files/medien/11850/publikationen/factsheet_trinkwarmwasserkonzepte.pdf"
+        },
+        {
+          "title": "BWP Leitfaden Hydraulik (July 2016)",
+          "ref": "schemes 1-7",
+          "url": "https://www.diekaelte.de/sites/default/files/ulmer/file_725238.pdf"
+        }
+      ]
+    }
   },
   {
     "id": "hp-air-split--direct--rad--tank-3way",
+    "name": {
+      "en": "No buffer",
+      "de": "Ohne Puffer"
+    },
     "title": {
       "en": "Split heat pump with hydrobox, radiators",
       "de": "Split-Wärmepumpe mit Hydrobox, Heizkörper"
@@ -321,10 +1240,67 @@
       "refrigerant lines",
       "hydrobox"
     ],
-    "file": "hp-air-split--direct--rad--tank-3way.json"
+    "file": "hp-air-split--direct--rad--tank-3way.json",
+    "guide": {
+      "status": "draft",
+      "prevalence": "occasional",
+      "upside": {
+        "en": "Frost cannot damage water pipes outside.",
+        "de": "Frost kann draußen keine Wasserleitungen beschädigen."
+      },
+      "downside": {
+        "en": "Refrigerant pipes need a certified installer.",
+        "de": "Die Kältemittelleitungen brauchen einen zertifizierten Fachbetrieb."
+      },
+      "fitsWhen": [
+        {
+          "en": "No heating water pipe should run outdoors.",
+          "de": "Es soll keine Heizwasserleitung im Freien liegen."
+        },
+        {
+          "en": "Radiator flow is high enough and stays open.",
+          "de": "Der Durchfluss der Heizkörper ist hoch genug und bleibt offen."
+        }
+      ],
+      "avoidWhen": [
+        {
+          "en": "No installer with refrigerant certification is available.",
+          "de": "Kein Betrieb mit Kältemittel-Zertifikat ist verfügbar."
+        },
+        {
+          "en": "Many radiator valves close and no bypass is planned.",
+          "de": "Viele Ventile schließen und es ist keine Überströmung geplant."
+        }
+      ],
+      "sources": [
+        {
+          "title": "BWP Leitfaden Hydraulik (July 2016)",
+          "ref": "Schema 1, p. 6-7",
+          "url": "https://www.diekaelte.de/sites/default/files/ulmer/file_725238.pdf"
+        },
+        {
+          "title": "Daikin Altherma Installer reference guide EHVH/ERGA (split)",
+          "ref": "sections 6.4.3, 7.8.3",
+          "url": "https://www.daikin.co.uk/content/dam/document-library/Installer-reference-guide/heat/air-to-water-heat-pump-low-temperature/EHVH-UD6V,ERGA04-08DVA_4PEN618956-1_Installer%20reference%20guide_English.pdf"
+        },
+        {
+          "title": "Viessmann Anlagenschema Vitocal 200",
+          "ref": "4802415_2102_05",
+          "url": "https://community.viessmann.de/viessmann/attachments/viessmann/customers-heatpump-hybrid/63341/1/4802415_2102_05.pdf"
+        },
+        {
+          "title": "BWP Branchenstudie 2026",
+          "url": "https://www.tab.de/download/2354832/2026-03-30_BWP-Branchenstudie_2026_final.pdf"
+        }
+      ]
+    }
   },
   {
     "id": "hp-ground--direct--ufh--tank-3way",
+    "name": {
+      "en": "No buffer, floor heating",
+      "de": "Ohne Puffer, Fußbodenheizung"
+    },
     "title": {
       "en": "Ground source heat pump, floor heating",
       "de": "Sole-Wärmepumpe (Erdwärme), Fußbodenheizung"
@@ -346,10 +1322,203 @@
       "Sole",
       "no-buffer"
     ],
-    "file": "hp-ground--direct--ufh--tank-3way.json"
+    "file": "hp-ground--direct--ufh--tank-3way.json",
+    "guide": {
+      "status": "draft",
+      "prevalence": "occasional",
+      "upside": {
+        "en": "The ground gives steady heat, so power use is low.",
+        "de": "Das Erdreich liefert gleichmäßige Wärme, daher ist der Stromverbrauch niedrig."
+      },
+      "downside": {
+        "en": "Drilling or digging costs much more than an outdoor unit.",
+        "de": "Bohren oder Graben kostet viel mehr als eine Außeneinheit."
+      },
+      "fitsWhen": [
+        {
+          "en": "The plot allows a borehole or ground collector.",
+          "de": "Das Grundstück erlaubt eine Bohrung oder einen Erdkollektor."
+        },
+        {
+          "en": "The whole house has floor heating with open loops.",
+          "de": "Das ganze Haus hat Fußbodenheizung mit offenen Kreisen."
+        }
+      ],
+      "avoidWhen": [
+        {
+          "en": "Drilling is not permitted or the garden cannot be dug up.",
+          "de": "Bohren ist nicht erlaubt oder der Garten darf nicht aufgegraben werden."
+        },
+        {
+          "en": "Most room thermostats close their loops often.",
+          "de": "Die meisten Raumthermostate schließen ihre Kreise oft."
+        }
+      ],
+      "sources": [
+        {
+          "title": "BWP Leitfaden Hydraulik (July 2016)",
+          "ref": "Schema 1, p. 6-7",
+          "url": "https://www.diekaelte.de/sites/default/files/ulmer/file_725238.pdf"
+        },
+        {
+          "title": "VdZ Fachinformation Wärmepumpen",
+          "url": "https://www.shk-profi.de/download/1918450/VdZ_Waermepumpen_WEB_Einzelseiten.pdf"
+        },
+        {
+          "title": "BWP Branchenstudie 2026",
+          "url": "https://www.tab.de/download/2354832/2026-03-30_BWP-Branchenstudie_2026_final.pdf"
+        }
+      ]
+    }
+  },
+  {
+    "id": "hp-ground--direct-cooling--ufh--tank-3way",
+    "name": {
+      "en": "Passive cooling through the floor",
+      "de": "Passive Kühlung über den Boden"
+    },
+    "title": {
+      "en": "Ground source heat pump with passive cooling",
+      "de": "Sole-Wärmepumpe mit passiver Kühlung"
+    },
+    "summary": {
+      "en": "In summer the cool ground cools the floor through a small heat exchanger. The compressor stays off.",
+      "de": "Im Sommer kühlt das kühle Erdreich den Boden über einen kleinen Wärmetauscher. Der Verdichter bleibt aus."
+    },
+    "source": "hp-ground",
+    "hydraulics": "direct-cooling",
+    "emitters": [
+      "ufh"
+    ],
+    "dhw": "tank-3way",
+    "tags": [
+      "brine",
+      "geothermal",
+      "Erdwärme",
+      "Sole",
+      "passive cooling",
+      "natural cooling",
+      "passive Kühlung",
+      "Natural Cooling",
+      "no-buffer"
+    ],
+    "file": "hp-ground--direct-cooling--ufh--tank-3way.json",
+    "guide": {
+      "status": "draft",
+      "prevalence": "occasional",
+      "upside": {
+        "en": "Cooling with very little power.",
+        "de": "Kühlen mit sehr wenig Strom."
+      },
+      "downside": {
+        "en": "Cooling power is limited. Bath loops and room thermostats need settings.",
+        "de": "Die Kühlleistung ist begrenzt. Bad und Raumthermostate brauchen passende Einstellungen."
+      },
+      "fitsWhen": [
+        {
+          "en": "The house has floor heating and a ground source heat pump.",
+          "de": "Das Haus hat Fußbodenheizung und eine Erdwärmepumpe."
+        }
+      ],
+      "avoidWhen": [
+        {
+          "en": "Strong cooling like an air conditioner is expected.",
+          "de": "Es wird eine Kühlung wie mit Klimaanlage erwartet."
+        },
+        {
+          "en": "The house has radiators only.",
+          "de": "Das Haus hat nur Heizkörper."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Kühlen mit Wärmepumpen",
+          "ref": "Viessmann, figure 5",
+          "url": "https://community.viessmann.de/viessmann/attachments/viessmann/customers-heatpump-hybrid/13864/2/Viessmann%20K%C3%BChlen%20mit%20W%C3%A4rmepumpen.pdf"
+        },
+        {
+          "title": "Auszug Planungsanleitung NC",
+          "ref": "Viessmann planning extract",
+          "url": "https://community.viessmann.de/viessmann/attachments/viessmann/customers-heatpump-hybrid/28345/1/Auszug_Planungsanleitung_Nc300cd60.pdf"
+        }
+      ]
+    }
+  },
+  {
+    "id": "hp-exhaust--direct--ufh--tank-3way",
+    "name": {
+      "en": "Exhaust air, built-in tank",
+      "de": "Abluft, Speicher eingebaut"
+    },
+    "title": {
+      "en": "Exhaust air heat pump with built-in hot water tank",
+      "de": "Abluftwärmepumpe mit eingebautem Warmwasserspeicher"
+    },
+    "summary": {
+      "en": "One indoor cabinet ventilates the house and takes heat from the used air. Tank and switching valve are built in.",
+      "de": "Ein Gerät im Haus lüftet und gewinnt Wärme aus der Abluft. Speicher und Umschaltventil sind eingebaut."
+    },
+    "source": "hp-exhaust",
+    "hydraulics": "direct",
+    "emitters": [
+      "ufh"
+    ],
+    "dhw": "tank-3way",
+    "tags": [
+      "exhaust air",
+      "Abluft",
+      "Abluftwärmepumpe",
+      "ventilation",
+      "Lüftung",
+      "compact unit",
+      "Kompaktgerät",
+      "Fertighaus",
+      "prefab"
+    ],
+    "file": "hp-exhaust--direct--ufh--tank-3way.json",
+    "guide": {
+      "status": "draft",
+      "prevalence": "rare",
+      "upside": {
+        "en": "One device for ventilation, heating and hot water. No outdoor unit.",
+        "de": "Ein Gerät für Lüftung, Heizung und Warmwasser. Keine Außeneinheit."
+      },
+      "downside": {
+        "en": "Heat output is limited by the air flow. Power use can rise in winter.",
+        "de": "Der Luftstrom begrenzt die Leistung. Im Winter kann der Stromverbrauch steigen."
+      },
+      "fitsWhen": [
+        {
+          "en": "The house is very well insulated and airtight.",
+          "de": "Das Haus ist sehr gut gedämmt und luftdicht."
+        }
+      ],
+      "avoidWhen": [
+        {
+          "en": "The house loses much heat. The electric heater would then run often.",
+          "de": "Das Haus verliert viel Wärme. Dann läuft der Heizstab oft."
+        }
+      ],
+      "sources": [
+        {
+          "title": "NIBE F730 installer manual",
+          "ref": "NIBE IH F730",
+          "url": "https://installer.nibe.eu/download/18.c2951eb1802fcbf62d1b060/1652175228709/IH%20F730.pdf"
+        },
+        {
+          "title": "Nibe hat in Deutschland 10.000 Abluft-Wärmepumpen installiert",
+          "ref": "baulinks 2012/1255",
+          "url": "https://www.baulinks.de/webplugin/2012/1255.php4"
+        }
+      ]
+    }
   },
   {
     "id": "hybrid--separator--rad--tank-3way",
+    "name": {
+      "en": "Both on a separator",
+      "de": "Beide an einer Weiche"
+    },
     "title": {
       "en": "Hybrid: heat pump and gas boiler on a separator",
       "de": "Hybrid: Wärmepumpe und Gaskessel an einer hydraulischen Weiche"
@@ -370,10 +1539,62 @@
       "gas boiler",
       "low-loss header"
     ],
-    "file": "hybrid--separator--rad--tank-3way.json"
+    "file": "hybrid--separator--rad--tank-3way.json",
+    "guide": {
+      "status": "draft",
+      "prevalence": "occasional",
+      "upside": {
+        "en": "Both heat sources can work together, each with its own pump.",
+        "de": "Beide Wärmeerzeuger können zusammen arbeiten, jeder mit eigener Pumpe."
+      },
+      "downside": {
+        "en": "Two heat generators and an extra pump need careful adjustment and maintenance.",
+        "de": "Zwei Wärmeerzeuger und eine Zusatzpumpe brauchen genaue Einstellung und Wartung."
+      },
+      "fitsWhen": [
+        {
+          "en": "A working gas boiler stays and a heat pump is added.",
+          "de": "Ein funktionierender Gaskessel bleibt und eine Wärmepumpe kommt dazu."
+        },
+        {
+          "en": "Some radiators need high temperatures on very cold days.",
+          "de": "Einige Heizkörper brauchen an sehr kalten Tagen hohe Temperaturen."
+        }
+      ],
+      "avoidWhen": [
+        {
+          "en": "The heat pump alone can heat the house.",
+          "de": "Die Wärmepumpe kann das Haus allein heizen."
+        },
+        {
+          "en": "No plan shows who guarantees enough water for defrost.",
+          "de": "Kein Plan zeigt, woher beim Abtauen genug Wasser kommt."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wolf Planungsinformation Wärmepumpe im Hybridbetrieb",
+          "ref": "p. 13, 21, 29",
+          "url": "https://www.heizman24.de/media/pdf/a0/ca/aa/Waermepumpe_im_Hybridbetrieb_Planungsinformation_10_2023UrSVtaUIQDAOA.pdf"
+        },
+        {
+          "title": "Viessmann example scheme: Vitocal 200 with gas wall boiler",
+          "ref": "4804074_2111_02",
+          "url": "https://community.viessmann.de/viessmann/attachments/viessmann/customers-heatpump-hybrid/55353/1/4804074_2111_02.pdf"
+        },
+        {
+          "title": "SBZ: Parallele oder serielle Einbindung?",
+          "url": "https://www.sbz-online.de/erneuerbare-energien/parallele-oder-serielle-einbindung"
+        }
+      ]
+    }
   },
   {
     "id": "hybrid--boiler-series--rad--tank-3way",
+    "name": {
+      "en": "Boiler in series after the heat pump",
+      "de": "Kessel in Reihe nach der Wärmepumpe"
+    },
     "title": {
       "en": "Hybrid: gas boiler in series after the heat pump",
       "de": "Hybrid: Gaskessel in Reihe nach der Wärmepumpe"
@@ -394,36 +1615,65 @@
       "gas boiler",
       "series"
     ],
-    "file": "hybrid--boiler-series--rad--tank-3way.json"
-  },
-  {
-    "id": "gas-combi--direct--rad--instant",
-    "title": {
-      "en": "Gas combi boiler, radiators, instant hot water",
-      "de": "Gas-Kombitherme, Heizkörper, Warmwasser im Durchlauf"
-    },
-    "summary": {
-      "en": "One wall-hung unit heats the radiators and the hot water on demand. No hot-water tank.",
-      "de": "Ein Wandgerät heizt die Heizkörper und bereitet Warmwasser bei Bedarf. Kein Warmwasserspeicher."
-    },
-    "source": "gas-combi",
-    "hydraulics": "direct",
-    "emitters": [
-      "rad"
-    ],
-    "dhw": "instant",
-    "tags": [
-      "gas",
-      "combi",
-      "Kombitherme",
-      "Therme",
-      "Durchlauferhitzer",
-      "instant hot water"
-    ],
-    "file": "gas-combi--direct--rad--instant.json"
+    "file": "hybrid--boiler-series--rad--tank-3way.json",
+    "guide": {
+      "status": "draft",
+      "prevalence": "rare",
+      "upside": {
+        "en": "Simple piping with one pump and no separator.",
+        "de": "Einfache Rohre mit einer Pumpe und ohne Weiche."
+      },
+      "downside": {
+        "en": "The boiler gets preheated water and condenses less. All water always passes through it.",
+        "de": "Der Kessel bekommt vorgewärmtes Wasser und nutzt weniger Brennwert. Das Wasser fließt immer durch ihn."
+      },
+      "fitsWhen": [
+        {
+          "en": "The maker of the units approves this series connection.",
+          "de": "Der Hersteller gibt diese Reihenschaltung ausdrücklich frei."
+        },
+        {
+          "en": "The boiler only helps on a few very cold days.",
+          "de": "Der Kessel hilft nur an wenigen sehr kalten Tagen."
+        }
+      ],
+      "avoidWhen": [
+        {
+          "en": "The boiler often runs together with the heat pump.",
+          "de": "Der Kessel läuft oft zusammen mit der Wärmepumpe."
+        },
+        {
+          "en": "The boiler's internal flow resistance is too high for the pump.",
+          "de": "Der Widerstand im Kessel ist zu hoch für die Pumpe."
+        }
+      ],
+      "sources": [
+        {
+          "title": "TGA: Wilming article on hybrid systems (mgt0614)",
+          "url": "https://www.tga-praxis.de/sites/default/files/public/data-fachartikel/mgt0614-r-u-i-wilming_0.pdf"
+        },
+        {
+          "title": "Gebäudeforum factsheet: Wärmepumpe-Hybridsystem",
+          "url": "https://www.gebaeudeforum.de/fileadmin/gebaeudeforum/Downloads/Factsheet/Factsheet_65ProzentEE_10_Waermepumpe-Hybridsystem.pdf"
+        },
+        {
+          "title": "Viessmann scheme: Vitocal 250-A / 200-S",
+          "ref": "4804405_2308_03",
+          "url": "https://community.viessmann.de/viessmann/attachments/viessmann/customers-heatpump-hybrid/121129/1/4804405_2308_03.pdf"
+        },
+        {
+          "title": "Haustechnikdialog SHK-Wissen: Sicherheitsventil",
+          "url": "https://www.haustechnikdialog.de/SHKwissen/1451/Sicherheitsventil"
+        }
+      ]
+    }
   },
   {
     "id": "gas-boiler--direct--rad--tank-3way",
+    "name": {
+      "en": "Diverter valve and tank",
+      "de": "Umschaltventil und Speicher"
+    },
     "title": {
       "en": "Gas boiler with diverter valve and hot-water tank",
       "de": "Gas-Brennwertkessel mit Umschaltventil und Warmwasserspeicher"
@@ -445,10 +1695,62 @@
       "Umschaltventil",
       "oil (same piping)"
     ],
-    "file": "gas-boiler--direct--rad--tank-3way.json"
+    "file": "gas-boiler--direct--rad--tank-3way.json",
+    "guide": {
+      "status": "draft",
+      "prevalence": "common",
+      "upside": {
+        "en": "Simple and proven, with a tank for comfortable hot water.",
+        "de": "Einfach und bewährt, mit Speicher für komfortables Warmwasser."
+      },
+      "downside": {
+        "en": "Heating pauses while the tank loads, and the tank loses some heat.",
+        "de": "Die Heizung pausiert beim Laden, und der Speicher verliert etwas Wärme."
+      },
+      "fitsWhen": [
+        {
+          "en": "The house has radiators on one circuit.",
+          "de": "Das Haus hat Heizkörper an einem Heizkreis."
+        },
+        {
+          "en": "Several people need more hot water than a combi delivers.",
+          "de": "Mehrere Personen brauchen mehr Warmwasser als eine Kombitherme liefert."
+        }
+      ],
+      "avoidWhen": [
+        {
+          "en": "Floor heating and radiators need different temperatures.",
+          "de": "Fußbodenheizung und Heizkörper brauchen verschiedene Temperaturen."
+        },
+        {
+          "en": "There is no room for a tank.",
+          "de": "Für einen Speicher ist kein Platz."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Viessmann scheme: gas wall boiler up to 35 kW",
+          "ref": "4802080_01_1804",
+          "url": "https://community.viessmann.de/viessmann/attachments/viessmann/customers-gas/114274/1/4802080_01_1804.pdf"
+        },
+        {
+          "title": "Viessmann scheme: Vitodens with diverter valve",
+          "ref": "4802645_2302_04",
+          "url": "https://community.viessmann.de/viessmann/attachments/viessmann/customers-gas/97803/1/4802645_2302_04.pdf"
+        },
+        {
+          "title": "Haustechnikdialog SHK-Wissen: Sicherheitsventil",
+          "url": "https://www.haustechnikdialog.de/SHKwissen/1451/Sicherheitsventil"
+        }
+      ]
+    }
   },
   {
     "id": "gas-boiler--direct--rad--tank-pump",
+    "name": {
+      "en": "Two pumps and tank",
+      "de": "Zwei Pumpen und Speicher"
+    },
     "title": {
       "en": "Gas boiler with heating pump and tank charging pump",
       "de": "Gaskessel mit Heizkreispumpe und Speicherladepumpe"
@@ -470,10 +1772,204 @@
       "charging pump",
       "Standkessel"
     ],
-    "file": "gas-boiler--direct--rad--tank-pump.json"
+    "file": "gas-boiler--direct--rad--tank-pump.json",
+    "guide": {
+      "status": "draft",
+      "prevalence": "common",
+      "upside": {
+        "en": "Heating and tank each have their own pump, sized separately.",
+        "de": "Heizung und Speicher haben eigene, passend ausgelegte Pumpen."
+      },
+      "downside": {
+        "en": "Two pumps and check valves are more parts that can fail.",
+        "de": "Zwei Pumpen und Rückschlagventile sind mehr Teile, die ausfallen können."
+      },
+      "fitsWhen": [
+        {
+          "en": "A floor-standing boiler has no built-in diverter valve.",
+          "de": "Ein Standkessel hat kein eingebautes Umschaltventil."
+        },
+        {
+          "en": "The boiler is replaced but tank and pumps stay.",
+          "de": "Der Kessel wird ersetzt, Speicher und Pumpen bleiben."
+        }
+      ],
+      "avoidWhen": [
+        {
+          "en": "A wall boiler already has a built-in diverter valve.",
+          "de": "Eine Wandtherme hat schon ein Umschaltventil."
+        },
+        {
+          "en": "Old uncontrolled pumps would be kept.",
+          "de": "Alte ungeregelte Pumpen sollen weiterlaufen."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Viessmann scheme: gas wall boiler up to 35 kW",
+          "ref": "4802080_01_1804",
+          "url": "https://community.viessmann.de/viessmann/attachments/viessmann/customers-gas/114274/1/4802080_01_1804.pdf"
+        },
+        {
+          "title": "Haustechnikdialog SHK-Wissen: Sicherheitsventil",
+          "url": "https://www.haustechnikdialog.de/SHKwissen/1451/Sicherheitsventil"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gas-boiler--direct--rad--tank-solar",
+    "name": {
+      "en": "Solar hot water, two-coil tank",
+      "de": "Solar-Warmwasser, zwei Wendeln"
+    },
+    "title": {
+      "en": "Gas boiler with solar hot water",
+      "de": "Gaskessel mit Solarthermie für Warmwasser"
+    },
+    "summary": {
+      "en": "The hot-water tank has two coils. Solar collectors heat the lower one. The gas boiler reheats the top only when needed.",
+      "de": "Der Warmwasserspeicher hat zwei Wendeln. Die Solaranlage heizt die untere. Der Gaskessel heizt oben nur bei Bedarf nach."
+    },
+    "source": "gas-boiler",
+    "hydraulics": "direct",
+    "emitters": [
+      "rad"
+    ],
+    "dhw": "tank-solar",
+    "tags": [
+      "gas",
+      "solar",
+      "Solarthermie",
+      "bivalent tank",
+      "bivalenter Speicher",
+      "two coils",
+      "zwei Wendeln"
+    ],
+    "file": "gas-boiler--direct--rad--tank-solar.json",
+    "guide": {
+      "status": "draft",
+      "prevalence": "common",
+      "upside": {
+        "en": "Sun covers a large part of hot water, mostly in summer.",
+        "de": "Die Sonne deckt einen großen Teil des Warmwassers, vor allem im Sommer."
+      },
+      "downside": {
+        "en": "Extra pipes to the roof and regular checks of the solar fluid.",
+        "de": "Zusätzliche Rohre zum Dach und regelmäßige Prüfung der Solarflüssigkeit."
+      },
+      "fitsWhen": [
+        {
+          "en": "The roof has a sunny area and hot water use is regular.",
+          "de": "Das Dach hat eine sonnige Fläche und Warmwasser wird regelmäßig gebraucht."
+        }
+      ],
+      "avoidWhen": [
+        {
+          "en": "PV with an electric hot-water solution is cheaper for this house.",
+          "de": "Eine PV-Anlage mit elektrischer Warmwasserlösung ist für dieses Haus günstiger."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Vitodens with bivalent tank, direct and mixed circuit",
+          "ref": "Viessmann 4802633_2302_04",
+          "url": "https://community.viessmann.de/viessmann/attachments/viessmann/customers-gas/97804/1/4802633_2302_04.pdf"
+        },
+        {
+          "title": "Funktionsweise von Solarspeichern",
+          "ref": "BauNetz Wissen",
+          "url": "https://www.baunetzwissen.de/solar/fachwissen/solarspeicher/funktionsweise-von-solarspeichern-165856"
+        },
+        {
+          "title": "Solarthermie brochure",
+          "ref": "Verbraucherzentrale RLP",
+          "url": "https://verbraucherzentrale-rlp.de/node/54932"
+        },
+        {
+          "title": "Faktenblatt Solarwärme",
+          "ref": "BSW-Solar, 2025",
+          "url": "https://www.solarwirtschaft.de/datawall/uploads/2025/10/BSW-Solar_Faktenblatt_Solarwaerme.pdf"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gas-boiler--direct--rad--charging-store",
+    "name": {
+      "en": "Compact unit, layered store",
+      "de": "Kompaktgerät mit Ladespeicher"
+    },
+    "title": {
+      "en": "Compact gas unit with layered hot-water store",
+      "de": "Gas-Kompaktgerät mit Ladespeicher"
+    },
+    "summary": {
+      "en": "One floor-standing cabinet holds boiler and tank. A small plate exchanger heats drinking water and fills the tank from the top.",
+      "de": "Ein stehendes Gerät enthält Kessel und Speicher. Ein kleiner Plattenwärmetauscher füllt den Speicher von oben mit warmem Trinkwasser."
+    },
+    "source": "gas-boiler",
+    "hydraulics": "direct",
+    "emitters": [
+      "rad"
+    ],
+    "dhw": "charging-store",
+    "tags": [
+      "gas",
+      "Brennwert",
+      "compact unit",
+      "Kompaktgerät",
+      "Ladespeicher",
+      "charging store",
+      "Schichtenspeicher",
+      "stratified",
+      "plate heat exchanger",
+      "Plattenwärmetauscher"
+    ],
+    "file": "gas-boiler--direct--rad--charging-store.json",
+    "guide": {
+      "status": "draft",
+      "prevalence": "common",
+      "upside": {
+        "en": "Much hot water from a small tank.",
+        "de": "Viel Warmwasser aus einem kleinen Speicher."
+      },
+      "downside": {
+        "en": "More parts inside. Limescale can block the exchanger.",
+        "de": "Mehr Teile im Gerät. Kalk kann den Wärmetauscher zusetzen."
+      },
+      "fitsWhen": [
+        {
+          "en": "Space is tight and no separate tank fits.",
+          "de": "Der Platz ist knapp und ein eigener Speicher passt nicht."
+        }
+      ],
+      "avoidWhen": [
+        {
+          "en": "The water is very hard and nobody maintains the plate exchanger.",
+          "de": "Das Wasser ist sehr hart und niemand wartet den Plattenwärmetauscher."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Vitodens 222-F/333-F hydraulic plan",
+          "ref": "Viessmann 4802673_2104_03",
+          "url": "https://community.viessmann.de/viessmann/attachments/viessmann/customers-gas/107651/1/4802673_03_2104.pdf"
+        },
+        {
+          "title": "Schichtenspeicherung",
+          "ref": "haustechnikdialog SHKwissen 1739",
+          "url": "https://www.haustechnikdialog.de/SHKwissen/1739/Schichtenspeicherung"
+        }
+      ]
+    }
   },
   {
     "id": "gas-boiler--separator--rad-ufh--tank-3way",
+    "name": {
+      "en": "Separator, 2 circuits",
+      "de": "Hydraulische Weiche, 2 Heizkreise"
+    },
     "title": {
       "en": "Gas boiler with separator, radiators and mixed floor heating",
       "de": "Gaskessel mit Weiche, Heizkörper und gemischte Fußbodenheizung"
@@ -496,10 +1992,371 @@
       "two circuits",
       "mixing valve"
     ],
-    "file": "gas-boiler--separator--rad-ufh--tank-3way.json"
+    "file": "gas-boiler--separator--rad-ufh--tank-3way.json",
+    "guide": {
+      "status": "draft",
+      "prevalence": "occasional",
+      "upside": {
+        "en": "Two temperature levels with independent, stable flow.",
+        "de": "Zwei Temperaturen mit unabhängigem, stabilem Durchfluss."
+      },
+      "downside": {
+        "en": "More pumps and parts. A badly set separator reduces condensing.",
+        "de": "Mehr Pumpen und Teile. Eine schlecht eingestellte Weiche mindert den Brennwerteffekt."
+      },
+      "fitsWhen": [
+        {
+          "en": "Radiators and floor heating need different temperatures.",
+          "de": "Heizkörper und Fußbodenheizung brauchen verschiedene Temperaturen."
+        },
+        {
+          "en": "The circuits need more flow than the boiler pump delivers.",
+          "de": "Die Heizkreise brauchen mehr Durchfluss, als die Kesselpumpe schafft."
+        }
+      ],
+      "avoidWhen": [
+        {
+          "en": "There is only one radiator circuit.",
+          "de": "Es gibt nur einen Heizkreis mit Heizkörpern."
+        },
+        {
+          "en": "A heat pump is planned soon and the piping would change.",
+          "de": "Bald kommt eine Wärmepumpe und die Rohre würden umgebaut."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Viessmann scheme: Vitodens with separator, direct and mixed circuit, DHW tank",
+          "ref": "4802645_2302_04",
+          "url": "https://community.viessmann.de/viessmann/attachments/viessmann/customers-gas/97803/1/4802645_2302_04.pdf"
+        },
+        {
+          "title": "Viessmann scheme: Vitodens with separator and tank",
+          "ref": "4802643_2005_03",
+          "url": "https://community.viessmann.de/viessmann/attachments/viessmann/customers-gas/75163/1/4802643_2005_03.pdf"
+        },
+        {
+          "title": "Haustechnikdialog SHK-Wissen: Sicherheitsventil",
+          "url": "https://www.haustechnikdialog.de/SHKwissen/1451/Sicherheitsventil"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gas-boiler--mixer--rad-ufh--tank-3way",
+    "name": {
+      "en": "Mixed floor circuit, no separator",
+      "de": "Fußbodenheizkreis mit Mischer, ohne Weiche"
+    },
+    "title": {
+      "en": "Gas boiler with radiators and mixed floor heating, no separator",
+      "de": "Gaskessel mit Heizkörpern und gemischter Fußbodenheizung ohne Weiche"
+    },
+    "summary": {
+      "en": "Radiators get boiler water directly. A mixing valve and own pump give the floor heating cooler water.",
+      "de": "Die Heizkörper bekommen das Kesselwasser direkt. Ein Mischer mit eigener Pumpe versorgt die Fußbodenheizung kühler."
+    },
+    "source": "gas-boiler",
+    "hydraulics": "mixer",
+    "emitters": [
+      "rad",
+      "ufh"
+    ],
+    "dhw": "tank-3way",
+    "tags": [
+      "gas",
+      "Brennwert",
+      "floor heating",
+      "Fußbodenheizung",
+      "mixing valve",
+      "Mischer",
+      "two circuits",
+      "zwei Heizkreise",
+      "no separator",
+      "ohne Weiche"
+    ],
+    "file": "gas-boiler--mixer--rad-ufh--tank-3way.json",
+    "guide": {
+      "status": "draft",
+      "prevalence": "common",
+      "upside": {
+        "en": "Two temperatures with few parts.",
+        "de": "Zwei Temperaturen mit wenigen Bauteilen."
+      },
+      "downside": {
+        "en": "The two pumps can disturb each other if sized badly.",
+        "de": "Die beiden Pumpen können sich bei falscher Auslegung stören."
+      },
+      "fitsWhen": [
+        {
+          "en": "A small floor area joins existing radiators.",
+          "de": "Eine kleine Bodenfläche ergänzt vorhandene Heizkörper."
+        }
+      ],
+      "avoidWhen": [
+        {
+          "en": "The boiler maker requires a separator for this flow rate.",
+          "de": "Der Kesselhersteller verlangt bei diesem Volumenstrom eine hydraulische Weiche."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Vitodens, one circuit without and one with mixer",
+          "ref": "Viessmann 4802633_2302_04",
+          "url": "https://community.viessmann.de/viessmann/attachments/viessmann/customers-gas/97804/1/4802633_2302_04.pdf"
+        },
+        {
+          "title": "3-Wege-Mischer",
+          "ref": "haustechnikdialog SHKwissen 1454",
+          "url": "https://www.haustechnikdialog.de/SHKwissen/1454/3-Wege-Mischer"
+        },
+        {
+          "title": "Wolf hydraulic scheme with mixer circuits",
+          "ref": "Wolf 47-52-014-006",
+          "url": "https://konfig.wolf.eu/hydraulik/resources/pdf/47-52-014-006.pdf"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gas-boiler--combi-tank--rad--combi-tank-solar",
+    "name": {
+      "en": "Solar heating support, combi tank",
+      "de": "Solare Heizungsunterstützung, Kombispeicher"
+    },
+    "title": {
+      "en": "Gas boiler with solar heating support and combi tank",
+      "de": "Gaskessel mit solarer Heizungsunterstützung und Kombispeicher"
+    },
+    "summary": {
+      "en": "A large combi tank takes solar heat. A valve sends the heating return through the tank when the tank is warmer.",
+      "de": "Ein großer Kombispeicher nimmt Solarwärme auf. Ein Ventil leitet den Rücklauf durch den Speicher, wenn er wärmer ist."
+    },
+    "source": "gas-boiler",
+    "hydraulics": "combi-tank",
+    "emitters": [
+      "rad"
+    ],
+    "dhw": "combi-tank-solar",
+    "tags": [
+      "gas",
+      "solar",
+      "Solarthermie",
+      "Kombispeicher",
+      "return lift",
+      "Rücklaufanhebung",
+      "heating support",
+      "Heizungsunterstützung"
+    ],
+    "file": "gas-boiler--combi-tank--rad--combi-tank-solar.json",
+    "guide": {
+      "status": "draft",
+      "prevalence": "occasional",
+      "upside": {
+        "en": "Sun also helps to heat the rooms in spring and autumn.",
+        "de": "Die Sonne hilft im Frühling und Herbst auch beim Heizen."
+      },
+      "downside": {
+        "en": "Little sun in deep winter. Large tank and more complex control.",
+        "de": "Im tiefen Winter wenig Sonne. Großer Speicher und aufwendigere Regelung."
+      },
+      "fitsWhen": [
+        {
+          "en": "Floor heating or low flow temperatures and a large south roof.",
+          "de": "Fußbodenheizung oder niedrige Vorlauftemperaturen und ein großes Süddach."
+        }
+      ],
+      "avoidWhen": [
+        {
+          "en": "A large tank does not fit through the doors.",
+          "de": "Ein großer Speicher passt nicht durch die Türen."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Vitodens with multivalent buffer and solar support",
+          "ref": "Viessmann 4802729_2004_02",
+          "url": "https://community.viessmann.de/viessmann/attachments/viessmann/customers-solar/6502/1/4802729_2004_02.pdf"
+        },
+        {
+          "title": "Kombispeicher",
+          "ref": "BauNetz Wissen",
+          "url": "https://www.baunetzwissen.de/solar/fachwissen/solarspeicher/kombispeicher-2333527"
+        },
+        {
+          "title": "Solarthermie brochure",
+          "ref": "Verbraucherzentrale RLP",
+          "url": "https://verbraucherzentrale-rlp.de/node/54932"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gas-combi--direct--rad--instant",
+    "name": {
+      "en": "Combi boiler, no tank",
+      "de": "Kombitherme, ohne Speicher"
+    },
+    "title": {
+      "en": "Gas combi boiler, radiators, instant hot water",
+      "de": "Gas-Kombitherme, Heizkörper, Warmwasser im Durchlauf"
+    },
+    "summary": {
+      "en": "One wall-hung unit heats the radiators and the hot water on demand. No hot-water tank.",
+      "de": "Ein Wandgerät heizt die Heizkörper und bereitet Warmwasser bei Bedarf. Kein Warmwasserspeicher."
+    },
+    "source": "gas-combi",
+    "hydraulics": "direct",
+    "emitters": [
+      "rad"
+    ],
+    "dhw": "instant",
+    "tags": [
+      "gas",
+      "combi",
+      "Kombitherme",
+      "Therme",
+      "Durchlauferhitzer",
+      "instant hot water"
+    ],
+    "file": "gas-combi--direct--rad--instant.json",
+    "guide": {
+      "status": "draft",
+      "prevalence": "occasional",
+      "upside": {
+        "en": "Compact: one wall unit and no tank.",
+        "de": "Kompakt: ein Wandgerät und kein Speicher."
+      },
+      "downside": {
+        "en": "Hot-water flow is limited by the unit's output.",
+        "de": "Die Warmwassermenge ist durch die Geräteleistung begrenzt."
+      },
+      "fitsWhen": [
+        {
+          "en": "One bathroom and usually only one tap runs at a time.",
+          "de": "Ein Bad und meist läuft nur eine Zapfstelle gleichzeitig."
+        },
+        {
+          "en": "There is no space for a hot-water tank.",
+          "de": "Für einen Warmwasserspeicher fehlt der Platz."
+        }
+      ],
+      "avoidWhen": [
+        {
+          "en": "Two showers often run at the same time.",
+          "de": "Zwei Duschen laufen oft gleichzeitig."
+        },
+        {
+          "en": "Taps are far from the unit and warm water takes long.",
+          "de": "Die Zapfstellen sind weit weg und warmes Wasser braucht lange."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Vaillant ecoTEC plus VCW 26CS/32CS manual",
+          "url": "https://www.vaillant.at/api/download/product/de/_ecotec-plus-vcw-26cs1%E2%80%915-und-vcw-32cs1-5_1343467.pdf"
+        },
+        {
+          "title": "Shop data sheet: Vaillant ecoTEC plus VCW 206/5-5 (retailer)",
+          "url": "https://www.loebbeshop.de/ecotec-plus-vcw-206/5-5"
+        },
+        {
+          "title": "BDEW: Beheizungsstruktur des Wohnungsbestandes 2025",
+          "url": "https://www.bdew.de/media/documents/Wohnungsbestand_Beheizungsstruktur_2025_online_o_dw_jaehrlich_CMi_19062026.pdf"
+        }
+      ]
+    }
+  },
+  {
+    "id": "oil-boiler--mixer--rad--tank-pump",
+    "name": {
+      "en": "Mixer and tank pump",
+      "de": "Mischer und Speicherladepumpe"
+    },
+    "title": {
+      "en": "Oil boiler with mixing valve and tank charging pump",
+      "de": "Ölkessel mit Heizungsmischer und Speicherladepumpe"
+    },
+    "summary": {
+      "en": "A floor-standing oil boiler runs hot. A mixing valve cools the radiator water. A second pump loads the hot-water tank.",
+      "de": "Ein stehender Ölkessel läuft heiß. Ein Mischer senkt die Temperatur für die Heizkörper. Eine zweite Pumpe lädt den Warmwasserspeicher."
+    },
+    "source": "oil-boiler",
+    "hydraulics": "mixer",
+    "emitters": [
+      "rad"
+    ],
+    "dhw": "tank-pump",
+    "tags": [
+      "oil",
+      "Öl",
+      "Ölheizung",
+      "oil boiler",
+      "Ölkessel",
+      "mixing valve",
+      "Mischer",
+      "Speicherladepumpe",
+      "charging pump",
+      "Standkessel"
+    ],
+    "file": "oil-boiler--mixer--rad--tank-pump.json",
+    "guide": {
+      "status": "draft",
+      "prevalence": "common",
+      "upside": {
+        "en": "Simple and proven. The mixer is easy to see on the pipes.",
+        "de": "Einfach und bewährt. Der Mischer ist an den Rohren gut zu erkennen."
+      },
+      "downside": {
+        "en": "The boiler often stays hotter than needed. This loses heat.",
+        "de": "Der Kessel bleibt oft wärmer als nötig. Dabei geht Wärme verloren."
+      },
+      "fitsWhen": [
+        {
+          "en": "An existing oil boiler runs hotter than the radiators need.",
+          "de": "Ein vorhandener Ölkessel läuft wärmer als die Heizkörper es brauchen."
+        }
+      ],
+      "avoidWhen": [
+        {
+          "en": "A new oil boiler is planned without checking the legal renewable energy rules.",
+          "de": "Ein neuer Ölkessel ist geplant, ohne die gesetzlichen Vorgaben zu prüfen."
+        },
+        {
+          "en": "A heat pump should be added without rebuilding this piping.",
+          "de": "Eine Wärmepumpe soll ohne Umbau der Rohre ergänzt werden."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Zensus 2022: heating energy in German dwellings",
+          "ref": "Destatis press release 45",
+          "url": "https://www.destatis.de/DE/Presse/Pressemitteilungen/Zensus2022-Pressemitteilungen/PM_zenus2022_45.html"
+        },
+        {
+          "title": "3-Wege-Mischer",
+          "ref": "haustechnikdialog SHKwissen 1454",
+          "url": "https://www.haustechnikdialog.de/SHKwissen/1454/3-Wege-Mischer"
+        },
+        {
+          "title": "Vitodens/Vitopend, circuits with and without mixer",
+          "ref": "Viessmann 4802080_1806_01",
+          "url": "https://community.viessmann.de/viessmann/attachments/viessmann/customers-gas/114274/1/4802080_01_1804.pdf"
+        },
+        {
+          "title": "One unmixed circuit, bivalent tank",
+          "ref": "Viessmann 4605370_1704_07",
+          "url": "https://www.loebbeshop.de/media/Uploaded/static/pdf/viessmann/schemen/4605370_1704_07.pdf"
+        }
+      ]
+    }
   },
   {
     "id": "biomass--buffer-parallel--rad--tank-pump",
+    "name": {
+      "en": "Boiler with large buffer",
+      "de": "Kessel mit großem Puffer"
+    },
     "title": {
       "en": "Pellet or log boiler with buffer",
       "de": "Pellet- oder Scheitholzkessel mit Pufferspeicher"
@@ -521,24 +2378,228 @@
       "Rücklaufanhebung",
       "return temperature raise"
     ],
-    "file": "biomass--buffer-parallel--rad--tank-pump.json"
+    "file": "biomass--buffer-parallel--rad--tank-pump.json",
+    "guide": {
+      "status": "draft",
+      "prevalence": "occasional",
+      "upside": {
+        "en": "The boiler burns cleanly in long cycles while the buffer serves the house.",
+        "de": "Der Kessel brennt sauber in langen Phasen, der Puffer versorgt das Haus."
+      },
+      "downside": {
+        "en": "It needs much space, maintenance and a high investment.",
+        "de": "Es braucht viel Platz, Wartung und eine hohe Investition."
+      },
+      "fitsWhen": [
+        {
+          "en": "There is dry space for fuel and a large buffer.",
+          "de": "Es gibt trockenen Platz für Brennstoff und einen großen Puffer."
+        },
+        {
+          "en": "The house needs high flow temperatures.",
+          "de": "Das Haus braucht hohe Vorlauftemperaturen."
+        }
+      ],
+      "avoidWhen": [
+        {
+          "en": "The boiler room is small or low.",
+          "de": "Der Heizraum ist klein oder niedrig."
+        },
+        {
+          "en": "Nobody wants to handle fuel and ash (especially logs).",
+          "de": "Niemand will Brennstoff und Asche handhaben (vor allem bei Scheitholz)."
+        }
+      ],
+      "sources": [
+        {
+          "title": "1. BImSchV § 5",
+          "ref": "§ 5 Abs. 4",
+          "url": "https://www.gesetze-im-internet.de/bimschv_1_2010/__5.html"
+        },
+        {
+          "title": "Windhager scheme DuoWIN2 DELUXE Hybrid",
+          "ref": "HY-6-ANL453",
+          "url": "https://www.windhager.com/fileadmin/PDF_Documents/Schemata/DuoWIN2_DELUXE_HY-6-ANL453-D-6-H2S0-0250.pdf"
+        },
+        {
+          "title": "BDEW: Beheizungsstruktur 2025",
+          "url": "https://www.bdew.de/media/documents/Wohnungsbestand_Beheizungsstruktur_2025_online_o_dw_jaehrlich_CMi_19062026.pdf"
+        }
+      ]
+    }
   },
   {
-    "id": "district--indirect--rad--tank-3way",
+    "id": "biomass--combi-tank--rad--combi-tank-solar",
+    "name": {
+      "en": "Pellets and solar, combi tank",
+      "de": "Pellets und Solar, Kombispeicher"
+    },
+    "title": {
+      "en": "Pellet boiler with solar thermal and combi tank",
+      "de": "Pelletkessel mit Solarthermie und Kombispeicher"
+    },
+    "summary": {
+      "en": "Pellet boiler and solar collectors charge one combi tank. It supplies the radiators and the hot water.",
+      "de": "Pelletkessel und Solaranlage laden einen Kombispeicher. Er versorgt Heizkörper und Warmwasser."
+    },
+    "source": "biomass",
+    "hydraulics": "combi-tank",
+    "emitters": [
+      "rad"
+    ],
+    "dhw": "combi-tank-solar",
+    "tags": [
+      "pellet",
+      "wood",
+      "Holz",
+      "solar",
+      "Solarthermie",
+      "Kombispeicher",
+      "Rücklaufanhebung",
+      "return temperature raise"
+    ],
+    "file": "biomass--combi-tank--rad--combi-tank-solar.json",
+    "guide": {
+      "status": "draft",
+      "prevalence": "occasional",
+      "upside": {
+        "en": "The boiler can often rest in summer.",
+        "de": "Der Kessel kann im Sommer oft pausieren."
+      },
+      "downside": {
+        "en": "High cost and much space.",
+        "de": "Hohe Kosten und viel Platzbedarf."
+      },
+      "fitsWhen": [
+        {
+          "en": "There is room for pellet store and large tank.",
+          "de": "Für Pelletlager und großen Speicher ist Platz."
+        }
+      ],
+      "avoidWhen": [
+        {
+          "en": "The house has very little storage space.",
+          "de": "Das Haus hat sehr wenig Lagerraum."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Pellets und Solar",
+          "ref": "BauNetz Wissen",
+          "url": "https://www.baunetzwissen.de/heizung/fachwissen/waermepumpen-und-solarenergie/pellets-solar-heizung-962265"
+        },
+        {
+          "title": "Planungsmappe Speicher",
+          "ref": "ÖkoFEN",
+          "url": "https://www.oekofen.com/assets/download/Deutsch/Pufferspeicher/Planungsunterlagen/Planungsmappe_Speicher_de_aktuell.pdf"
+        },
+        {
+          "title": "Pellet/log scheme with buffer and solar",
+          "ref": "ZVSHK Hydraulikschaltbilder sample",
+          "url": "https://zvshk.de/fileadmin/migratedNewsAssets/Files/Leseprobe_Hydraulikschaltbilder.pdf"
+        }
+      ]
+    }
+  },
+  {
+    "id": "stove-gas--buffer-parallel--rad--fresh-water-station",
+    "name": {
+      "en": "Water-jacket stove and gas boiler",
+      "de": "Wasserführender Ofen und Gaskessel"
+    },
+    "title": {
+      "en": "Water-jacket stove and gas boiler on one buffer",
+      "de": "Wasserführender Kaminofen und Gaskessel an einem Puffer"
+    },
+    "summary": {
+      "en": "Stove and gas boiler both heat one buffer tank. The radiators and hot water take their heat from it.",
+      "de": "Ofen und Gaskessel heizen beide einen Pufferspeicher. Heizkörper und Warmwasser holen die Wärme daraus."
+    },
+    "source": "stove-gas",
+    "hydraulics": "buffer-parallel",
+    "emitters": [
+      "rad"
+    ],
+    "dhw": "fresh-water-station",
+    "tags": [
+      "stove",
+      "Kaminofen",
+      "wasserführend",
+      "water jacket",
+      "gas",
+      "Frischwasserstation",
+      "fresh water station",
+      "Puffer",
+      "wood",
+      "Holz"
+    ],
+    "file": "stove-gas--buffer-parallel--rad--fresh-water-station.json",
+    "guide": {
+      "status": "draft",
+      "prevalence": "occasional",
+      "upside": {
+        "en": "Wood replaces part of the gas.",
+        "de": "Holz ersetzt einen Teil des Gases."
+      },
+      "downside": {
+        "en": "Many safety parts, extra work and a large tank.",
+        "de": "Viele Sicherheitsteile, mehr Arbeit und ein großer Speicher."
+      },
+      "fitsWhen": [
+        {
+          "en": "The stove is lit often and there is room for a buffer.",
+          "de": "Der Ofen brennt oft und für einen Puffer ist Platz."
+        }
+      ],
+      "avoidWhen": [
+        {
+          "en": "The fire is only occasional decoration.",
+          "de": "Das Feuer dient nur selten der Gemütlichkeit."
+        },
+        {
+          "en": "No cold water and drain can reach the stove.",
+          "de": "Kaltwasser und Abfluss sind am Ofen nicht möglich."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wasserführende Öfen mit Puffer und konventionellem Wärmeerzeuger",
+          "ref": "SBZ Monteur 2012, file 361768",
+          "url": "https://www.sbz-monteur.de/sites/default/files/sbzm_pdf/file_361768.pdf"
+        },
+        {
+          "title": "Heat from solid fuel with buffer",
+          "ref": "IKZ 2009",
+          "url": "https://www.ikz.de/uploads/media/IKZH_200908_2058_026-030.pdf"
+        },
+        {
+          "title": "Vitoligno with buffer and second generator",
+          "ref": "Viessmann 4802872_1909_01",
+          "url": "https://community.viessmann.de/viessmann/attachments/viessmann/customers-wood/2546/1/4802872_1909_01.pdf"
+        }
+      ]
+    }
+  },
+  {
+    "id": "district--indirect--rad--tank-pump",
+    "name": {
+      "en": "Station with hot-water tank",
+      "de": "Station mit Warmwasserspeicher"
+    },
     "title": {
       "en": "District heating substation, radiators",
       "de": "Fernwärme-Übergabestation, Heizkörper"
     },
     "summary": {
-      "en": "A plate heat exchanger separates the district heating network from the house. The house side works like a boiler system. Many stations heat the hot water with a second exchanger instead.",
-      "de": "Ein Plattenwärmetauscher trennt das Fernwärmenetz vom Haus. Die Hausseite funktioniert wie eine Kesselanlage. Viele Stationen bereiten das Warmwasser stattdessen über einen zweiten Wärmetauscher."
+      "en": "A plate heat exchanger separates the district heating network from the house. One pump serves the radiators, a second one loads the hot-water tank.",
+      "de": "Ein Plattenwärmetauscher trennt das Fernwärmenetz vom Haus. Eine Pumpe versorgt die Heizkörper, eine zweite lädt den Warmwasserspeicher."
     },
     "source": "district",
     "hydraulics": "indirect",
     "emitters": [
       "rad"
     ],
-    "dhw": "tank-3way",
+    "dhw": "tank-pump",
     "tags": [
       "district heating",
       "Fernwärme",
@@ -546,6 +2607,135 @@
       "Übergabestation",
       "indirect connection"
     ],
-    "file": "district--indirect--rad--tank-3way.json"
+    "file": "district--indirect--rad--tank-pump.json",
+    "guide": {
+      "status": "draft",
+      "prevalence": "rare",
+      "upside": {
+        "en": "No boiler, chimney or fuel store in the house.",
+        "de": "Kein Kessel, Schornstein oder Brennstofflager im Haus."
+      },
+      "downside": {
+        "en": "The home is tied to one supplier and its prices.",
+        "de": "Man ist an einen Versorger und seine Preise gebunden."
+      },
+      "fitsWhen": [
+        {
+          "en": "A district heating network runs in the street.",
+          "de": "In der Straße liegt ein Fernwärmenetz."
+        },
+        {
+          "en": "The utility's connection rules allow this station.",
+          "de": "Die Anschlussregeln des Versorgers erlauben diese Station."
+        }
+      ],
+      "avoidWhen": [
+        {
+          "en": "The offered price formula is unclear or very high.",
+          "de": "Die Preisformel ist unklar oder sehr hoch."
+        },
+        {
+          "en": "The radiators cannot keep the return temperature low enough.",
+          "de": "Die Heizkörper halten die geforderte Rücklauftemperatur nicht ein."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Danfoss VXe Solo HWS substation instructions",
+          "url": "https://assets.danfoss.com/documents/367218/AM440968191606de-000201.pdf"
+        },
+        {
+          "title": "Mainova TAB Heizwasser, annex HW3-2",
+          "url": "https://mainova.de/resource/blob/30354/faac38510f4fe3a57dde20b21ceea8ac/versorgungsbedingungen-tabhw-anhang-hw3-2-data.pdf"
+        },
+        {
+          "title": "enercity Handbuch Fernwärme-Kompaktstation",
+          "url": "https://www.enercity.de/assets/cms/enercity-de/Privatkunden/Produkte/Waerme/Fernwaerme/Downloads/Handbuch_Fernwarrme_Kompaktstation-04_2025.pdf"
+        },
+        {
+          "title": "BDEW: Beheizungsstruktur 2025",
+          "url": "https://www.bdew.de/media/documents/Wohnungsbestand_Beheizungsstruktur_2025_online_o_dw_jaehrlich_CMi_19062026.pdf"
+        },
+        {
+          "title": "Haustechnikdialog SHK-Wissen: Sicherheitsventil",
+          "url": "https://www.haustechnikdialog.de/SHKwissen/1451/Sicherheitsventil"
+        }
+      ]
+    }
+  },
+  {
+    "id": "district--indirect--rad--instant",
+    "name": {
+      "en": "Instant hot water",
+      "de": "Warmwasser im Durchlauf"
+    },
+    "title": {
+      "en": "District heating with instant hot water",
+      "de": "Fernwärme mit Warmwasser im Durchlauf"
+    },
+    "summary": {
+      "en": "Two plate exchangers in one station. One heats the radiators. The other heats tap water while it flows.",
+      "de": "Zwei Plattenwärmetauscher in einer Station. Einer heizt die Heizkörper. Der andere erwärmt Trinkwasser im Durchfluss."
+    },
+    "source": "district",
+    "hydraulics": "indirect",
+    "emitters": [
+      "rad"
+    ],
+    "dhw": "instant",
+    "tags": [
+      "district heating",
+      "Fernwärme",
+      "substation",
+      "Übergabestation",
+      "indirect connection",
+      "instant hot water",
+      "Durchlauf",
+      "Frischwasser",
+      "no tank",
+      "ohne Speicher"
+    ],
+    "file": "district--indirect--rad--instant.json",
+    "guide": {
+      "status": "draft",
+      "prevalence": "occasional",
+      "upside": {
+        "en": "Small station and no stored hot water.",
+        "de": "Kleine Station und kein gespeichertes Warmwasser."
+      },
+      "downside": {
+        "en": "Limescale in the exchanger can reduce comfort.",
+        "de": "Kalk im Wärmetauscher kann den Komfort senken."
+      },
+      "fitsWhen": [
+        {
+          "en": "The network supplies hot enough water all year.",
+          "de": "Das Netz liefert das ganze Jahr ausreichend heißes Wasser."
+        }
+      ],
+      "avoidWhen": [
+        {
+          "en": "Several large showers must run at once on a small connection.",
+          "de": "Mehrere große Duschen sollen gleichzeitig an einem kleinen Anschluss laufen."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Akva Lux II VXe datasheet",
+          "ref": "Danfoss AQ433846281227de",
+          "url": "https://assets.danfoss.com/documents/201943/AQ433846281227de-000101.pdf"
+        },
+        {
+          "title": "Design guide for substations",
+          "ref": "Danfoss AB135486476583de",
+          "url": "https://assets.danfoss.com/documents/89387/AB135486476583de-010201.pdf"
+        },
+        {
+          "title": "Zensus 2022: heating energy in German dwellings",
+          "ref": "Destatis press release 45",
+          "url": "https://www.destatis.de/DE/Presse/Pressemitteilungen/Zensus2022-Pressemitteilungen/PM_zenus2022_45.html"
+        }
+      ]
+    }
   }
 ]

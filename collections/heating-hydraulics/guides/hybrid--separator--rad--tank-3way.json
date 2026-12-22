@@ -1,0 +1,48 @@
+{
+  "status": "draft",
+  "prevalence": "occasional",
+  "upside": {
+    "en": "Both heat sources can work together, each with its own pump.",
+    "de": "Beide Wärmeerzeuger können zusammen arbeiten, jeder mit eigener Pumpe."
+  },
+  "downside": {
+    "en": "Two heat generators and an extra pump need careful adjustment and maintenance.",
+    "de": "Zwei Wärmeerzeuger und eine Zusatzpumpe brauchen genaue Einstellung und Wartung."
+  },
+  "fitsWhen": [
+    {
+      "en": "A working gas boiler stays and a heat pump is added.",
+      "de": "Ein funktionierender Gaskessel bleibt und eine Wärmepumpe kommt dazu."
+    },
+    {
+      "en": "Some radiators need high temperatures on very cold days.",
+      "de": "Einige Heizkörper brauchen an sehr kalten Tagen hohe Temperaturen."
+    }
+  ],
+  "avoidWhen": [
+    {
+      "en": "The heat pump alone can heat the house.",
+      "de": "Die Wärmepumpe kann das Haus allein heizen."
+    },
+    {
+      "en": "No plan shows who guarantees enough water for defrost.",
+      "de": "Kein Plan zeigt, woher beim Abtauen genug Wasser kommt."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Wolf Planungsinformation Wärmepumpe im Hybridbetrieb",
+      "ref": "p. 13, 21, 29",
+      "url": "https://www.heizman24.de/media/pdf/a0/ca/aa/Waermepumpe_im_Hybridbetrieb_Planungsinformation_10_2023UrSVtaUIQDAOA.pdf"
+    },
+    {
+      "title": "Viessmann example scheme: Vitocal 200 with gas wall boiler",
+      "ref": "4804074_2111_02",
+      "url": "https://community.viessmann.de/viessmann/attachments/viessmann/customers-heatpump-hybrid/55353/1/4804074_2111_02.pdf"
+    },
+    {
+      "title": "SBZ: Parallele oder serielle Einbindung?",
+      "url": "https://www.sbz-online.de/erneuerbare-energien/parallele-oder-serielle-einbindung"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "status": "draft",
+  "prevalence": "common",
+  "upside": {
+    "en": "Simple and proven. The mixer is easy to see on the pipes.",
+    "de": "Einfach und bewährt. Der Mischer ist an den Rohren gut zu erkennen."
+  },
+  "downside": {
+    "en": "The boiler often stays hotter than needed. This loses heat.",
+    "de": "Der Kessel bleibt oft wärmer als nötig. Dabei geht Wärme verloren."
+  },
+  "fitsWhen": [
+    {
+      "en": "An existing oil boiler runs hotter than the radiators need.",
+      "de": "Ein vorhandener Ölkessel läuft wärmer als die Heizkörper es brauchen."
+    }
+  ],
+  "avoidWhen": [
+    {
+      "en": "A new oil boiler is planned without checking the legal renewable energy rules.",
+      "de": "Ein neuer Ölkessel ist geplant, ohne die gesetzlichen Vorgaben zu prüfen."
+    },
+    {
+      "en": "A heat pump should be added without rebuilding this piping.",
+      "de": "Eine Wärmepumpe soll ohne Umbau der Rohre ergänzt werden."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Zensus 2022: heating energy in German dwellings",
+      "ref": "Destatis press release 45",
+      "url": "https://www.destatis.de/DE/Presse/Pressemitteilungen/Zensus2022-Pressemitteilungen/PM_zenus2022_45.html"
+    },
+    {
+      "title": "3-Wege-Mischer",
+      "ref": "haustechnikdialog SHKwissen 1454",
+      "url": "https://www.haustechnikdialog.de/SHKwissen/1454/3-Wege-Mischer"
+    },
+    {
+      "title": "Vitodens/Vitopend, circuits with and without mixer",
+      "ref": "Viessmann 4802080_1806_01",
+      "url": "https://community.viessmann.de/viessmann/attachments/viessmann/customers-gas/114274/1/4802080_01_1804.pdf"
+    },
+    {
+      "title": "One unmixed circuit, bivalent tank",
+      "ref": "Viessmann 4605370_1704_07",
+      "url": "https://www.loebbeshop.de/media/Uploaded/static/pdf/viessmann/schemen/4605370_1704_07.pdf"
+    }
+  ]
+}

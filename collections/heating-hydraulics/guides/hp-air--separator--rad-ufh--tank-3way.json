@@ -1,0 +1,43 @@
+{
+  "status": "draft",
+  "prevalence": "occasional",
+  "upside": {
+    "en": "It separates the pump flows and needs little space.",
+    "de": "Sie trennt die Volumenströme und braucht wenig Platz."
+  },
+  "downside": {
+    "en": "It mixes water and adds no useful volume for defrost.",
+    "de": "Sie mischt Wasser und bringt kein nutzbares Volumen zum Abtauen."
+  },
+  "fitsWhen": [
+    {
+      "en": "Several circuits need their own pumps and enough water volume exists elsewhere.",
+      "de": "Mehrere Kreise brauchen eigene Pumpen und das Wasservolumen ist anderswo vorhanden."
+    },
+    {
+      "en": "The manufacturer shows this separator for the exact heat pump.",
+      "de": "Der Hersteller zeigt diese Weiche für genau diese Wärmepumpe."
+    }
+  ],
+  "avoidWhen": [
+    {
+      "en": "Room valves can close most circuits and defrost water gets scarce.",
+      "de": "Raumventile können die meisten Kreise schließen und zum Abtauen fehlt Wasser."
+    },
+    {
+      "en": "A single circuit can run directly on the heat pump.",
+      "de": "Ein einzelner Kreis kann direkt an der Wärmepumpe laufen."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Wolf Planungsunterlage BWL-1",
+      "ref": "p. 16, 25-27",
+      "url": "https://www.heizungsdiscount24.de/pdf/Wolf-BWL-1-12-A-9145391_40_Planungsunterlage-Wolf-BWL-A.pdf"
+    },
+    {
+      "title": "HaustechnikDialog SHKwissen: Wärmepumpen-Puffer",
+      "url": "https://www.haustechnikdialog.de/SHKwissen/3464/Waermepumpen-Puffer"
+    }
+  ]
+}

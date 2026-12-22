@@ -1,0 +1,41 @@
+{
+  "status": "draft",
+  "prevalence": "occasional",
+  "upside": {
+    "en": "Small station and no stored hot water.",
+    "de": "Kleine Station und kein gespeichertes Warmwasser."
+  },
+  "downside": {
+    "en": "Limescale in the exchanger can reduce comfort.",
+    "de": "Kalk im Wärmetauscher kann den Komfort senken."
+  },
+  "fitsWhen": [
+    {
+      "en": "The network supplies hot enough water all year.",
+      "de": "Das Netz liefert das ganze Jahr ausreichend heißes Wasser."
+    }
+  ],
+  "avoidWhen": [
+    {
+      "en": "Several large showers must run at once on a small connection.",
+      "de": "Mehrere große Duschen sollen gleichzeitig an einem kleinen Anschluss laufen."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Akva Lux II VXe datasheet",
+      "ref": "Danfoss AQ433846281227de",
+      "url": "https://assets.danfoss.com/documents/201943/AQ433846281227de-000101.pdf"
+    },
+    {
+      "title": "Design guide for substations",
+      "ref": "Danfoss AB135486476583de",
+      "url": "https://assets.danfoss.com/documents/89387/AB135486476583de-010201.pdf"
+    },
+    {
+      "title": "Zensus 2022: heating energy in German dwellings",
+      "ref": "Destatis press release 45",
+      "url": "https://www.destatis.de/DE/Presse/Pressemitteilungen/Zensus2022-Pressemitteilungen/PM_zenus2022_45.html"
+    }
+  ]
+}

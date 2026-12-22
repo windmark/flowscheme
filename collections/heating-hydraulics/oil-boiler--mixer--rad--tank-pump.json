@@ -1,8 +1,8 @@
 {
   "version": 1,
   "title": {
-    "en": "District heating substation, radiators",
-    "de": "Fernwärme-Übergabestation, Heizkörper"
+    "en": "Oil boiler with mixing valve and tank charging pump",
+    "de": "Ölkessel mit Heizungsmischer und Speicherladepumpe"
   },
   "modes": [
     {
@@ -12,8 +12,8 @@
         "de": "Heizen"
       },
       "description": {
-        "en": "District heat heats the rooms.",
-        "de": "Die Fernwärme heizt die Räume."
+        "en": "The boiler heats the rooms.",
+        "de": "Der Kessel heizt die Räume."
       }
     },
     {
@@ -23,14 +23,14 @@
         "de": "Warmwasser"
       },
       "description": {
-        "en": "District heat loads the hot-water tank. The diverter valve sends the heating water to the tank, so heating pauses.",
-        "de": "Die Fernwärme lädt den Warmwasserspeicher. Das Umschaltventil leitet das Heizwasser zum Speicher, die Heizung pausiert."
+        "en": "The boiler heats the hot water. Heating pauses for this time.",
+        "de": "Der Kessel bereitet Warmwasser. Die Heizung pausiert so lange."
       }
     }
   ],
   "nodes": [
     {
-      "id": "network",
+      "id": "boiler",
       "position": {
         "x": 0,
         "y": 110
@@ -38,47 +38,51 @@
       "data": {
         "symbol": "box",
         "label": {
-          "en": "District heating",
-          "de": "Fernwärme"
+          "en": "Oil boiler",
+          "de": "Ölkessel"
         },
         "detail": {
-          "en": "Network",
-          "de": "Netz"
+          "en": "Floor-standing",
+          "de": "Standkessel"
         },
         "explanation": {
-          "en": "Hot water from the district heating network, often 70 to 110 °C. The utility owns the network.",
-          "de": "Heißes Wasser aus dem Fernwärmenetz, oft 70 bis 110 °C. Das Netz gehört dem Versorger."
+          "en": "The burner keeps the boiler at its set temperature. Oil comes from a separate tank and never enters the water pipes. The boiler control also reads an outdoor sensor.",
+          "de": "Der Brenner hält den Kessel auf seiner Solltemperatur. Das Öl kommt aus einem eigenen Tank und gelangt nie in die Wasserrohre. Die Kesselregelung liest auch einen Außenfühler."
         }
       },
       "width": 140,
       "height": 60
     },
     {
-      "id": "hx",
+      "id": "js",
       "position": {
-        "x": 230,
-        "y": 110
+        "x": 194,
+        "y": 134
       },
       "data": {
-        "symbol": "box",
-        "label": {
-          "en": "Heat exchanger",
-          "de": "Wärmetauscher"
-        },
-        "detail": {
-          "en": "Plate type",
-          "de": "Plattenwärmetauscher"
-        },
-        "explanation": {
-          "en": "Network water and house water flow on two sides of thin plates. Heat passes, water does not.",
-          "de": "Netzwasser und Hauswasser fließen auf zwei Seiten dünner Platten. Die Wärme geht hindurch, das Wasser nicht."
-        }
-      },
-      "width": 120,
-      "height": 60
+        "symbol": "junction"
+      }
     },
     {
-      "id": "pb",
+      "id": "mixer",
+      "position": {
+        "x": 265,
+        "y": 124
+      },
+      "data": {
+        "symbol": "mixing_valve",
+        "label": {
+          "en": "Mixing valve",
+          "de": "Mischer"
+        },
+        "explanation": {
+          "en": "The motorised mixing valve blends hot boiler water with cool return water. This gives the radiators only the temperature they need.",
+          "de": "Der Mischer mit Stellmotor mischt heißes Kesselwasser mit kühlem Rücklaufwasser. So bekommen die Heizkörper nur die nötige Temperatur."
+        }
+      }
+    },
+    {
+      "id": "pch",
       "position": {
         "x": 380,
         "y": 124
@@ -86,37 +90,37 @@
       "data": {
         "symbol": "pump",
         "label": {
-          "en": "Pump",
-          "de": "Pumpe"
+          "en": "Heating pump",
+          "de": "Heizkreispumpe"
         },
         "explanation": {
-          "en": "The heating pump moves the house heating water.",
-          "de": "Die Heizungspumpe fördert das Heizungswasser im Haus."
+          "en": "The heating pump moves the mixed water to the radiators.",
+          "de": "Die Heizkreispumpe fördert das gemischte Wasser zu den Heizkörpern."
         }
       }
     },
     {
-      "id": "vw1",
+      "id": "pcl",
       "position": {
-        "x": 470,
-        "y": 124
+        "x": 240,
+        "y": 404
       },
       "data": {
-        "symbol": "valve_3way",
+        "symbol": "pump",
         "label": {
-          "en": "VW1",
-          "de": "VW1"
+          "en": "Tank pump",
+          "de": "Speicherladepumpe"
         },
         "explanation": {
-          "en": "The diverter valve switches between heating and the hot-water tank.",
-          "de": "Das Umschaltventil schaltet zwischen Heizung und Warmwasserspeicher um."
+          "en": "The tank charging pump runs when the tank sensor asks for heat. The controller usually stops the heating pump then.",
+          "de": "Die Speicherladepumpe läuft, wenn der Speicherfühler Wärme anfordert. Die Regelung schaltet dann meist die Heizkreispumpe ab."
         }
       }
     },
     {
       "id": "radiators",
       "position": {
-        "x": 620,
+        "x": 570,
         "y": 112
       },
       "data": {
@@ -132,9 +136,19 @@
       }
     },
     {
+      "id": "jby",
+      "position": {
+        "x": 294,
+        "y": 214
+      },
+      "data": {
+        "symbol": "junction"
+      }
+    },
+    {
       "id": "jret",
       "position": {
-        "x": 284,
+        "x": 64,
         "y": 294
       },
       "data": {
@@ -144,7 +158,7 @@
     {
       "id": "jv",
       "position": {
-        "x": 394,
+        "x": 294,
         "y": 294
       },
       "data": {
@@ -154,7 +168,7 @@
     {
       "id": "vessel",
       "position": {
-        "x": 340,
+        "x": 240,
         "y": 330
       },
       "data": {
@@ -232,10 +246,10 @@
   ],
   "edges": [
     {
-      "id": "nflow",
-      "source": "network",
+      "id": "prim",
+      "source": "boiler",
       "sourceHandle": "r",
-      "target": "hx",
+      "target": "js",
       "targetHandle": "l",
       "data": {
         "kind": "flow",
@@ -247,115 +261,66 @@
         "markers": [
           {
             "id": "m1",
-            "t": 0.2,
+            "t": 0.5,
             "label": "1",
             "name": {
-              "en": "Shut-off and strainer",
-              "de": "Absperrung und Schmutzfänger"
+              "en": "Safety valve and air vent",
+              "de": "Sicherheitsventil und Entlüfter"
             },
             "explanation": {
-              "en": "Shut-off valves and a strainer at the house entry. They belong to the utility.",
-              "de": "Absperrarmaturen und Schmutzfänger am Hauseintritt. Sie gehören dem Versorger."
-            }
-          },
-          {
-            "id": "m2",
-            "t": 0.5,
-            "label": "2",
-            "name": {
-              "en": "Differential pressure controller",
-              "de": "Differenzdruckregler"
-            },
-            "explanation": {
-              "en": "Keeps the pressure difference across the station constant, whatever the network pressure does.",
-              "de": "Hält den Differenzdruck über der Station konstant, egal wie sich der Netzdruck ändert."
-            }
-          },
-          {
-            "id": "m3",
-            "t": 0.8,
-            "label": "3",
-            "name": {
-              "en": "Control valve and heat meter",
-              "de": "Regelventil und Wärmezähler"
-            },
-            "explanation": {
-              "en": "The motorised control valve sets how much network water flows, based on the outdoor temperature. A safety temperature limiter closes it if the house water gets too hot. The heat meter measures the heat for the bill.",
-              "de": "Das motorische Regelventil bestimmt je nach Außentemperatur, wie viel Netzwasser fließt. Ein Sicherheitstemperaturbegrenzer schließt es, wenn das Hauswasser zu heiß wird. Der Wärmezähler misst die Wärme für die Abrechnung."
+              "en": "The safety valve releases water above about 3 bar. Nothing may shut it off from the heat source. A gauge shows the pressure, and a vent lets trapped air out.",
+              "de": "Das Sicherheitsventil lässt ab etwa 3 bar Wasser ab. Es darf vom Wärmeerzeuger nicht absperrbar sein. Ein Manometer zeigt den Druck, ein Entlüfter lässt eingeschlossene Luft heraus."
             }
           }
         ],
         "explanation": {
-          "en": "Network supply.",
-          "de": "Netzvorlauf."
+          "en": "Hot heating water leaves the boiler.",
+          "de": "Heißes Heizwasser verlässt den Kessel."
         }
-      }
-    },
-    {
-      "id": "nret",
-      "source": "hx",
-      "sourceHandle": "t",
-      "target": "network",
-      "targetHandle": "t",
-      "data": {
-        "kind": "return",
-        "modes": [
-          "heat",
-          "dhw"
-        ],
-        "points": [
-          [
-            290,
-            90
-          ],
-          [
-            70,
-            90
-          ]
-        ],
-        "markers": [],
-        "explanation": {
-          "en": "Cooled network water goes back. Utilities want a low return temperature.",
-          "de": "Abgekühltes Netzwasser geht zurück. Versorger wollen eine niedrige Rücklauftemperatur."
-        }
-      }
-    },
-    {
-      "id": "prim",
-      "source": "hx",
-      "sourceHandle": "r",
-      "target": "pb",
-      "targetHandle": "in",
-      "data": {
-        "kind": "flow",
-        "modes": [
-          "heat",
-          "dhw"
-        ],
-        "points": [],
-        "markers": []
-      }
-    },
-    {
-      "id": "prim2",
-      "source": "pb",
-      "sourceHandle": "out",
-      "target": "vw1",
-      "targetHandle": "ab",
-      "data": {
-        "kind": "flow",
-        "modes": [
-          "heat",
-          "dhw"
-        ],
-        "points": [],
-        "markers": []
       }
     },
     {
       "id": "hflow",
-      "source": "vw1",
-      "sourceHandle": "a",
+      "source": "js",
+      "sourceHandle": "r",
+      "target": "mixer",
+      "targetHandle": "hot",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "heat"
+        ],
+        "points": [],
+        "markers": [],
+        "explanation": {
+          "en": "Hot boiler water to the mixing valve.",
+          "de": "Heißes Kesselwasser zum Mischer."
+        }
+      }
+    },
+    {
+      "id": "mix",
+      "source": "mixer",
+      "sourceHandle": "mix",
+      "target": "pch",
+      "targetHandle": "in",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "heat"
+        ],
+        "points": [],
+        "markers": [],
+        "explanation": {
+          "en": "Mixed water at the temperature the radiators need.",
+          "de": "Gemischtes Wasser mit der Temperatur, die die Heizkörper brauchen."
+        }
+      }
+    },
+    {
+      "id": "hflow2",
+      "source": "pch",
+      "sourceHandle": "out",
       "target": "radiators",
       "targetHandle": "in",
       "data": {
@@ -366,8 +331,34 @@
         "points": [],
         "markers": [
           {
+            "id": "m2",
+            "t": 0.2,
+            "label": "2",
+            "name": {
+              "en": "Check valve",
+              "de": "Rückschlagventil"
+            },
+            "explanation": {
+              "en": "The check valve lets water flow in one direction only. It stops water flowing backwards through an idle branch.",
+              "de": "Das Rückschlagventil lässt Wasser nur in eine Richtung fließen. Es verhindert, dass Wasser rückwärts durch einen stillstehenden Zweig fließt."
+            }
+          },
+          {
+            "id": "m3",
+            "t": 0.5,
+            "label": "3",
+            "name": {
+              "en": "Flow temperature sensor",
+              "de": "Vorlauffühler"
+            },
+            "explanation": {
+              "en": "Measures the mixed water. The control moves the mixing valve until the temperature fits.",
+              "de": "Misst das gemischte Wasser. Die Regelung verstellt den Mischer, bis die Temperatur passt."
+            }
+          },
+          {
             "id": "m4",
-            "t": 0.6,
+            "t": 0.8,
             "label": "4",
             "name": {
               "en": "Thermostatic valves",
@@ -382,10 +373,77 @@
       }
     },
     {
+      "id": "secret",
+      "source": "radiators",
+      "sourceHandle": "out",
+      "target": "jby",
+      "targetHandle": "r",
+      "data": {
+        "kind": "return",
+        "modes": [
+          "heat"
+        ],
+        "points": [
+          [
+            640.0,
+            220.0
+          ]
+        ],
+        "markers": [],
+        "explanation": {
+          "en": "Cool water from the radiators.",
+          "de": "Abgekühltes Wasser aus den Heizkörpern."
+        }
+      }
+    },
+    {
+      "id": "bypass",
+      "source": "jby",
+      "sourceHandle": "t",
+      "target": "mixer",
+      "targetHandle": "cold",
+      "data": {
+        "kind": "return",
+        "modes": [
+          "heat"
+        ],
+        "points": [],
+        "markers": [],
+        "explanation": {
+          "en": "The bypass gives the mixing valve cool return water.",
+          "de": "Der Bypass liefert dem Mischer kühles Rücklaufwasser."
+        }
+      }
+    },
+    {
+      "id": "lflow",
+      "source": "js",
+      "sourceHandle": "b",
+      "target": "pcl",
+      "targetHandle": "in",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "dhw"
+        ],
+        "points": [
+          [
+            200.0,
+            420.0
+          ]
+        ],
+        "markers": [],
+        "explanation": {
+          "en": "Hot boiler water to the tank pump.",
+          "de": "Heißes Kesselwasser zur Speicherladepumpe."
+        }
+      }
+    },
+    {
       "id": "ret",
       "source": "jret",
       "sourceHandle": "t",
-      "target": "hx",
+      "target": "boiler",
       "targetHandle": "b",
       "data": {
         "kind": "return",
@@ -427,21 +485,7 @@
           "heat"
         ],
         "points": [],
-        "markers": [
-          {
-            "id": "m6",
-            "t": 0.5,
-            "label": "6",
-            "name": {
-              "en": "Safety valve and air vent",
-              "de": "Sicherheitsventil und Entlüfter"
-            },
-            "explanation": {
-              "en": "The safety valve releases water above about 3 bar. A pressure gauge shows the pressure, and an air vent lets trapped air out.",
-              "de": "Das Sicherheitsventil lässt ab etwa 3 bar Wasser ab. Ein Manometer zeigt den Druck, ein Entlüfter lässt eingeschlossene Luft heraus."
-            }
-          }
-        ]
+        "markers": []
       }
     },
     {
@@ -459,22 +503,21 @@
     },
     {
       "id": "hret",
-      "source": "radiators",
-      "sourceHandle": "out",
+      "source": "jby",
+      "sourceHandle": "b",
       "target": "jv",
-      "targetHandle": "r",
+      "targetHandle": "t",
       "data": {
         "kind": "return",
         "modes": [
           "heat"
         ],
-        "points": [
-          [
-            690.0,
-            300.0
-          ]
-        ],
-        "markers": []
+        "points": [],
+        "markers": [],
+        "explanation": {
+          "en": "The rest of the return water goes back to the boiler.",
+          "de": "Das übrige Rücklaufwasser fließt zurück zum Kessel."
+        }
       }
     },
     {
@@ -533,8 +576,8 @@
     },
     {
       "id": "charge",
-      "source": "vw1",
-      "sourceHandle": "b",
+      "source": "pcl",
+      "sourceHandle": "out",
       "target": "tank",
       "targetHandle": "coil_in",
       "data": {
@@ -544,19 +587,29 @@
         ],
         "points": [
           [
-            505,
-            420
+            335,
+            420.0
           ],
           [
-            340,
-            420
-          ],
-          [
-            340,
-            484
+            335,
+            484.0
           ]
         ],
-        "markers": [],
+        "markers": [
+          {
+            "id": "m6",
+            "t": 0.3,
+            "label": "6",
+            "name": {
+              "en": "Check valve",
+              "de": "Rückschlagventil"
+            },
+            "explanation": {
+              "en": "The check valve lets water flow in one direction only. It stops water flowing backwards through an idle branch.",
+              "de": "Das Rückschlagventil lässt Wasser nur in eine Richtung fließen. Es verhindert, dass Wasser rückwärts durch einen stillstehenden Zweig fließt."
+            }
+          }
+        ],
         "explanation": {
           "en": "Hot heating water to the coil in the tank.",
           "de": "Heißes Heizwasser zur Wendel im Speicher."
@@ -576,7 +629,7 @@
         ],
         "points": [
           [
-            290,
+            70,
             508
           ]
         ],
@@ -591,52 +644,65 @@
   "walkthrough": [
     {
       "text": {
-        "en": "Hot network water flows through the heat exchanger and back to the network.",
-        "de": "Heißes Netzwasser fließt durch den Wärmetauscher und zurück ins Netz."
+        "en": "The burner heats the boiler. The flow splits into one branch for the radiators and one for the tank.",
+        "de": "Der Brenner heizt den Kessel. Der Vorlauf teilt sich in einen Zweig für Heizkörper und einen für den Speicher."
       },
       "focus": [
-        "network",
-        "hx"
+        "boiler",
+        "prim",
+        "js"
       ],
       "mode": "heat"
     },
     {
       "text": {
-        "en": "On the house side a pump moves the heated water to the radiators.",
-        "de": "Auf der Hausseite fördert eine Pumpe das erwärmte Wasser zu den Heizkörpern."
+        "en": "The mixing valve blends hot boiler water with cool return water from the bypass.",
+        "de": "Der Mischer mischt heißes Kesselwasser mit kühlem Rücklaufwasser aus dem Bypass."
       },
       "focus": [
-        "hx",
-        "pb",
-        "vw1",
+        "mixer",
+        "bypass",
+        "jby"
+      ],
+      "mode": "heat"
+    },
+    {
+      "text": {
+        "en": "The heating pump sends this mix to the radiators.",
+        "de": "Die Heizkreispumpe schickt diese Mischung zu den Heizkörpern."
+      },
+      "focus": [
+        "pch",
         "radiators"
       ],
       "mode": "heat"
     },
     {
       "text": {
-        "en": "For hot water VW1 switches to the tank.",
-        "de": "Für Warmwasser schaltet VW1 auf den Speicher um."
+        "en": "The rest of the cool water flows back to the boiler.",
+        "de": "Das übrige kühle Wasser fließt zurück zum Kessel."
       },
       "focus": [
-        "hx",
-        "pb",
-        "vw1",
-        "tank"
+        "jby",
+        "jv",
+        "jret",
+        "boiler"
       ],
-      "mode": "dhw"
+      "mode": "heat"
     },
     {
       "text": {
-        "en": "A cool house return keeps the network return cool. Some utilities charge more for a warm return.",
-        "de": "Ein kühler Hausrücklauf hält den Netzrücklauf kühl. Manche Versorger berechnen mehr für einen warmen Rücklauf."
+        "en": "When the tank cools, the tank pump pushes boiler water through the coil.",
+        "de": "Kühlt der Speicher ab, drückt die Speicherladepumpe Kesselwasser durch die Wendel."
       },
       "focus": [
+        "js",
+        "pcl",
+        "tank",
         "jret",
-        "hx",
-        "network"
+        "boiler"
       ],
-      "mode": "heat"
+      "mode": "dhw"
     }
   ]
 }

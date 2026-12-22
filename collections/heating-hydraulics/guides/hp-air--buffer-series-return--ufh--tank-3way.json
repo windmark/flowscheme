@@ -1,0 +1,49 @@
+{
+  "status": "draft",
+  "prevalence": "occasional",
+  "upside": {
+    "en": "Extra water for defrost and fewer starts, with one pump.",
+    "de": "Zusätzliches Wasser zum Abtauen und weniger Starts, mit einer Pumpe."
+  },
+  "downside": {
+    "en": "A buffer and overflow valve add cost and need space.",
+    "de": "Puffer und Überströmventil kosten Geld und Platz."
+  },
+  "fitsWhen": [
+    {
+      "en": "The open floor loops hold too little water.",
+      "de": "Die offenen Fußbodenkreise enthalten zu wenig Wasser."
+    },
+    {
+      "en": "Room thermostats stay, and an overflow valve is fitted.",
+      "de": "Raumthermostate bleiben, und ein Überströmventil wird eingebaut."
+    }
+  ],
+  "avoidWhen": [
+    {
+      "en": "Large floor loops stay open anyway.",
+      "de": "Große Fußbodenkreise bleiben ohnehin offen."
+    },
+    {
+      "en": "The quote has closing thermostats but no overflow valve.",
+      "de": "Das Angebot hat schließende Thermostate, aber kein Überströmventil."
+    }
+  ],
+  "sources": [
+    {
+      "title": "DUH Factsheet 7: heat pumps with buffer, solar, heat recovery",
+      "ref": "Abb. 3",
+      "url": "https://www.duh.de/fileadmin/user_upload/download/Projektinformation/Energieeffizienz/W%C3%A4rmepumpen/Factsheet_7_Ratgeber_f%C3%BCr_W%C3%A4rmepumpen_Kopplung_mit_Pufferspeicher_Solarthermie_W%C3%A4rmer%C3%BCckgewinnung.pdf"
+    },
+    {
+      "title": "BWP Leitfaden Hydraulik (July 2016)",
+      "ref": "Schema 2, p. 8-9",
+      "url": "https://www.waermepumpe.de/uploads/media/BWP_LF_Hydraulik_final_web.pdf"
+    },
+    {
+      "title": "Wolf planning information, monoblock heat pump FHA",
+      "ref": "p. 24-25, configuration 01 p. 69-70",
+      "url": "https://www.heima24.de/shop/images/products/media/plan-wolf-fha-monoblock.pdf"
+    }
+  ]
+}

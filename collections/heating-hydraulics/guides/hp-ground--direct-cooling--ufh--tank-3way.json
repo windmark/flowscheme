@@ -1,0 +1,40 @@
+{
+  "status": "draft",
+  "prevalence": "occasional",
+  "upside": {
+    "en": "Cooling with very little power.",
+    "de": "Kühlen mit sehr wenig Strom."
+  },
+  "downside": {
+    "en": "Cooling power is limited. Bath loops and room thermostats need settings.",
+    "de": "Die Kühlleistung ist begrenzt. Bad und Raumthermostate brauchen passende Einstellungen."
+  },
+  "fitsWhen": [
+    {
+      "en": "The house has floor heating and a ground source heat pump.",
+      "de": "Das Haus hat Fußbodenheizung und eine Erdwärmepumpe."
+    }
+  ],
+  "avoidWhen": [
+    {
+      "en": "Strong cooling like an air conditioner is expected.",
+      "de": "Es wird eine Kühlung wie mit Klimaanlage erwartet."
+    },
+    {
+      "en": "The house has radiators only.",
+      "de": "Das Haus hat nur Heizkörper."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Kühlen mit Wärmepumpen",
+      "ref": "Viessmann, figure 5",
+      "url": "https://community.viessmann.de/viessmann/attachments/viessmann/customers-heatpump-hybrid/13864/2/Viessmann%20K%C3%BChlen%20mit%20W%C3%A4rmepumpen.pdf"
+    },
+    {
+      "title": "Auszug Planungsanleitung NC",
+      "ref": "Viessmann planning extract",
+      "url": "https://community.viessmann.de/viessmann/attachments/viessmann/customers-heatpump-hybrid/28345/1/Auszug_Planungsanleitung_Nc300cd60.pdf"
+    }
+  ]
+}

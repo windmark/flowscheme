@@ -1,0 +1,52 @@
+{
+  "status": "draft",
+  "prevalence": "occasional",
+  "upside": {
+    "en": "Simple and efficient, with no buffer losses and only one pump.",
+    "de": "Einfach und sparsam: keine Pufferverluste und nur eine Pumpe."
+  },
+  "downside": {
+    "en": "The open radiators must always secure enough water flow.",
+    "de": "Offene Heizkörper müssen immer genug Wasserdurchfluss sichern."
+  },
+  "fitsWhen": [
+    {
+      "en": "Several large radiators stay fully open all day.",
+      "de": "Mehrere große Heizkörper bleiben den ganzen Tag voll offen."
+    },
+    {
+      "en": "The house needs only one flow temperature.",
+      "de": "Das Haus braucht nur eine Vorlauftemperatur."
+    }
+  ],
+  "avoidWhen": [
+    {
+      "en": "Most radiator valves close often.",
+      "de": "Die meisten Heizkörperventile schließen oft."
+    },
+    {
+      "en": "The radiators are few or small and hold little water.",
+      "de": "Es gibt wenige oder kleine Heizkörper mit wenig Wasserinhalt."
+    },
+    {
+      "en": "Radiators and floor heating need different temperatures.",
+      "de": "Heizkörper und Fußbodenheizung brauchen verschiedene Temperaturen."
+    }
+  ],
+  "sources": [
+    {
+      "title": "BWP Leitfaden Hydraulik (July 2016)",
+      "ref": "Schema 1, p. 6-7",
+      "url": "https://www.waermepumpe.de/uploads/media/BWP_LF_Hydraulik_final_web.pdf"
+    },
+    {
+      "title": "wp-check360: Einkreis-Hydraulik",
+      "url": "https://wp-check360.de/wissen/n/hydraulik-einkreis"
+    },
+    {
+      "title": "Vaillant aroTHERM plus system installation manual",
+      "ref": "scheme 0020283760",
+      "url": "https://kontakt.vaillant.de/downloads-1/anleitungen-1/arotherm-plus-3/0020292278-01-2547045.pdf"
+    }
+  ]
+}

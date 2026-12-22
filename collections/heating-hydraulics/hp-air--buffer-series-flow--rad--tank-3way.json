@@ -127,8 +127,8 @@
           "de": "VW1"
         },
         "explanation": {
-          "en": "The 3-way valve sends the hot water either to the heating or to the hot-water tank. It never does both at the same time.",
-          "de": "Das 3-Wege-Ventil schickt das warme Wasser entweder in die Heizung oder in den Warmwasserspeicher. Es macht nie beides gleichzeitig."
+          "en": "The 3-way valve sends the warm heating water to the heating or to the coil in the hot-water tank. It never does both at once.",
+          "de": "Das 3-Wege-Ventil schickt das warme Heizwasser in die Heizung oder in die Wendel des Warmwasserspeichers. Es macht nie beides gleichzeitig."
         }
       }
     },
@@ -149,15 +149,25 @@
           "de": "Reihe, Vorlauf"
         },
         "explanation": {
-          "en": "The buffer sits in the flow pipe. All water passes through it, and there is no second pump. During defrost its warm water softens the temperature drop at the radiators.",
-          "de": "Der Puffer sitzt im Vorlauf. Das ganze Wasser fließt hindurch, es gibt keine zweite Pumpe. Beim Abtauen mildert sein warmes Wasser den Temperaturabfall an den Heizkörpern."
+          "en": "The buffer sits in the flow pipe. All water passes through it, and there is no second pump. It gives warm water for defrost. It does not secure the minimum flow.",
+          "de": "Der Puffer sitzt im Vorlauf. Das ganze Wasser fließt hindurch, es gibt keine zweite Pumpe. Er liefert warmes Wasser für das Abtauen. Den Mindestvolumenstrom sichert er nicht."
         }
+      }
+    },
+    {
+      "id": "jf",
+      "position": {
+        "x": 664,
+        "y": 134
+      },
+      "data": {
+        "symbol": "junction"
       }
     },
     {
       "id": "radiators",
       "position": {
-        "x": 680,
+        "x": 750,
         "y": 112
       },
       "data": {
@@ -208,6 +218,16 @@
           "en": "Water expands when it warms up. The vessel takes up the extra volume and keeps the pressure stable.",
           "de": "Wasser dehnt sich beim Erwärmen aus. Das Gefäß nimmt das zusätzliche Volumen auf und hält den Druck stabil."
         }
+      }
+    },
+    {
+      "id": "jr",
+      "position": {
+        "x": 664,
+        "y": 294
+      },
+      "data": {
+        "symbol": "junction"
       }
     },
     {
@@ -289,7 +309,7 @@
         "markers": [
           {
             "id": "m1",
-            "t": 0.4,
+            "t": 0.25,
             "label": "1",
             "name": {
               "en": "Flexible hoses",
@@ -298,6 +318,19 @@
             "explanation": {
               "en": "Flexible hoses stop compressor vibration from going into the house pipes.",
               "de": "Flexschläuche verhindern, dass Vibrationen des Verdichters in die Hausleitungen gehen."
+            }
+          },
+          {
+            "id": "m2",
+            "t": 0.75,
+            "label": "2",
+            "name": {
+              "en": "Safety valve and air vent",
+              "de": "Sicherheitsventil und Entlüfter"
+            },
+            "explanation": {
+              "en": "The safety valve releases water above about 3 bar. Nothing may shut it off from the heat source. A gauge shows the pressure, and a vent lets trapped air out.",
+              "de": "Das Sicherheitsventil lässt ab etwa 3 bar Wasser ab. Es darf vom Wärmeerzeuger nicht absperrbar sein. Ein Manometer zeigt den Druck, ein Entlüfter lässt eingeschlossene Luft heraus."
             }
           }
         ],
@@ -356,8 +389,8 @@
         "points": [],
         "markers": [],
         "explanation": {
-          "en": "Hot water enters the buffer at the top.",
-          "de": "Heißes Wasser tritt oben in den Puffer ein."
+          "en": "Warm heating water enters the buffer at the top.",
+          "de": "Warmes Heizwasser tritt oben in den Puffer ein."
         }
       }
     },
@@ -365,8 +398,8 @@
       "id": "hflow2",
       "source": "buffer",
       "sourceHandle": "r2",
-      "target": "radiators",
-      "targetHandle": "in",
+      "target": "jf",
+      "targetHandle": "l",
       "data": {
         "kind": "flow",
         "modes": [
@@ -375,19 +408,39 @@
         ],
         "points": [
           [
-            645,
+            640,
             212.0
           ],
           [
-            645,
+            640,
             140.0
           ]
         ],
+        "markers": [],
+        "explanation": {
+          "en": "The water leaves the buffer at the bottom.",
+          "de": "Das Wasser verlässt den Puffer unten."
+        }
+      }
+    },
+    {
+      "id": "hflow3",
+      "source": "jf",
+      "sourceHandle": "r",
+      "target": "radiators",
+      "targetHandle": "in",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "heat",
+          "defrost"
+        ],
+        "points": [],
         "markers": [
           {
-            "id": "m2",
-            "t": 0.7,
-            "label": "2",
+            "id": "m3",
+            "t": 0.5,
+            "label": "3",
             "name": {
               "en": "Thermostatic valves",
               "de": "Thermostatventile"
@@ -397,11 +450,7 @@
               "de": "Thermostatventile an jedem Heizkörper. Bei einer Wärmepumpe bleiben sie am besten weit offen. Die Vorlauftemperatur regelt die Heizkurve."
             }
           }
-        ],
-        "explanation": {
-          "en": "Water leaves the buffer at the bottom.",
-          "de": "Das Wasser verlässt den Puffer unten."
-        }
+        ]
       }
     },
     {
@@ -425,9 +474,9 @@
         ],
         "markers": [
           {
-            "id": "m3",
+            "id": "m4",
             "t": 0.5,
-            "label": "3",
+            "label": "4",
             "name": {
               "en": "Filter and magnet",
               "de": "Filter mit Magnet"
@@ -457,21 +506,7 @@
           "defrost"
         ],
         "points": [],
-        "markers": [
-          {
-            "id": "m4",
-            "t": 0.5,
-            "label": "4",
-            "name": {
-              "en": "Safety valve and air vent",
-              "de": "Sicherheitsventil und Entlüfter"
-            },
-            "explanation": {
-              "en": "The safety valve releases water above about 3 bar. A pressure gauge shows the pressure, and an air vent lets trapped air out.",
-              "de": "Das Sicherheitsventil lässt ab etwa 3 bar Wasser ab. Ein Manometer zeigt den Druck, ein Entlüfter lässt eingeschlossene Luft heraus."
-            }
-          }
-        ]
+        "markers": []
       }
     },
     {
@@ -491,7 +526,7 @@
       "id": "hret",
       "source": "radiators",
       "sourceHandle": "out",
-      "target": "jv",
+      "target": "jr",
       "targetHandle": "r",
       "data": {
         "kind": "return",
@@ -501,11 +536,58 @@
         ],
         "points": [
           [
-            750.0,
+            820.0,
             300.0
           ]
         ],
         "markers": []
+      }
+    },
+    {
+      "id": "hret2",
+      "source": "jr",
+      "sourceHandle": "l",
+      "target": "jv",
+      "targetHandle": "r",
+      "data": {
+        "kind": "return",
+        "modes": [
+          "heat",
+          "defrost"
+        ],
+        "points": [],
+        "markers": []
+      }
+    },
+    {
+      "id": "bypass",
+      "source": "jf",
+      "sourceHandle": "b",
+      "target": "jr",
+      "targetHandle": "t",
+      "data": {
+        "kind": "flow",
+        "modes": [],
+        "points": [],
+        "markers": [
+          {
+            "id": "m5",
+            "t": 0.5,
+            "label": "5",
+            "name": {
+              "en": "Overflow valve",
+              "de": "Überströmventil"
+            },
+            "explanation": {
+              "en": "A spring-loaded valve between flow and return. It opens when too many room valves close, so water keeps moving through the heat pump. In normal operation it should stay closed.",
+              "de": "Ein federbelastetes Ventil zwischen Vor- und Rücklauf. Es öffnet, wenn zu viele Raumventile schließen, damit weiter Wasser durch die Wärmepumpe fließt. Im Normalbetrieb soll es geschlossen bleiben."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "This bypass only carries water when room valves close and the pressure rises. The buffer stays in the loop, so its water keeps moving too.",
+          "de": "Dieser Bypass führt nur Wasser, wenn Raumventile schließen und der Druck steigt. Der Puffer bleibt im Kreis, sein Wasser bewegt sich also mit."
+        }
       }
     },
     {
@@ -545,9 +627,9 @@
         "points": [],
         "markers": [
           {
-            "id": "m5",
+            "id": "m6",
             "t": 0.5,
-            "label": "5",
+            "label": "6",
             "name": {
               "en": "Safety group",
               "de": "Sicherheitsgruppe"

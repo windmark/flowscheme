@@ -1,0 +1,41 @@
+{
+  "status": "draft",
+  "prevalence": "occasional",
+  "upside": {
+    "en": "The boiler can often rest in summer.",
+    "de": "Der Kessel kann im Sommer oft pausieren."
+  },
+  "downside": {
+    "en": "High cost and much space.",
+    "de": "Hohe Kosten und viel Platzbedarf."
+  },
+  "fitsWhen": [
+    {
+      "en": "There is room for pellet store and large tank.",
+      "de": "Für Pelletlager und großen Speicher ist Platz."
+    }
+  ],
+  "avoidWhen": [
+    {
+      "en": "The house has very little storage space.",
+      "de": "Das Haus hat sehr wenig Lagerraum."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Pellets und Solar",
+      "ref": "BauNetz Wissen",
+      "url": "https://www.baunetzwissen.de/heizung/fachwissen/waermepumpen-und-solarenergie/pellets-solar-heizung-962265"
+    },
+    {
+      "title": "Planungsmappe Speicher",
+      "ref": "ÖkoFEN",
+      "url": "https://www.oekofen.com/assets/download/Deutsch/Pufferspeicher/Planungsunterlagen/Planungsmappe_Speicher_de_aktuell.pdf"
+    },
+    {
+      "title": "Pellet/log scheme with buffer and solar",
+      "ref": "ZVSHK Hydraulikschaltbilder sample",
+      "url": "https://zvshk.de/fileadmin/migratedNewsAssets/Files/Leseprobe_Hydraulikschaltbilder.pdf"
+    }
+  ]
+}

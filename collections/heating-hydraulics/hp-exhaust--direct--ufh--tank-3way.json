@@ -1,0 +1,691 @@
+{
+  "version": 1,
+  "title": {
+    "en": "Exhaust air heat pump with built-in hot water tank",
+    "de": "Abluftwärmepumpe mit eingebautem Warmwasserspeicher"
+  },
+  "modes": [
+    {
+      "id": "heat",
+      "name": {
+        "en": "Heating",
+        "de": "Heizen"
+      },
+      "description": {
+        "en": "The heat pump takes heat from used air and heats the rooms.",
+        "de": "Die Wärmepumpe nimmt Wärme aus der Abluft und heizt die Räume."
+      }
+    },
+    {
+      "id": "dhw",
+      "name": {
+        "en": "Hot water",
+        "de": "Warmwasser"
+      },
+      "description": {
+        "en": "The heat pump heats the hot-water tank. Heating pauses for this time.",
+        "de": "Die Wärmepumpe lädt den Warmwasserspeicher. Die Heizung pausiert so lange."
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "id": "indoor",
+      "position": {
+        "x": 225,
+        "y": 60
+      },
+      "data": {
+        "symbol": "frame",
+        "label": {
+          "en": "One cabinet",
+          "de": "Ein Gerät"
+        }
+      },
+      "width": 495,
+      "height": 465
+    },
+    {
+      "id": "extract",
+      "position": {
+        "x": 0,
+        "y": 110
+      },
+      "data": {
+        "symbol": "box",
+        "label": {
+          "en": "Extract air",
+          "de": "Abluft"
+        },
+        "detail": {
+          "en": "Kitchen, bath, WC",
+          "de": "Küche, Bad, WC"
+        },
+        "explanation": {
+          "en": "Ducts draw used air from damp rooms. Fresh air enters through inlets in the outer walls.",
+          "de": "Kanäle saugen verbrauchte Luft aus Feuchträumen ab. Frischluft strömt durch Öffnungen in den Außenwänden nach."
+        }
+      },
+      "width": 140,
+      "height": 60
+    },
+    {
+      "id": "exhaust",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "data": {
+        "symbol": "box",
+        "label": {
+          "en": "Outside",
+          "de": "Ins Freie"
+        },
+        "detail": {
+          "en": "Cooled air",
+          "de": "Abgekühlte Luft"
+        },
+        "explanation": {
+          "en": "The cooled air leaves the house through an insulated duct.",
+          "de": "Die abgekühlte Luft verlässt das Haus durch einen gedämmten Kanal."
+        }
+      },
+      "width": 140,
+      "height": 48
+    },
+    {
+      "id": "hp",
+      "position": {
+        "x": 250,
+        "y": 100
+      },
+      "data": {
+        "symbol": "box",
+        "label": {
+          "en": "Heat pump",
+          "de": "Wärmepumpe"
+        },
+        "detail": {
+          "en": "Fan and compressor",
+          "de": "Ventilator, Verdichter"
+        },
+        "explanation": {
+          "en": "A fan moves the used air over the evaporator. The compressor lifts that heat into the heating water.",
+          "de": "Ein Ventilator führt die Abluft über den Verdampfer. Der Verdichter hebt diese Wärme in das Heizwasser."
+        }
+      },
+      "width": 150,
+      "height": 80
+    },
+    {
+      "id": "pc0",
+      "position": {
+        "x": 430,
+        "y": 124
+      },
+      "data": {
+        "symbol": "pump",
+        "label": {
+          "en": "PC0",
+          "de": "PC0"
+        },
+        "explanation": {
+          "en": "The built-in pump moves the heating water.",
+          "de": "Die eingebaute Pumpe bewegt das Heizwasser."
+        }
+      }
+    },
+    {
+      "id": "heater",
+      "position": {
+        "x": 520,
+        "y": 124
+      },
+      "data": {
+        "symbol": "heater",
+        "label": {
+          "en": "Backup heater",
+          "de": "Heizstab"
+        },
+        "explanation": {
+          "en": "A built-in electric heater. It helps when the air holds too little heat.",
+          "de": "Ein eingebauter Elektro-Heizstab. Er hilft, wenn die Luft zu wenig Wärme liefert."
+        }
+      }
+    },
+    {
+      "id": "vw1",
+      "position": {
+        "x": 630,
+        "y": 124
+      },
+      "data": {
+        "symbol": "valve_3way",
+        "label": {
+          "en": "VW1",
+          "de": "VW1"
+        },
+        "explanation": {
+          "en": "The built-in valve sends warm water to the floor or to the tank coil.",
+          "de": "Das eingebaute Ventil schickt warmes Wasser in den Boden oder in die Speicherwendel."
+        }
+      }
+    },
+    {
+      "id": "ufh",
+      "position": {
+        "x": 780,
+        "y": 112
+      },
+      "data": {
+        "symbol": "floor_heating",
+        "label": {
+          "en": "Floor heating",
+          "de": "Fußbodenheizung"
+        },
+        "explanation": {
+          "en": "Pipes in the screed heat the floor. The large surface works with low flow temperatures, often 30 to 35 °C.",
+          "de": "Rohre im Estrich erwärmen den Boden. Die große Fläche arbeitet mit niedrigen Vorlauftemperaturen, oft 30 bis 35 °C."
+        }
+      }
+    },
+    {
+      "id": "jret",
+      "position": {
+        "x": 319,
+        "y": 294
+      },
+      "data": {
+        "symbol": "junction"
+      }
+    },
+    {
+      "id": "jv",
+      "position": {
+        "x": 499,
+        "y": 294
+      },
+      "data": {
+        "symbol": "junction"
+      }
+    },
+    {
+      "id": "vessel",
+      "position": {
+        "x": 445,
+        "y": 330
+      },
+      "data": {
+        "symbol": "expansion_vessel",
+        "label": {
+          "en": "Expansion vessel",
+          "de": "Ausdehnungsgefäß"
+        },
+        "explanation": {
+          "en": "Water expands when it warms up. The vessel takes up the extra volume and keeps the pressure stable.",
+          "de": "Wasser dehnt sich beim Erwärmen aus. Das Gefäß nimmt das zusätzliche Volumen auf und hält den Druck stabil."
+        }
+      }
+    },
+    {
+      "id": "tank",
+      "position": {
+        "x": 520,
+        "y": 420
+      },
+      "data": {
+        "symbol": "dhw_tank",
+        "label": {
+          "en": "Hot-water tank",
+          "de": "Warmwasserspeicher"
+        },
+        "detail": {
+          "en": "Built in",
+          "de": "Eingebaut"
+        },
+        "explanation": {
+          "en": "The tank stores drinking water. Heating water flows through a coil inside and heats it. Drinking water and heating water never mix.",
+          "de": "Der Speicher bevorratet Trinkwasser. Heizwasser fließt durch eine Wendel im Inneren und erwärmt es. Trinkwasser und Heizwasser mischen sich nie."
+        }
+      }
+    },
+    {
+      "id": "taps",
+      "position": {
+        "x": 760,
+        "y": 412
+      },
+      "data": {
+        "symbol": "tap",
+        "label": {
+          "en": "Taps",
+          "de": "Zapfstellen"
+        },
+        "explanation": {
+          "en": "Kitchen, bathroom and shower.",
+          "de": "Küche, Bad und Dusche."
+        }
+      }
+    },
+    {
+      "id": "main",
+      "position": {
+        "x": 760,
+        "y": 468
+      },
+      "data": {
+        "symbol": "box",
+        "label": {
+          "en": "Cold water main",
+          "de": "Kaltwasseranschluss"
+        },
+        "explanation": {
+          "en": "The mains water supply of the house.",
+          "de": "Der Trinkwasseranschluss des Hauses."
+        }
+      },
+      "width": 120,
+      "height": 48
+    }
+  ],
+  "edges": [
+    {
+      "id": "air1",
+      "source": "extract",
+      "sourceHandle": "r",
+      "target": "hp",
+      "targetHandle": "l",
+      "data": {
+        "kind": "other",
+        "modes": [
+          "heat",
+          "dhw"
+        ],
+        "points": [],
+        "markers": [],
+        "explanation": {
+          "en": "Warm used air to the heat pump.",
+          "de": "Warme Abluft zur Wärmepumpe."
+        }
+      }
+    },
+    {
+      "id": "air2",
+      "source": "hp",
+      "sourceHandle": "t",
+      "target": "exhaust",
+      "targetHandle": "r",
+      "data": {
+        "kind": "other",
+        "modes": [
+          "heat",
+          "dhw"
+        ],
+        "points": [
+          [
+            325.0,
+            24.0
+          ]
+        ],
+        "markers": [],
+        "explanation": {
+          "en": "Cooled air out of the house.",
+          "de": "Abgekühlte Luft aus dem Haus."
+        }
+      }
+    },
+    {
+      "id": "prim",
+      "source": "hp",
+      "sourceHandle": "r",
+      "target": "pc0",
+      "targetHandle": "in",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "heat",
+          "dhw"
+        ],
+        "points": [],
+        "markers": [
+          {
+            "id": "m1",
+            "t": 0.5,
+            "label": "1",
+            "name": {
+              "en": "Safety valve and air vent",
+              "de": "Sicherheitsventil und Entlüfter"
+            },
+            "explanation": {
+              "en": "The safety valve releases water above about 3 bar. Nothing may shut it off from the heat source. A gauge shows the pressure, and a vent lets trapped air out.",
+              "de": "Das Sicherheitsventil lässt ab etwa 3 bar Wasser ab. Es darf vom Wärmeerzeuger nicht absperrbar sein. Ein Manometer zeigt den Druck, ein Entlüfter lässt eingeschlossene Luft heraus."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "prim2",
+      "source": "pc0",
+      "sourceHandle": "out",
+      "target": "heater",
+      "targetHandle": "in",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "heat",
+          "dhw"
+        ],
+        "points": [],
+        "markers": []
+      }
+    },
+    {
+      "id": "prim3",
+      "source": "heater",
+      "sourceHandle": "out",
+      "target": "vw1",
+      "targetHandle": "ab",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "heat",
+          "dhw"
+        ],
+        "points": [],
+        "markers": []
+      }
+    },
+    {
+      "id": "hflow",
+      "source": "vw1",
+      "sourceHandle": "a",
+      "target": "ufh",
+      "targetHandle": "in",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "heat"
+        ],
+        "points": [],
+        "markers": [
+          {
+            "id": "m2",
+            "t": 0.3,
+            "label": "2",
+            "name": {
+              "en": "Open loops",
+              "de": "Offene Kreise"
+            },
+            "explanation": {
+              "en": "Enough loops must stay open for the minimum flow of the heat pump.",
+              "de": "Genug Kreise müssen für den Mindestvolumenstrom der Wärmepumpe offen bleiben."
+            }
+          },
+          {
+            "id": "m3",
+            "t": 0.75,
+            "label": "3",
+            "name": {
+              "en": "Floor temperature limiter",
+              "de": "Temperaturwächter Fußboden"
+            },
+            "explanation": {
+              "en": "Stops the heat source, any electric heater and the pump if the water gets too hot for the floor.",
+              "de": "Stoppt Wärmeerzeuger, Pumpe und einen vorhandenen Heizstab, wenn das Wasser für den Boden zu heiß wird."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "ret",
+      "source": "jret",
+      "sourceHandle": "t",
+      "target": "hp",
+      "targetHandle": "b",
+      "data": {
+        "kind": "return",
+        "modes": [
+          "heat",
+          "dhw"
+        ],
+        "points": [],
+        "markers": [
+          {
+            "id": "m4",
+            "t": 0.5,
+            "label": "4",
+            "name": {
+              "en": "Filter and magnet",
+              "de": "Filter mit Magnet"
+            },
+            "explanation": {
+              "en": "A dirt filter with a magnet catches sludge and rust before they reach the heat source.",
+              "de": "Ein Schmutzfilter mit Magnet fängt Schlamm und Rost ab, bevor sie den Wärmeerzeuger erreichen."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Cool water back to the heat source.",
+          "de": "Abgekühltes Wasser zurück zum Wärmeerzeuger."
+        }
+      }
+    },
+    {
+      "id": "ret2",
+      "source": "jv",
+      "sourceHandle": "l",
+      "target": "jret",
+      "targetHandle": "r",
+      "data": {
+        "kind": "return",
+        "modes": [
+          "heat"
+        ],
+        "points": [],
+        "markers": []
+      }
+    },
+    {
+      "id": "exp",
+      "source": "vessel",
+      "sourceHandle": "p",
+      "target": "jv",
+      "targetHandle": "b",
+      "data": {
+        "kind": "other",
+        "modes": [],
+        "points": [],
+        "markers": []
+      }
+    },
+    {
+      "id": "hret",
+      "source": "ufh",
+      "sourceHandle": "out",
+      "target": "jv",
+      "targetHandle": "r",
+      "data": {
+        "kind": "return",
+        "modes": [
+          "heat"
+        ],
+        "points": [
+          [
+            850.0,
+            300.0
+          ]
+        ],
+        "markers": []
+      }
+    },
+    {
+      "id": "hot",
+      "source": "tank",
+      "sourceHandle": "hot",
+      "target": "taps",
+      "targetHandle": "in",
+      "data": {
+        "kind": "dhw",
+        "modes": [
+          "heat",
+          "dhw"
+        ],
+        "points": [],
+        "markers": [],
+        "explanation": {
+          "en": "Hot drinking water to the taps.",
+          "de": "Warmes Trinkwasser zu den Zapfstellen."
+        }
+      }
+    },
+    {
+      "id": "cold",
+      "source": "main",
+      "sourceHandle": "l",
+      "target": "tank",
+      "targetHandle": "cold",
+      "data": {
+        "kind": "cold",
+        "modes": [
+          "heat",
+          "dhw"
+        ],
+        "points": [],
+        "markers": [
+          {
+            "id": "m5",
+            "t": 0.5,
+            "label": "5",
+            "name": {
+              "en": "Safety group",
+              "de": "Sicherheitsgruppe"
+            },
+            "explanation": {
+              "en": "Safety valve, check valve and shut-off for the cold water inlet of the tank.",
+              "de": "Sicherheitsventil, Rückflussverhinderer und Absperrung im Kaltwasserzulauf des Speichers."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Cold water flows into the bottom of the tank.",
+          "de": "Kaltwasser fließt unten in den Speicher."
+        }
+      }
+    },
+    {
+      "id": "charge",
+      "source": "vw1",
+      "sourceHandle": "b",
+      "target": "tank",
+      "targetHandle": "coil_in",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "dhw"
+        ],
+        "points": [
+          [
+            665,
+            400
+          ],
+          [
+            500,
+            400
+          ],
+          [
+            500,
+            464
+          ]
+        ],
+        "markers": [],
+        "explanation": {
+          "en": "Hot heating water to the coil in the tank.",
+          "de": "Heißes Heizwasser zur Wendel im Speicher."
+        }
+      }
+    },
+    {
+      "id": "chargeret",
+      "source": "tank",
+      "sourceHandle": "coil_out",
+      "target": "jret",
+      "targetHandle": "b",
+      "data": {
+        "kind": "return",
+        "modes": [
+          "dhw"
+        ],
+        "points": [
+          [
+            325,
+            488
+          ]
+        ],
+        "markers": [],
+        "explanation": {
+          "en": "Cooled water from the coil back to the heat source.",
+          "de": "Abgekühltes Wasser von der Wendel zurück zum Wärmeerzeuger."
+        }
+      }
+    }
+  ],
+  "walkthrough": [
+    {
+      "text": {
+        "en": "A fan draws used air from damp rooms. The cooled air goes outside.",
+        "de": "Ein Ventilator saugt verbrauchte Luft aus Feuchträumen ab. Die abgekühlte Luft geht ins Freie."
+      },
+      "focus": [
+        "extract",
+        "hp",
+        "exhaust"
+      ],
+      "mode": "heat"
+    },
+    {
+      "text": {
+        "en": "The heat pump moves the heat from this air into the water.",
+        "de": "Die Wärmepumpe bringt die Wärme aus dieser Luft ins Wasser."
+      },
+      "focus": [
+        "hp",
+        "pc0"
+      ],
+      "mode": "heat"
+    },
+    {
+      "text": {
+        "en": "The warm water flows through the floor loops.",
+        "de": "Das warme Wasser fließt durch die Fußbodenkreise."
+      },
+      "focus": [
+        "vw1",
+        "ufh"
+      ],
+      "mode": "heat"
+    },
+    {
+      "text": {
+        "en": "For hot water the built-in valve switches to the built-in tank.",
+        "de": "Für Warmwasser schaltet das eingebaute Ventil auf den eingebauten Speicher."
+      },
+      "focus": [
+        "vw1",
+        "tank"
+      ],
+      "mode": "dhw"
+    },
+    {
+      "text": {
+        "en": "The electric heater helps when the air holds too little heat.",
+        "de": "Der Heizstab hilft, wenn die Luft zu wenig Wärme liefert."
+      },
+      "focus": [
+        "heater"
+      ],
+      "mode": "heat"
+    }
+  ]
+}

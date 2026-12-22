@@ -1,0 +1,43 @@
+{
+  "status": "draft",
+  "prevalence": "occasional",
+  "upside": {
+    "en": "Most heat goes straight to the radiators, so the buffer mixes little.",
+    "de": "Die meiste Wärme geht direkt in die Heizkörper, daher mischt der Puffer wenig."
+  },
+  "downside": {
+    "en": "A second pump, a tank and careful pump settings are needed.",
+    "de": "Es braucht eine zweite Pumpe, einen Speicher und sorgfältig eingestellte Pumpen."
+  },
+  "fitsWhen": [
+    {
+      "en": "Radiator valves often close and the heat pump needs a steady flow.",
+      "de": "Heizkörperventile schließen oft und die Wärmepumpe braucht einen gleichmäßigen Durchfluss."
+    },
+    {
+      "en": "Less mixing is wanted than with a 4-pipe buffer.",
+      "de": "Es soll weniger Mischung entstehen als bei einem Puffer mit vier Anschlüssen."
+    }
+  ],
+  "avoidWhen": [
+    {
+      "en": "All radiators stay open and enough water volume exists.",
+      "de": "Alle Heizkörper bleiben offen und es gibt genug Wasservolumen."
+    },
+    {
+      "en": "The installer cannot name a manufacturer scheme or explain the control.",
+      "de": "Der Betrieb kann weder ein Herstellerschema nennen noch die Regelung erklären."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Siegenthaler: Combining heat pumps with buffer tanks",
+      "ref": "PM Magazine",
+      "url": "https://www.pmmag.com/articles/103227-john-siegenthaler-combining-heat-pumps-with-buffer-tanks"
+    },
+    {
+      "title": "HaustechnikDialog SHKwissen: Wärmepumpen-Puffer",
+      "url": "https://www.haustechnikdialog.de/SHKwissen/3464/Waermepumpen-Puffer"
+    }
+  ]
+}

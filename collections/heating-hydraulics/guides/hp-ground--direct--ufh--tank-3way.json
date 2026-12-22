@@ -1,0 +1,47 @@
+{
+  "status": "draft",
+  "prevalence": "occasional",
+  "upside": {
+    "en": "The ground gives steady heat, so power use is low.",
+    "de": "Das Erdreich liefert gleichmäßige Wärme, daher ist der Stromverbrauch niedrig."
+  },
+  "downside": {
+    "en": "Drilling or digging costs much more than an outdoor unit.",
+    "de": "Bohren oder Graben kostet viel mehr als eine Außeneinheit."
+  },
+  "fitsWhen": [
+    {
+      "en": "The plot allows a borehole or ground collector.",
+      "de": "Das Grundstück erlaubt eine Bohrung oder einen Erdkollektor."
+    },
+    {
+      "en": "The whole house has floor heating with open loops.",
+      "de": "Das ganze Haus hat Fußbodenheizung mit offenen Kreisen."
+    }
+  ],
+  "avoidWhen": [
+    {
+      "en": "Drilling is not permitted or the garden cannot be dug up.",
+      "de": "Bohren ist nicht erlaubt oder der Garten darf nicht aufgegraben werden."
+    },
+    {
+      "en": "Most room thermostats close their loops often.",
+      "de": "Die meisten Raumthermostate schließen ihre Kreise oft."
+    }
+  ],
+  "sources": [
+    {
+      "title": "BWP Leitfaden Hydraulik (July 2016)",
+      "ref": "Schema 1, p. 6-7",
+      "url": "https://www.diekaelte.de/sites/default/files/ulmer/file_725238.pdf"
+    },
+    {
+      "title": "VdZ Fachinformation Wärmepumpen",
+      "url": "https://www.shk-profi.de/download/1918450/VdZ_Waermepumpen_WEB_Einzelseiten.pdf"
+    },
+    {
+      "title": "BWP Branchenstudie 2026",
+      "url": "https://www.tab.de/download/2354832/2026-03-30_BWP-Branchenstudie_2026_final.pdf"
+    }
+  ]
+}

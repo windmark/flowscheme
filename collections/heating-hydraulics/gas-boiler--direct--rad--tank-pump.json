@@ -230,10 +230,24 @@
           "dhw"
         ],
         "points": [],
-        "markers": [],
+        "markers": [
+          {
+            "id": "m1",
+            "t": 0.5,
+            "label": "1",
+            "name": {
+              "en": "Safety valve and air vent",
+              "de": "Sicherheitsventil und Entlüfter"
+            },
+            "explanation": {
+              "en": "The safety valve releases water above about 3 bar. Nothing may shut it off from the heat source. A gauge shows the pressure, and a vent lets trapped air out.",
+              "de": "Das Sicherheitsventil lässt ab etwa 3 bar Wasser ab. Es darf vom Wärmeerzeuger nicht absperrbar sein. Ein Manometer zeigt den Druck, ein Entlüfter lässt eingeschlossene Luft heraus."
+            }
+          }
+        ],
         "explanation": {
-          "en": "Hot water from the boiler.",
-          "de": "Heißes Wasser vom Kessel."
+          "en": "Hot heating water from the boiler.",
+          "de": "Heißes Heizwasser vom Kessel."
         }
       }
     },
@@ -266,9 +280,9 @@
         "points": [],
         "markers": [
           {
-            "id": "m1",
+            "id": "m2",
             "t": 0.3,
-            "label": "1",
+            "label": "2",
             "name": {
               "en": "Check valve",
               "de": "Rückschlagventil"
@@ -279,9 +293,9 @@
             }
           },
           {
-            "id": "m2",
+            "id": "m3",
             "t": 0.8,
-            "label": "2",
+            "label": "3",
             "name": {
               "en": "Thermostatic valves",
               "de": "Thermostatventile"
@@ -329,9 +343,9 @@
         "points": [],
         "markers": [
           {
-            "id": "m3",
+            "id": "m4",
             "t": 0.5,
-            "label": "3",
+            "label": "4",
             "name": {
               "en": "Filter and magnet",
               "de": "Filter mit Magnet"
@@ -360,21 +374,7 @@
           "heat"
         ],
         "points": [],
-        "markers": [
-          {
-            "id": "m4",
-            "t": 0.5,
-            "label": "4",
-            "name": {
-              "en": "Safety valve and air vent",
-              "de": "Sicherheitsventil und Entlüfter"
-            },
-            "explanation": {
-              "en": "The safety valve releases water above about 3 bar. A pressure gauge shows the pressure, and an air vent lets trapped air out.",
-              "de": "Das Sicherheitsventil lässt ab etwa 3 bar Wasser ab. Ein Manometer zeigt den Druck, ein Entlüfter lässt eingeschlossene Luft heraus."
-            }
-          }
-        ]
+        "markers": []
       }
     },
     {

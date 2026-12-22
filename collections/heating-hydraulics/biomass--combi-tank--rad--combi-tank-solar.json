@@ -1,0 +1,1041 @@
+{
+  "version": 1,
+  "title": {
+    "en": "Pellet boiler with solar thermal and combi tank",
+    "de": "Pelletkessel mit Solarthermie und Kombispeicher"
+  },
+  "modes": [
+    {
+      "id": "boiler-on",
+      "name": {
+        "en": "Boiler charging",
+        "de": "Kessel lädt"
+      },
+      "description": {
+        "en": "The pellet boiler charges the upper part of the tank.",
+        "de": "Der Pelletkessel lädt den oberen Teil des Speichers."
+      }
+    },
+    {
+      "id": "solar",
+      "name": {
+        "en": "Solar",
+        "de": "Solar"
+      },
+      "description": {
+        "en": "The sun warms the collectors. The solar pump carries this heat down into the tank.",
+        "de": "Die Sonne erwärmt die Kollektoren. Die Solarpumpe bringt diese Wärme hinunter in den Speicher."
+      }
+    },
+    {
+      "id": "heat",
+      "name": {
+        "en": "Heating",
+        "de": "Heizen"
+      },
+      "description": {
+        "en": "The radiators take their heat from the tank.",
+        "de": "Die Heizkörper holen ihre Wärme aus dem Speicher."
+      }
+    },
+    {
+      "id": "dhw",
+      "name": {
+        "en": "Hot water",
+        "de": "Warmwasser"
+      },
+      "description": {
+        "en": "A tap is open. Tap water warms while it flows through the coil in the tank.",
+        "de": "Ein Hahn ist offen. Trinkwasser erwärmt sich beim Durchfluss durch die Wendel im Speicher."
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "id": "boiler",
+      "position": {
+        "x": 0,
+        "y": 110
+      },
+      "data": {
+        "symbol": "box",
+        "label": {
+          "en": "Pellet boiler",
+          "de": "Pelletkessel"
+        },
+        "detail": {
+          "en": "With pellet store",
+          "de": "Mit Pelletlager"
+        },
+        "explanation": {
+          "en": "The boiler burns wood pellets fed from a store. It runs best in long burns, so it charges a tank.",
+          "de": "Der Kessel verbrennt Holzpellets aus einem Lager. Er läuft am besten in langen Brennzeiten und lädt deshalb einen Speicher."
+        }
+      },
+      "width": 140,
+      "height": 60
+    },
+    {
+      "id": "pk",
+      "position": {
+        "x": 155,
+        "y": 124
+      },
+      "data": {
+        "symbol": "pump",
+        "label": {
+          "en": "Boiler pump",
+          "de": "Kesselpumpe"
+        },
+        "explanation": {
+          "en": "Moves water through the boiler loop and into the tank.",
+          "de": "Fördert Wasser durch den Kesselkreis und in den Speicher."
+        }
+      }
+    },
+    {
+      "id": "jf",
+      "position": {
+        "x": 249,
+        "y": 134
+      },
+      "data": {
+        "symbol": "junction"
+      }
+    },
+    {
+      "id": "jrr",
+      "position": {
+        "x": 249,
+        "y": 224
+      },
+      "data": {
+        "symbol": "junction"
+      }
+    },
+    {
+      "id": "jv",
+      "position": {
+        "x": 134,
+        "y": 224
+      },
+      "data": {
+        "symbol": "junction"
+      }
+    },
+    {
+      "id": "vessel",
+      "position": {
+        "x": 80,
+        "y": 255
+      },
+      "data": {
+        "symbol": "expansion_vessel",
+        "label": {
+          "en": "Expansion vessel",
+          "de": "Ausdehnungsgefäß"
+        },
+        "explanation": {
+          "en": "Water expands when it warms up. The vessel takes up the extra volume and keeps the pressure stable.",
+          "de": "Wasser dehnt sich beim Erwärmen aus. Das Gefäß nimmt das zusätzliche Volumen auf und hält den Druck stabil."
+        }
+      }
+    },
+    {
+      "id": "combi",
+      "position": {
+        "x": 340,
+        "y": 118.4
+      },
+      "data": {
+        "symbol": "combi_tank",
+        "label": {
+          "en": "Combi tank",
+          "de": "Kombispeicher"
+        },
+        "detail": {
+          "en": "Heating water",
+          "de": "Heizwasser"
+        },
+        "explanation": {
+          "en": "The boiler heats the top, the sun heats the bottom. A coil inside warms tap water. For pellet boilers, German law often asks for at least 20 litres per kW.",
+          "de": "Der Kessel heizt oben, die Sonne unten. Eine Wendel darin erwärmt das Trinkwasser. Für Pelletkessel verlangt das Gesetz oft mindestens 20 Liter pro kW."
+        }
+      }
+    },
+    {
+      "id": "mixer",
+      "position": {
+        "x": 560,
+        "y": 171
+      },
+      "data": {
+        "symbol": "mixing_valve",
+        "label": {
+          "en": "Mixing valve",
+          "de": "Mischer"
+        },
+        "explanation": {
+          "en": "The tank can be much warmer than radiators need. The mixing valve blends in return water.",
+          "de": "Der Speicher kann viel wärmer sein als für Heizkörper nötig. Der Mischer mischt Rücklaufwasser bei."
+        }
+      }
+    },
+    {
+      "id": "pc1",
+      "position": {
+        "x": 660,
+        "y": 171
+      },
+      "data": {
+        "symbol": "pump",
+        "label": {
+          "en": "PC1",
+          "de": "PC1"
+        },
+        "explanation": {
+          "en": "PC1 pumps mixed water from the tank to the radiators.",
+          "de": "PC1 pumpt gemischtes Wasser aus dem Speicher zu den Heizkörpern."
+        }
+      }
+    },
+    {
+      "id": "radiators",
+      "position": {
+        "x": 770,
+        "y": 159
+      },
+      "data": {
+        "symbol": "radiator",
+        "label": {
+          "en": "Radiators",
+          "de": "Heizkörper"
+        },
+        "explanation": {
+          "en": "The radiators give heat to the rooms. Larger radiators need a lower flow temperature for the same heat. That saves energy with every heat source.",
+          "de": "Die Heizkörper geben Wärme an die Räume ab. Größere Heizkörper brauchen für dieselbe Wärme eine niedrigere Vorlauftemperatur. Das spart Energie bei jedem Wärmeerzeuger."
+        }
+      }
+    },
+    {
+      "id": "jby",
+      "position": {
+        "x": 589,
+        "y": 254
+      },
+      "data": {
+        "symbol": "junction"
+      }
+    },
+    {
+      "id": "tmv",
+      "position": {
+        "x": 560,
+        "y": 40
+      },
+      "data": {
+        "symbol": "mixing_valve",
+        "label": {
+          "en": "Scald guard",
+          "de": "Verbrühschutz"
+        },
+        "explanation": {
+          "en": "Solar heat can make tap water very hot. This valve mixes in cold water to prevent scalding.",
+          "de": "Solarwärme kann das Trinkwasser sehr heiß machen. Dieses Ventil mischt Kaltwasser bei und verhindert Verbrühungen."
+        }
+      }
+    },
+    {
+      "id": "taps",
+      "position": {
+        "x": 690,
+        "y": 36
+      },
+      "data": {
+        "symbol": "tap",
+        "label": {
+          "en": "Taps",
+          "de": "Zapfstellen"
+        },
+        "explanation": {
+          "en": "Kitchen, bathroom and shower.",
+          "de": "Küche, Bad und Dusche."
+        }
+      }
+    },
+    {
+      "id": "main",
+      "position": {
+        "x": 690,
+        "y": 340
+      },
+      "data": {
+        "symbol": "box",
+        "label": {
+          "en": "Cold water main",
+          "de": "Kaltwasseranschluss"
+        },
+        "explanation": {
+          "en": "The mains water supply of the house.",
+          "de": "Der Trinkwasseranschluss des Hauses."
+        }
+      },
+      "width": 120,
+      "height": 48
+    },
+    {
+      "id": "collector",
+      "position": {
+        "x": 0,
+        "y": 330
+      },
+      "data": {
+        "symbol": "solar_collector",
+        "label": {
+          "en": "Solar collectors",
+          "de": "Solarkollektoren"
+        },
+        "detail": {
+          "en": "On the roof",
+          "de": "Auf dem Dach"
+        },
+        "explanation": {
+          "en": "The collectors catch the sun and warm the solar fluid. A sensor here tells the controller when to start.",
+          "de": "Die Kollektoren fangen die Sonne ein und erwärmen die Solarflüssigkeit. Ein Fühler meldet der Regelung, wann sie startet."
+        }
+      }
+    },
+    {
+      "id": "ps",
+      "position": {
+        "x": 185,
+        "y": 404
+      },
+      "data": {
+        "symbol": "pump",
+        "label": {
+          "en": "Solar pump",
+          "de": "Solarpumpe"
+        },
+        "explanation": {
+          "en": "The solar pump runs only when the collectors are warmer than the bottom of the tank.",
+          "de": "Die Solarpumpe läuft nur, wenn die Kollektoren wärmer sind als der Speicher unten."
+        }
+      }
+    },
+    {
+      "id": "jsol",
+      "position": {
+        "x": 314,
+        "y": 449
+      },
+      "data": {
+        "symbol": "junction"
+      }
+    },
+    {
+      "id": "svessel",
+      "position": {
+        "x": 260,
+        "y": 485
+      },
+      "data": {
+        "symbol": "expansion_vessel",
+        "label": {
+          "en": "Solar expansion vessel",
+          "de": "Solar-Ausdehnungsgefäß"
+        },
+        "explanation": {
+          "en": "It takes up fluid that expands or boils out of the collectors in strong sun. A catch container collects blown-off fluid.",
+          "de": "Es nimmt Flüssigkeit auf, die sich bei starker Sonne ausdehnt oder verdampft. Ein Auffangbehälter sammelt abgeblasene Flüssigkeit."
+        }
+      }
+    },
+    {
+      "id": "jc",
+      "position": {
+        "x": 534,
+        "y": 358
+      },
+      "data": {
+        "symbol": "junction"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "bflow",
+      "source": "boiler",
+      "sourceHandle": "r",
+      "target": "pk",
+      "targetHandle": "in",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "boiler-on"
+        ],
+        "points": [],
+        "markers": [
+          {
+            "id": "m1",
+            "t": 0.5,
+            "label": "1",
+            "name": {
+              "en": "Safety valve and air vent",
+              "de": "Sicherheitsventil und Entlüfter"
+            },
+            "explanation": {
+              "en": "The safety valve releases water above about 3 bar. Nothing may shut it off from the heat source. A gauge shows the pressure, and a vent lets trapped air out.",
+              "de": "Das Sicherheitsventil lässt ab etwa 3 bar Wasser ab. Es darf vom Wärmeerzeuger nicht absperrbar sein. Ein Manometer zeigt den Druck, ein Entlüfter lässt eingeschlossene Luft heraus."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "bflow2",
+      "source": "pk",
+      "sourceHandle": "out",
+      "target": "jf",
+      "targetHandle": "l",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "boiler-on"
+        ],
+        "points": [],
+        "markers": []
+      }
+    },
+    {
+      "id": "bflow3",
+      "source": "jf",
+      "sourceHandle": "r",
+      "target": "combi",
+      "targetHandle": "l1",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "boiler-on"
+        ],
+        "points": [],
+        "markers": [],
+        "explanation": {
+          "en": "Warm water from the boiler enters the top of the tank.",
+          "de": "Warmes Wasser vom Kessel fließt oben in den Speicher."
+        }
+      }
+    },
+    {
+      "id": "bret",
+      "source": "combi",
+      "sourceHandle": "l3",
+      "target": "jrr",
+      "targetHandle": "r",
+      "data": {
+        "kind": "return",
+        "modes": [
+          "boiler-on"
+        ],
+        "points": [],
+        "markers": [],
+        "explanation": {
+          "en": "Water leaves below the middle and goes back to the boiler.",
+          "de": "Das Wasser verlässt den Speicher unter der Mitte und fließt zum Kessel."
+        }
+      }
+    },
+    {
+      "id": "bret1",
+      "source": "jrr",
+      "sourceHandle": "l",
+      "target": "jv",
+      "targetHandle": "r",
+      "data": {
+        "kind": "return",
+        "modes": [
+          "boiler-on"
+        ],
+        "points": [],
+        "markers": [
+          {
+            "id": "m2",
+            "t": 0.15,
+            "label": "2",
+            "name": {
+              "en": "Return temperature raise",
+              "de": "Rücklaufanhebung"
+            },
+            "explanation": {
+              "en": "A thermostatic 3-way valve where the bypass joins. It keeps the boiler return above about 55 °C against condensation.",
+              "de": "Ein thermostatisches 3-Wege-Ventil an der Einmündung des Bypasses. Es hält den Rücklauf über etwa 55 °C gegen Kondensat."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "bret2",
+      "source": "jv",
+      "sourceHandle": "l",
+      "target": "boiler",
+      "targetHandle": "b",
+      "data": {
+        "kind": "return",
+        "modes": [
+          "boiler-on"
+        ],
+        "points": [
+          [
+            70.0,
+            230.0
+          ]
+        ],
+        "markers": [
+          {
+            "id": "m3",
+            "t": 0.5,
+            "label": "3",
+            "name": {
+              "en": "Filter and magnet",
+              "de": "Filter mit Magnet"
+            },
+            "explanation": {
+              "en": "A dirt filter with a magnet catches sludge and rust before they reach the heat source.",
+              "de": "Ein Schmutzfilter mit Magnet fängt Schlamm und Rost ab, bevor sie den Wärmeerzeuger erreichen."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "raise",
+      "source": "jf",
+      "sourceHandle": "b",
+      "target": "jrr",
+      "targetHandle": "t",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "boiler-on"
+        ],
+        "points": [],
+        "markers": [],
+        "explanation": {
+          "en": "While the tank return is cold, warm flow water mixes into the boiler return here.",
+          "de": "Solange der Rücklauf vom Speicher kalt ist, mischt sich hier warmes Vorlaufwasser bei."
+        }
+      }
+    },
+    {
+      "id": "exp",
+      "source": "vessel",
+      "sourceHandle": "p",
+      "target": "jv",
+      "targetHandle": "b",
+      "data": {
+        "kind": "other",
+        "modes": [],
+        "points": [],
+        "markers": []
+      }
+    },
+    {
+      "id": "sec2",
+      "source": "combi",
+      "sourceHandle": "r2",
+      "target": "mixer",
+      "targetHandle": "hot",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "heat"
+        ],
+        "points": [
+          [
+            520,
+            186.8
+          ],
+          [
+            520,
+            187.0
+          ]
+        ],
+        "markers": [],
+        "explanation": {
+          "en": "Warm water from the upper part of the tank.",
+          "de": "Warmes Wasser aus dem oberen Teil des Speichers."
+        }
+      }
+    },
+    {
+      "id": "sec3",
+      "source": "mixer",
+      "sourceHandle": "mix",
+      "target": "pc1",
+      "targetHandle": "in",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "heat"
+        ],
+        "points": [],
+        "markers": []
+      }
+    },
+    {
+      "id": "sec4",
+      "source": "pc1",
+      "sourceHandle": "out",
+      "target": "radiators",
+      "targetHandle": "in",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "heat"
+        ],
+        "points": [],
+        "markers": [
+          {
+            "id": "m4",
+            "t": 0.5,
+            "label": "4",
+            "name": {
+              "en": "Thermostatic valves",
+              "de": "Thermostatventile"
+            },
+            "explanation": {
+              "en": "Thermostatic valves on each radiator limit the room temperature.",
+              "de": "Thermostatventile an jedem Heizkörper begrenzen die Raumtemperatur."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "secret",
+      "source": "radiators",
+      "sourceHandle": "out",
+      "target": "jby",
+      "targetHandle": "r",
+      "data": {
+        "kind": "return",
+        "modes": [
+          "heat"
+        ],
+        "points": [
+          [
+            840,
+            260
+          ]
+        ],
+        "markers": []
+      }
+    },
+    {
+      "id": "secret2",
+      "source": "jby",
+      "sourceHandle": "l",
+      "target": "combi",
+      "targetHandle": "r3",
+      "data": {
+        "kind": "return",
+        "modes": [
+          "heat"
+        ],
+        "points": [
+          [
+            500,
+            260
+          ],
+          [
+            500,
+            230
+          ]
+        ],
+        "markers": [],
+        "explanation": {
+          "en": "Cooled water goes back into the lower middle of the tank.",
+          "de": "Abgekühltes Wasser fließt unten-mittig zurück in den Speicher."
+        }
+      }
+    },
+    {
+      "id": "bypass",
+      "source": "jby",
+      "sourceHandle": "t",
+      "target": "mixer",
+      "targetHandle": "cold",
+      "data": {
+        "kind": "return",
+        "modes": [
+          "heat"
+        ],
+        "points": [],
+        "markers": [],
+        "explanation": {
+          "en": "Return water for the mixing valve.",
+          "de": "Rücklaufwasser für den Mischer."
+        }
+      }
+    },
+    {
+      "id": "hotmix",
+      "source": "tmv",
+      "sourceHandle": "mix",
+      "target": "taps",
+      "targetHandle": "in",
+      "data": {
+        "kind": "dhw",
+        "modes": [
+          "boiler-on",
+          "solar",
+          "heat",
+          "dhw"
+        ],
+        "points": [],
+        "markers": [],
+        "explanation": {
+          "en": "Hot tap water at a safe temperature.",
+          "de": "Warmes Trinkwasser mit sicherer Temperatur."
+        }
+      }
+    },
+    {
+      "id": "sflow",
+      "source": "collector",
+      "sourceHandle": "out",
+      "target": "combi",
+      "targetHandle": "l4",
+      "data": {
+        "kind": "other",
+        "modes": [
+          "solar"
+        ],
+        "points": [
+          [
+            300,
+            348
+          ],
+          [
+            300,
+            276.8
+          ]
+        ],
+        "markers": [],
+        "explanation": {
+          "en": "Warm solar fluid flows down to the coil. It is a frost-proof mix and never touches the heating water.",
+          "de": "Warme Solarflüssigkeit fließt hinunter zur Wendel. Sie ist frostsicher und berührt nie das Heizwasser."
+        }
+      }
+    },
+    {
+      "id": "sret1",
+      "source": "combi",
+      "sourceHandle": "b1",
+      "target": "jsol",
+      "targetHandle": "r",
+      "data": {
+        "kind": "other",
+        "modes": [
+          "solar"
+        ],
+        "points": [
+          [
+            382,
+            455
+          ],
+          [
+            340,
+            455
+          ]
+        ],
+        "markers": [],
+        "explanation": {
+          "en": "Cooled solar fluid leaves the coil.",
+          "de": "Abgekühlte Solarflüssigkeit verlässt die Wendel."
+        }
+      }
+    },
+    {
+      "id": "sret2",
+      "source": "jsol",
+      "sourceHandle": "l",
+      "target": "ps",
+      "targetHandle": "in",
+      "data": {
+        "kind": "other",
+        "modes": [
+          "solar"
+        ],
+        "points": [
+          [
+            170,
+            455
+          ],
+          [
+            170,
+            420
+          ]
+        ],
+        "markers": [
+          {
+            "id": "m5",
+            "t": 0.5,
+            "label": "5",
+            "name": {
+              "en": "Solar safety valve",
+              "de": "Solar-Sicherheitsventil"
+            },
+            "explanation": {
+              "en": "It opens if the pressure in the solar circuit gets too high. No shut-off sits between it and the collectors.",
+              "de": "Es öffnet, wenn der Druck im Solarkreis zu hoch wird. Zwischen ihm und den Kollektoren sitzt keine Absperrung."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "sret3",
+      "source": "ps",
+      "sourceHandle": "out",
+      "target": "collector",
+      "targetHandle": "in",
+      "data": {
+        "kind": "other",
+        "modes": [
+          "solar"
+        ],
+        "points": [
+          [
+            270,
+            420
+          ],
+          [
+            270,
+            372
+          ]
+        ],
+        "markers": [
+          {
+            "id": "m6",
+            "t": 0.7,
+            "label": "6",
+            "name": {
+              "en": "Flow limiter and check valve",
+              "de": "Durchflussbegrenzer und Schwerkraftbremse"
+            },
+            "explanation": {
+              "en": "The limiter sets the flow. The check valve stops the warm tank from heating the cold roof at night.",
+              "de": "Der Begrenzer stellt den Durchfluss ein. Die Schwerkraftbremse verhindert, dass der warme Speicher nachts das Dach heizt."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "sexp",
+      "source": "svessel",
+      "sourceHandle": "p",
+      "target": "jsol",
+      "targetHandle": "b",
+      "data": {
+        "kind": "other",
+        "modes": [],
+        "points": [],
+        "markers": []
+      }
+    },
+    {
+      "id": "hot",
+      "source": "combi",
+      "sourceHandle": "r1",
+      "target": "tmv",
+      "targetHandle": "hot",
+      "data": {
+        "kind": "dhw",
+        "modes": [
+          "boiler-on",
+          "solar",
+          "heat",
+          "dhw"
+        ],
+        "points": [
+          [
+            500,
+            140
+          ],
+          [
+            500,
+            56
+          ]
+        ],
+        "markers": [],
+        "explanation": {
+          "en": "Tap water leaves the coil hot at the top.",
+          "de": "Das Trinkwasser verlässt die Wendel oben warm."
+        }
+      }
+    },
+    {
+      "id": "cold",
+      "source": "main",
+      "sourceHandle": "l",
+      "target": "jc",
+      "targetHandle": "r",
+      "data": {
+        "kind": "cold",
+        "modes": [
+          "boiler-on",
+          "solar",
+          "heat",
+          "dhw"
+        ],
+        "points": [],
+        "markers": [],
+        "explanation": {
+          "en": "Cold water from the mains.",
+          "de": "Kaltwasser aus dem Netz."
+        }
+      }
+    },
+    {
+      "id": "cold2",
+      "source": "jc",
+      "sourceHandle": "l",
+      "target": "combi",
+      "targetHandle": "b2",
+      "data": {
+        "kind": "cold",
+        "modes": [
+          "boiler-on",
+          "solar",
+          "heat",
+          "dhw"
+        ],
+        "points": [
+          [
+            438,
+            364
+          ]
+        ],
+        "markers": [
+          {
+            "id": "m7",
+            "t": 0.5,
+            "label": "7",
+            "name": {
+              "en": "Safety group",
+              "de": "Sicherheitsgruppe"
+            },
+            "explanation": {
+              "en": "Safety valve, check valve and shut-off for the cold water inlet of the tank.",
+              "de": "Sicherheitsventil, Rückflussverhinderer und Absperrung im Kaltwasserzulauf des Speichers."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Cold water enters the tap water coil at the bottom.",
+          "de": "Kaltwasser fließt unten in die Trinkwasserwendel."
+        }
+      }
+    },
+    {
+      "id": "coldmix",
+      "source": "jc",
+      "sourceHandle": "t",
+      "target": "tmv",
+      "targetHandle": "cold",
+      "data": {
+        "kind": "cold",
+        "modes": [
+          "boiler-on",
+          "solar",
+          "heat",
+          "dhw"
+        ],
+        "points": [
+          [
+            540,
+            100
+          ],
+          [
+            595,
+            100
+          ]
+        ],
+        "markers": []
+      }
+    }
+  ],
+  "walkthrough": [
+    {
+      "text": {
+        "en": "The sun charges the lower part of the tank.",
+        "de": "Die Sonne lädt den unteren Teil des Speichers."
+      },
+      "focus": [
+        "collector",
+        "sflow",
+        "combi",
+        "ps"
+      ],
+      "mode": "solar"
+    },
+    {
+      "text": {
+        "en": "If the upper part gets too cool, the pellet boiler starts and charges it.",
+        "de": "Wird der obere Teil zu kühl, startet der Pelletkessel und lädt ihn."
+      },
+      "focus": [
+        "boiler",
+        "pk",
+        "jf",
+        "bflow3",
+        "combi",
+        "bret"
+      ],
+      "mode": "boiler-on"
+    },
+    {
+      "text": {
+        "en": "While the return is cold, the bypass warms it. This protects the boiler.",
+        "de": "Ist der Rücklauf kalt, wärmt ihn der Bypass an. Das schützt den Kessel."
+      },
+      "focus": [
+        "jf",
+        "raise",
+        "jrr",
+        "boiler"
+      ],
+      "mode": "boiler-on"
+    },
+    {
+      "text": {
+        "en": "PC1 takes water from the tank to the radiators. The mixing valve sets the temperature.",
+        "de": "PC1 holt Wasser aus dem Speicher zu den Heizkörpern. Der Mischer regelt die Temperatur."
+      },
+      "focus": [
+        "combi",
+        "mixer",
+        "pc1",
+        "radiators",
+        "jby"
+      ],
+      "mode": "heat"
+    },
+    {
+      "text": {
+        "en": "Tap water warms while it flows through the coil.",
+        "de": "Trinkwasser erwärmt sich beim Durchfluss durch die Wendel."
+      },
+      "focus": [
+        "main",
+        "combi",
+        "tmv",
+        "taps"
+      ],
+      "mode": "dhw"
+    }
+  ]
+}
