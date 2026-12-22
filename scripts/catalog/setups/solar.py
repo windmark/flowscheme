@@ -46,8 +46,8 @@ def solar_loop(d, tank, hot_port, hot_pts, cold_port, cold_pts, cx, cy, px, py, 
            expl=T('It takes up fluid that expands or boils out of the collectors in strong sun. A catch container collects blown-off fluid.',
                   'Es nimmt Flüssigkeit auf, die sich bei starker Sonne ausdehnt oder verdampft. Ein Auffangbehälter sammelt abgeblasene Flüssigkeit.'))
     d.pipe('sflow', 'collector', 'out', tank, hot_port, 'other', ['solar'],
-           T('Warm solar fluid flows down to the coil. It is a frost-proof mix and never touches the heating water.',
-             'Warme Solarflüssigkeit fließt hinunter zur Wendel. Sie ist frostsicher und berührt nie das Heizwasser.'), points=hot_pts)
+           T('Warm solar fluid flows down to the coil. It is a frost-proof mix and never mixes with the water in the tank.',
+             'Warme Solarflüssigkeit fließt hinunter zur Wendel. Sie ist frostsicher und mischt sich nie mit dem Wasser im Speicher.'), points=hot_pts)
     d.pipe('sret1', tank, cold_port, 'ps', 'in', 'other', ['solar'],
            T('Cooled solar fluid leaves the coil and flows to the pump.', 'Abgekühlte Solarflüssigkeit verlässt die Wendel und fließt zur Pumpe.'), points=cold_pts)
     d.pipe('sret2', 'ps', 'out', 'jsol', 'l', 'other', ['solar'],
@@ -56,8 +56,8 @@ def solar_loop(d, tank, hot_port, hot_pts, cold_port, cold_pts, cx, cy, px, py, 
                           'Der Begrenzer stellt den Durchfluss ein. Die Schwerkraftbremse verhindert, dass der warme Speicher nachts das Dach heizt.')])
     d.pipe('sret3', 'jsol', 't', 'collector', 'in', 'other', ['solar'], points=[(vx, cy + 42)],
            markers=[tmark(d, 'Solar safety valve', 'Solar-Sicherheitsventil',
-                          'It opens if the solar pressure gets too high. It sits between check valve and collectors. No shut-off blocks it.',
-                          'Es öffnet, wenn der Druck im Solarkreis zu hoch wird. Es sitzt zwischen Rückschlagventil und Kollektoren. Keine Absperrung trennt es davon.', 0.6)])
+                          'It opens if the solar pressure gets too high. It sits between check valve and collectors. Nothing may shut it off from the collectors.',
+                          'Es öffnet, wenn der Druck im Solarkreis zu hoch wird. Es sitzt zwischen Schwerkraftbremse und Kollektoren. Dazwischen darf keine Absperrung sein.', 0.6)])
     d.pipe('sexp', 'svessel', 'p', 'jsol', 'b', 'other', [])
 
 
@@ -101,9 +101,8 @@ def b_gas_solar(e):
                [(345, 519), (345, 555), (155, 555), (155, 520)], 0, 420, 170, 504, 280, 585)
     d.pipe('hot', 'tank', 'hot', 'tmv', 'hot', 'dhw', every, T('Hot tap water leaves the top of the tank.', 'Warmes Trinkwasser verlässt den Speicher oben.'))
     d.node('jc', 'junction', 569, 520)
-    d.pipe('cold', 'main', 'l', 'jc', 'r', 'cold', every, T('Cold water from the mains.', 'Kaltwasser aus dem Netz.'))
-    d.pipe('cold2', 'jc', 'l', 'tank', 'cold', 'cold', every, T('Cold water enters the tank at the bottom.', 'Kaltwasser fließt unten in den Speicher.'),
-           markers=[mk(d, 'safety_dhw')])
+    d.pipe('cold', 'main', 'l', 'jc', 'r', 'cold', every, T('Cold water from the mains.', 'Kaltwasser aus dem Netz.'), markers=[mk(d, 'safety_dhw')])
+    d.pipe('cold2', 'jc', 'l', 'tank', 'cold', 'cold', every, T('Cold water enters the tank at the bottom.', 'Kaltwasser fließt unten in den Speicher.'))
     d.pipe('coldmix', 'jc', 't', 'tmv', 'cold', 'cold', every)
     d.step(T('The sun warms the collectors. The solar pump moves the fluid through the lower coil.',
              'Die Sonne erwärmt die Kollektoren. Die Solarpumpe bewegt die Flüssigkeit durch die untere Wendel.'), ['collector', 'sflow', 'tank', 'ps'], 'solar')
@@ -144,9 +143,9 @@ def b_gas_combisolar(e):
                   'Ein großer Speicher mit Heizwasser, oft 600 bis 1000 Liter. Trinkwasser erwärmt sich in einer Wendel darin. Fühler sitzen oben, mittig und unten.'))
     d.pipe('hret', em, 'out', 'lift', 'a', 'return', ['heat', 'heat-solar'], T('Cooled water comes back from the radiators.', 'Abgekühltes Wasser kommt von den Heizkörpern zurück.'))
     d.pipe('direct', 'lift', 'ab', 'jlift', 'r', 'return', ['heat'],
-           T('The direct way back. It is used when the tank is not warmer than the return.', 'Der direkte Rückweg. Er gilt, wenn der Speicher nicht wärmer als der Rücklauf ist.'))
+           T('The direct way back. It is used when the tank is not warmer than the return.', 'Der direkte Rückweg. Er wird genutzt, wenn der Speicher nicht wärmer als der Rücklauf ist.'))
     d.pipe('liftin', 'lift', 'b', 'combi', 'r3', 'return', ['heat-solar'],
-           T('The detour into the lower middle of the tank, only when the tank is warmer.', 'Der Umweg unten-mittig in den Speicher, nur wenn er wärmer ist.'), points=[(675, 471.6)])
+           T('The detour into the lower middle of the tank, only when the tank is warmer.', 'Der Umweg durch den mittleren Teil des Speichers, nur wenn der Speicher wärmer ist.'), points=[(675, 471.6)])
     d.pipe('liftout', 'combi', 'r2', 'jlift', 'b', 'return', ['heat-solar'],
            T('Water warmed by the sun leaves the tank and goes on to the boiler.', 'Von der Sonne erwärmtes Wasser verlässt den Speicher und fließt weiter zum Kessel.'),
            points=[(640, 428.4), (640, 350), (420, 350)])
@@ -162,9 +161,9 @@ def b_gas_combisolar(e):
                [(450, 518.4), (450, 560), (155, 560), (155, 520)], 0, 420, 170, 504, 290, 590)
     d.pipe('hot', 'combi', 'r1', 'tmv', 'hot', 'dhw', every, T('Tap water leaves the coil hot at the top.', 'Das Trinkwasser verlässt die Wendel oben warm.'))
     d.node('jc', 'junction', 749, 584)
-    d.pipe('cold', 'main', 'l', 'jc', 'r', 'cold', every, T('Cold water from the mains.', 'Kaltwasser aus dem Netz.'))
+    d.pipe('cold', 'main', 'l', 'jc', 'r', 'cold', every, T('Cold water from the mains.', 'Kaltwasser aus dem Netz.'), markers=[mk(d, 'safety_dhw')])
     d.pipe('cold2', 'jc', 'l', 'combi', 'b2', 'cold', every, T('Cold water enters the tap water coil at the bottom.', 'Kaltwasser fließt unten in die Trinkwasserwendel.'),
-           points=[(568, 590)], markers=[mk(d, 'safety_dhw')])
+           points=[(568, 590)])
     d.pipe('coldmix', 'jc', 't', 'tmv', 'cold', 'cold', every)
     d.step(T('The sun warms the lower part of the combi tank through the solar coil.', 'Die Sonne erwärmt über die Solarwendel den unteren Teil des Kombispeichers.'),
            ['collector', 'sflow', 'combi', 'ps'], 'solar')
@@ -227,7 +226,7 @@ def b_pellet_solar(e):
     d.pipe('sec4', 'pc1', 'out', em, 'in', 'flow', ['heat'], markers=[mk(d, 'trv_gen', 0.5)])
     d.pipe('secret', em, 'out', 'jby', 'r', 'return', ['heat'], points=[(840, 260)])
     d.pipe('secret2', 'jby', 'l', 'combi', 'r3', 'return', ['heat'],
-           T('Cooled water goes back into the lower middle of the tank.', 'Abgekühltes Wasser fließt unten-mittig zurück in den Speicher.'), points=[(500, 260), (500, 230)])
+           T('Cooled water goes back into the lower middle of the tank.', 'Abgekühltes Wasser fließt im unteren mittleren Bereich zurück in den Speicher.'), points=[(500, 260), (500, 230)])
     d.pipe('bypass', 'jby', 't', 'mixer', 'cold', 'return', ['heat'], T('Return water for the mixing valve.', 'Rücklaufwasser für den Mischer.'))
     every = tap_side(d, 560, 40, 690, 690, 340)
     solar_loop(d, 'combi', 'l4', [(300, 348), (300, 276.8)], 'b1',
@@ -235,16 +234,16 @@ def b_pellet_solar(e):
     d.pipe('hot', 'combi', 'r1', 'tmv', 'hot', 'dhw', every, T('Tap water leaves the coil hot at the top.', 'Das Trinkwasser verlässt die Wendel oben warm.'),
            points=[(500, 140), (500, 56)])
     d.node('jc', 'junction', 534, 358)
-    d.pipe('cold', 'main', 'l', 'jc', 'r', 'cold', every, T('Cold water from the mains.', 'Kaltwasser aus dem Netz.'))
+    d.pipe('cold', 'main', 'l', 'jc', 'r', 'cold', every, T('Cold water from the mains.', 'Kaltwasser aus dem Netz.'), markers=[mk(d, 'safety_dhw')])
     d.pipe('cold2', 'jc', 'l', 'combi', 'b2', 'cold', every, T('Cold water enters the tap water coil at the bottom.', 'Kaltwasser fließt unten in die Trinkwasserwendel.'),
-           points=[(438, 364)], markers=[mk(d, 'safety_dhw')])
+           points=[(438, 364)])
     d.pipe('coldmix', 'jc', 't', 'tmv', 'cold', 'cold', every, points=[(540, 100), (595, 100)])
     d.step(T('The sun charges the lower part of the tank.', 'Die Sonne lädt den unteren Teil des Speichers.'), ['collector', 'sflow', 'combi', 'ps'], 'solar')
     d.step(T('If the upper part gets too cool, the pellet boiler starts and charges it.', 'Wird der obere Teil zu kühl, startet der Pelletkessel und lädt ihn.'),
            ['boiler', 'pk', 'jf', 'bflow3', 'combi', 'bret'], 'boiler-on')
     d.step(T('While the return is cold, the bypass warms it. This protects the boiler.', 'Ist der Rücklauf kalt, wärmt ihn der Bypass an. Das schützt den Kessel.'),
            ['jf', 'raise', 'jrr', 'boiler'], 'boiler-on')
-    d.step(T('PC1 takes water from the tank to the radiators. The mixing valve sets the temperature.', 'PC1 holt Wasser aus dem Speicher zu den Heizkörpern. Der Mischer regelt die Temperatur.'),
+    d.step(T('PC1 takes water from the tank to the radiators. The mixing valve sets the temperature.', 'PC1 pumpt Wasser aus dem Speicher zu den Heizkörpern. Der Mischer regelt die Temperatur.'),
            ['combi', 'mixer', 'pc1', em, 'jby'], 'heat')
     d.step(T('Tap water warms while it flows through the coil.', 'Trinkwasser erwärmt sich beim Durchfluss durch die Wendel.'), ['main', 'combi', 'tmv', 'taps'], 'dhw')
     return d
@@ -282,10 +281,13 @@ def b_stove_gas(e):
     d.pipe('stflow', 'stove', 'r', 'pst', 'in', 'flow', ['stove-on'],
            markers=[mk(d, 'safety_heat', 0.25),
                     tmark(d, 'Thermal discharge safety', 'Thermische Ablaufsicherung',
-                          'If the stove overheats, cold mains water cools it and runs to the drain. Its cold water supply must never be shut off.',
-                          'Überhitzt der Ofen, kühlt ihn kaltes Leitungswasser und läuft in den Abfluss. Sein Kaltwasserzulauf darf nie abgesperrt sein.', 0.75)])
+                          'If the stove overheats, cold mains water cools it and runs to the drain. The cold water supply for this must never be shut off.',
+                          'Überhitzt der Ofen, kühlt ihn kaltes Leitungswasser, das dann in den Abfluss läuft. Der Kaltwasserzulauf dafür darf nie abgesperrt sein.', 0.75)])
     d.pipe('stflow2', 'pst', 'out', 'jf', 'l', 'flow', ['stove-on'])
-    d.pipe('stflow3', 'jf', 'r', 'buffer', 'l1', 'flow', ['stove-on'], T('Warm water from the stove enters the top of the buffer.', 'Warmes Wasser vom Ofen fließt oben in den Puffer.'))
+    d.node('jtop', 'junction', 344, 134)
+    d.pipe('stflow3', 'jf', 'r', 'jtop', 'l', 'flow', ['stove-on'], markers=[mk(d, 'check')])
+    d.pipe('top', 'jtop', 'r', 'buffer', 'l1', 'flow', ['stove-on', 'boiler-on'],
+           T('Warm water from the stove or the boiler enters the top of the buffer.', 'Warmes Wasser vom Ofen oder vom Kessel fließt oben in den Puffer.'))
     d.pipe('stret', 'buffer', 'l4', 'jrr', 'r', 'return', ['stove-on'], T('Cool water leaves the bottom of the buffer.', 'Kühles Wasser verlässt den Puffer unten.'))
     d.pipe('stret1', 'jrr', 'l', 'jv', 'r', 'return', ['stove-on'],
            markers=[tmark(d, 'Return temperature raise', 'Rücklaufanhebung',
@@ -295,8 +297,8 @@ def b_stove_gas(e):
     d.pipe('raise', 'jf', 'b', 'jrr', 't', 'flow', ['stove-on'], T('While the buffer return is cold, warm stove water mixes into it here.',
                                                                 'Solange der Rücklauf kalt ist, mischt sich hier warmes Ofenwasser bei.'))
     d.pipe('exp', 'vessel', 'p', 'jv', 'b', 'other', [])
-    d.pipe('bflow', 'boiler', 'r', 'buffer', 'l2', 'flow', ['boiler-on'], T('Warm water from the boiler enters the upper part only.', 'Warmes Wasser vom Kessel fließt nur in den oberen Teil.'),
-           points=[(340, 370), (340, 186.8)], markers=[mk(d, 'safety_heat', 0.2)])
+    d.pipe('bflow', 'boiler', 'r', 'jtop', 'b', 'flow', ['boiler-on'], T('Warm water from the boiler flows to the top of the buffer.', 'Warmes Wasser vom Kessel fließt oben in den Puffer.'),
+           points=[(350, 370)], markers=[mk(d, 'safety_heat', 0.2), mk(d, 'check', 0.6)])
     d.node('jv2', 'junction', 194, 424)
     part(d, 'vessel', 'vessel2', 'expansion_vessel', 140, 460, expl=T('The boiler has its own expansion vessel. Wall-hung boilers often have it built in.',
                                                                     'Der Kessel hat ein eigenes Ausdehnungsgefäß. Bei Wandgeräten ist es oft eingebaut.'))
@@ -330,17 +332,16 @@ def b_stove_gas(e):
            points=[(560, 400), (560, 276.8)])
     part(d, 'taps', 'taps', 'tap', 910, 340)
     part(d, 'main', 'main', 'box', 910, 420, w=120, h=48)
-    every = [m['id'] for m in d.modes]
-    d.pipe('hot', 'fws', 'b1', 'taps', 'in', 'dhw', every, T('Freshly heated tap water.', 'Frisch erwärmtes Trinkwasser.'))
-    d.pipe('cold', 'main', 'l', 'fws', 'b2', 'cold', every, T('Cold water from the mains into the station.', 'Kaltwasser aus dem Netz in die Station.'),
+    d.pipe('hot', 'fws', 'b1', 'taps', 'in', 'dhw', ['dhw'], T('Freshly heated tap water.', 'Frisch erwärmtes Trinkwasser.'))
+    d.pipe('cold', 'main', 'l', 'fws', 'b2', 'cold', ['dhw'], T('Cold water from the mains into the station.', 'Kaltwasser aus dem Netz in die Station.'),
            points=[(880, 444), (880, 400)],
            markers=[tmark(d, 'Flow sensor', 'Durchflusssensor', 'It notices an open tap and starts the station pump.', 'Er erkennt einen offenen Hahn und startet die Stationspumpe.', 0.7)])
     d.step(T('The fire warms the stove water. The stove pump charges the buffer from the top.', 'Das Feuer erwärmt das Ofenwasser. Die Ofenpumpe lädt den Puffer von oben.'),
-           ['stove', 'pst', 'jf', 'buffer'], 'stove-on')
+           ['stove', 'pst', 'jf', 'jtop', 'buffer'], 'stove-on')
     d.step(T('While the return is cold, the bypass warms it. This protects the stove.', 'Ist der Rücklauf kalt, wärmt ihn der Bypass an. Das schützt den Ofen.'),
            ['jf', 'raise', 'jrr', 'stove'], 'stove-on')
-    d.step(T('With no fire, the gas boiler reheats only the upper part.', 'Ohne Feuer heizt der Gaskessel nur den oberen Teil nach.'), ['boiler', 'bflow', 'buffer', 'bret'], 'boiler-on')
-    d.step(T('PC1 takes water from the buffer to the radiators. The mixing valve sets the temperature.', 'PC1 holt Wasser aus dem Puffer zu den Heizkörpern. Der Mischer regelt die Temperatur.'),
+    d.step(T('With no fire, the gas boiler reheats only the upper part.', 'Ohne Feuer heizt der Gaskessel nur den oberen Teil nach.'), ['boiler', 'bflow', 'jtop', 'buffer', 'bret'], 'boiler-on')
+    d.step(T('PC1 takes water from the buffer to the radiators. The mixing valve sets the temperature.', 'PC1 pumpt Wasser aus dem Puffer zu den Heizkörpern. Der Mischer regelt die Temperatur.'),
            ['buffer', 'jh', 'mixer', 'pc1', em, 'jby'], 'heat')
     d.step(T('When a tap opens, the station warms tap water with buffer water.', 'Öffnet ein Hahn, erwärmt die Station das Trinkwasser mit Pufferwasser.'),
            ['jh', 'pfws', 'fws', 'taps', 'main'], 'dhw')

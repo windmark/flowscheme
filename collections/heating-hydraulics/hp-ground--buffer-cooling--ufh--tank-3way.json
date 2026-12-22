@@ -49,16 +49,16 @@
       "data": {
         "symbol": "box",
         "label": {
-          "en": "Ground loop",
-          "de": "Erdsonde / Kollektor"
+          "en": "Borehole",
+          "de": "Erdsonde"
         },
         "detail": {
-          "en": "Borehole or collector",
-          "de": "Bohrung oder Fläche"
+          "en": "Vertical pipes",
+          "de": "Senkrechte Bohrung"
         },
         "explanation": {
-          "en": "Pipes in the ground carry a frost-proof brine. The ground gives heat in winter and takes heat in summer.",
-          "de": "Rohre im Erdreich führen frostfeste Sole. Das Erdreich gibt im Winter Wärme und nimmt sie im Sommer auf."
+          "en": "Pipes deep in the ground carry a frost-proof brine. The ground gives heat in winter and takes heat in summer.",
+          "de": "Rohre tief im Erdreich führen frostfeste Sole. Das Erdreich gibt im Winter Wärme und nimmt sie im Sommer auf."
         }
       },
       "width": 140,
@@ -87,8 +87,8 @@
           "de": "Solepumpe"
         },
         "explanation": {
-          "en": "The brine pump feeds the heat pump. It rests during cooling.",
-          "de": "Die Solepumpe versorgt die Wärmepumpe. Beim Kühlen steht sie."
+          "en": "The brine pump feeds the heat pump. Passive cooling does not need it.",
+          "de": "Die Solepumpe versorgt die Wärmepumpe. Für die passive Kühlung wird sie nicht gebraucht."
         }
       }
     },
@@ -158,7 +158,7 @@
         },
         "explanation": {
           "en": "Cool brine takes heat from the floor water here. Brine and heating water never mix.",
-          "de": "Kühle Sole nimmt hier Wärme aus dem Bodenwasser auf. Sole und Heizwasser mischen sich nie."
+          "de": "Kühle Sole nimmt hier Wärme aus dem Wasser der Fußbodenheizung auf. Sole und Heizwasser mischen sich nie."
         }
       }
     },
@@ -908,7 +908,7 @@
         "markers": [],
         "explanation": {
           "en": "Water from the floor loops. The room valves must stay open for cooling.",
-          "de": "Wasser aus den Bodenkreisen. Die Raumventile müssen beim Kühlen offen bleiben."
+          "de": "Wasser aus den Fußbodenkreisen. Die Raumventile müssen beim Kühlen offen bleiben."
         }
       }
     },
@@ -986,7 +986,7 @@
         "markers": [],
         "explanation": {
           "en": "For cooling the floor water flows to the cooling exchanger.",
-          "de": "Zum Kühlen fließt das Bodenwasser zum Kühlwärmetauscher."
+          "de": "Zum Kühlen fließt das Wasser der Fußbodenheizung zum Kühlwärmetauscher."
         }
       }
     },
@@ -1135,8 +1135,8 @@
     },
     {
       "text": {
-        "en": "PC0 loads the buffer. PC1 takes the warm water into the floor.",
-        "de": "PC0 lädt den Puffer. PC1 holt das warme Wasser in den Boden."
+        "en": "PC0 loads the buffer. PC1 pumps the warm water through the floor.",
+        "de": "PC0 lädt den Puffer. PC1 pumpt das warme Wasser durch die Fußbodenheizung."
       },
       "focus": [
         "pc0",

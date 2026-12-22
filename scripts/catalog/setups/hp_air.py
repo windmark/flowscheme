@@ -135,8 +135,8 @@ def b_series_ret_ufh(e):
 
 @entry('hp-air--buffer-series-flow--rad--tank-3way', T('Series buffer in the flow', 'Reihenpuffer im Vorlauf'),
        T('Heat pump with series buffer in the flow, radiators', 'Wärmepumpe mit Reihenpuffer im Vorlauf, Heizkörper'),
-       T('One pump only. The warm buffer in the flow gives water for defrost. An overflow valve secures the minimum flow.',
-         'Nur eine Pumpe. Der warme Puffer im Vorlauf liefert Wasser für das Abtauen. Ein Überströmventil sichert den Mindestvolumenstrom.'),
+       T('One pump only. The buffer in the flow adds water for defrost. An overflow valve secures the minimum flow.',
+         'Nur eine Pumpe. Der Puffer im Vorlauf bringt Wasser für das Abtauen. Ein Überströmventil sichert den Mindestvolumenstrom.'),
        'hp-air', 'buffer-series-flow', ['rad'], 'tank-3way', ['monoblock', 'series buffer', 'Reihenpuffer'])
 def b_series_flow(e):
     d = new(e)
@@ -189,6 +189,8 @@ def b_2pipe(e):
              'Fördert PC0 mehr Wasser als PC1, fließt der Überschuss in den Puffer. Fördert sie weniger, gibt der Puffer Wasser an die Heizkörper ab.'))
     d.pipe('bufout', 'buffer', 'l2', 'jr', 't', 'return', HEATING)
     std_dhw(d)
+    d.modes[1]['description'] = T('The heat pump heats the hot-water tank. Heating usually pauses for this time.',
+                                  'Die Wärmepumpe lädt den Warmwasserspeicher. Die Heizung pausiert meist so lange.')
     std_hp_steps(d, [em], emit='rad', defrost_focus=('outdoor', 'pc0', 'buffer', 'pc1'),
                  defrost_text=T('In defrost the heat pump takes heat back from the water. The buffer only helps as far as PC0 and PC1 move different amounts.',
                                 'Beim Abtauen holt sich die Wärmepumpe Wärme aus dem Wasser zurück. Der Puffer hilft nur so weit, wie PC0 und PC1 unterschiedlich viel fördern.'),
@@ -216,7 +218,7 @@ def b_parallel_rad(e):
                  defrost_text=T('In defrost the heat pump takes heat back from the water, mostly from the buffer, to melt ice on the outdoor unit.',
                                 'Beim Abtauen holt sich die Wärmepumpe Wärme aus dem Wasser zurück, vor allem aus dem Puffer, um das Eis an der Außeneinheit zu schmelzen.'),
                  extra=[(T('PC0 loads the buffer. PC1 takes water from the buffer to the radiators. When the two flows differ, hot and cool water mix in the buffer.',
-                                           'PC0 lädt den Puffer. PC1 holt Wasser aus dem Puffer zu den Heizkörpern. Wenn die beiden Volumenströme sich unterscheiden, mischt sich warmes und kühles Wasser im Puffer.'),
+                                           'PC0 lädt den Puffer. PC1 pumpt Wasser aus dem Puffer zu den Heizkörpern. Wenn die beiden Volumenströme sich unterscheiden, mischt sich warmes und kühles Wasser im Puffer.'),
                                          ['buffer', 'pc0', 'pc1'], 'heat')])
     return d
 
@@ -328,7 +330,7 @@ def b_fws(e):
     d.step(T('The heat pump warms the heating water. VW1 and VW2 choose which zone of the buffer it heats.',
              'Die Wärmepumpe erwärmt das Heizwasser. VW1 und VW2 wählen, welche Zone des Puffers sie lädt.'), ['outdoor', 'pc0', 'vw1', 'vw2', 'buffer'], 'heat')
     d.step(T('PC1 takes water from the lower zone to the radiators. The mixing valve sets the temperature.',
-             'PC1 holt Wasser aus der unteren Zone zu den Heizkörpern. Der Mischer stellt die Temperatur ein.'), ['buffer', 'mixer', 'jby', 'pc1', em], 'heat')
+             'PC1 pumpt Wasser aus der unteren Zone zu den Heizkörpern. Der Mischer stellt die Temperatur ein.'), ['buffer', 'mixer', 'jby', 'pc1', em], 'heat')
     d.step(T('For hot water both valves switch. Only the top zone gets hot.', 'Für Warmwasser schalten beide Ventile um. Nur die obere Zone wird heiß.'),
            ['vw1', 'buffer', 'vw2'], 'dhw')
     d.step(T('When a tap opens, the station heats drinking water with heat from the top zone.', 'Öffnet ein Hahn, erwärmt die Station Trinkwasser mit Wärme aus der oberen Zone.'),
@@ -397,7 +399,7 @@ def b_combi(e):
            'Die Außeneinheit nimmt Wärme aus der Luft auf. PC0 pumpt das Wasser hindurch.'), ['outdoor', 'pc0'], 'heat'),
         (T('For heating, VW1 and VW2 connect the heat pump with the lower zone.',
            'Zum Heizen verbinden VW1 und VW2 die Wärmepumpe mit der unteren Zone.'), ['vw1', 'hflow', 'bufret', 'vw2'], 'heat'),
-        (T('PC1 takes water from the lower zone to the radiators.', 'PC1 holt Wasser aus der unteren Zone zu den Heizkörpern.'), ['combi', 'pc1', em], 'heat'),
+        (T('PC1 takes water from the lower zone to the radiators.', 'PC1 pumpt Wasser aus der unteren Zone zu den Heizkörpern.'), ['combi', 'pc1', em], 'heat'),
         (T('When the upper zone gets too cold, both valves switch over to it.',
            'Wird die obere Zone zu kalt, schalten beide Ventile auf sie um.'), ['vw1', 'vw2', 'charge', 'chargeret'], 'dhw'),
         (T('Drinking water warms up in the inner tank and flows to the taps.',
@@ -488,7 +490,7 @@ def b_exchanger(e):
     d.pipe('primret2', 'jret', 'l', 'jg', 'r', 'other', HPM)
     d.pipe('primret3', 'jg', 'l', 'outdoor', 'in', 'other', HPM, T('The cooled mix returns to the outdoor unit.', 'Das abgekühlte Gemisch fließt zurück zur Außeneinheit.'),
            points=[(155, 180), (155, 164)])
-    part(d, 'vessel', 'vessel_glycol', 'expansion_vessel', 40, 250, label=T('Glycol vessel', 'Gefäß Glykol'),
+    part(d, 'vessel', 'vessel_glycol', 'expansion_vessel', 40, 250, label=T('Glycol vessel', 'Ausdehnungsgefäß Glykol'),
          expl=T('The glycol circuit has its own expansion vessel. It takes up the extra volume when the mix warms up.',
                 'Der Glykolkreis hat ein eigenes Ausdehnungsgefäß. Es nimmt das zusätzliche Volumen beim Erwärmen auf.'))
     d.pipe('expg', 'vessel_glycol', 'p', 'jg', 'b', 'other', [], markers=[
@@ -514,10 +516,11 @@ def b_exchanger(e):
     d.pipe('exp', 'vessel', 'p', 'jv', 'b', 'other', [])
     d.pipe('bypass', 'jf', 'b', 'jr', 't', 'flow', [],
            T('This bypass only carries water when radiator valves close and the pressure rises.', 'Dieser Bypass führt nur Wasser, wenn Heizkörperventile schließen und der Druck steigt.'),
-           markers=[mk(d, 'overflow')])
+           markers=[mk(d, 'overflow', expl=T('A spring-loaded valve between flow and return. It opens when too many room valves close, so water keeps moving through the heat exchanger. The heat pump needs this heat during defrost.',
+                                             'Ein federbelastetes Ventil zwischen Vor- und Rücklauf. Es öffnet, wenn zu viele Raumventile schließen, damit weiter Wasser durch den Wärmetauscher fließt. Beim Abtauen braucht die Wärmepumpe diese Wärme.'))])
     dhw_tank(d, x=420, charge_from=None, ret_to=None)
-    d._n['tank']['data']['explanation'] = T('The tank stores drinking water. The glycol mix flows through a coil inside and heats it. The two never mix.',
-                                            'Der Speicher bevorratet Trinkwasser. Das Glykolgemisch fließt durch eine Wendel im Inneren und erwärmt es. Beide mischen sich nie.')
+    d._n['tank']['data']['explanation'] = T('The tank stores drinking water. The glycol mix flows through a coil inside and heats it. The two never mix. Only an antifreeze that the maker allows for drinking-water tanks may be used.',
+                                            'Der Speicher bevorratet Trinkwasser. Das Glykolgemisch fließt durch eine Wendel im Inneren und erwärmt es. Beide mischen sich nie. Es darf nur ein Frostschutzmittel hinein, das der Hersteller für Trinkwasserspeicher zulässt.')
     d.pipe('charge', 'vw1', 'b', 'tank', 'coil_in', 'other', ['dhw'], T('Hot glycol mix to the coil in the tank.', 'Heißes Glykolgemisch zur Wendel im Speicher.'), points=[(365, 484)])
     d.pipe('chargeret', 'tank', 'coil_out', 'jret', 'b', 'other', ['dhw'], T('Cooled mix from the coil back to the outdoor unit.', 'Abgekühltes Gemisch von der Wendel zurück zur Außeneinheit.'),
            points=[(220, 508)])

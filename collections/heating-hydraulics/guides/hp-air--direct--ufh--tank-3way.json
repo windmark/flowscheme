@@ -27,6 +27,10 @@
     {
       "en": "Some rooms have radiators that need hotter water.",
       "de": "Einige Räume haben Heizkörper, die wärmeres Wasser brauchen."
+    },
+    {
+      "en": "The maker asks for an overflow valve on a direct circuit.",
+      "de": "Der Hersteller verlangt ein Überströmventil beim direkten Heizkreis."
     }
   ],
   "sources": [

@@ -120,8 +120,8 @@
           "de": "Heizstab"
         },
         "explanation": {
-          "en": "An electric heater in the flow pipe. It helps on very cold days and for hot-water disinfection. Its heat costs three to four times as much as heat pump heat.",
-          "de": "Ein Elektro-Heizstab im Vorlauf. Er hilft an sehr kalten Tagen und bei der thermischen Desinfektion. Seine Wärme kostet drei- bis viermal so viel wie Wärmepumpenwärme."
+          "en": "An electric heater in the flow pipe. It helps on very cold days and for hot-water disinfection. Over the year, its heat costs about three times as much as heat pump heat.",
+          "de": "Ein Elektro-Heizstab im Vorlauf. Er hilft an sehr kalten Tagen und bei der thermischen Desinfektion. Im Jahresmittel kostet seine Wärme etwa dreimal so viel wie Wärmepumpenwärme."
         }
       }
     },

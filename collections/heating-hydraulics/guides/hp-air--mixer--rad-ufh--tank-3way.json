@@ -6,8 +6,8 @@
     "de": "Jede Seite bekommt ihre eigene Temperatur, ohne Puffer."
   },
   "downside": {
-    "en": "One pump feeds everything up to the manifold. Too few open valves make the flow too small.",
-    "de": "Eine Pumpe versorgt alles bis zum Verteiler. Bei zu wenig offenen Ventilen wird der Volumenstrom zu klein."
+    "en": "The heat pump must run at the higher radiator temperature. One pump feeds everything, so enough valves must stay open.",
+    "de": "Die Wärmepumpe muss mit der höheren Heizkörpertemperatur laufen. Eine Pumpe versorgt alles, deshalb müssen genug Ventile offen bleiben."
   },
   "fitsWhen": [
     {

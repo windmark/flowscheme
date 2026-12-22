@@ -6,8 +6,8 @@
     "de": "Das spart Stellfläche und braucht nur einen Speicher."
   },
   "downside": {
-    "en": "Mixing between the zones lowers efficiency and hot water comfort.",
-    "de": "Vermischung der Zonen senkt die Effizienz und den Warmwasserkomfort."
+    "en": "The amount of hot water is limited, and mixing between the zones lowers efficiency.",
+    "de": "Die Warmwassermenge ist begrenzt, und Vermischung der Zonen senkt die Effizienz."
   },
   "fitsWhen": [
     {
@@ -48,7 +48,7 @@
     },
     {
       "title": "Factsheet Trinkwarmwasserkonzepte",
-      "ref": "Umweltbundesamt, sections 3.2.2 and 3.3",
+      "ref": "Umweltbundesamt, section 3.2.2",
       "url": "https://www.umweltbundesamt.de/sites/default/files/medien/11850/publikationen/factsheet_trinkwarmwasserkonzepte.pdf"
     }
   ]

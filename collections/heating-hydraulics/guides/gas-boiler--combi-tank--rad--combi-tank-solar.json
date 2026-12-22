@@ -1,5 +1,5 @@
 {
-  "status": "checked",
+  "status": "draft",
   "prevalence": "occasional",
   "upside": {
     "en": "Sun also helps to heat the rooms in spring and autumn.",
@@ -11,14 +11,18 @@
   },
   "fitsWhen": [
     {
-      "en": "Floor heating or low flow temperatures and a large south roof.",
-      "de": "Fußbodenheizung oder niedrige Vorlauftemperaturen und ein großes Süddach."
+      "en": "Low flow temperatures and a large south roof.",
+      "de": "Niedrige Vorlauftemperaturen und ein großes Süddach."
     }
   ],
   "avoidWhen": [
     {
       "en": "A large tank does not fit through the doors.",
       "de": "Ein großer Speicher passt nicht durch die Türen."
+    },
+    {
+      "en": "The quote has no mixing valve. On sunny days the tank can be much hotter than the heating needs.",
+      "de": "Im Angebot fehlt ein Heizungsmischer. An sonnigen Tagen kann der Speicher viel heißer sein, als die Heizung braucht."
     }
   ],
   "sources": [

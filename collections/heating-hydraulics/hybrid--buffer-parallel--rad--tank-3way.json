@@ -204,8 +204,8 @@
       "data": {
         "symbol": "box",
         "label": {
-          "en": "Gas boiler",
-          "de": "Gaskessel"
+          "en": "Boiler",
+          "de": "Heizkessel"
         },
         "detail": {
           "en": "Gas or oil",
@@ -268,8 +268,8 @@
           "de": "Heizkörper"
         },
         "explanation": {
-          "en": "The radiators give heat to the rooms. Larger radiators need a lower flow temperature for the same heat. That saves energy with every heat source.",
-          "de": "Die Heizkörper geben Wärme an die Räume ab. Größere Heizkörper brauchen für dieselbe Wärme eine niedrigere Vorlauftemperatur. Das spart Energie bei jedem Wärmeerzeuger."
+          "en": "The radiators give heat to the rooms. Larger radiators need a lower flow temperature for the same heat. That saves energy, most of all with heat pumps and condensing boilers.",
+          "de": "Die Heizkörper geben Wärme an die Räume ab. Größere Heizkörper brauchen für dieselbe Wärme eine niedrigere Vorlauftemperatur. Das spart Energie, vor allem bei Wärmepumpen und Brennwertkesseln."
         }
       }
     },
@@ -860,7 +860,7 @@
     {
       "text": {
         "en": "PC1 takes the water straight from the buffer to the radiators. The boiler is off.",
-        "de": "PC1 holt das Wasser direkt aus dem Puffer zu den Heizkörpern. Der Kessel ist aus."
+        "de": "PC1 pumpt das Wasser direkt aus dem Puffer zu den Heizkörpern. Der Kessel ist aus."
       },
       "focus": [
         "buffer",

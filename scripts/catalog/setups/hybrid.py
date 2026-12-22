@@ -27,7 +27,7 @@ def b_hybrid_buffer(e):
     d.pipe('charge1', *front, 'buffer', 'l1', 'flow', hm, T('Warm heating water from the heat pump enters the buffer at the top.', 'Warmes Heizwasser von der Wärmepumpe tritt oben in den Puffer ein.'))
     d.pipe('charge2', 'buffer', 'l2', *back, 'return', hm)
     d.node('jb', 'junction', 674, 134)
-    gas_boiler(d, x=560, y=-50, w=130, h=60, detail=T('Gas or oil', 'Gas oder Öl'),
+    gas_boiler(d, x=560, y=-50, w=130, h=60, label=T('Boiler', 'Heizkessel'), detail=T('Gas or oil', 'Gas oder Öl'),
                expl=T('The boiler helps only on very cold days. It has its own pump and safety valve. Some schemes add a separator between boiler and valve.',
                       'Der Kessel hilft nur an sehr kalten Tagen. Er hat eine eigene Pumpe und ein Sicherheitsventil. Manche Schemas setzen eine Weiche zwischen Kessel und Ventil.'))
     part(d, 'mixer', 'mixer', 'mixing_valve', 790, -36,
@@ -44,7 +44,7 @@ def b_hybrid_buffer(e):
     d.pipe('secret', em, 'out', 'buffer', 'r2', 'return', HYB, T('Cooled water goes back to the bottom of the buffer.', 'Abgekühltes Wasser fließt unten in den Puffer zurück.'))
     std_dhw(d)
     d.step(T('On most days the heat pump heats alone. It loads the buffer.', 'An den meisten Tagen heizt die Wärmepumpe allein. Sie lädt den Puffer.'), ['outdoor', 'pc0', 'buffer'], 'heat')
-    d.step(T('PC1 takes the water straight from the buffer to the radiators. The boiler is off.', 'PC1 holt das Wasser direkt aus dem Puffer zu den Heizkörpern. Der Kessel ist aus.'),
+    d.step(T('PC1 takes the water straight from the buffer to the radiators. The boiler is off.', 'PC1 pumpt das Wasser direkt aus dem Puffer zu den Heizkörpern. Der Kessel ist aus.'),
            ['buffer', 'jb', 'mixer', 'pc1', em], 'heat')
     d.step(T('On very cold days part of the water flows through the boiler. The valve mixes hot and warm water.',
              'An sehr kalten Tagen fließt ein Teil des Wassers durch den Kessel. Das Ventil mischt heißes und warmes Wasser.'), ['jb', 'boiler', 'mixer'], 'gas')
@@ -101,8 +101,8 @@ def b_hybrid_combi(e):
     d.pipe('bret', 'jr', 'b', 'boiler', 't', 'return', ['gas'], points=[(500, 405), (410, 405)])
     part(d, 'main', 'main', 'box', 130, 441, w=120, h=48)
     part(d, 'taps', 'taps', 'tap', 560, 540)
-    d.pipe('cold', 'main', 'r', 'boiler', 'l', 'cold', HYB, T('Cold drinking water into the boiler.', 'Kaltes Trinkwasser in die Therme.'))
-    d.pipe('hot', 'boiler', 'b', 'taps', 'in', 'dhw', HYB, T('Hot drinking water straight to the taps.', 'Warmes Trinkwasser direkt zu den Zapfstellen.'))
+    d.pipe('cold', 'main', 'r', 'boiler', 'l', 'cold', ['dhw'], T('Cold drinking water into the boiler.', 'Kaltes Trinkwasser in die Therme.'))
+    d.pipe('hot', 'boiler', 'b', 'taps', 'in', 'dhw', ['dhw'], T('Hot drinking water straight to the taps.', 'Warmes Trinkwasser direkt zu den Zapfstellen.'))
     d.step(T('The heat pump warms the heating water in the indoor module.', 'Die Wärmepumpe erwärmt das Heizwasser im Innenmodul.'), ['outdoor', 'cond', 'pc0'], 'heat')
     d.step(T('On most days it heats the radiators alone. A check valve keeps the water out of the boiler.',
              'An den meisten Tagen heizt sie die Heizkörper allein. Ein Rückschlagventil hält das Wasser aus der Therme.'), ['jf', em, 'jr'], 'heat')

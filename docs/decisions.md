@@ -7,7 +7,7 @@ This file records the product and technical decisions for flowscheme. Add a line
 - flowscheme is an open-source community tool under the MIT license.
 - The first target users are forum helpers. They explain heating systems of other people in forums.
 - The symbol library and examples are for heating systems. The data format and the code do not depend on heating.
-- Symbols are friendly and look similar to DIN symbols. There is no strict DIN symbol set.
+- Parts are plain boxes with a label, because most readers do not know DIN symbols.
 - The UI and diagram texts are in English and German.
 - There are no accounts and no public gallery. Only people with the link can see a shared diagram.
 - Each diagram shows a disclaimer: a user made it and nobody checked it.

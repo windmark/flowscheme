@@ -82,8 +82,8 @@
           "de": "Pumpe"
         },
         "explanation": {
-          "en": "The boiler pump keeps the heating water moving. In wall-hung boilers it is built in, usually on the return side.",
-          "de": "Die Kesselpumpe hält das Heizwasser in Bewegung. In Wandkesseln ist sie eingebaut, meist im Rücklauf."
+          "en": "The boiler pump keeps the heating water moving. It is built into the unit.",
+          "de": "Die Kesselpumpe hält das Heizwasser in Bewegung. Sie ist im Gerät eingebaut."
         }
       }
     },
@@ -118,8 +118,8 @@
           "de": "Heizkörper"
         },
         "explanation": {
-          "en": "The radiators give heat to the rooms. Larger radiators need a lower flow temperature for the same heat. That saves energy with every heat source.",
-          "de": "Die Heizkörper geben Wärme an die Räume ab. Größere Heizkörper brauchen für dieselbe Wärme eine niedrigere Vorlauftemperatur. Das spart Energie bei jedem Wärmeerzeuger."
+          "en": "The radiators give heat to the rooms. Larger radiators need a lower flow temperature for the same heat. That saves energy, most of all with heat pumps and condensing boilers.",
+          "de": "Die Heizkörper geben Wärme an die Räume ab. Größere Heizkörper brauchen für dieselbe Wärme eine niedrigere Vorlauftemperatur. Das spart Energie, vor allem bei Wärmepumpen und Brennwertkesseln."
         }
       }
     },
@@ -173,7 +173,7 @@
         "symbol": "heat_exchanger",
         "label": {
           "en": "Plate exchanger",
-          "de": "Plattentauscher"
+          "de": "Plattenwärmetauscher"
         },
         "detail": {
           "en": "Drinking water",

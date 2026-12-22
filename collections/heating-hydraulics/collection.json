@@ -37,7 +37,7 @@
         "separator": { "en": "Hydraulic separator", "de": "Hydraulische Weiche", "icon": "separator", "short": { "en": "Separator", "de": "Weiche" } },
         "mixer": { "en": "Mixing valve, no buffer", "de": "Mischer, ohne Puffer", "icon": "mixer", "short": { "en": "Mixing valve", "de": "Mischer" } },
         "combi-tank": { "en": "Combi tank", "de": "Kombispeicher", "icon": "combi" },
-        "two-sources": { "en": "Both on the same pipes", "de": "Beide an denselben Rohren", "icon": "two-sources", "short": { "en": "Same pipes", "de": "Selbe Rohre" } },
+        "two-sources": { "en": "Both on the same pipes", "de": "Beide an denselben Rohren", "icon": "two-sources", "short": { "en": "Same pipes", "de": "Gleiche Rohre" } },
         "indirect": { "en": "Substation", "de": "Übergabestation", "icon": "exchanger", "short": { "en": "Substation", "de": "Station" } }
       },
       "slot": "middle",
@@ -63,7 +63,7 @@
         "charging-store": { "en": "Layered store", "de": "Schichtladespeicher", "icon": "charging", "short": { "en": "Layered store", "de": "Schichtspeicher" } },
         "combi-tank": { "en": "In the combi tank", "de": "Im Kombispeicher", "icon": "in-tank", "short": { "en": "In the tank", "de": "Im Speicher" } },
         "combi-tank-solar": { "en": "In the combi tank, with solar", "de": "Im Kombispeicher, mit Solar", "icon": "in-tank-solar", "short": { "en": "In tank, solar", "de": "Kombi, Solar" } },
-        "instant": { "en": "Instant hot water", "de": "Durchlauferhitzung", "icon": "instant", "short": { "en": "Instant", "de": "Durchlauf" } },
+        "instant": { "en": "Instant hot water", "de": "Warmwasser im Durchlauf", "icon": "instant", "short": { "en": "Instant", "de": "Durchlauf" } },
         "fresh-water-station": { "en": "Fresh-water station", "de": "Frischwasserstation", "icon": "from-tank", "short": { "en": "Fresh water", "de": "Frischwasser" } }
       },
       "slot": "bottom",

@@ -23,6 +23,10 @@
     {
       "en": "The house has radiators only.",
       "de": "Das Haus hat nur Heizkörper."
+    },
+    {
+      "en": "The heat source is a flat ground collector. It is not suitable for passive cooling.",
+      "de": "Die Wärmequelle ist ein Flächenkollektor. Er eignet sich nicht für die passive Kühlung."
     }
   ],
   "sources": [
