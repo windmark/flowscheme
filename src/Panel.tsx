@@ -32,7 +32,7 @@ type Props = {
   /** The diagram comes from a collection. */
   curated?: boolean
   /** What a person can tap, while nothing is selected. */
-  hint?: 'hint' | 'exploreHint'
+  hint?: 'hint'
 }
 
 function Tour({ doc, step, goTo }: { doc: Diagram; step: number; goTo: (i: number | null) => void }) {
@@ -62,7 +62,7 @@ function Tour({ doc, step, goTo }: { doc: Diagram; step: number; goTo: (i: numbe
 }
 
 /** On a phone: a small card over the canvas, for one thing at a time. It is as tall as its text and never makes the canvas smaller. */
-export function Card({ children, onClose, onHeight }: { children: ReactNode; onClose: () => void; onHeight: (h: number) => void }) {
+export function Card({ children, onClose, onHeight, className = '' }: { children: ReactNode; /** Without it, the content has its own way to close. */ onClose?: () => void; className?: string; onHeight: (h: number) => void }) {
   const t = useTr()
   const ref = useRef<HTMLDivElement>(null)
   useEffect(() => {
@@ -75,10 +75,12 @@ export function Card({ children, onClose, onHeight }: { children: ReactNode; onC
     }
   }, [onHeight])
   return (
-    <div ref={ref} className="phone-card panel" role="status">
-      <button className="card-close" aria-label={t('close')} onClick={onClose}>
-        ×
-      </button>
+    <div ref={ref} className={`phone-card panel ${className}`} role={onClose && 'status'}>
+      {onClose && (
+        <button className="card-close" aria-label={t('close')} onClick={onClose}>
+          ×
+        </button>
+      )}
       {children}
     </div>
   )

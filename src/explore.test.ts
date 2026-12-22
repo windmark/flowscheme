@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 import { COLLECTIONS, loadDiagram, values, type Entry } from './collections'
-import { newParts, places, swaps } from './explore'
+import { newParts, places, swapGroups, swaps } from './explore'
 
 const c = COLLECTIONS.find((x) => x.id === 'heating-hydraulics')!
 const start = c.entries.find((e) => e.id === c.start)!
@@ -35,4 +35,13 @@ test('each part of a place exists in a diagram, and each entry shows a part of e
   const ids = await Promise.all(c.entries.map(async (e) => new Set((await loadDiagram(c, e)).nodes.map((n) => n.id))))
   for (const f of places(c)) for (const p of f.parts) expect(ids.some((s) => s.has(p)), p).toBe(true)
   for (const k of ['source', 'emitters', 'dhw']) for (const s of ids) expect(facet(k).parts.some((p) => s.has(p))).toBe(true)
+})
+
+test('the groups hold each choice once, and the start stays the first', () => {
+  for (const f of places(c)) {
+    const g = swapGroups(c, start, f)
+    expect(g.from.entry).toBe(start)
+    const all = [g.from, ...g.only, ...g.more].map((s) => s.entry.id)
+    expect(all.sort()).toEqual(swaps(c, start, f).map((s) => s.entry.id).sort())
+  }
 })

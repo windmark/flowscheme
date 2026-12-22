@@ -35,6 +35,16 @@ export function swaps(c: Collection, from: Entry, f: Facet): Swap[] {
   })
 }
 
+/** The choices of a place in groups: the one a person came from, the ones that change nothing else, and the rest with the smallest changes first. */
+export function swapGroups(c: Collection, from: Entry, f: Facet) {
+  const all = swaps(c, from, f)
+  return {
+    from: all.find((s) => s.entry === from)!,
+    only: all.filter((s) => s.entry !== from && !s.also.length),
+    more: all.filter((s) => s.also.length).sort((a, b) => Number(a.far) - Number(b.far) || a.also.length - b.also.length),
+  }
+}
+
 /** Parts that only the second diagram has. A part with another name counts as another part. */
 export function newParts(from: Diagram, to: Diagram) {
   const id = (n: Diagram['nodes'][number]) => `${n.id}/${n.data.label.en}`

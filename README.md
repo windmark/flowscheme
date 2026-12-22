@@ -28,7 +28,9 @@ CI runs all these checks on each pull request. A push to `main` deploys `dist/` 
 
 ## Use
 
-The app starts with one setup and its four places: heat source, hydraulics, rooms and hot water. Tap a place to swap it.
+The app starts with one setup.
+
+To try another one, tap **Change**. On a wide screen, use **Your system** in the panel. Four questions ask about the heat source, the part between heat source and rooms, the rooms and the hot water. The diagram changes with each answer, and new parts get an outline. **Undo** takes back one answer. The app offers only setups that are really built, so an answer can change another place too. The answer says so before you tap it.
 
 Tap a part, pipe or fitting to read its explanation. The app dims everything that is not connected to it. Tap an empty area to show all again.
 
