@@ -63,6 +63,12 @@ A step highlights the ids in `focus`. It also highlights each pipe between two l
 | `pump` | `in`, `out` |
 | `heater` | `in`, `out` |
 | `valve_3way` | `ab` (common), `a`, `b` |
+| `mixing_valve` | `hot`, `cold` (inlets), `mix` (outlet) |
+| `heat_exchanger` | `a1`, `a2` (one side), `b1`, `b2` (other side) |
+| `separator` | `l1`, `l2`, `r1`, `r2` |
+| `dhw_tank_2coil` | `coil_in`, `coil_out` (upper coil), `solar_in`, `solar_out` (lower coil), `hot`, `circ`, `cold` |
+| `combi_tank` | `l1` to `l4` (left, top to bottom), `r1`, `r2`, `hot`, `cold`, `solar_in`, `solar_out` |
+| `solar_collector` | `out`, `in` |
 | `buffer_tank` | `l1`, `l2`, `r1`, `r2`, `b` |
 | `dhw_tank` | `coil_in`, `coil_out`, `hot`, `circ`, `cold` |
 | `radiator` | `in`, `out` |
