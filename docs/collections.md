@@ -26,7 +26,7 @@ A collection is a folder of diagrams under `collections/`. The app shows each co
 }
 ```
 
-A facet is a filter. `key` is a field name in the index entries. `values` gives a label for each value of that field. The library shows the first facet as a row of chips and the other facets in the Filters sheet.
+A facet is a filter. A facet with a `slot` (`left`, `middle`, `right` or `bottom`) and values with an `icon` also draws the small picture of each entry. The icon names are in `src/Fingerprint.tsx`. The library uses the first facet as headings of the list. `key` is a field name in the index entries. `values` gives a label for each value of that field. The library shows the first facet as a row of chips and the other facets in the Filters sheet.
 
 ## index.json
 
@@ -47,6 +47,17 @@ A facet is a filter. `key` is a field name in the index entries. `values` gives 
 Each facet key holds one value or a list of values. Search covers the title, the summary, the tags and the facet labels in English and German.
 
 A diagram without its own `tags` gets the tags of its index entry.
+
+These fields are optional:
+
+| Field | Meaning |
+|---|---|
+| `name` | Short title for the list, where the heading already shows the first facet |
+| `guide.status` | `draft` or `verified`. A verified guide also needs `verifiedBy` and `verifiedOn`. |
+| `guide.prevalence` | `common`, `occasional` or `rare` |
+| `guide.upside`, `guide.downside` | The main reason for it and the main drawback |
+| `guide.fitsWhen`, `guide.avoidWhen` | Lists of short texts |
+| `guide.sources` | List of `title`, `ref` (optional) and `url` |
 
 ## Loading
 

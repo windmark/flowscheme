@@ -58,10 +58,14 @@ The app saves the diagram in your browser. When a saved copy of the example is o
 
 Tap the library button at the top left. The library shows:
 
-- The collections in the repository, for example 22 heating setups.
+- The collections in the repository, for example common heating setups.
 - The diagram saved in your browser.
 
-Open a collection to search it in English or German and to filter it. Tap a diagram to open it. Use **‹ ›** to go to the next diagram of the list. A diagram from a collection is read only. Tap **Edit a copy** to make it your own.
+Open a collection to search it in English or German and to filter it. The small picture on each card has fixed places: heat source on the left, rooms on the right, hot water below. Between them you see what sits in between, for example a buffer.
+
+Each setup tells when it fits, when to think twice and which documents it is based on. **Not verified** means that no heating professional checked it yet.
+
+ Tap a diagram to open it. Use **‹ ›** to go to the next diagram of the list. A diagram from a collection is read only. Tap **Edit a copy** to make it your own.
 
 ### Compare layouts
 
