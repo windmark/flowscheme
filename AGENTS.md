@@ -37,6 +37,7 @@ Run lint, typecheck, test, catalog and build before you open a pull request. CI 
 | `src/exportImage.ts` | PNG export with title and legend |
 | `src/symbols.ts` | Symbol names, sizes and ports |
 | `src/i18n.ts` | UI texts in English and German |
+| `src/Menu.tsx` | The ⋯ menu: tiles, rows, and settings |
 | `src/app.css` | All styles. Colours use `light-dark()`, so light and dark mode follow the system or the choice in the menu (`src/Theme.tsx`). |
 | `src/diagram/schema.ts` | zod schema of the diagram document |
 | `src/diagram/geometry.ts` | Pipe path helpers |

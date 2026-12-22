@@ -48,11 +48,11 @@ Tap **Edit** to change the diagram. In edit mode you can:
 
 Texts exist in English and German. The panel edits the texts of the current language.
 
-The app saves the diagram in your browser. When a saved copy of the example is older than the current example, the panel offers to load the new one. The **⋯** menu can start a new diagram, load the example, save the diagram as an image, and import or export JSON.
+The app saves the diagram in your browser. When a saved copy of the example is older than the current example, the panel offers to load the new one. The **⋯** menu can start a new diagram, load the example, save the diagram as an image, and load it from a file or save it to a file (JSON).
 
-**Save as image** makes a PNG of the whole diagram with its title and legend. It uses the current theme and mode. Select a mode first to save, for example, only the heating view.
+**Image** in the **⋯** menu makes a PNG of the whole diagram with its title and legend. It uses the current theme and mode. Select a mode first to save, for example, only the heating view.
 
-**Share link** in the **⋯** menu makes a link that contains the full diagram. The diagram does not go to a server. A person who opens the link sees the diagram and can tap **Edit a copy**.
+**Share** in the **⋯** menu makes a link that contains the full diagram. The diagram does not go to a server. A person who opens the link sees the diagram and can tap **Edit a copy**.
 
 ## Library
 
