@@ -19,8 +19,8 @@ import { EntryInfo } from './EntryInfo'
 import { ChangeInfo, Places, SwapSheet, type Before } from './Explore'
 import { Library } from './Library'
 import { newParts } from './explore'
-import { asLayout, mergeLayouts, type Merged } from './diagram/merge'
-import { badgesOf, CompareInfo, layoutIds, LETTERS } from './Compare'
+import { idIn, isClose, layoutDoc, mergeLayouts, spotlight, type Merged } from './diagram/merge'
+import { CompareCard, CompareTable } from './Compare'
 
 const nodeTypes = { component: ComponentNode }
 const edgeTypes = { pipe: PipeEdge }
@@ -106,8 +106,8 @@ export default function App() {
   const [start, setStart] = useState(startEntry)
   // The layouts under comparison and their merged diagram. Such a diagram is not saved either.
   const [compare, setCompare] = useState<{ c: Collection; entries: Entry[]; merged: Merged } | null>(null)
-  // Index of the one layout to show in a comparison, or null for all.
-  const [layout, setLayout] = useState<number | null>(null)
+  // Index of the setup on screen in a comparison.
+  const [layout, setLayout] = useState(0)
   const [sideBySide, setSideBySide] = useState(false)
   // The library mounts on first use and then stays, so its search and filters survive a look at a diagram.
   const [library, setLibrary] = useState<'closed' | 'open' | 'hidden'>('closed')
@@ -192,13 +192,13 @@ export default function App() {
   const openCompare = (c: Collection, entries: Entry[]) =>
     Promise.all(entries.map((e) => loadDiagram(c, e))).then((ds) => {
       const merged = mergeLayouts(ds)
-      merged.doc.title = UI.comparison
       leaveShared()
       setCompare({ c, entries, merged })
-      setLayout(null)
+      setLayout(0)
       setSideBySide(false)
       setLibrary('hidden')
-      show(merged.doc)
+      setCardOff(false)
+      show(layoutDoc(merged, 0))
     })
   const openMine = () => {
     leaveShared()
@@ -228,10 +228,12 @@ export default function App() {
   }
 
   const legendKinds = PIPE_KINDS.filter((k) => k !== 'other' && doc.edges.some((e) => e.data.kind === k))
+  // A comparison shares and exports the setup on screen, without the parts of the others.
+  const single = compare ? compare.merged.layouts[layout] : doc
   const fileName = tr(doc.title, lang).replace(/[^\p{L}\p{N}]+/gu, '-') || 'diagram'
 
   const exportFile = () => {
-    const blob = new Blob([JSON.stringify(Diagram.parse(JSON.parse(snapshot(doc))), null, 2)], { type: 'application/json' })
+    const blob = new Blob([JSON.stringify(Diagram.parse(JSON.parse(snapshot(single))), null, 2)], { type: 'application/json' })
     const a = document.createElement('a')
     a.href = URL.createObjectURL(blob)
     a.download = `${fileName}.json`
@@ -254,7 +256,7 @@ export default function App() {
   }
 
   const share = async () => {
-    const url = location.origin + location.pathname + (await toFragment(doc))
+    const url = location.origin + location.pathname + (await toFragment(single))
     if (navigator.share) return navigator.share({ title: tr(doc.title, lang), url }).catch(() => {})
     await navigator.clipboard.writeText(url)
     alert(t('linkCopied'))
@@ -289,22 +291,29 @@ export default function App() {
   const steps = doc.walkthrough
   // A phone shows a turned copy, from top to bottom. The document stays wide, so editing and sharing do not change.
   const isTall = tallScreen && !editing && !exporting && !(compare && sideBySide)
-  const focus = useMemo(
-    () =>
-      step !== null && steps[step]?.focus.length
-        ? stepFocus(doc, steps[step].focus)
-        : compare && layout !== null && !sel
-          ? layoutIds(compare.merged, layout)
-          : focusOf(doc, sel),
-    [doc, sel, step, steps, compare, layout],
-  )
   const place = browse && sel?.kind === 'node' ? browse.c.facets.find((f) => f.parts.includes(sel.id)) : undefined
-  // Parts that the last swap added stand out until something else is selected.
-  const fresh = useMemo(() => (browse?.before && !sel && !cardOff && step === null && mode === null ? new Set(newParts(browse.before.doc, doc).map((n) => n.id)) : undefined), [browse, sel, cardOff, step, mode, doc])
-  const badges = useMemo(
-    () => (compare && layout === null && !sideBySide ? badgesOf(compare.merged, compare.entries.length) : undefined),
-    [compare, layout, sideBySide],
+  // In a comparison: what sets the setup on screen apart.
+  const spot = useMemo(() => (compare && !sideBySide && isClose(compare.merged) ? spotlight(compare.merged, layout) : undefined), [compare, layout, sideBySide])
+  const focus = useMemo(
+    // An operating mode shows the flow through the whole setup, so nothing fades then.
+    () => (step !== null && steps[step]?.focus.length ? stepFocus(doc, steps[step].focus) : (focusOf(doc, sel) ?? (mode === null ? spot?.bright : null) ?? null)),
+    [doc, sel, mode, step, steps, spot],
   )
+  const ghosts = useMemo(() => (spot ? new Set(spot.missing) : undefined), [spot])
+  // Parts that the last swap added stand out until something else is selected. In a comparison, the parts that differ stand out.
+  const fresh = useMemo(() => {
+    if (spot) return new Set([...spot.own, ...spot.altered])
+    return browse?.before && !sel && !cardOff && step === null && mode === null ? new Set(newParts(browse.before.doc, doc).map((n) => n.id)) : undefined
+  }, [spot, browse, sel, cardOff, step, mode, doc])
+  const openLayout = (k: number, x: Selection = null) => {
+    setLayout(k)
+    const d = layoutDoc(compare!.merged, k)
+    setDoc(d)
+    setMode((m) => (d.modes.some((y) => y.id === m) ? m : null))
+    setStep(null)
+    select(x)
+    setCardOff(false)
+  }
   const goTo = (i: number | null) => {
     setStep(i)
     setSel(null)
@@ -322,11 +331,20 @@ export default function App() {
     tr(describe(doc, sel)?.title, lang) || tr(doc.modes.find((m) => m.id === mode)?.name, lang) || tr(entry?.title, lang) || t(editing ? 'showPanel' : 'hint')
 
   // Pipes marked auto get their bends here, on each change. So they follow parts while someone drags them.
-  const view = useMemo(() => (isTall ? tall(doc) : withAutoRoutes(doc)), [doc, isTall])
+  const view = useMemo(() => {
+    if (isTall) return tall(doc, spot?.all)
+    return withAutoRoutes(spot ? { ...doc, edges: doc.edges.filter((e) => spot.all.has(e.id)) } : doc)
+  }, [doc, isTall, spot])
   const routed = view.edges
   const limits = useMemo(() => (isTall ? tallLimits(view, cover * 2) : undefined), [view, isTall, cover])
   // Frames sit behind all other symbols.
-  const nodes = useMemo(() => view.nodes.map((n) => (n.data.symbol === 'frame' ? { ...n, zIndex: -1 } : n)), [view.nodes])
+  const nodes = useMemo(() =>
+      view.nodes
+        // A missing part leaves an outline. A missing junction or frame leaves nothing.
+        .filter((n) => !spot || spot.all.has(n.id) || spot.missing.includes(n.id))
+        .map((n) => (n.data.symbol === 'frame' ? { ...n, zIndex: -1 } : n)),
+    [view.nodes, spot],
+  )
   // Contents of each frame being dragged, taken when the drag starts, so a frame does not pick up what it passes over.
   const frameDrags = useRef(new Map<string, Members>())
   const onNodesChange: OnNodesChange<FsNode> = (changes) =>
@@ -359,7 +377,9 @@ export default function App() {
   )
 
   const notice = compare ? (
-      sideBySide ? undefined : layout === null ? t('compareHint') : t('compareLayoutHint')
+      sideBySide ? undefined : (
+        <CompareCard merged={compare.merged} k={layout} />
+      )
     ) : shared ? (
       t('sharedView')
     ) : browse ? (
@@ -391,13 +411,14 @@ export default function App() {
     </>
   ) : (
     compare && (
-      <CompareInfo
+      <CompareTable
         c={compare.c}
         merged={compare.merged}
         entries={compare.entries}
-        select={(x) => {
+        select={(k, x) => {
           setAbout(false)
-          select(x)
+          setSideBySide(false)
+          openLayout(k, x?.kind === 'node' ? { ...x, id: idIn(compare.merged, k, x.id) } : x)
         }}
       />
     )
@@ -421,6 +442,11 @@ export default function App() {
     >
       {hasDetail ? <Detail doc={doc} sel={sel} mode={activeMode} tour={step === null ? undefined : { step, goTo }} /> : notice}
       {!hasDetail && shared && <p className="disclaimer">{t('disclaimer')}</p>}
+      {compare && !hasDetail && (
+        <button className="link card-more" onClick={() => setAbout(true)}>
+          {t('inWords')}
+        </button>
+      )}
       {place && (
         <button className="link card-action" onClick={() => setSwapping(place)}>
           {t('change')}
@@ -431,7 +457,7 @@ export default function App() {
 
   return (
     <LangContext value={lang}>
-      <ViewContext value={{ sel, select, mode, editing, focus: editing ? null : focus, update: setDoc, badges, fresh }}>
+      <ViewContext value={{ sel, select, mode, editing, focus: editing ? null : focus, update: setDoc, fresh, ghosts }}>
         <div className={`app${editing ? ' is-editing' : ''}`}>
           <header className="bar">
             <button className="icon" aria-label={t('openLibrary')} onClick={() => (setEditing(false), setPick(undefined), setLibrary('open'))}>
@@ -439,7 +465,7 @@ export default function App() {
                 <path d="M4 5h5v14H4zM10 5h5v14h-5zM16 6l4 1-3 13-4-1z" />
               </svg>
             </button>
-            <h1>{tr(doc.title, lang) || t('untitled')}</h1>
+            <h1>{compare ? t('comparison') : tr(doc.title, lang) || t('untitled')}</h1>
             {small && (
               <button className="icon" aria-label={t('about')} onClick={() => setAbout(true)}>
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
@@ -470,6 +496,7 @@ export default function App() {
                     {t('compareWith')}
                   </button>
                 )}
+                {compare && smallScreen && <button onClick={() => setSideBySide(!sideBySide)}>{t(sideBySide ? 'oneByOne' : 'sideBySide')}</button>}
                 {browse && <button onClick={editCopy}>{t('editCopy')}</button>}
                 {(browse || shared || compare) && <button onClick={openMine}>{t('myDiagram')}</button>}
                 <button onClick={() => replace(EMPTY)}>{t('newDiagram')}</button>
@@ -506,7 +533,7 @@ export default function App() {
             </nav>
           )}
           {browse && entry && <Places c={browse.c} e={entry} open={swapping} onOpen={setSwapping} />}
-          {compare && (
+          {compare && !smallScreen && (
             <nav className="tools browse">
               <button className="link" onClick={() => setLibrary('open')}>
                 ‹ {tr(compare.c.title, lang)}
@@ -514,7 +541,7 @@ export default function App() {
               <span className="spacer" />
               <span className="segmented">
                 <button className={sideBySide ? '' : 'on'} aria-pressed={!sideBySide} onClick={() => setSideBySide(false)}>
-                  {t('overlay')}
+                  {t('oneByOne')}
                 </button>
                 <button className={sideBySide ? 'on' : ''} aria-pressed={sideBySide} onClick={() => setSideBySide(true)}>
                   {t('sideBySide')}
@@ -523,13 +550,10 @@ export default function App() {
             </nav>
           )}
           {compare && !sideBySide && (
-            <nav className="modes">
-              <button className={layout === null ? 'on' : ''} onClick={() => (setLayout(null), setDoc(compare.merged.doc), select(null))}>
-                {t('all')}
-              </button>
+            <nav className="modes setups">
               {compare.entries.map((e, i) => (
-                <button key={e.id} className={layout === i ? 'on' : ''} title={tr(e.title, lang)} onClick={() => (setLayout(i), setDoc(asLayout(compare.merged, i)), select(null))}>
-                  <b className="letter">{LETTERS[i]}</b> {tr(names[i], lang)}
+                <button key={e.id} className={layout === i ? 'on' : ''} aria-pressed={layout === i} title={tr(e.title, lang)} onClick={() => openLayout(i)}>
+                  {tr(names[i], lang)}
                 </button>
               ))}
             </nav>
@@ -574,19 +598,20 @@ export default function App() {
               {compare && sideBySide ? (
                 <div className="side-by-side">
                   {compare.entries.map((e, i) => {
-                    const ids = layoutIds(compare.merged, i)
+                    const d = compare.merged
+                    const ids = spotlight(d, i).all
+                    // Close setups show the same places in each pane.
+                    const pane = isClose(d) ? { nodes: d.doc.nodes.map((n) => (ids.has(n.id) ? { ...n, data: d.own[i].get(n.id)! } : { ...n, className: 'absent' })), edges: withAutoRoutes(d.doc).edges.filter((x) => ids.has(x.id)) } : withAutoRoutes(d.layouts[i])
                     return (
                       <figure key={e.id}>
-                        <figcaption>
-                          <b className="letter">{LETTERS[i]}</b> {tr(names[i], lang)}
-                        </figcaption>
+                        <figcaption>{tr(names[i], lang)}</figcaption>
                         <ReactFlow
-                          nodes={nodes.map((n) => (ids.has(n.id) ? { ...n, data: compare.merged.own[i].get(n.id) ?? n.data } : { ...n, className: 'absent' }))}
-                          edges={routed.filter((x) => ids.has(x.id))}
+                          nodes={pane.nodes.map((n) => (n.data.symbol === 'frame' ? { ...n, zIndex: -1 } : n))}
+                          edges={pane.edges}
                           nodeTypes={nodeTypes}
                           edgeTypes={edgeTypes}
-                          onNodeClick={(_, n) => select({ kind: 'node', id: n.id })}
-                          onEdgeClick={(_, x) => select({ kind: 'edge', id: x.id })}
+                          onNodeClick={(_, n) => openLayout(i, { kind: 'node', id: n.id })}
+                          onEdgeClick={(_, x) => openLayout(i, { kind: 'edge', id: x.id })}
                           onPaneClick={() => select(null)}
                           connectionMode={ConnectionMode.Loose}
                           nodesDraggable={false}

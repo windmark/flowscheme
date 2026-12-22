@@ -132,9 +132,15 @@ export function filterEntries(c: Collection, query: string, filters: Filters): E
   })
 }
 
-/** A short name for each entry of a comparison: only the facet values that not all entries share. */
+/** The places in which the entries of a comparison differ. */
+export const differing = (c: Collection, entries: Entry[]) => c.facets.filter((f) => new Set(entries.map((e) => values(e, f.key).join())).size > 1)
+
+/** A short name for each entry of a comparison: as few of the differing places as it takes to tell the entries apart. */
 export function compareNames(c: Collection, entries: Entry[]): Text[] {
-  const facets = c.facets.filter((f) => new Set(entries.map((e) => values(e, f.key).join())).size > 1)
+  const all = differing(c, entries)
+  const apart = (fs: Facet[]) => new Set(entries.map((e) => fs.map((f) => values(e, f.key).join()).join('|'))).size === entries.length
+  const one = all.find((f) => apart([f]))
+  const facets = one ? [one] : all.slice(0, all.findIndex((_, i) => apart(all.slice(0, i + 1))) + 1)
   return entries.map((e) => {
     const name = (lang: 'en' | 'de') => facets.map((f) => facetLabels(f, e).map((l) => l[lang] ?? l.en).join(' + ')).join(' · ')
     return facets.length ? { en: name('en'), de: name('de') } : (e.name ?? e.title)

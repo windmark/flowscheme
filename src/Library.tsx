@@ -212,7 +212,7 @@ export function Library({ mine, onOpenMine, onOpen, onClose, onCompare, pick }: 
                   const i = list.indexOf(e)
                   return (
                     <div key={e.id} className="card-row">
-                      <button className={`card${sel?.id === e.id ? ' picked' : ''}`} onClick={() => tap(e, i)} onDoubleClick={() => onOpen(c, list, i)}>
+                      <button className={`card${sel?.id === e.id ? ' picked' : ''}`} onClick={() => tap(e, i)} onDoubleClick={() => !compare.length && onOpen(c, list, i)}>
                         <EntryPicture c={c} e={e} />
                         <span className="card-text">
                           <span className="card-title">{t(e.name ?? e.title)}</span>

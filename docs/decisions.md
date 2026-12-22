@@ -39,5 +39,5 @@ Later additions: walkthroughs (added), image export (added), more symbols, templ
 - The fragment starts with a format prefix (`#d=1.`). A later short-link store can use a different prefix, and old links continue to work.
 - The app routes pipes with its own code in `src/diagram/avoid.ts`. It finds the shortest right-angle path with few bends on a grid around the parts. Then it moves apart pipes that share a line. libavoid does the same and more, but it is LGPL and a 500 KB WASM file. Our diagrams have fewer than 50 parts, so a simple grid search is fast enough.
 - A comparison merges the layouts into one diagram. Each shared part gets one place, so it stays still when the view changes between layouts. Parts that only some layouts have keep their offset from the nearest shared part. Pipes whose ends moved get `route: "auto"`.
-- "What differs" lists parts and pipes by the layouts that have them. It uses no language model, so it only names the differences and does not explain them.
+- A comparison shows one setup at a time. Shared parts keep their place and fade, so the changes stand out. Setups with less than 60 % of their parts in common keep their own layouts instead. A table puts the setups next to each other in words. An overlay of all setups was too cluttered.
 - AI import is not in the app. A published JSON Schema lets any language model write a diagram.

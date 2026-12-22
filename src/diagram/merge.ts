@@ -13,6 +13,8 @@ export type Merged = {
   members: Record<string, number[]>
   /** For each layout: its own texts for each part. A shared part can have another second line in each layout. */
   own: Map<string, DiagramNode['data']>[]
+  /** The layouts as they came in. */
+  layouts: Diagram[]
 }
 
 type Box = { x: number; y: number; w: number; h: number }
@@ -26,7 +28,9 @@ const center = (n: DiagramNode): Pt => {
 }
 const blocks = (n: DiagramNode) => n.data.symbol !== 'frame' && !SYMBOLS[n.data.symbol].dot
 
-/** Find the same parts in each layout: first by id, then by symbol and label. */
+const name = (n: DiagramNode) => n.data.label.en ?? n.data.label.de
+
+/** Find the same parts in each layout: first by id, then by symbol and label. A junction has no label, so only its id counts. */
 function matchNodes(ds: Diagram[]) {
   const nodes: DiagramNode[] = []
   const members: Record<string, number[]> = {}
@@ -38,7 +42,7 @@ function matchNodes(ds: Diagram[]) {
       const same = (m: DiagramNode) => !taken.has(m.id) && m.data.symbol === n.data.symbol
       const hit =
         nodes.find((m) => m.id === n.id && same(m)) ??
-        nodes.find((m) => same(m) && (m.data.label.en ?? m.data.label.de) === (n.data.label.en ?? n.data.label.de))
+        nodes.find((m) => same(m) && name(n) && name(m) === name(n))
       let id = hit?.id
       if (!id) {
         id = nodes.some((m) => m.id === n.id) ? `${n.id}~${k}` : n.id
@@ -216,23 +220,44 @@ export function mergeLayouts(ds: Diagram[]): Merged {
   const both = (id: string, lang: 'en' | 'de') => [...new Set(own.flatMap((o) => o.get(id)?.detail[lang] ?? []))].join(' / ') || undefined
   const nodesOut = placed.map((n) => ({ ...n, data: { ...n.data, detail: { en: both(n.id, 'en'), de: both(n.id, 'de') } } }))
   const doc: Diagram = { version: 1, title: ds[0].title, modes, nodes: nodesOut, edges, walkthrough: [], tags: [] }
-  return { doc, members, own }
+  return { doc, members, own, layouts: ds }
 }
 
 /** The merged diagram with the texts of one layout. */
-export const asLayout = (m: Merged, k: number): Diagram => ({ ...m.doc, nodes: m.doc.nodes.map((n) => ({ ...n, data: m.own[k].get(n.id) ?? n.data })) })
+export const asLayout = (m: Merged, k: number): Diagram => ({ ...m.doc, title: m.layouts[k].title, nodes: m.doc.nodes.map((n) => ({ ...n, data: m.own[k].get(n.id) ?? n.data })) })
 
-/** Groups of parts and pipes that only some layouts have, keyed by those layouts, for example "1,2". */
-export function differences(m: Merged, layouts: number) {
-  const groups = new Map<string, { in: number[]; nodes: string[]; edges: string[] }>()
-  const add = (id: string, kind: 'nodes' | 'edges') => {
-    const ins = m.members[id]
-    if (ins.length === layouts) return
-    const key = ins.join(',')
-    if (!groups.has(key)) groups.set(key, { in: ins, nodes: [], edges: [] })
-    groups.get(key)![kind].push(id)
-  }
-  m.doc.nodes.forEach((n) => add(n.id, 'nodes'))
-  m.doc.edges.forEach((e) => add(e.id, 'edges'))
-  return [...groups.values()].sort((a, b) => a.in.length - b.in.length || a.in[0] - b.in[0])
+/** Share of parts that layouts must have in common to stand in one shared layout. Below it, the shared layout has large gaps and most parts differ. */
+const CLOSE = 0.6
+
+export function isClose(m: Merged) {
+  const parts = m.doc.nodes.filter(blocks)
+  const shared = parts.filter((n) => m.members[n.id].length === m.layouts.length).length
+  return shared / Math.max(...m.layouts.map((d) => d.nodes.filter(blocks).length)) >= CLOSE
+}
+
+/** One layout to show: in the shared places if the layouts are close, or else as it came in. */
+export const layoutDoc = (m: Merged, k: number): Diagram => (isClose(m) ? asLayout(m, k) : m.layouts[k])
+
+/** The id of a part in the diagram that layoutDoc gives. */
+export const idIn = (m: Merged, k: number, id: string) => (isClose(m) ? id : m.layouts[k].nodes.find((n) => n.data === m.own[k].get(id))?.id ?? id)
+
+/** What sets one layout apart from the others. */
+export function spotlight(m: Merged, k: number) {
+  const layouts = m.own.length
+  const text = (d: DiagramNode['data'] | undefined) => JSON.stringify([d?.label, d?.detail])
+  const parts = m.doc.nodes.filter((n) => n.data.symbol !== 'frame' && !SYMBOLS[n.data.symbol].dot)
+  const here = (id: string) => m.members[id].includes(k)
+  const shared = (id: string) => m.members[id].length === layouts
+  /** Parts that not all layouts have, but this one does. */
+  const own = parts.filter((n) => here(n.id) && !shared(n.id)).map((n) => n.id)
+  /** Parts of all layouts that have another name or another second line here. */
+  const altered = parts.filter((n) => shared(n.id) && m.own.some((o) => text(o.get(n.id)) !== text(m.own[k].get(n.id)))).map((n) => n.id)
+  /** Parts that only other layouts have. */
+  const missing = parts.filter((n) => !here(n.id)).map((n) => n.id)
+  const pipes = m.doc.edges.filter((e) => here(e.id) && !shared(e.id))
+  /** Everything to show in full colour: the changes, and the parts that changed pipes join. */
+  const bright = new Set([...own, ...altered, ...pipes.flatMap((e) => [e.id, e.source, e.target, ...e.data.markers.map((x) => x.id)])])
+  /** Everything in this layout. */
+  const all = new Set(Object.keys(m.members).filter(here))
+  return { own, altered, missing, bright, all }
 }
