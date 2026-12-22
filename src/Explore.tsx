@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react'
-import { facetLabels, type Collection, type Entry, type Facet } from './collections'
+import { facetLabels, shortLabels, type Collection, type Entry, type Facet } from './collections'
 import type { Diagram } from './diagram/schema'
 import { newParts, places, swaps, type Swap } from './explore'
 import { Fingerprint } from './Fingerprint'
@@ -12,11 +12,12 @@ export function Places({ c, e, open, onOpen }: { c: Collection; e: Entry; open?:
   return (
     <nav className="places" aria-label={t('explore')}>
       {places(c).map((f) => (
-        <button key={f.key} aria-haspopup="dialog" aria-expanded={open === f} onClick={() => onOpen(f)}>
+        <button key={f.key} aria-label={`${t(f.label)}: ${facetLabels(f, e).map(t).join(' + ')}`} aria-haspopup="dialog" aria-expanded={open === f} onClick={() => onOpen(f)}>
           <Fingerprint c={c} e={e} only={f.slot} />
           <span>
             <small>{t(f.label)}</small>
-            <b>{facetLabels(f, e).map(t).join(' + ')}</b>
+            <b className="full">{facetLabels(f, e).map(t).join(' + ')}</b>
+            <b className="short">{shortLabels(f, e).map(t).join(', ')}</b>
           </span>
         </button>
       ))}
