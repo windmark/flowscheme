@@ -58,6 +58,6 @@ Then change the guide and run `npm run catalog`:
 ## Conventions in the diagrams
 
 - Modes: heat pumps use `heat`, `dhw`, `defrost`, and `cool` where cooling applies. Boilers use `heat` and `dhw`. Hybrids add `gas`, solar setups add `solar`. Setups with a wood or pellet fire add `stove-on` or `boiler-on`. The gas boiler with a combi tank adds `heat-solar`.
-- Tap water pipes (`hot`, `cold`) carry flow in every mode, because a tap can open at any time.
+- Tap water pipes (`hot`, `cold`) carry flow in every mode when hot water is stored, because a tap can open at any time. When nothing is stored, they carry flow only in the mode that heats the water.
 - An overflow valve is a marker on a bypass pipe without a mode, because it opens only when room valves close.
 - Oil boilers without a mixing valve use the same piping as the `gas-boiler` setups.

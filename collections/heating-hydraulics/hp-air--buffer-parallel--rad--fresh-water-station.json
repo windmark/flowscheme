@@ -269,8 +269,8 @@
           "de": "Heizkörper"
         },
         "explanation": {
-          "en": "The radiators give heat to the rooms. Larger radiators need a lower flow temperature for the same heat. That saves energy with every heat source.",
-          "de": "Die Heizkörper geben Wärme an die Räume ab. Größere Heizkörper brauchen für dieselbe Wärme eine niedrigere Vorlauftemperatur. Das spart Energie bei jedem Wärmeerzeuger."
+          "en": "The radiators give heat to the rooms. Larger radiators need a lower flow temperature for the same heat. That saves energy, most of all with heat pumps and condensing boilers.",
+          "de": "Die Heizkörper geben Wärme an die Räume ab. Größere Heizkörper brauchen für dieselbe Wärme eine niedrigere Vorlauftemperatur. Das spart Energie, vor allem bei Wärmepumpen und Brennwertkesseln."
         }
       }
     },
@@ -915,7 +915,7 @@
     {
       "text": {
         "en": "PC1 takes water from the lower zone to the radiators. The mixing valve sets the temperature.",
-        "de": "PC1 holt Wasser aus der unteren Zone zu den Heizkörpern. Der Mischer stellt die Temperatur ein."
+        "de": "PC1 pumpt Wasser aus der unteren Zone zu den Heizkörpern. Der Mischer stellt die Temperatur ein."
       },
       "focus": [
         "buffer",

@@ -109,8 +109,8 @@
           "de": "Heizstab"
         },
         "explanation": {
-          "en": "An electric heater in the flow pipe. It helps on very cold days and for hot-water disinfection. Its heat costs three to four times as much as heat pump heat.",
-          "de": "Ein Elektro-Heizstab im Vorlauf. Er hilft an sehr kalten Tagen und bei der thermischen Desinfektion. Seine Wärme kostet drei- bis viermal so viel wie Wärmepumpenwärme."
+          "en": "An electric heater in the flow pipe. It helps on very cold days and for hot-water disinfection. Over the year, its heat costs about three times as much as heat pump heat.",
+          "de": "Ein Elektro-Heizstab im Vorlauf. Er hilft an sehr kalten Tagen und bei der thermischen Desinfektion. Im Jahresmittel kostet seine Wärme etwa dreimal so viel wie Wärmepumpenwärme."
         }
       }
     },
@@ -145,8 +145,8 @@
           "de": "Heizkörper"
         },
         "explanation": {
-          "en": "The radiators give heat to the rooms. Larger radiators need a lower flow temperature for the same heat. That saves energy with every heat source.",
-          "de": "Die Heizkörper geben Wärme an die Räume ab. Größere Heizkörper brauchen für dieselbe Wärme eine niedrigere Vorlauftemperatur. Das spart Energie bei jedem Wärmeerzeuger."
+          "en": "The radiators give heat to the rooms. Larger radiators need a lower flow temperature for the same heat. That saves energy, most of all with heat pumps and condensing boilers.",
+          "de": "Die Heizkörper geben Wärme an die Räume ab. Größere Heizkörper brauchen für dieselbe Wärme eine niedrigere Vorlauftemperatur. Das spart Energie, vor allem bei Wärmepumpen und Brennwertkesseln."
         }
       }
     },

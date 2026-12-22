@@ -1,13 +1,13 @@
 {
-  "status": "checked",
+  "status": "draft",
   "prevalence": "occasional",
   "upside": {
     "en": "It separates the pump flows and needs little space.",
     "de": "Sie trennt die Volumenströme und braucht wenig Platz."
   },
   "downside": {
-    "en": "It mixes water and adds no useful volume for defrost.",
-    "de": "Sie mischt Wasser und bringt kein nutzbares Volumen zum Abtauen."
+    "en": "Return water can mix into the flow, so the heat pump must run hotter. It adds no useful volume for defrost.",
+    "de": "Rücklaufwasser kann sich in den Vorlauf mischen, dann muss die Wärmepumpe heißer laufen. Sie bringt kein nutzbares Volumen zum Abtauen."
   },
   "fitsWhen": [
     {
@@ -32,9 +32,8 @@
   "sources": [
     {
       "title": "Wolf Planungsunterlage BWL-1",
-      "ref": "p. 16, 25-27 and configuration 13, p. 142",
-      "url": "https://www.heizungsdiscount24.de/pdf/Wolf-BWL-1-12-A-9145391_40_Planungsunterlage-Wolf-BWL-A.pdf",
-      "drawing": true
+      "ref": "p. 16, 25-27. Configuration 13 on p. 142 shows a separating buffer tank",
+      "url": "https://www.heizungsdiscount24.de/pdf/Wolf-BWL-1-12-A-9145391_40_Planungsunterlage-Wolf-BWL-A.pdf"
     },
     {
       "title": "HaustechnikDialog SHKwissen: Wärmepumpen-Puffer",

@@ -28,7 +28,7 @@ def b_combi(e):
            markers=[mk(d, 'filter', 0.5)])
     part(d, 'main', 'main', 'box', -220, 126, w=120, h=48)
     part(d, 'taps', 'taps', 'tap', 200, 20)
-    d.pipe('cold', 'main', 'r', 'boiler', 'l', 'cold', ['dhw'], T('Cold drinking water into the boiler.', 'Kaltes Trinkwasser in den Kessel.'))
+    d.pipe('cold', 'main', 'r', 'boiler', 'l', 'cold', ['dhw'], T('Cold drinking water into the boiler.', 'Kaltes Trinkwasser in die Therme.'))
     d.pipe('hot', 'boiler', 't', 'taps', 'in', 'dhw', ['dhw'], T("Hot water straight to the taps. The boiler's output limits how many taps can run at once.",
                                                                   'Warmwasser direkt zu den Zapfstellen. Die Leistung des Geräts begrenzt, wie viele Hähne gleichzeitig laufen können.'))
     d.step(T('The combi boiler heats the heating water with gas. Its internal pump moves it to the radiators.',
@@ -122,7 +122,7 @@ def b_gas_sep(e):
     em, uf = parallel(d, front, ufh_mixed=True, separator=True, buffer_x=450, back=back, heat_modes=('heat',), trv='trv_gen')
     dhw_tank(d, charge_from=('vw1', 'b'), charge_pts=[(355, 420), (280, 420), (280, 484)], ret_to=('jret', 'b'), ret_pts=[(70, 508)])
     d.step(T('The boiler and its pump feed the separator.', 'Der Kessel und seine Pumpe speisen die Weiche.'), ['boiler', 'pb', 'vw1', 'separator'], 'heat')
-    d.step(T('PC1 takes hot water to the radiators.', 'PC1 holt heißes Wasser zu den Heizkörpern.'), ['separator', 'pc1', em], 'heat')
+    d.step(T('PC1 takes hot water to the radiators.', 'PC1 pumpt heißes Wasser zu den Heizkörpern.'), ['separator', 'pc1', em], 'heat')
     d.step(T('PC2 and the mixing valve give the floor heating a lower temperature.', 'PC2 und der Mischer geben der Fußbodenheizung eine niedrigere Temperatur.'),
            ['separator', 'jh', 'mixer', 'jby', 'pc2', uf], 'heat')
     d.step(T('For hot water VW1 switches to the tank. Heating pauses for this time.', 'Für Warmwasser schaltet VW1 auf den Speicher um. Die Heizung pausiert so lange.'),
@@ -247,6 +247,8 @@ def b_charging(e):
     next(n for n in d.nodes if n['id'] == 'boiler')['data']['explanation'] = T(
         'The gas boiler burns gas and heats the heating water. It sits in one cabinet with the store. Its condensate flows into a drain.',
         'Der Gaskessel verbrennt Gas und erwärmt das Heizwasser. Er sitzt mit dem Speicher in einem Gehäuse. Sein Kondensat fließt in den Abfluss.')
+    d._n['pb']['data']['explanation'] = T('The boiler pump keeps the heating water moving. It is built into the unit.',
+                                          'Die Kesselpumpe hält das Heizwasser in Bewegung. Sie ist im Gerät eingebaut.')
     d._n['vw1']['data']['explanation'] = T('The 3-way valve sends the warm heating water to the radiators or to the plate exchanger. It never does both at once.',
                                            'Das 3-Wege-Ventil schickt das warme Heizwasser zu den Heizkörpern oder zum Plattenwärmetauscher. Es macht nie beides gleichzeitig.')
     em = emitter(d, 'rad', 780, 112)
@@ -256,7 +258,7 @@ def b_charging(e):
     d.node('pcl', 'pump', 440, 440, label=T('Tank pump', 'Ladepumpe'),
            expl=T('The charging pump takes cold drinking water from the store bottom and pushes it through the plate exchanger.',
                   'Die Ladepumpe holt kaltes Trinkwasser unten aus dem Speicher und drückt es durch den Plattenwärmetauscher.'))
-    d.node('hxdhw', 'heat_exchanger', 560, 396, label=T('Plate exchanger', 'Plattentauscher'), detail=T('Drinking water', 'Trinkwasser'),
+    d.node('hxdhw', 'heat_exchanger', 560, 396, label=T('Plate exchanger', 'Plattenwärmetauscher'), detail=T('Drinking water', 'Trinkwasser'),
            expl=T('Heating water and drinking water flow on two sides of thin plates. Heat passes, water does not. Limescale can block it.',
                   'Heizwasser und Trinkwasser fließen auf zwei Seiten dünner Platten. Die Wärme geht hindurch, das Wasser nicht. Kalk kann ihn zusetzen.'))
     d.pipe('hflow', *front, em, 'in', 'flow', ['heat'], markers=[mk(d, 'trv_gen', 0.8)])

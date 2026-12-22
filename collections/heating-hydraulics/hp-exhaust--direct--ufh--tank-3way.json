@@ -166,8 +166,8 @@
           "de": "VW1"
         },
         "explanation": {
-          "en": "The built-in valve sends warm water to the floor or to the tank coil.",
-          "de": "Das eingebaute Ventil schickt warmes Wasser in den Boden oder in die Speicherwendel."
+          "en": "The built-in valve sends warm water to the floor heating or to the tank coil.",
+          "de": "Das eingebaute Ventil schickt warmes Wasser in die Fußbodenheizung oder in die Speicherwendel."
         }
       }
     },

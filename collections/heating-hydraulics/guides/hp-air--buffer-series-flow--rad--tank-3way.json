@@ -2,8 +2,8 @@
   "status": "checked",
   "prevalence": "occasional",
   "upside": {
-    "en": "Stored warm water secures defrost and softens the temperature drop.",
-    "de": "Gespeichertes warmes Wasser sichert das Abtauen und mildert den Temperaturabfall."
+    "en": "More water volume for defrost, and the radiators cool down less.",
+    "de": "Mehr Wasservolumen für das Abtauen, und die Heizkörper kühlen weniger ab."
   },
   "downside": {
     "en": "The buffer must warm up before the radiators get full heat.",

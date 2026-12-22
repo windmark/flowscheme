@@ -124,8 +124,8 @@
           "de": "Heizkörper"
         },
         "explanation": {
-          "en": "The radiators give heat to the rooms. Larger radiators need a lower flow temperature for the same heat. That saves energy with every heat source.",
-          "de": "Die Heizkörper geben Wärme an die Räume ab. Größere Heizkörper brauchen für dieselbe Wärme eine niedrigere Vorlauftemperatur. Das spart Energie bei jedem Wärmeerzeuger."
+          "en": "The radiators give heat to the rooms. Larger radiators need a lower flow temperature for the same heat. That saves energy, most of all with heat pumps and condensing boilers.",
+          "de": "Die Heizkörper geben Wärme an die Räume ab. Größere Heizkörper brauchen für dieselbe Wärme eine niedrigere Vorlauftemperatur. Das spart Energie, vor allem bei Wärmepumpen und Brennwertkesseln."
         }
       }
     },
@@ -550,7 +550,7 @@
         "markers": [],
         "explanation": {
           "en": "The direct way back. It is used when the tank is not warmer than the return.",
-          "de": "Der direkte Rückweg. Er gilt, wenn der Speicher nicht wärmer als der Rücklauf ist."
+          "de": "Der direkte Rückweg. Er wird genutzt, wenn der Speicher nicht wärmer als der Rücklauf ist."
         }
       }
     },
@@ -574,7 +574,7 @@
         "markers": [],
         "explanation": {
           "en": "The detour into the lower middle of the tank, only when the tank is warmer.",
-          "de": "Der Umweg unten-mittig in den Speicher, nur wenn er wärmer ist."
+          "de": "Der Umweg durch den mittleren Teil des Speichers, nur wenn der Speicher wärmer ist."
         }
       }
     },
@@ -736,8 +736,8 @@
         ],
         "markers": [],
         "explanation": {
-          "en": "Warm solar fluid flows down to the coil. It is a frost-proof mix and never touches the heating water.",
-          "de": "Warme Solarflüssigkeit fließt hinunter zur Wendel. Sie ist frostsicher und berührt nie das Heizwasser."
+          "en": "Warm solar fluid flows down to the coil. It is a frost-proof mix and never mixes with the water in the tank.",
+          "de": "Warme Solarflüssigkeit fließt hinunter zur Wendel. Sie ist frostsicher und mischt sich nie mit dem Wasser im Speicher."
         }
       }
     },
@@ -833,8 +833,8 @@
               "de": "Solar-Sicherheitsventil"
             },
             "explanation": {
-              "en": "It opens if the solar pressure gets too high. It sits between check valve and collectors. No shut-off blocks it.",
-              "de": "Es öffnet, wenn der Druck im Solarkreis zu hoch wird. Es sitzt zwischen Rückschlagventil und Kollektoren. Keine Absperrung trennt es davon."
+              "en": "It opens if the solar pressure gets too high. It sits between check valve and collectors. Nothing may shut it off from the collectors.",
+              "de": "Es öffnet, wenn der Druck im Solarkreis zu hoch wird. Es sitzt zwischen Schwerkraftbremse und Kollektoren. Dazwischen darf keine Absperrung sein."
             }
           }
         ]
@@ -899,7 +899,21 @@
           "solar"
         ],
         "points": [],
-        "markers": [],
+        "markers": [
+          {
+            "id": "m6",
+            "t": 0.5,
+            "label": "6",
+            "name": {
+              "en": "Safety group",
+              "de": "Sicherheitsgruppe"
+            },
+            "explanation": {
+              "en": "Safety valve, check valve and shut-off for the cold water inlet of the tank.",
+              "de": "Sicherheitsventil, Rückflussverhinderer und Absperrung im Kaltwasserzulauf des Speichers."
+            }
+          }
+        ],
         "explanation": {
           "en": "Cold water from the mains.",
           "de": "Kaltwasser aus dem Netz."
@@ -926,21 +940,7 @@
             590
           ]
         ],
-        "markers": [
-          {
-            "id": "m6",
-            "t": 0.5,
-            "label": "6",
-            "name": {
-              "en": "Safety group",
-              "de": "Sicherheitsgruppe"
-            },
-            "explanation": {
-              "en": "Safety valve, check valve and shut-off for the cold water inlet of the tank.",
-              "de": "Sicherheitsventil, Rückflussverhinderer und Absperrung im Kaltwasserzulauf des Speichers."
-            }
-          }
-        ],
+        "markers": [],
         "explanation": {
           "en": "Cold water enters the tap water coil at the bottom.",
           "de": "Kaltwasser fließt unten in die Trinkwasserwendel."

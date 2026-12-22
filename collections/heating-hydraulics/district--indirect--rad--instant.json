@@ -168,8 +168,8 @@
           "de": "Heizkörper"
         },
         "explanation": {
-          "en": "The radiators give heat to the rooms. Larger radiators need a lower flow temperature for the same heat. That saves energy with every heat source.",
-          "de": "Die Heizkörper geben Wärme an die Räume ab. Größere Heizkörper brauchen für dieselbe Wärme eine niedrigere Vorlauftemperatur. Das spart Energie bei jedem Wärmeerzeuger."
+          "en": "The radiators give heat to the rooms. Larger radiators need a lower flow temperature for the same heat. That saves energy, most of all with heat pumps and condensing boilers.",
+          "de": "Die Heizkörper geben Wärme an die Räume ab. Größere Heizkörper brauchen für dieselbe Wärme eine niedrigere Vorlauftemperatur. Das spart Energie, vor allem bei Wärmepumpen und Brennwertkesseln."
         }
       }
     },
@@ -649,7 +649,6 @@
       "data": {
         "kind": "dhw",
         "modes": [
-          "heat",
           "dhw"
         ],
         "points": [],
@@ -669,7 +668,6 @@
       "data": {
         "kind": "cold",
         "modes": [
-          "heat",
           "dhw"
         ],
         "points": [

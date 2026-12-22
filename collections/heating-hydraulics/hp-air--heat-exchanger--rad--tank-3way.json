@@ -75,8 +75,8 @@
           "de": "Heizstab"
         },
         "explanation": {
-          "en": "An electric heater in the flow pipe. It helps on very cold days and for hot-water disinfection. Its heat costs three to four times as much as heat pump heat.",
-          "de": "Ein Elektro-Heizstab im Vorlauf. Er hilft an sehr kalten Tagen und bei der thermischen Desinfektion. Seine Wärme kostet drei- bis viermal so viel wie Wärmepumpenwärme."
+          "en": "An electric heater in the flow pipe. It helps on very cold days and for hot-water disinfection. Over the year, its heat costs about three times as much as heat pump heat.",
+          "de": "Ein Elektro-Heizstab im Vorlauf. Er hilft an sehr kalten Tagen und bei der thermischen Desinfektion. Im Jahresmittel kostet seine Wärme etwa dreimal so viel wie Wärmepumpenwärme."
         }
       }
     },
@@ -150,7 +150,7 @@
         "symbol": "expansion_vessel",
         "label": {
           "en": "Glycol vessel",
-          "de": "Gefäß Glykol"
+          "de": "Ausdehnungsgefäß Glykol"
         },
         "explanation": {
           "en": "The glycol circuit has its own expansion vessel. It takes up the extra volume when the mix warms up.",
@@ -199,8 +199,8 @@
           "de": "Heizkörper"
         },
         "explanation": {
-          "en": "The radiators give heat to the rooms. Larger radiators need a lower flow temperature for the same heat. That saves energy with every heat source.",
-          "de": "Die Heizkörper geben Wärme an die Räume ab. Größere Heizkörper brauchen für dieselbe Wärme eine niedrigere Vorlauftemperatur. Das spart Energie bei jedem Wärmeerzeuger."
+          "en": "The radiators give heat to the rooms. Larger radiators need a lower flow temperature for the same heat. That saves energy, most of all with heat pumps and condensing boilers.",
+          "de": "Die Heizkörper geben Wärme an die Räume ab. Größere Heizkörper brauchen für dieselbe Wärme eine niedrigere Vorlauftemperatur. Das spart Energie, vor allem bei Wärmepumpen und Brennwertkesseln."
         }
       }
     },
@@ -259,8 +259,8 @@
           "de": "Indirekt, mit Heizwendel"
         },
         "explanation": {
-          "en": "The tank stores drinking water. The glycol mix flows through a coil inside and heats it. The two never mix.",
-          "de": "Der Speicher bevorratet Trinkwasser. Das Glykolgemisch fließt durch eine Wendel im Inneren und erwärmt es. Beide mischen sich nie."
+          "en": "The tank stores drinking water. The glycol mix flows through a coil inside and heats it. The two never mix. Only an antifreeze that the maker allows for drinking-water tanks may be used.",
+          "de": "Der Speicher bevorratet Trinkwasser. Das Glykolgemisch fließt durch eine Wendel im Inneren und erwärmt es. Beide mischen sich nie. Es darf nur ein Frostschutzmittel hinein, das der Hersteller für Trinkwasserspeicher zulässt."
         }
       }
     },
@@ -668,8 +668,8 @@
               "de": "Überströmventil"
             },
             "explanation": {
-              "en": "A spring-loaded valve between flow and return. It opens when too many room valves close, so water keeps moving through the heat pump. In normal operation it should stay closed.",
-              "de": "Ein federbelastetes Ventil zwischen Vor- und Rücklauf. Es öffnet, wenn zu viele Raumventile schließen, damit weiter Wasser durch die Wärmepumpe fließt. Im Normalbetrieb soll es geschlossen bleiben."
+              "en": "A spring-loaded valve between flow and return. It opens when too many room valves close, so water keeps moving through the heat exchanger. The heat pump needs this heat during defrost.",
+              "de": "Ein federbelastetes Ventil zwischen Vor- und Rücklauf. Es öffnet, wenn zu viele Raumventile schließen, damit weiter Wasser durch den Wärmetauscher fließt. Beim Abtauen braucht die Wärmepumpe diese Wärme."
             }
           }
         ],

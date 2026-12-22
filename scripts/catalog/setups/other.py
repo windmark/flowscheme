@@ -45,7 +45,7 @@ def b_biomass(e):
     d.node('jh', 'junction', 460, 134)
     part(d, 'mixer', 'mixer', 'mixing_valve', 485, 124,
          expl=T('The buffer top can be 70 to 90 °C. The mixing valve blends in return water, so the radiators get only the temperature they need.',
-                'Oben im Puffer können 70 bis 90 °C sein. Der Mischer mischt Rücklaufwasser bei, so bekommen die Heizkörper nur die nötige Temperatur.'))
+                'Oben im Puffer kann das Wasser 70 bis 90 °C heiß sein. Der Mischer mischt Rücklaufwasser bei, so bekommen die Heizkörper nur die nötige Temperatur.'))
     d.node('jby', 'junction', 514, 206)
     part(d, 'pc1', 'pc1', 'pump', 585, 124,
          expl=T('The heating pump moves mixed water from the buffer to the radiators.', 'Die Heizkreispumpe fördert gemischtes Wasser aus dem Puffer zu den Heizkörpern.'))
@@ -58,7 +58,7 @@ def b_biomass(e):
     d.pipe('secret', em, 'out', 'jby', 'r', 'return', ['heat'])
     d.pipe('secret2', 'jby', 'l', 'buffer', 'r2', 'return', ['heat'])
     d.pipe('bypass', 'jby', 't', 'mixer', 'cold', 'return', ['heat'], T('Return water for the mixing valve.', 'Rücklaufwasser für den Mischer.'))
-    d.node('pcl', 'pump', 500, 284, label=T('Tank pump', 'Ladepumpe'),
+    d.node('pcl', 'pump', 500, 284, label=T('Tank pump', 'Speicherladepumpe'),
            expl=T('The tank charging pump loads the hot-water tank with hot water from the top of the buffer.', 'Die Speicherladepumpe lädt den Warmwasserspeicher mit heißem Wasser aus dem oberen Teil des Puffers.'))
     d.pipe('lflow', 'jh', 'b', 'pcl', 'in', 'flow', ['dhw'])
     dhw_tank(d, x=600, charge_from=('pcl', 'out'), ret_to=('buffer', 'b'), ret_pts=[(395, 508)], charge_markers=[mk(d, 'check', 0.3)])
@@ -67,9 +67,9 @@ def b_biomass(e):
     d.step(T('While the return is cold, the return temperature raise mixes hot water into it.', 'Solange der Rücklauf kalt ist, mischt die Rücklaufanhebung heißes Wasser bei.'),
            ['boiler', 'pk', 'jf', 'jrr', 'raise'], 'heat')
     d.step(T('PC1 takes water from the buffer to the radiators, also when the fire is out. The mixing valve sets the temperature.',
-             'PC1 holt Wasser aus dem Puffer zu den Heizkörpern, auch wenn das Feuer aus ist. Der Mischer regelt die Temperatur.'),
+             'PC1 pumpt Wasser aus dem Puffer zu den Heizkörpern, auch wenn das Feuer aus ist. Der Mischer regelt die Temperatur.'),
            ['buffer', 'jh', 'mixer', 'jby', 'pc1', em], 'heat')
-    d.step(T('The tank pump loads the hot-water tank from the top of the buffer.', 'Die Ladepumpe lädt den Warmwasserspeicher aus dem oberen Teil des Puffers.'),
+    d.step(T('The tank pump loads the hot-water tank from the top of the buffer.', 'Die Speicherladepumpe lädt den Warmwasserspeicher aus dem oberen Teil des Puffers.'),
            ['jh', 'pcl', 'tank', 'buffer'], 'dhw')
     return d
 
@@ -197,8 +197,8 @@ def b_district_instant(e):
     d.pipe('exp', 'vessel', 'p', 'jv', 'b', 'other', [])
     part(d, 'taps', 'taps', 'tap', 600, 360)
     part(d, 'main', 'main', 'box', 600, 440, w=120, h=48)
-    d.pipe('hot', 'hxdhw', 'b1', 'taps', 'in', 'dhw', both, T('Warm drinking water straight to the taps.', 'Warmes Trinkwasser direkt zu den Zapfstellen.'))
-    d.pipe('cold', 'main', 'l', 'hxdhw', 'b2', 'cold', both, T('Cold drinking water into the hot-water exchanger.', 'Kaltes Trinkwasser in den Warmwasser-Wärmetauscher.'),
+    d.pipe('hot', 'hxdhw', 'b1', 'taps', 'in', 'dhw', ['dhw'], T('Warm drinking water straight to the taps.', 'Warmes Trinkwasser direkt zu den Zapfstellen.'))
+    d.pipe('cold', 'main', 'l', 'hxdhw', 'b2', 'cold', ['dhw'], T('Cold drinking water into the hot-water exchanger.', 'Kaltes Trinkwasser in den Warmwasser-Wärmetauscher.'),
            points=[(480, 464), (480, 420)],
            markers=[mk(d, 'safety_dhw', expl=T('Check valve and safety valve protect the cold water inlet of the station.',
                                                'Rückflussverhinderer und Sicherheitsventil sichern den Kaltwasserzulauf der Station.'))])

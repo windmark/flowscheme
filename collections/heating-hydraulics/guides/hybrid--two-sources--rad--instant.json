@@ -19,6 +19,10 @@
     {
       "en": "You want to stop using gas.",
       "de": "Sie wollen ganz weg vom Gas."
+    },
+    {
+      "en": "The offer is for a unit with a refrigerant such as R32 or R410A. From 2027 the EU bans most new units of this kind up to 12 kW. Ask about spare parts.",
+      "de": "Das Angebot nennt ein Gerät mit einem Kältemittel wie R32 oder R410A. Ab 2027 verbietet die EU die meisten neuen Geräte dieser Art bis 12 kW. Fragen Sie nach Ersatzteilen."
     }
   ],
   "sources": [
@@ -27,6 +31,10 @@
       "ref": "V16.4, scheme K1, p. 33",
       "url": "https://documentation.remeha.nl/wp-content/uploads/sites/68/2025/12/Installateurshandleiding-Elga-Techneco-V16.4.pdf",
       "drawing": true
+    },
+    {
+      "title": "European Commission: F-gas rules for split systems",
+      "url": "https://climate.ec.europa.eu/eu-action/fluorinated-greenhouse-gases/climate-friendly-alternatives-f-gases/air-conditioning_en"
     }
   ]
 }

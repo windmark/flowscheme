@@ -135,6 +135,10 @@
         {
           "en": "Some rooms have radiators that need hotter water.",
           "de": "Einige Räume haben Heizkörper, die wärmeres Wasser brauchen."
+        },
+        {
+          "en": "The maker asks for an overflow valve on a direct circuit.",
+          "de": "Der Hersteller verlangt ein Überströmventil beim direkten Heizkreis."
         }
       ],
       "sources": [
@@ -209,8 +213,8 @@
         "de": "Günstige Absicherung des Mindestdurchflusses ohne Puffer."
       },
       "downside": {
-        "en": "An open valve returns warm water and lowers efficiency.",
-        "de": "Ein offenes Ventil führt warmes Wasser zurück und senkt die Effizienz."
+        "en": "It adds no water volume. An open valve returns warm water and lowers efficiency.",
+        "de": "Es bringt kein Wasservolumen. Ein offenes Ventil führt warmes Wasser zurück und senkt die Effizienz."
       },
       "fitsWhen": [
         {
@@ -235,7 +239,7 @@
       "sources": [
         {
           "title": "Vaillant UK: aroTHERM plus system schematics",
-          "ref": "30260-1011, p. 75-77",
+          "ref": "30260-1011, p. 75-77, with an 18-litre tank in the return",
           "url": "https://professional.vaillant.co.uk/downloads/aproducts/renewables-1/arotherm-plus/arotherm-plus-1/quick-guides/all-schematics-wiring-notes-1799366-2626556.pdf",
           "drawing": true
         },
@@ -492,8 +496,8 @@
       "de": "Wärmepumpe mit Reihenpuffer im Vorlauf, Heizkörper"
     },
     "summary": {
-      "en": "One pump only. The warm buffer in the flow gives water for defrost. An overflow valve secures the minimum flow.",
-      "de": "Nur eine Pumpe. Der warme Puffer im Vorlauf liefert Wasser für das Abtauen. Ein Überströmventil sichert den Mindestvolumenstrom."
+      "en": "One pump only. The buffer in the flow adds water for defrost. An overflow valve secures the minimum flow.",
+      "de": "Nur eine Pumpe. Der Puffer im Vorlauf bringt Wasser für das Abtauen. Ein Überströmventil sichert den Mindestvolumenstrom."
     },
     "source": "hp-air",
     "hydraulics": "buffer-series-flow",
@@ -511,8 +515,8 @@
       "status": "checked",
       "prevalence": "occasional",
       "upside": {
-        "en": "Stored warm water secures defrost and softens the temperature drop.",
-        "de": "Gespeichertes warmes Wasser sichert das Abtauen und mildert den Temperaturabfall."
+        "en": "More water volume for defrost, and the radiators cool down less.",
+        "de": "Mehr Wasservolumen für das Abtauen, und die Heizkörper kühlen weniger ab."
       },
       "downside": {
         "en": "The buffer must warm up before the radiators get full heat.",
@@ -892,15 +896,15 @@
     ],
     "file": "hp-air--separator--rad-ufh--tank-3way.json",
     "guide": {
-      "status": "checked",
+      "status": "draft",
       "prevalence": "occasional",
       "upside": {
         "en": "It separates the pump flows and needs little space.",
         "de": "Sie trennt die Volumenströme und braucht wenig Platz."
       },
       "downside": {
-        "en": "It mixes water and adds no useful volume for defrost.",
-        "de": "Sie mischt Wasser und bringt kein nutzbares Volumen zum Abtauen."
+        "en": "Return water can mix into the flow, so the heat pump must run hotter. It adds no useful volume for defrost.",
+        "de": "Rücklaufwasser kann sich in den Vorlauf mischen, dann muss die Wärmepumpe heißer laufen. Sie bringt kein nutzbares Volumen zum Abtauen."
       },
       "fitsWhen": [
         {
@@ -925,9 +929,8 @@
       "sources": [
         {
           "title": "Wolf Planungsunterlage BWL-1",
-          "ref": "p. 16, 25-27 and configuration 13, p. 142",
-          "url": "https://www.heizungsdiscount24.de/pdf/Wolf-BWL-1-12-A-9145391_40_Planungsunterlage-Wolf-BWL-A.pdf",
-          "drawing": true
+          "ref": "p. 16, 25-27. Configuration 13 on p. 142 shows a separating buffer tank",
+          "url": "https://www.heizungsdiscount24.de/pdf/Wolf-BWL-1-12-A-9145391_40_Planungsunterlage-Wolf-BWL-A.pdf"
         },
         {
           "title": "HaustechnikDialog SHKwissen: Wärmepumpen-Puffer",
@@ -978,8 +981,8 @@
         "de": "Jede Seite bekommt ihre eigene Temperatur, ohne Puffer."
       },
       "downside": {
-        "en": "One pump feeds everything up to the manifold. Too few open valves make the flow too small.",
-        "de": "Eine Pumpe versorgt alles bis zum Verteiler. Bei zu wenig offenen Ventilen wird der Volumenstrom zu klein."
+        "en": "The heat pump must run at the higher radiator temperature. One pump feeds everything, so enough valves must stay open.",
+        "de": "Die Wärmepumpe muss mit der höheren Heizkörpertemperatur laufen. Eine Pumpe versorgt alles, deshalb müssen genug Ventile offen bleiben."
       },
       "fitsWhen": [
         {
@@ -1046,8 +1049,8 @@
         "de": "Das spart Stellfläche und braucht nur einen Speicher."
       },
       "downside": {
-        "en": "Mixing between the zones lowers efficiency and hot water comfort.",
-        "de": "Vermischung der Zonen senkt die Effizienz und den Warmwasserkomfort."
+        "en": "The amount of hot water is limited, and mixing between the zones lowers efficiency.",
+        "de": "Die Warmwassermenge ist begrenzt, und Vermischung der Zonen senkt die Effizienz."
       },
       "fitsWhen": [
         {
@@ -1088,7 +1091,7 @@
         },
         {
           "title": "Factsheet Trinkwarmwasserkonzepte",
-          "ref": "Umweltbundesamt, sections 3.2.2 and 3.3",
+          "ref": "Umweltbundesamt, section 3.2.2",
           "url": "https://www.umweltbundesamt.de/sites/default/files/medien/11850/publikationen/factsheet_trinkwarmwasserkonzepte.pdf"
         }
       ]
@@ -1150,6 +1153,10 @@
         {
           "en": "Many radiator valves close and no bypass is planned.",
           "de": "Viele Ventile schließen und es ist keine Überströmung geplant."
+        },
+        {
+          "en": "The offer is for a unit with a refrigerant such as R32 or R410A. From 2027 the EU bans most new units of this kind up to 12 kW. Ask about spare parts.",
+          "de": "Das Angebot nennt ein Gerät mit einem Kältemittel wie R32 oder R410A. Ab 2027 verbietet die EU die meisten neuen Geräte dieser Art bis 12 kW. Fragen Sie nach Ersatzteilen."
         }
       ],
       "sources": [
@@ -1159,13 +1166,12 @@
           "url": "https://www.daikin.co.uk/content/dam/document-library/Installer-reference-guide/heat/air-to-water-heat-pump-low-temperature/EHVH-UD6V,ERGA04-08DVA_4PEN618956-1_Installer%20reference%20guide_English.pdf"
         },
         {
-          "title": "Viessmann Anlagenschema Vitocal 200",
-          "ref": "4802415_2102_05",
-          "url": "https://community.viessmann.de/viessmann/attachments/viessmann/customers-heatpump-hybrid/63341/1/4802415_2102_05.pdf"
-        },
-        {
           "title": "BWP Branchenstudie 2026",
           "url": "https://www.tab.de/download/2354832/2026-03-30_BWP-Branchenstudie_2026_final.pdf"
+        },
+        {
+          "title": "European Commission: F-gas rules for split systems",
+          "url": "https://climate.ec.europa.eu/eu-action/fluorinated-greenhouse-gases/climate-friendly-alternatives-f-gases/air-conditioning_en"
         }
       ]
     }
@@ -1181,8 +1187,8 @@
       "de": "Sole-Wärmepumpe (Erdwärme), Fußbodenheizung"
     },
     "summary": {
-      "en": "A brine loop in the ground delivers heat at a steady temperature all year. The heat pump stands inside and needs no defrost.",
-      "de": "Ein Solekreis im Erdreich liefert das ganze Jahr Wärme mit gleichmäßiger Temperatur. Die Wärmepumpe steht im Haus und muss nicht abtauen."
+      "en": "A brine loop in the ground delivers heat at a much steadier temperature than the air. The heat pump stands inside and needs no defrost.",
+      "de": "Ein Solekreis im Erdreich liefert Wärme mit viel gleichmäßigerer Temperatur als die Luft. Die Wärmepumpe steht im Haus und muss nicht abtauen."
     },
     "source": "hp-ground",
     "hydraulics": "direct",
@@ -1305,6 +1311,10 @@
         {
           "en": "The house has radiators only.",
           "de": "Das Haus hat nur Heizkörper."
+        },
+        {
+          "en": "The heat source is a flat ground collector. It is not suitable for passive cooling.",
+          "de": "Die Wärmequelle ist ein Flächenkollektor. Er eignet sich nicht für die passive Kühlung."
         }
       ],
       "sources": [
@@ -1510,6 +1520,10 @@
         {
           "en": "You want to stop using gas.",
           "de": "Sie wollen ganz weg vom Gas."
+        },
+        {
+          "en": "The offer is for a unit with a refrigerant such as R32 or R410A. From 2027 the EU bans most new units of this kind up to 12 kW. Ask about spare parts.",
+          "de": "Das Angebot nennt ein Gerät mit einem Kältemittel wie R32 oder R410A. Ab 2027 verbietet die EU die meisten neuen Geräte dieser Art bis 12 kW. Fragen Sie nach Ersatzteilen."
         }
       ],
       "sources": [
@@ -1518,6 +1532,10 @@
           "ref": "V16.4, scheme K1, p. 33",
           "url": "https://documentation.remeha.nl/wp-content/uploads/sites/68/2025/12/Installateurshandleiding-Elga-Techneco-V16.4.pdf",
           "drawing": true
+        },
+        {
+          "title": "European Commission: F-gas rules for split systems",
+          "url": "https://climate.ec.europa.eu/eu-action/fluorinated-greenhouse-gases/climate-friendly-alternatives-f-gases/air-conditioning_en"
         }
       ]
     }
@@ -2035,7 +2053,7 @@
     ],
     "file": "gas-boiler--combi-tank--rad--combi-tank-solar.json",
     "guide": {
-      "status": "checked",
+      "status": "draft",
       "prevalence": "occasional",
       "upside": {
         "en": "Sun also helps to heat the rooms in spring and autumn.",
@@ -2047,14 +2065,18 @@
       },
       "fitsWhen": [
         {
-          "en": "Floor heating or low flow temperatures and a large south roof.",
-          "de": "Fußbodenheizung oder niedrige Vorlauftemperaturen und ein großes Süddach."
+          "en": "Low flow temperatures and a large south roof.",
+          "de": "Niedrige Vorlauftemperaturen und ein großes Süddach."
         }
       ],
       "avoidWhen": [
         {
           "en": "A large tank does not fit through the doors.",
           "de": "Ein großer Speicher passt nicht durch die Türen."
+        },
+        {
+          "en": "The quote has no mixing valve. On sunny days the tank can be much hotter than the heating needs.",
+          "de": "Im Angebot fehlt ein Heizungsmischer. An sonnigen Tagen kann der Speicher viel heißer sein, als die Heizung braucht."
         }
       ],
       "sources": [

@@ -155,7 +155,7 @@
         },
         "explanation": {
           "en": "The buffer top can be 70 to 90 °C. The mixing valve blends in return water, so the radiators get only the temperature they need.",
-          "de": "Oben im Puffer können 70 bis 90 °C sein. Der Mischer mischt Rücklaufwasser bei, so bekommen die Heizkörper nur die nötige Temperatur."
+          "de": "Oben im Puffer kann das Wasser 70 bis 90 °C heiß sein. Der Mischer mischt Rücklaufwasser bei, so bekommen die Heizkörper nur die nötige Temperatur."
         }
       }
     },
@@ -215,7 +215,7 @@
         "symbol": "pump",
         "label": {
           "en": "Tank pump",
-          "de": "Ladepumpe"
+          "de": "Speicherladepumpe"
         },
         "explanation": {
           "en": "The tank charging pump loads the hot-water tank with hot water from the top of the buffer.",
@@ -757,7 +757,7 @@
     {
       "text": {
         "en": "PC1 takes water from the buffer to the radiators, also when the fire is out. The mixing valve sets the temperature.",
-        "de": "PC1 holt Wasser aus dem Puffer zu den Heizkörpern, auch wenn das Feuer aus ist. Der Mischer regelt die Temperatur."
+        "de": "PC1 pumpt Wasser aus dem Puffer zu den Heizkörpern, auch wenn das Feuer aus ist. Der Mischer regelt die Temperatur."
       },
       "focus": [
         "buffer",
@@ -772,7 +772,7 @@
     {
       "text": {
         "en": "The tank pump loads the hot-water tank from the top of the buffer.",
-        "de": "Die Ladepumpe lädt den Warmwasserspeicher aus dem oberen Teil des Puffers."
+        "de": "Die Speicherladepumpe lädt den Warmwasserspeicher aus dem oberen Teil des Puffers."
       },
       "focus": [
         "jh",

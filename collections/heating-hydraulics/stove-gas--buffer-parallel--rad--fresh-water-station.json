@@ -188,6 +188,16 @@
       }
     },
     {
+      "id": "jtop",
+      "position": {
+        "x": 344,
+        "y": 134
+      },
+      "data": {
+        "symbol": "junction"
+      }
+    },
+    {
       "id": "jv2",
       "position": {
         "x": 194,
@@ -274,8 +284,8 @@
           "de": "Heizkörper"
         },
         "explanation": {
-          "en": "The radiators give heat to the rooms. Larger radiators need a lower flow temperature for the same heat. That saves energy with every heat source.",
-          "de": "Die Heizkörper geben Wärme an die Räume ab. Größere Heizkörper brauchen für dieselbe Wärme eine niedrigere Vorlauftemperatur. Das spart Energie bei jedem Wärmeerzeuger."
+          "en": "The radiators give heat to the rooms. Larger radiators need a lower flow temperature for the same heat. That saves energy, most of all with heat pumps and condensing boilers.",
+          "de": "Die Heizkörper geben Wärme an die Räume ab. Größere Heizkörper brauchen für dieselbe Wärme eine niedrigere Vorlauftemperatur. Das spart Energie, vor allem bei Wärmepumpen und Brennwertkesseln."
         }
       }
     },
@@ -400,8 +410,8 @@
               "de": "Thermische Ablaufsicherung"
             },
             "explanation": {
-              "en": "If the stove overheats, cold mains water cools it and runs to the drain. Its cold water supply must never be shut off.",
-              "de": "Überhitzt der Ofen, kühlt ihn kaltes Leitungswasser und läuft in den Abfluss. Sein Kaltwasserzulauf darf nie abgesperrt sein."
+              "en": "If the stove overheats, cold mains water cools it and runs to the drain. The cold water supply for this must never be shut off.",
+              "de": "Überhitzt der Ofen, kühlt ihn kaltes Leitungswasser, das dann in den Abfluss läuft. Der Kaltwasserzulauf dafür darf nie abgesperrt sein."
             }
           }
         ]
@@ -426,18 +436,48 @@
       "id": "stflow3",
       "source": "jf",
       "sourceHandle": "r",
-      "target": "buffer",
-      "targetHandle": "l1",
+      "target": "jtop",
+      "targetHandle": "l",
       "data": {
         "kind": "flow",
         "modes": [
           "stove-on"
         ],
         "points": [],
+        "markers": [
+          {
+            "id": "m3",
+            "t": 0.5,
+            "label": "3",
+            "name": {
+              "en": "Check valve",
+              "de": "Rückschlagventil"
+            },
+            "explanation": {
+              "en": "The check valve lets water flow in one direction only. It stops water flowing backwards through an idle branch.",
+              "de": "Das Rückschlagventil lässt Wasser nur in eine Richtung fließen. Es verhindert, dass Wasser rückwärts durch einen stillstehenden Zweig fließt."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "top",
+      "source": "jtop",
+      "sourceHandle": "r",
+      "target": "buffer",
+      "targetHandle": "l1",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "stove-on",
+          "boiler-on"
+        ],
+        "points": [],
         "markers": [],
         "explanation": {
-          "en": "Warm water from the stove enters the top of the buffer.",
-          "de": "Warmes Wasser vom Ofen fließt oben in den Puffer."
+          "en": "Warm water from the stove or the boiler enters the top of the buffer.",
+          "de": "Warmes Wasser vom Ofen oder vom Kessel fließt oben in den Puffer."
         }
       }
     },
@@ -474,9 +514,9 @@
         "points": [],
         "markers": [
           {
-            "id": "m3",
+            "id": "m4",
             "t": 0.15,
-            "label": "3",
+            "label": "4",
             "name": {
               "en": "Return temperature raise",
               "de": "Rücklaufanhebung"
@@ -545,8 +585,8 @@
       "id": "bflow",
       "source": "boiler",
       "sourceHandle": "r",
-      "target": "buffer",
-      "targetHandle": "l2",
+      "target": "jtop",
+      "targetHandle": "b",
       "data": {
         "kind": "flow",
         "modes": [
@@ -554,19 +594,15 @@
         ],
         "points": [
           [
-            340,
+            350,
             370
-          ],
-          [
-            340,
-            186.8
           ]
         ],
         "markers": [
           {
-            "id": "m4",
+            "id": "m5",
             "t": 0.2,
-            "label": "4",
+            "label": "5",
             "name": {
               "en": "Safety valve and air vent",
               "de": "Sicherheitsventil und Entlüfter"
@@ -575,11 +611,24 @@
               "en": "The safety valve releases water above about 3 bar. Nothing may shut it off from the heat source. A gauge shows the pressure, and a vent lets trapped air out.",
               "de": "Das Sicherheitsventil lässt ab etwa 3 bar Wasser ab. Es darf vom Wärmeerzeuger nicht absperrbar sein. Ein Manometer zeigt den Druck, ein Entlüfter lässt eingeschlossene Luft heraus."
             }
+          },
+          {
+            "id": "m6",
+            "t": 0.6,
+            "label": "6",
+            "name": {
+              "en": "Check valve",
+              "de": "Rückschlagventil"
+            },
+            "explanation": {
+              "en": "The check valve lets water flow in one direction only. It stops water flowing backwards through an idle branch.",
+              "de": "Das Rückschlagventil lässt Wasser nur in eine Richtung fließen. Es verhindert, dass Wasser rückwärts durch einen stillstehenden Zweig fließt."
+            }
           }
         ],
         "explanation": {
-          "en": "Warm water from the boiler enters the upper part only.",
-          "de": "Warmes Wasser vom Kessel fließt nur in den oberen Teil."
+          "en": "Warm water from the boiler flows to the top of the buffer.",
+          "de": "Warmes Wasser vom Kessel fließt oben in den Puffer."
         }
       }
     },
@@ -708,9 +757,9 @@
         "points": [],
         "markers": [
           {
-            "id": "m5",
+            "id": "m7",
             "t": 0.5,
-            "label": "5",
+            "label": "7",
             "name": {
               "en": "Thermostatic valves",
               "de": "Thermostatventile"
@@ -853,9 +902,6 @@
       "data": {
         "kind": "dhw",
         "modes": [
-          "stove-on",
-          "boiler-on",
-          "heat",
           "dhw"
         ],
         "points": [],
@@ -875,9 +921,6 @@
       "data": {
         "kind": "cold",
         "modes": [
-          "stove-on",
-          "boiler-on",
-          "heat",
           "dhw"
         ],
         "points": [
@@ -892,9 +935,9 @@
         ],
         "markers": [
           {
-            "id": "m6",
+            "id": "m8",
             "t": 0.7,
-            "label": "6",
+            "label": "8",
             "name": {
               "en": "Flow sensor",
               "de": "Durchflusssensor"
@@ -922,6 +965,7 @@
         "stove",
         "pst",
         "jf",
+        "jtop",
         "buffer"
       ],
       "mode": "stove-on"
@@ -947,6 +991,7 @@
       "focus": [
         "boiler",
         "bflow",
+        "jtop",
         "buffer",
         "bret"
       ],
@@ -955,7 +1000,7 @@
     {
       "text": {
         "en": "PC1 takes water from the buffer to the radiators. The mixing valve sets the temperature.",
-        "de": "PC1 holt Wasser aus dem Puffer zu den Heizkörpern. Der Mischer regelt die Temperatur."
+        "de": "PC1 pumpt Wasser aus dem Puffer zu den Heizkörpern. Der Mischer regelt die Temperatur."
       },
       "focus": [
         "buffer",

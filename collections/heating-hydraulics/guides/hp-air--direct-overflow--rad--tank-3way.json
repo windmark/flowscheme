@@ -6,8 +6,8 @@
     "de": "Günstige Absicherung des Mindestdurchflusses ohne Puffer."
   },
   "downside": {
-    "en": "An open valve returns warm water and lowers efficiency.",
-    "de": "Ein offenes Ventil führt warmes Wasser zurück und senkt die Effizienz."
+    "en": "It adds no water volume. An open valve returns warm water and lowers efficiency.",
+    "de": "Es bringt kein Wasservolumen. Ein offenes Ventil führt warmes Wasser zurück und senkt die Effizienz."
   },
   "fitsWhen": [
     {
@@ -32,7 +32,7 @@
   "sources": [
     {
       "title": "Vaillant UK: aroTHERM plus system schematics",
-      "ref": "30260-1011, p. 75-77",
+      "ref": "30260-1011, p. 75-77, with an 18-litre tank in the return",
       "url": "https://professional.vaillant.co.uk/downloads/aproducts/renewables-1/arotherm-plus/arotherm-plus-1/quick-guides/all-schematics-wiring-notes-1799366-2626556.pdf",
       "drawing": true
     },

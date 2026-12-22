@@ -27,6 +27,10 @@
     {
       "en": "Many radiator valves close and no bypass is planned.",
       "de": "Viele Ventile schließen und es ist keine Überströmung geplant."
+    },
+    {
+      "en": "The offer is for a unit with a refrigerant such as R32 or R410A. From 2027 the EU bans most new units of this kind up to 12 kW. Ask about spare parts.",
+      "de": "Das Angebot nennt ein Gerät mit einem Kältemittel wie R32 oder R410A. Ab 2027 verbietet die EU die meisten neuen Geräte dieser Art bis 12 kW. Fragen Sie nach Ersatzteilen."
     }
   ],
   "sources": [
@@ -36,13 +40,12 @@
       "url": "https://www.daikin.co.uk/content/dam/document-library/Installer-reference-guide/heat/air-to-water-heat-pump-low-temperature/EHVH-UD6V,ERGA04-08DVA_4PEN618956-1_Installer%20reference%20guide_English.pdf"
     },
     {
-      "title": "Viessmann Anlagenschema Vitocal 200",
-      "ref": "4802415_2102_05",
-      "url": "https://community.viessmann.de/viessmann/attachments/viessmann/customers-heatpump-hybrid/63341/1/4802415_2102_05.pdf"
-    },
-    {
       "title": "BWP Branchenstudie 2026",
       "url": "https://www.tab.de/download/2354832/2026-03-30_BWP-Branchenstudie_2026_final.pdf"
+    },
+    {
+      "title": "European Commission: F-gas rules for split systems",
+      "url": "https://climate.ec.europa.eu/eu-action/fluorinated-greenhouse-gases/climate-friendly-alternatives-f-gases/air-conditioning_en"
     }
   ]
 }
