@@ -262,12 +262,12 @@
       "data": {
         "symbol": "pump",
         "label": {
-          "en": "PC1",
-          "de": "PC1"
+          "en": "Heating pump",
+          "de": "Heizkreispumpe"
         },
         "explanation": {
-          "en": "PC1 pumps water from the buffer to the radiators.",
-          "de": "PC1 pumpt Wasser vom Puffer zu den Heizkörpern."
+          "en": "The heating pump moves water from the buffer to the radiators. Some drawings call it PC1.",
+          "de": "Die Heizkreispumpe fördert Wasser vom Puffer zu den Heizkörpern. In manchen Plänen heißt sie PC1."
         }
       }
     },
@@ -999,8 +999,8 @@
     },
     {
       "text": {
-        "en": "PC1 takes water from the buffer to the radiators. The mixing valve sets the temperature.",
-        "de": "PC1 pumpt Wasser aus dem Puffer zu den Heizkörpern. Der Mischer regelt die Temperatur."
+        "en": "The heating pump takes water from the buffer to the radiators. The mixing valve sets the temperature.",
+        "de": "Die Heizkreispumpe fördert Wasser aus dem Puffer zu den Heizkörpern. Der Mischer regelt die Temperatur."
       },
       "focus": [
         "buffer",

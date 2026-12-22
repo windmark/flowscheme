@@ -146,12 +146,12 @@
       "data": {
         "symbol": "pump",
         "label": {
-          "en": "Pump",
-          "de": "Pumpe"
+          "en": "Heating pump",
+          "de": "Heizkreispumpe"
         },
         "explanation": {
           "en": "The heating pump moves the house heating water.",
-          "de": "Die Heizungspumpe fördert das Heizungswasser im Haus."
+          "de": "Die Heizkreispumpe fördert das Heizungswasser im Haus."
         }
       }
     },

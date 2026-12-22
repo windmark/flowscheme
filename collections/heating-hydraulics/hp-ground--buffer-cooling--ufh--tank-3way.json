@@ -171,12 +171,12 @@
       "data": {
         "symbol": "pump",
         "label": {
-          "en": "PC0",
-          "de": "PC0"
+          "en": "Primary pump",
+          "de": "Primärpumpe"
         },
         "explanation": {
-          "en": "PC0 moves heating water through the heat pump into the buffer or the tank coil.",
-          "de": "PC0 bewegt das Heizwasser durch die Wärmepumpe in den Puffer oder in die Speicherwendel."
+          "en": "The primary pump moves heating water through the heat pump into the buffer or the tank coil. Some drawings call it PC0.",
+          "de": "Die Primärpumpe bewegt das Heizwasser durch die Wärmepumpe in den Puffer oder in die Speicherwendel. In manchen Plänen heißt sie PC0."
         }
       }
     },
@@ -189,12 +189,12 @@
       "data": {
         "symbol": "valve_3way",
         "label": {
-          "en": "VW1",
-          "de": "VW1"
+          "en": "3-way valve",
+          "de": "3-Wege-Ventil"
         },
         "explanation": {
-          "en": "The 3-way valve sends the warm heating water to the heating or to the coil in the hot-water tank. It never does both at once.",
-          "de": "Das 3-Wege-Ventil schickt das warme Heizwasser in die Heizung oder in die Wendel des Warmwasserspeichers. Es macht nie beides gleichzeitig."
+          "en": "The 3-way valve sends the warm heating water to the heating or to the coil in the hot-water tank. It never does both at once. Some drawings call it VW1.",
+          "de": "Das 3-Wege-Ventil schickt das warme Heizwasser in die Heizung oder in die Wendel des Warmwasserspeichers. Es macht nie beides gleichzeitig. In manchen Plänen heißt es VW1."
         }
       }
     },
@@ -267,8 +267,8 @@
       "data": {
         "symbol": "valve_3way",
         "label": {
-          "en": "VW cool",
-          "de": "VW Kühlen"
+          "en": "Cooling valve",
+          "de": "Kühlventil"
         },
         "explanation": {
           "en": "This 3-way valve feeds the floor from the buffer in winter and from the cooling exchanger in summer.",
@@ -303,12 +303,12 @@
       "data": {
         "symbol": "pump",
         "label": {
-          "en": "PC1",
-          "de": "PC1"
+          "en": "Floor pump",
+          "de": "Fußbodenpumpe"
         },
         "explanation": {
-          "en": "PC1 pumps the water through the floor, in winter and in summer.",
-          "de": "PC1 pumpt das Wasser durch den Boden, im Winter und im Sommer."
+          "en": "The floor pump moves the water through the floor, in winter and in summer. Some drawings call it PC1.",
+          "de": "Die Fußbodenpumpe fördert das Wasser durch den Boden, im Winter und im Sommer. In manchen Plänen heißt sie PC1."
         }
       }
     },
@@ -1135,8 +1135,8 @@
     },
     {
       "text": {
-        "en": "PC0 loads the buffer. PC1 pumps the warm water through the floor.",
-        "de": "PC0 lädt den Puffer. PC1 pumpt das warme Wasser durch die Fußbodenheizung."
+        "en": "The primary pump loads the buffer. The floor pump moves the warm water through the floor.",
+        "de": "Die Primärpumpe lädt den Puffer. Die Fußbodenpumpe fördert das warme Wasser durch die Fußbodenheizung."
       },
       "focus": [
         "pc0",
@@ -1150,8 +1150,8 @@
     },
     {
       "text": {
-        "en": "For hot water VW1 switches to the tank coil.",
-        "de": "Für Warmwasser schaltet VW1 auf die Speicherwendel um."
+        "en": "For hot water the 3-way valve switches to the tank coil.",
+        "de": "Für Warmwasser schaltet das 3-Wege-Ventil auf die Speicherwendel um."
       },
       "focus": [
         "vw1",
@@ -1175,8 +1175,8 @@
     },
     {
       "text": {
-        "en": "The valve VW cool switches over. PC1 moves cool water through the floor, which passes room heat to the ground.",
-        "de": "Das Ventil VW Kühlen schaltet um. PC1 bewegt kühles Wasser durch den Boden, der die Raumwärme ans Erdreich abgibt."
+        "en": "The cooling valve switches over. The floor pump moves cool water through the floor, which passes room heat to the ground.",
+        "de": "Das Kühlventil schaltet um. Die Fußbodenpumpe bewegt kühles Wasser durch den Boden, der die Raumwärme ans Erdreich abgibt."
       },
       "focus": [
         "vcool",

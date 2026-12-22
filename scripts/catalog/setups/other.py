@@ -66,8 +66,8 @@ def b_biomass(e):
     d.step(T('The boiler burns at full power. The boiler pump loads the buffer.', 'Der Kessel brennt mit voller Leistung. Die Kesselpumpe lädt den Puffer.'), ['boiler', 'pk', 'buffer'], 'heat')
     d.step(T('While the return is cold, the return temperature raise mixes hot water into it.', 'Solange der Rücklauf kalt ist, mischt die Rücklaufanhebung heißes Wasser bei.'),
            ['boiler', 'pk', 'jf', 'jrr', 'raise'], 'heat')
-    d.step(T('PC1 takes water from the buffer to the radiators, also when the fire is out. The mixing valve sets the temperature.',
-             'PC1 pumpt Wasser aus dem Puffer zu den Heizkörpern, auch wenn das Feuer aus ist. Der Mischer regelt die Temperatur.'),
+    d.step(T('The heating pump takes water from the buffer to the radiators, also when the fire is out. The mixing valve sets the temperature.',
+             'Die Heizkreispumpe fördert Wasser aus dem Puffer zu den Heizkörpern, auch wenn das Feuer aus ist. Der Mischer regelt die Temperatur.'),
            ['buffer', 'jh', 'mixer', 'jby', 'pc1', em], 'heat')
     d.step(T('The tank pump loads the hot-water tank from the top of the buffer.', 'Die Speicherladepumpe lädt den Warmwasserspeicher aus dem oberen Teil des Puffers.'),
            ['jh', 'pcl', 'tank', 'buffer'], 'dhw')
@@ -183,7 +183,7 @@ def b_district_instant(e):
                     d.marker(T('Differential pressure controller', 'Differenzdruckregler'),
                              T('Keeps the pressure difference across the station constant, whatever the network pressure does.',
                                'Hält den Differenzdruck über der Station konstant, egal wie sich der Netzdruck ändert.'), 0.75)])
-    d.node('pb', 'pump', 480, 124, label=T('Pump', 'Pumpe'), expl=T('The heating pump moves the house heating water.', 'Die Heizungspumpe fördert das Heizungswasser im Haus.'))
+    d.node('pb', 'pump', 480, 124, label=T('Heating pump', 'Heizkreispumpe'), expl=T('The heating pump moves the house heating water.', 'Die Heizkreispumpe fördert das Heizungswasser im Haus.'))
     em = emitter(d, 'rad', 620, 112)
     d.pipe('prim', 'hx', 'b1', 'pb', 'in', 'flow', ['heat'], T('Warm heating water from the exchanger.', 'Warmes Heizwasser aus dem Wärmetauscher.'),
            markers=[mk(d, 'safety_heat')])

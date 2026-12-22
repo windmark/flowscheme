@@ -87,12 +87,12 @@
       "data": {
         "symbol": "pump",
         "label": {
-          "en": "PC0",
-          "de": "PC0"
+          "en": "Primary pump",
+          "de": "Primärpumpe"
         },
         "explanation": {
-          "en": "PC0 moves water through the heat pump. It must keep a minimum flow, especially during defrost.",
-          "de": "PC0 bewegt das Wasser durch die Wärmepumpe. Sie muss einen Mindestvolumenstrom halten, besonders beim Abtauen."
+          "en": "The primary pump moves water through the heat pump. It must keep a minimum flow, especially during defrost. Some drawings call it PC0.",
+          "de": "Die Primärpumpe bewegt das Wasser durch die Wärmepumpe. Sie muss einen Mindestvolumenstrom halten, besonders beim Abtauen. In manchen Plänen heißt sie PC0."
         }
       }
     },
@@ -123,12 +123,12 @@
       "data": {
         "symbol": "valve_3way",
         "label": {
-          "en": "VW1",
-          "de": "VW1"
+          "en": "3-way valve",
+          "de": "3-Wege-Ventil"
         },
         "explanation": {
-          "en": "This 3-way valve in the flow picks the zone. It switches together with VW2.",
-          "de": "Dieses 3-Wege-Ventil im Vorlauf wählt die Zone. Es schaltet gemeinsam mit VW2 um."
+          "en": "This 3-way valve in the flow picks the zone. It switches together with the return valve. Some drawings call it VW1.",
+          "de": "Dieses 3-Wege-Ventil im Vorlauf wählt die Zone. Es schaltet gemeinsam mit dem Rücklaufventil um. In manchen Plänen heißt es VW1."
         }
       }
     },
@@ -163,12 +163,12 @@
       "data": {
         "symbol": "valve_3way",
         "label": {
-          "en": "VW2",
-          "de": "VW2"
+          "en": "Return valve",
+          "de": "Rücklaufventil"
         },
         "explanation": {
-          "en": "This valve in the return switches together with VW1. It stops cold water from the bottom mixing the hot zone.",
-          "de": "Dieses Ventil im Rücklauf schaltet gemeinsam mit VW1 um. So durchmischt kein kaltes Wasser von unten die heiße Zone."
+          "en": "This valve in the return switches together with the 3-way valve. It stops cold water from the bottom mixing the hot zone.",
+          "de": "Dieses Ventil im Rücklauf schaltet gemeinsam mit dem 3-Wege-Ventil um. So durchmischt kein kaltes Wasser von unten die heiße Zone."
         }
       }
     },
@@ -219,12 +219,12 @@
       "data": {
         "symbol": "pump",
         "label": {
-          "en": "PC1",
-          "de": "PC1"
+          "en": "Heating pump",
+          "de": "Heizkreispumpe"
         },
         "explanation": {
-          "en": "PC1 pumps water from the lower zone to the radiators.",
-          "de": "PC1 pumpt Wasser aus der unteren Zone zu den Heizkörpern."
+          "en": "The heating pump moves water from the lower zone to the radiators. Some drawings call it PC1.",
+          "de": "Die Heizkreispumpe fördert Wasser aus der unteren Zone zu den Heizkörpern. In manchen Plänen heißt sie PC1."
         }
       }
     },
@@ -577,8 +577,8 @@
         ],
         "markers": [],
         "explanation": {
-          "en": "Water flows from VW2 back to the heat pump.",
-          "de": "Das Wasser fließt von VW2 zurück zur Wärmepumpe."
+          "en": "Water flows from the return valve back to the heat pump.",
+          "de": "Das Wasser fließt vom Rücklaufventil zurück zur Wärmepumpe."
         }
       }
     },
@@ -725,8 +725,8 @@
   "walkthrough": [
     {
       "text": {
-        "en": "The outdoor unit takes heat from the air. PC0 pumps the water through it.",
-        "de": "Die Außeneinheit nimmt Wärme aus der Luft auf. PC0 pumpt das Wasser hindurch."
+        "en": "The outdoor unit takes heat from the air. The primary pump moves the water through it.",
+        "de": "Die Außeneinheit nimmt Wärme aus der Luft auf. Die Primärpumpe fördert das Wasser hindurch."
       },
       "focus": [
         "outdoor",
@@ -736,8 +736,8 @@
     },
     {
       "text": {
-        "en": "For heating, VW1 and VW2 connect the heat pump with the lower zone.",
-        "de": "Zum Heizen verbinden VW1 und VW2 die Wärmepumpe mit der unteren Zone."
+        "en": "For heating, the 3-way valve and the return valve connect the heat pump with the lower zone.",
+        "de": "Zum Heizen verbinden das 3-Wege-Ventil und das Rücklaufventil die Wärmepumpe mit der unteren Zone."
       },
       "focus": [
         "vw1",
@@ -749,8 +749,8 @@
     },
     {
       "text": {
-        "en": "PC1 takes water from the lower zone to the radiators.",
-        "de": "PC1 pumpt Wasser aus der unteren Zone zu den Heizkörpern."
+        "en": "The heating pump takes water from the lower zone to the radiators.",
+        "de": "Die Heizkreispumpe fördert Wasser aus der unteren Zone zu den Heizkörpern."
       },
       "focus": [
         "combi",

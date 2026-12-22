@@ -62,8 +62,8 @@
       "data": {
         "symbol": "pump",
         "label": {
-          "en": "Pump",
-          "de": "Pumpe"
+          "en": "Boiler pump",
+          "de": "Kesselpumpe"
         },
         "explanation": {
           "en": "The boiler pump keeps the heating water moving. In wall-hung boilers it is built in, usually on the return side.",
@@ -80,12 +80,12 @@
       "data": {
         "symbol": "valve_3way",
         "label": {
-          "en": "VW1",
-          "de": "VW1"
+          "en": "3-way valve",
+          "de": "3-Wege-Ventil"
         },
         "explanation": {
-          "en": "The 3-way valve sends the warm heating water to the heating or to the coil in the hot-water tank. It never does both at once.",
-          "de": "Das 3-Wege-Ventil schickt das warme Heizwasser in die Heizung oder in die Wendel des Warmwasserspeichers. Es macht nie beides gleichzeitig."
+          "en": "The 3-way valve sends the warm heating water to the heating or to the coil in the hot-water tank. It never does both at once. Some drawings call it VW1.",
+          "de": "Das 3-Wege-Ventil schickt das warme Heizwasser in die Heizung oder in die Wendel des Warmwasserspeichers. Es macht nie beides gleichzeitig. In manchen Plänen heißt es VW1."
         }
       }
     },
@@ -168,12 +168,12 @@
       "data": {
         "symbol": "pump",
         "label": {
-          "en": "PC1",
-          "de": "PC1"
+          "en": "Heating pump",
+          "de": "Heizkreispumpe"
         },
         "explanation": {
-          "en": "PC1 pumps water from the separator to the radiators.",
-          "de": "PC1 pumpt Wasser von der Weiche zu den Heizkörpern."
+          "en": "The heating pump moves water from the separator to the radiators. Some drawings call it PC1.",
+          "de": "Die Heizkreispumpe fördert Wasser von der Weiche zu den Heizkörpern. In manchen Plänen heißt sie PC1."
         }
       }
     },
@@ -242,12 +242,12 @@
       "data": {
         "symbol": "pump",
         "label": {
-          "en": "PC2",
-          "de": "PC2"
+          "en": "Floor pump",
+          "de": "Fußbodenpumpe"
         },
         "explanation": {
-          "en": "PC2 pumps the mixed water through the floor heating.",
-          "de": "PC2 pumpt das gemischte Wasser durch die Fußbodenheizung."
+          "en": "The floor pump moves the mixed water through the floor heating. Some drawings call it PC2.",
+          "de": "Die Fußbodenpumpe fördert das gemischte Wasser durch die Fußbodenheizung. In manchen Plänen heißt sie PC2."
         }
       }
     },
@@ -873,8 +873,8 @@
     },
     {
       "text": {
-        "en": "PC1 takes hot water to the radiators.",
-        "de": "PC1 pumpt heißes Wasser zu den Heizkörpern."
+        "en": "The heating pump takes hot water to the radiators.",
+        "de": "Die Heizkreispumpe fördert heißes Wasser zu den Heizkörpern."
       },
       "focus": [
         "separator",
@@ -885,8 +885,8 @@
     },
     {
       "text": {
-        "en": "PC2 and the mixing valve give the floor heating a lower temperature.",
-        "de": "PC2 und der Mischer geben der Fußbodenheizung eine niedrigere Temperatur."
+        "en": "The floor pump and the mixing valve give the floor heating a lower temperature.",
+        "de": "Die Fußbodenpumpe und der Mischer geben der Fußbodenheizung eine niedrigere Temperatur."
       },
       "focus": [
         "separator",
@@ -900,8 +900,8 @@
     },
     {
       "text": {
-        "en": "For hot water VW1 switches to the tank. Heating pauses for this time.",
-        "de": "Für Warmwasser schaltet VW1 auf den Speicher um. Die Heizung pausiert so lange."
+        "en": "For hot water the 3-way valve switches to the tank. Heating pauses for this time.",
+        "de": "Für Warmwasser schaltet das 3-Wege-Ventil auf den Speicher um. Die Heizung pausiert so lange."
       },
       "focus": [
         "boiler",

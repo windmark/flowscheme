@@ -88,14 +88,14 @@ EMIT_TEXT = {
 
 
 def std_hp_steps(d, emit_ids, extra=None, has_dhw=True, emit='rad', defrost_focus=('outdoor', 'pc0'), defrost_text=None):
-    d.step(T('The outdoor unit takes heat from the air. PC0 pumps the water through it.',
-             'Die Außeneinheit nimmt Wärme aus der Luft auf. PC0 pumpt das Wasser hindurch.'), ['outdoor', 'pc0'], 'heat')
+    d.step(T('The outdoor unit takes heat from the air. The primary pump moves the water through it.',
+             'Die Außeneinheit nimmt Wärme aus der Luft auf. Die Primärpumpe fördert das Wasser hindurch.'), ['outdoor', 'pc0'], 'heat')
     for s in extra or ():
         d.step(*s)
     d.step(EMIT_TEXT[emit], emit_ids, 'heat')
     if has_dhw:
-        d.step(T('For hot water the valve VW1 switches over. All heat goes into the tank coil for this time.',
-                 'Für Warmwasser schaltet das Ventil VW1 um. Die ganze Wärme geht dann in die Wendel des Speichers.'),
+        d.step(T('For hot water the 3-way valve switches over. All heat goes into the tank coil for this time.',
+                 'Für Warmwasser schaltet das 3-Wege-Ventil um. Die ganze Wärme geht dann in die Wendel des Speichers.'),
                ['vw1', 'tank'], 'dhw')
     d.step(defrost_text or T('In defrost the heat pump takes heat back from the water to melt ice on the outdoor unit. The water keeps flowing the same way.',
                              'Beim Abtauen holt sich die Wärmepumpe Wärme aus dem Wasser zurück, um das Eis an der Außeneinheit zu schmelzen. Das Wasser fließt dabei in dieselbe Richtung.'),

@@ -120,12 +120,12 @@
       "data": {
         "symbol": "pump",
         "label": {
-          "en": "PC0",
-          "de": "PC0"
+          "en": "Primary pump",
+          "de": "Primärpumpe"
         },
         "explanation": {
-          "en": "PC0 moves water through the heat pump. It must keep a minimum flow.",
-          "de": "PC0 bewegt das Wasser durch die Wärmepumpe. Sie muss einen Mindestvolumenstrom halten."
+          "en": "The primary pump moves water through the heat pump. It must keep a minimum flow. Some drawings call it PC0.",
+          "de": "Die Primärpumpe bewegt das Wasser durch die Wärmepumpe. Sie muss einen Mindestvolumenstrom halten. In manchen Plänen heißt sie PC0."
         }
       }
     },
@@ -138,12 +138,12 @@
       "data": {
         "symbol": "valve_3way",
         "label": {
-          "en": "VW1",
-          "de": "VW1"
+          "en": "3-way valve",
+          "de": "3-Wege-Ventil"
         },
         "explanation": {
-          "en": "The 3-way valve sends the warm heating water to the heating or to the coil in the hot-water tank. It never does both at once.",
-          "de": "Das 3-Wege-Ventil schickt das warme Heizwasser in die Heizung oder in die Wendel des Warmwasserspeichers. Es macht nie beides gleichzeitig."
+          "en": "The 3-way valve sends the warm heating water to the heating or to the coil in the hot-water tank. It never does both at once. Some drawings call it VW1.",
+          "de": "Das 3-Wege-Ventil schickt das warme Heizwasser in die Heizung oder in die Wendel des Warmwasserspeichers. Es macht nie beides gleichzeitig. In manchen Plänen heißt es VW1."
         }
       }
     },
@@ -630,8 +630,8 @@
     },
     {
       "text": {
-        "en": "The heat pump lifts the heat to heating temperature. PC0 pumps the warm water on.",
-        "de": "Die Wärmepumpe hebt die Wärme auf Heiztemperatur. PC0 pumpt das warme Wasser weiter."
+        "en": "The heat pump lifts the heat to heating temperature. The primary pump moves the warm water on.",
+        "de": "Die Wärmepumpe hebt die Wärme auf Heiztemperatur. Die Primärpumpe fördert das warme Wasser weiter."
       },
       "focus": [
         "hp",
@@ -651,8 +651,8 @@
     },
     {
       "text": {
-        "en": "For hot water VW1 switches to the tank.",
-        "de": "Für Warmwasser schaltet VW1 auf den Speicher um."
+        "en": "For hot water the 3-way valve switches to the tank.",
+        "de": "Für Warmwasser schaltet das 3-Wege-Ventil auf den Speicher um."
       },
       "focus": [
         "vw1",

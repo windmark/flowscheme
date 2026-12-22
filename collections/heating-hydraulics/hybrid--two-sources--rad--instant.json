@@ -118,12 +118,12 @@
       "data": {
         "symbol": "pump",
         "label": {
-          "en": "PC0",
-          "de": "PC0"
+          "en": "Primary pump",
+          "de": "Primärpumpe"
         },
         "explanation": {
-          "en": "PC0 moves heating water through the indoor module.",
-          "de": "PC0 bewegt das Heizwasser durch das Innenmodul."
+          "en": "The primary pump moves heating water through the indoor module. Some drawings call it PC0.",
+          "de": "Die Primärpumpe bewegt das Heizwasser durch das Innenmodul. In manchen Plänen heißt sie PC0."
         }
       }
     },

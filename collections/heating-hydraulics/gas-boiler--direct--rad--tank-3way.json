@@ -62,8 +62,8 @@
       "data": {
         "symbol": "pump",
         "label": {
-          "en": "Pump",
-          "de": "Pumpe"
+          "en": "Boiler pump",
+          "de": "Kesselpumpe"
         },
         "explanation": {
           "en": "The boiler pump keeps the heating water moving. In wall-hung boilers it is built in, usually on the return side.",
@@ -80,12 +80,12 @@
       "data": {
         "symbol": "valve_3way",
         "label": {
-          "en": "VW1",
-          "de": "VW1"
+          "en": "3-way valve",
+          "de": "3-Wege-Ventil"
         },
         "explanation": {
-          "en": "The 3-way valve sends the warm heating water to the heating or to the coil in the hot-water tank. It never does both at once.",
-          "de": "Das 3-Wege-Ventil schickt das warme Heizwasser in die Heizung oder in die Wendel des Warmwasserspeichers. Es macht nie beides gleichzeitig."
+          "en": "The 3-way valve sends the warm heating water to the heating or to the coil in the hot-water tank. It never does both at once. Some drawings call it VW1.",
+          "de": "Das 3-Wege-Ventil schickt das warme Heizwasser in die Heizung oder in die Wendel des Warmwasserspeichers. Es macht nie beides gleichzeitig. In manchen Plänen heißt es VW1."
         }
       }
     },
@@ -493,8 +493,8 @@
     },
     {
       "text": {
-        "en": "VW1 sends the water to the radiators.",
-        "de": "VW1 schickt das Wasser zu den Heizkörpern."
+        "en": "The 3-way valve sends the water to the radiators.",
+        "de": "Das 3-Wege-Ventil schickt das Wasser zu den Heizkörpern."
       },
       "focus": [
         "vw1",
@@ -517,8 +517,8 @@
     },
     {
       "text": {
-        "en": "For hot water VW1 switches to the tank coil. Heating pauses for this time.",
-        "de": "Für Warmwasser schaltet VW1 auf die Speicherwendel. Die Heizung pausiert so lange."
+        "en": "For hot water the 3-way valve switches to the tank coil. Heating pauses for this time.",
+        "de": "Für Warmwasser schaltet das 3-Wege-Ventil auf die Speicherwendel. Die Heizung pausiert so lange."
       },
       "focus": [
         "vw1",

@@ -44,11 +44,11 @@ def b_hybrid_buffer(e):
     d.pipe('secret', em, 'out', 'buffer', 'r2', 'return', HYB, T('Cooled water goes back to the bottom of the buffer.', 'Abgekühltes Wasser fließt unten in den Puffer zurück.'))
     std_dhw(d)
     d.step(T('On most days the heat pump heats alone. It loads the buffer.', 'An den meisten Tagen heizt die Wärmepumpe allein. Sie lädt den Puffer.'), ['outdoor', 'pc0', 'buffer'], 'heat')
-    d.step(T('PC1 takes the water straight from the buffer to the radiators. The boiler is off.', 'PC1 pumpt das Wasser direkt aus dem Puffer zu den Heizkörpern. Der Kessel ist aus.'),
+    d.step(T('The heating pump takes the water straight from the buffer to the radiators. The boiler is off.', 'Die Heizkreispumpe fördert das Wasser direkt aus dem Puffer zu den Heizkörpern. Der Kessel ist aus.'),
            ['buffer', 'jb', 'mixer', 'pc1', em], 'heat')
     d.step(T('On very cold days part of the water flows through the boiler. The valve mixes hot and warm water.',
              'An sehr kalten Tagen fließt ein Teil des Wassers durch den Kessel. Das Ventil mischt heißes und warmes Wasser.'), ['jb', 'boiler', 'mixer'], 'gas')
-    d.step(T('For hot water VW1 switches to the tank coil.', 'Für Warmwasser schaltet VW1 auf die Speicherwendel um.'), ['vw1', 'tank'], 'dhw')
+    d.step(T('For hot water the 3-way valve switches to the tank coil.', 'Für Warmwasser schaltet das 3-Wege-Ventil auf die Speicherwendel um.'), ['vw1', 'tank'], 'dhw')
     d.step(T('In defrost the heat pump takes heat back from the buffer. The radiators keep running.', 'Beim Abtauen holt sich die Wärmepumpe Wärme aus dem Puffer zurück. Die Heizkörper laufen weiter.'),
            ['outdoor', 'pc0', 'buffer'], 'defrost')
     return d
@@ -73,7 +73,7 @@ def b_hybrid_combi(e):
     d.node('indoor', 'frame', 215, 70, label=T('Indoor module', 'Innenmodul'), w=260, h=125)
     box(d, 'cond', 230, 110, 100, 60, T('Condenser', 'Verflüssiger'), None,
         T('A plate heat exchanger. The refrigerant gives its heat to the heating water here.', 'Ein Plattenwärmetauscher. Hier gibt das Kältemittel seine Wärme an das Heizwasser ab.'))
-    part(d, 'pc0', 'pc0', 'pump', 380, 124, expl=T('PC0 moves heating water through the indoor module.', 'PC0 bewegt das Heizwasser durch das Innenmodul.'))
+    part(d, 'pc0', 'pc0', 'pump', 380, 124, expl=T('The primary pump moves heating water through the indoor module.', 'Die Primärpumpe bewegt das Heizwasser durch das Innenmodul.'))
     d.pipe('refgas', 'outdoor', 'out', 'cond', 't', 'refrigerant', HYB,
            T('Refrigerant pipe into the house. In defrost the flow turns around.', 'Kältemittelleitung ins Haus. Beim Abtauen kehrt sich die Richtung um.'), points=[(155, 140), (155, 90), (280, 90)])
     d.pipe('liquid', 'cond', 'l', 'outdoor', 'in', 'refrigerant', HYB,

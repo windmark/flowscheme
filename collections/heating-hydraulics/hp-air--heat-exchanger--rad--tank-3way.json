@@ -89,12 +89,12 @@
       "data": {
         "symbol": "valve_3way",
         "label": {
-          "en": "VW1",
-          "de": "VW1"
+          "en": "3-way valve",
+          "de": "3-Wege-Ventil"
         },
         "explanation": {
-          "en": "This 3-way valve sends the glycol mix to the heat exchanger or to the coil in the hot-water tank.",
-          "de": "Dieses 3-Wege-Ventil schickt das Glykolgemisch zum Wärmetauscher oder zur Wendel im Warmwasserspeicher."
+          "en": "This 3-way valve sends the glycol mix to the heat exchanger or to the coil in the hot-water tank. Some drawings call it VW1.",
+          "de": "Dieses 3-Wege-Ventil schickt das Glykolgemisch zum Wärmetauscher oder zur Wendel im Warmwasserspeicher. In manchen Plänen heißt es VW1."
         }
       }
     },
@@ -167,12 +167,12 @@
       "data": {
         "symbol": "pump",
         "label": {
-          "en": "PC1",
-          "de": "PC1"
+          "en": "Heating pump",
+          "de": "Heizkreispumpe"
         },
         "explanation": {
-          "en": "This second pump moves the heating water. Without it nothing flows behind the heat exchanger.",
-          "de": "Diese zweite Pumpe bewegt das Heizwasser. Ohne sie fließt hinter dem Wärmetauscher nichts."
+          "en": "This second pump moves the heating water. Without it nothing flows behind the heat exchanger. Some drawings call it PC1.",
+          "de": "Diese zweite Pumpe bewegt das Heizwasser. Ohne sie fließt hinter dem Wärmetauscher nichts. In manchen Plänen heißt sie PC1."
         }
       }
     },
@@ -811,8 +811,8 @@
     },
     {
       "text": {
-        "en": "The second pump PC1 moves the heating water to the radiators.",
-        "de": "Die zweite Pumpe PC1 bewegt das Heizwasser zu den Heizkörpern."
+        "en": "The heating pump moves the heating water to the radiators.",
+        "de": "Die Heizkreispumpe bewegt das Heizwasser zu den Heizkörpern."
       },
       "focus": [
         "pc1",
@@ -822,8 +822,8 @@
     },
     {
       "text": {
-        "en": "For hot water VW1 switches over. The glycol mix then flows through the tank coil, not through the exchanger.",
-        "de": "Für Warmwasser schaltet VW1 um. Das Glykolgemisch fließt dann durch die Speicherwendel, nicht durch den Wärmetauscher."
+        "en": "For hot water the 3-way valve switches over. The glycol mix then flows through the tank coil, not through the exchanger.",
+        "de": "Für Warmwasser schaltet das 3-Wege-Ventil um. Das Glykolgemisch fließt dann durch die Speicherwendel, nicht durch den Wärmetauscher."
       },
       "focus": [
         "vw1",

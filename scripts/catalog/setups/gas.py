@@ -43,7 +43,7 @@ def b_combi(e):
 def gas_system_front(d):
     """Boiler, boiler pump and diverter valve along y = 140. Returns ('vw1', 'a')."""
     gas_boiler(d)
-    d.node('pb', 'pump', 230, 124, label=T('Pump', 'Pumpe'),
+    d.node('pb', 'pump', 230, 124, label=T('Boiler pump', 'Kesselpumpe'),
            expl=T('The boiler pump keeps the heating water moving. In wall-hung boilers it is built in, usually on the return side.',
                   'Die Kesselpumpe hält das Heizwasser in Bewegung. In Wandkesseln ist sie eingebaut, meist im Rücklauf.'))
     part(d, 'vw1', 'vw1', 'valve_3way', 320, 124)
@@ -68,9 +68,9 @@ def b_gas_3way(e):
     d.pipe('hret', em, 'out', *back, 'return', ['heat'])
     dhw_tank(d, charge_from=('vw1', 'b'), charge_pts=[(355, 420), (280, 420), (280, 484)], ret_to=('jret', 'b'), ret_pts=[(70, 508)])
     d.step(T('The boiler heats the water with gas. The pump moves it on.', 'Der Kessel erwärmt das Wasser mit Gas. Die Pumpe fördert es weiter.'), ['boiler', 'pb'], 'heat')
-    d.step(T('VW1 sends the water to the radiators.', 'VW1 schickt das Wasser zu den Heizkörpern.'), ['vw1', em], 'heat')
+    d.step(T('The 3-way valve sends the water to the radiators.', 'Das 3-Wege-Ventil schickt das Wasser zu den Heizkörpern.'), ['vw1', em], 'heat')
     d.step(T('A cool return lets the condensing boiler use the heat in its flue gas.', 'Ein kühler Rücklauf lässt den Brennwertkessel die Wärme im Abgas nutzen.'), [em, 'jv', 'jret', 'boiler'], 'heat')
-    d.step(T('For hot water VW1 switches to the tank coil. Heating pauses for this time.', 'Für Warmwasser schaltet VW1 auf die Speicherwendel. Die Heizung pausiert so lange.'),
+    d.step(T('For hot water the 3-way valve switches to the tank coil. Heating pauses for this time.', 'Für Warmwasser schaltet das 3-Wege-Ventil auf die Speicherwendel. Die Heizung pausiert so lange.'),
            ['vw1', 'tank'], 'dhw')
     return d
 
@@ -122,10 +122,10 @@ def b_gas_sep(e):
     em, uf = parallel(d, front, ufh_mixed=True, separator=True, buffer_x=450, back=back, heat_modes=('heat',), trv='trv_gen')
     dhw_tank(d, charge_from=('vw1', 'b'), charge_pts=[(355, 420), (280, 420), (280, 484)], ret_to=('jret', 'b'), ret_pts=[(70, 508)])
     d.step(T('The boiler and its pump feed the separator.', 'Der Kessel und seine Pumpe speisen die Weiche.'), ['boiler', 'pb', 'vw1', 'separator'], 'heat')
-    d.step(T('PC1 takes hot water to the radiators.', 'PC1 pumpt heißes Wasser zu den Heizkörpern.'), ['separator', 'pc1', em], 'heat')
-    d.step(T('PC2 and the mixing valve give the floor heating a lower temperature.', 'PC2 und der Mischer geben der Fußbodenheizung eine niedrigere Temperatur.'),
+    d.step(T('The heating pump takes hot water to the radiators.', 'Die Heizkreispumpe fördert heißes Wasser zu den Heizkörpern.'), ['separator', 'pc1', em], 'heat')
+    d.step(T('The floor pump and the mixing valve give the floor heating a lower temperature.', 'Die Fußbodenpumpe und der Mischer geben der Fußbodenheizung eine niedrigere Temperatur.'),
            ['separator', 'jh', 'mixer', 'jby', 'pc2', uf], 'heat')
-    d.step(T('For hot water VW1 switches to the tank. Heating pauses for this time.', 'Für Warmwasser schaltet VW1 auf den Speicher um. Die Heizung pausiert so lange.'),
+    d.step(T('For hot water the 3-way valve switches to the tank. Heating pauses for this time.', 'Für Warmwasser schaltet das 3-Wege-Ventil auf den Speicher um. Die Heizung pausiert so lange.'),
            ['boiler', 'pb', 'vw1', 'tank'], 'dhw')
     return d
 
@@ -200,7 +200,7 @@ def b_gas_mixed(e):
     part(d, 'mixer', 'mixer', 'mixing_valve', 481, -36)
     d.node('jby', 'junction', 510, 34)
     part(d, 'pc2', 'pc2', 'pump', 585, -36,
-         expl=T('PC2 pumps the mixed water through the floor heating.', 'PC2 pumpt das gemischte Wasser durch die Fußbodenheizung.'))
+         expl=T('The floor pump moves the mixed water through the floor heating.', 'Die Fußbodenpumpe fördert das gemischte Wasser durch die Fußbodenheizung.'))
     uf = emitter(d, 'ufh', 760, -48)
     d.node('jr', 'junction', 474, 294)
     d.pipe('sec1', *front, 'jh', 'l', 'flow', ['heat'])
@@ -225,10 +225,10 @@ def b_gas_mixed(e):
     d.step(T('The boiler heats the water and its pump moves it through the diverter valve.',
              'Der Kessel erwärmt das Wasser und seine Pumpe fördert es durch das Umschaltventil.'), ['boiler', 'pb', 'vw1'], 'heat')
     d.step(T('One part flows straight to the radiators.', 'Ein Teil fließt direkt zu den Heizkörpern.'), ['jh', em], 'heat')
-    d.step(T('The mixing valve blends the other part with floor return water. PC2 moves it through the floor.',
-             'Der Mischer mischt den anderen Teil mit Fußbodenrücklauf. PC2 fördert ihn durch den Boden.'), ['jh', 'mixer', 'jby', 'pc2', uf], 'heat')
+    d.step(T('The mixing valve blends the other part with floor return water. The floor pump moves it through the floor.',
+             'Der Mischer mischt den anderen Teil mit Fußbodenrücklauf. Die Fußbodenpumpe fördert ihn durch den Boden.'), ['jh', 'mixer', 'jby', 'pc2', uf], 'heat')
     d.step(T('Both circuits return to the boiler together.', 'Beide Kreise fließen gemeinsam zum Kessel zurück.'), ['jr', 'jv', 'jret', 'boiler'], 'heat')
-    d.step(T('For hot water VW1 switches to the tank coil. Heating pauses for this time.', 'Für Warmwasser schaltet VW1 auf die Speicherwendel. Die Heizung pausiert so lange.'),
+    d.step(T('For hot water the 3-way valve switches to the tank coil. Heating pauses for this time.', 'Für Warmwasser schaltet das 3-Wege-Ventil auf die Speicherwendel. Die Heizung pausiert so lange.'),
            ['boiler', 'pb', 'vw1', 'tank'], 'dhw')
     return d
 
@@ -282,12 +282,12 @@ def b_charging(e):
            T('Cold water flows into the bottom of the store.', 'Kaltwasser fließt unten in den Speicher.'), points=[(365, 574)],
            markers=[mk(d, 'safety_dhw', expl=T('Safety valve, check valve and shut-off protect the cold water inlet. Some homes add a small expansion vessel.',
                                                'Sicherheitsventil, Rückflussverhinderer und Absperrung sichern den Kaltwasserzulauf. Manche Häuser haben zusätzlich ein kleines Ausdehnungsgefäß.'))])
-    d.step(T('For heating the boiler sends warm water through VW1 to the radiators.', 'Zum Heizen schickt der Kessel warmes Wasser über VW1 zu den Heizkörpern.'),
+    d.step(T('For heating the boiler sends warm water through the 3-way valve to the radiators.', 'Zum Heizen schickt der Kessel warmes Wasser über das 3-Wege-Ventil zu den Heizkörpern.'),
            ['boiler', 'pb', 'vw1', em], 'heat')
     d.step(T('A tap draws warm water from the top of the store. Cold water enters at the bottom.',
              'Ein Hahn entnimmt oben warmes Wasser aus dem Speicher. Unten strömt Kaltwasser nach.'), ['taps', 'hot', 'tank', 'cold', 'main'], 'dhw')
-    d.step(T('When the store cools, VW1 sends the heating water to the plate exchanger.',
-             'Kühlt der Speicher ab, schickt VW1 das Heizwasser zum Plattenwärmetauscher.'), ['boiler', 'pb', 'vw1', 'hxdhw'], 'dhw')
+    d.step(T('When the store cools, the 3-way valve sends the heating water to the plate exchanger.',
+             'Kühlt der Speicher ab, schickt das 3-Wege-Ventil das Heizwasser zum Plattenwärmetauscher.'), ['boiler', 'pb', 'vw1', 'hxdhw'], 'dhw')
     d.step(T('The charging pump takes cold water from the store bottom through the exchanger.',
              'Die Ladepumpe führt kaltes Wasser von unten durch den Wärmetauscher.'), ['suction', 'pcl', 'hxdhw'], 'dhw')
     d.step(T('The warmed water returns to the top. The store fills from the top down.',

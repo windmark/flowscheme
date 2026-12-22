@@ -81,6 +81,9 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .sym .label { font-size: 13px; font-weight: 500; line-height: 1.2; hyphens: auto; overflow-wrap: anywhere; }
 .sym .detail { font-size: 11px; color: var(--muted); line-height: 1.2; }
 .sym-separator { padding: 4px 1px; }
+/* Low parts of the wide view hold two short lines. */
+.canvas:not(.is-tall) :is(.sym-pump, .sym-valve_3way, .sym-mixing_valve) { padding: 0 1px; }
+.canvas:not(.is-tall) :is(.sym-pump, .sym-valve_3way, .sym-mixing_valve) .label { font-size: 12px; }
 .sym.accent { background: var(--tank); border-color: var(--tank-line); color: var(--tank-ink); }
 .sym.accent .detail { color: var(--tank-ink); }
 .sym-junction { padding: 0; border: 0; border-radius: 50%; background: var(--ink); }

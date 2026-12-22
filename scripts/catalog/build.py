@@ -19,13 +19,26 @@ def order(e):
             facets['emitters'].index(e['emitters'][0]), facets['dhw'].index(e['dhw'])]
 
 
+# Codes that Bosch and Buderus drawings use. The part shows a plain name, and its text has the code.
+CODES = {'pc0': 'PC0', 'pc1': 'PC1', 'pc2': 'PC2', 'vw1': 'VW1'}
+
+
+def add_codes(d):
+    for n in d.nodes:
+        if code := CODES.get(n['id']):
+            x = n['data']['explanation']
+            it = 'sie' if code[0] == 'P' else 'es'
+            n['data']['explanation'] = {'en': f"{x['en']} Some drawings call it {code}.", 'de': f"{x['de']} In manchen Plänen heißt {it} {code}."}
+    return d
+
+
 def main(out):
     out.mkdir(parents=True, exist_ok=True)
     for f in out.glob('*--*.json'):
         f.unlink()
     index = []
     for e in sorted(CATALOG, key=order):
-        e['build'](e).write(out)
+        add_codes(e['build'](e)).write(out)
         row = {k: v for k, v in e.items() if k != 'build'} | {'file': f"{e['id']}.json"}
         row['guide'] = json.loads((DEFAULT / 'guides' / f"{e['id']}.json").read_text())
         index.append(row)

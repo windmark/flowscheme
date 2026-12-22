@@ -804,8 +804,8 @@
       "de": "Wärmepumpe mit Parallelpuffer, Heizkörper und gemischte Fußbodenheizung"
     },
     "summary": {
-      "en": "Two heating circuits at different temperatures: radiators direct with PC1, floor heating through a mixing valve with PC2.",
-      "de": "Zwei Heizkreise mit unterschiedlicher Temperatur: Heizkörper direkt mit PC1, Fußbodenheizung über einen Mischer mit PC2."
+      "en": "Two heating circuits at different temperatures: radiators direct with the heating pump, floor heating through a mixing valve with the floor pump.",
+      "de": "Zwei Heizkreise mit unterschiedlicher Temperatur: Heizkörper direkt mit der Heizkreispumpe, Fußbodenheizung über einen Mischer mit der Fußbodenpumpe."
     },
     "source": "hp-air",
     "hydraulics": "buffer-parallel",

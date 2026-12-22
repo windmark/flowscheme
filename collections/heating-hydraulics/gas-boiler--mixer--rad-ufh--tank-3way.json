@@ -62,8 +62,8 @@
       "data": {
         "symbol": "pump",
         "label": {
-          "en": "Pump",
-          "de": "Pumpe"
+          "en": "Boiler pump",
+          "de": "Kesselpumpe"
         },
         "explanation": {
           "en": "The boiler pump feeds the radiators and the mixing valve. Some systems add an overflow valve to keep a minimum flow.",
@@ -80,12 +80,12 @@
       "data": {
         "symbol": "valve_3way",
         "label": {
-          "en": "VW1",
-          "de": "VW1"
+          "en": "3-way valve",
+          "de": "3-Wege-Ventil"
         },
         "explanation": {
-          "en": "The 3-way valve sends the warm heating water to the heating or to the coil in the hot-water tank. It never does both at once.",
-          "de": "Das 3-Wege-Ventil schickt das warme Heizwasser in die Heizung oder in die Wendel des Warmwasserspeichers. Es macht nie beides gleichzeitig."
+          "en": "The 3-way valve sends the warm heating water to the heating or to the coil in the hot-water tank. It never does both at once. Some drawings call it VW1.",
+          "de": "Das 3-Wege-Ventil schickt das warme Heizwasser in die Heizung oder in die Wendel des Warmwasserspeichers. Es macht nie beides gleichzeitig. In manchen Plänen heißt es VW1."
         }
       }
     },
@@ -154,12 +154,12 @@
       "data": {
         "symbol": "pump",
         "label": {
-          "en": "PC2",
-          "de": "PC2"
+          "en": "Floor pump",
+          "de": "Fußbodenpumpe"
         },
         "explanation": {
-          "en": "PC2 pumps the mixed water through the floor heating.",
-          "de": "PC2 pumpt das gemischte Wasser durch die Fußbodenheizung."
+          "en": "The floor pump moves the mixed water through the floor heating. Some drawings call it PC2.",
+          "de": "Die Fußbodenpumpe fördert das gemischte Wasser durch die Fußbodenheizung. In manchen Plänen heißt sie PC2."
         }
       }
     },
@@ -801,8 +801,8 @@
     },
     {
       "text": {
-        "en": "The mixing valve blends the other part with floor return water. PC2 moves it through the floor.",
-        "de": "Der Mischer mischt den anderen Teil mit Fußbodenrücklauf. PC2 fördert ihn durch den Boden."
+        "en": "The mixing valve blends the other part with floor return water. The floor pump moves it through the floor.",
+        "de": "Der Mischer mischt den anderen Teil mit Fußbodenrücklauf. Die Fußbodenpumpe fördert ihn durch den Boden."
       },
       "focus": [
         "jh",
@@ -828,8 +828,8 @@
     },
     {
       "text": {
-        "en": "For hot water VW1 switches to the tank coil. Heating pauses for this time.",
-        "de": "Für Warmwasser schaltet VW1 auf die Speicherwendel. Die Heizung pausiert so lange."
+        "en": "For hot water the 3-way valve switches to the tank coil. Heating pauses for this time.",
+        "de": "Für Warmwasser schaltet das 3-Wege-Ventil auf die Speicherwendel. Die Heizung pausiert so lange."
       },
       "focus": [
         "boiler",
