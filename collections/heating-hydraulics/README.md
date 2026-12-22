@@ -49,14 +49,11 @@ These setups are common but need symbols that the app does not have yet:
 | Mixed circuits drawn as real 3-way mixers | Mixing valve with a free port orientation |
 | Wood stove with a water jacket | Stove |
 
-## Regenerate
+## Change a setup
 
-A Python script writes these files. Run it, then check the result:
+The files `<id>.json` and `index.json` are generated. Do not edit them by hand.
 
-```sh
-python3 scripts/catalog/build.py collections/heating-hydraulics
-python3 scripts/catalog/check.py collections/heating-hydraulics
-node scripts/catalog/validate.mjs . collections/heating-hydraulics
-```
-
-`check.py` finds overlapping parts and pipes that cross a part. `validate.mjs` checks each file against the zod schema and the port ids.
+1. Change the setup in `scripts/catalog/setups/`.
+2. Run `npm run catalog`. It writes the files, finds overlapping parts and pipes that cross a part, and checks the format.
+3. Run `python3 scripts/catalog/check.py --png /tmp/setups` and look at the picture of the setup.
+4. Commit the generator and the generated files together. CI fails if they do not match.

@@ -10,7 +10,8 @@
     "lint": "eslint .",
     "typecheck": "tsc -b",
     "test": "vitest run",
-    "schema": "node scripts/schema.mjs"
+    "schema": "node scripts/schema.mjs",
+    "catalog": "python3 scripts/catalog/build.py && python3 scripts/catalog/check.py && node scripts/catalog/validate.mjs"
   },
   "dependencies": {
     "@xyflow/react": "^13.1.0",

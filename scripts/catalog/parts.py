@@ -96,14 +96,3 @@ def part(d, key, id, symbol, x, y, **kw):
 def mk(d, key, t=0.5, name=None, expl=None):
     n, e = M[key]
     return d.marker(name or n, expl or e, t)
-
-
-def dhw_block(d, x, y, cold_x=None):
-    """Tank at (x, y) with taps and cold main to its right. Returns the tank id."""
-    part(d, 'dhw', 'tank', 'dhw_tank', x, y)
-    part(d, 'taps', 'taps', 'tap', x + 220, y - 8)
-    part(d, 'main', 'main', 'box', x + 220, y + 48, w=120, h=48)
-    d.pipe('hot', 'tank', 'hot', 'taps', 'in', 'dhw', [], T('Hot drinking water to the taps.', 'Warmes Trinkwasser zu den Zapfstellen.'))
-    d.pipe('cold', 'main', 'l', 'tank', 'cold', 'cold', [], T('Cold water flows into the bottom of the tank.', 'Kaltwasser fließt unten in den Speicher.'),
-           markers=[mk(d, 'safety_dhw')])
-    return 'tank'

@@ -1,25 +1,12 @@
 """Small DSL to write flowscheme diagrams (docs/diagram-format.md) from Python."""
 import json
+import subprocess
+from pathlib import Path
 
-# Symbol sizes and ports, copied from src/symbols.ts
-P = lambda i, side, at=0.5: (i, side, at)
-SYM = {
-    'frame': (300, 200, []),
-    'box': (120, 48, [P('t', 'top'), P('r', 'right'), P('b', 'bottom'), P('l', 'left')]),
-    'heat_pump': (140, 60, [P('out', 'right', .3), P('in', 'right', .7)]),
-    'pump': (70, 32, [P('in', 'left'), P('out', 'right')]),
-    'heater': (90, 32, [P('in', 'left'), P('out', 'right')]),
-    'valve_3way': (70, 32, [P('ab', 'left'), P('a', 'right'), P('b', 'bottom')]),
-    'buffer_tank': (70, 120, [P('l1', 'left', .2), P('l2', 'left', .8), P('r1', 'right', .2), P('r2', 'right', .8), P('b', 'bottom')]),
-    'dhw_tank': (140, 80, [P('coil_in', 'left', .55), P('coil_out', 'left', .85), P('hot', 'right', .15), P('circ', 'right', .5), P('cold', 'right', .9)]),
-    'radiator': (140, 56, [P('in', 'left'), P('out', 'bottom')]),
-    'floor_heating': (140, 56, [P('in', 'left'), P('out', 'bottom')]),
-    'expansion_vessel': (120, 48, [P('p', 'top')]),
-    'tap': (120, 40, [P('in', 'left')]),
-    'sensor': (50, 28, [P('p', 'bottom')]),
-    'junction': (12, 12, [P('t', 'top'), P('r', 'right'), P('b', 'bottom'), P('l', 'left')]),
-}
-RESIZABLE = {'frame', 'box'}
+# Symbol sizes and ports come from src/symbols.ts.
+_SYMBOLS = json.loads(subprocess.run(['node', str(Path(__file__).with_name('symbols.mjs'))], check=True, capture_output=True, text=True).stdout)
+SYM = {k: (v['w'], v['h'], [(p['id'], p['side'], p['at']) for p in v['ports']]) for k, v in _SYMBOLS.items()}
+RESIZABLE = {k for k, v in _SYMBOLS.items() if v.get('resizable')}
 DIR = {'top': (0, -1), 'right': (1, 0), 'bottom': (0, 1), 'left': (-1, 0)}
 
 
