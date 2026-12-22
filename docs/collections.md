@@ -53,7 +53,7 @@ These fields are optional:
 | Field | Meaning |
 |---|---|
 | `name` | Short title for the list, where the heading already shows the first facet |
-| `guide.status` | `draft` or `verified`. A verified guide also needs `verifiedBy` and `verifiedOn`. |
+| `guide.status` | `draft`, `checked` or `verified`. A checked guide needs a source with `"drawing": true`. A verified guide also needs `verifiedBy` and `verifiedOn`. |
 | `guide.prevalence` | `common`, `occasional` or `rare` |
 | `guide.upside`, `guide.downside` | The main reason for it and the main drawback |
 | `guide.fitsWhen`, `guide.avoidWhen` | Lists of short texts |

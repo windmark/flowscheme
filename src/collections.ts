@@ -19,11 +19,18 @@ const Meta = z.object({
     .default([]),
 })
 
-const Source = z.object({ title: z.string(), ref: z.string().default(''), url: z.url({ protocol: /^https?$/ }) })
+const Source = z.object({
+  title: z.string(),
+  ref: z.string().default(''),
+  url: z.url({ protocol: /^https?$/ }),
+  /** This source has a drawing of the setup, and somebody compared the two. */
+  drawing: z.boolean().default(false),
+})
 
 /** What a person should know before they choose this entry, and how far somebody checked it. */
 const Guide = z.object({
-  status: z.enum(['draft', 'verified']),
+  /** draft: from texts only. checked: compared with a published drawing. verified: a heating professional signed it off. */
+  status: z.enum(['draft', 'checked', 'verified']),
   verifiedBy: z.string().optional(),
   verifiedOn: z.iso.date().optional(),
   prevalence: z.enum(['common', 'occasional', 'rare']),

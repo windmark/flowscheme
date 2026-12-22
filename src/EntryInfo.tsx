@@ -38,10 +38,11 @@ export function EntryInfo({ e }: { e: Entry }) {
               {s.title}
             </a>
             {s.ref && `, ${s.ref}`}
+            {s.drawing && ` (${t('drawing')})`}
           </li>
         ))}
       </ul>
-      <p className="hint">{g.status === 'verified' ? `${t('verifiedBy')} ${g.verifiedBy}, ${g.verifiedOn}` : t('draftNote')}</p>
+      <p className="hint">{g.status === 'verified' ? `${t('verifiedBy')} ${g.verifiedBy}, ${g.verifiedOn}` : t(g.status === 'checked' ? 'checkedNote' : 'draftNote')}</p>
     </div>
   )
 }
