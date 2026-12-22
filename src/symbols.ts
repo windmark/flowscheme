@@ -91,3 +91,12 @@ export const SYMBOLS: Record<SymbolId, SymbolDef> = {
   sensor: { name: { en: 'Sensor', de: 'Fühler' }, w: 50, h: 28, ports: [p('p', 'bottom')] },
   junction: { name: { en: 'Junction', de: 'Abzweig' }, w: 12, h: 12, ports: [p('t', 'top'), p('r', 'right'), p('b', 'bottom'), p('l', 'left')], dot: true },
 }
+
+export type Shape = { w: number; h: number; ports: Port[]; dot?: boolean }
+
+/** Size and ports of a part on screen. The tall layout gives its parts their own shape in `turned`. It is never saved. */
+export function shapeOf(n: { width?: number; height?: number; data: { symbol: SymbolId } }): Shape {
+  const def = SYMBOLS[n.data.symbol]
+  const turned = (n.data as { turned?: Shape }).turned
+  return turned ?? { w: (def.resizable && n.width) || def.w, h: (def.resizable && n.height) || def.h, ports: def.ports, dot: def.dot }
+}

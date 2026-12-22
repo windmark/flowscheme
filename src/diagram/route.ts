@@ -1,4 +1,4 @@
-import { SYMBOLS, type Side } from '../symbols'
+import { shapeOf, type Side } from '../symbols'
 import type { Pt } from './geometry'
 import type { DiagramNode } from './schema'
 
@@ -10,11 +10,10 @@ const snap = (v: number) => Math.round(v / 5) * 5
 
 /** Position and side of a port in diagram coordinates. */
 export function portAt(n: DiagramNode, portId: string | null | undefined): PortAt | undefined {
-  const def = SYMBOLS[n.data.symbol]
+  const def = shapeOf(n)
   const port = def.ports.find((p) => p.id === portId) ?? def.ports[0]
   if (!port) return
-  const w = (def.resizable && n.width) || def.w
-  const h = (def.resizable && n.height) || def.h
+  const { w, h } = def
   const { x, y } = n.position
   if (def.dot) return { pt: [x + w / 2, y + h / 2], side: port.side }
   const pt: Record<Side, Pt> = {

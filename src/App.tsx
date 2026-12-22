@@ -7,6 +7,8 @@ import { ArrowDefs, ComponentNode, PipeEdge, ViewContext, type FsEdge, type FsNo
 import { focusOf, stepFocus } from './diagram/focus'
 import { frameMembers, moveMembers, type Members } from './diagram/frames'
 import { withAutoRoutes } from './diagram/avoid'
+import { tall } from './diagram/tall'
+import { TallFit, tallLimits, useTallScreen } from './TallView'
 import { fromFragment, LinkError, toFragment } from './diagram/share'
 import { exportPng, cssColor } from './exportImage'
 import { History, snapshot } from './history'
@@ -71,8 +73,8 @@ export default function App() {
   }
   const [lang, setLang] = useState<Lang>(initialLang)
   const [sel, setSel] = useState<Selection>(null)
-  // On a phone the panel can collapse to one line. A new selection opens it again.
-  const [panelOpen, setPanelOpen] = useState(true)
+  // On a phone the panel can collapse to one line, and it starts that way. A new selection opens it.
+  const [panelOpen, setPanelOpen] = useState(() => !matchMedia('(max-width: 899px)').matches)
   // Index of the walkthrough step on screen, or null outside the walkthrough.
   const [step, setStep] = useState<number | null>(null)
   const select = (s: Selection) => {
@@ -83,6 +85,9 @@ export default function App() {
   const [mode, setMode] = useState<string | null>(null)
   const [editing, setEditing] = useState(false)
   const [adding, setAdding] = useState(false)
+  // An image always shows the wide diagram.
+  const [exporting, setExporting] = useState(false)
+  const tallScreen = useTallScreen()
   // True while the app shows a diagram from a share link. Such a diagram is not saved.
   const [shared, setShared] = useState(false)
   // The collection list a diagram was opened from, and its place in that list. Such a diagram is not saved either.
@@ -227,6 +232,7 @@ export default function App() {
   const exportImage = async () => {
     // Show the plain diagram: no ports, no selection. The active mode stays, so a mode can be exported.
     setEditing(false)
+    setExporting(true)
     setSel(null)
     setDoc((d) => ({ ...d, nodes: d.nodes.map((n) => ({ ...n, selected: false })), edges: d.edges.map((e) => ({ ...e, selected: false })) }))
     // Wait for the opacity transition of dimmed elements to end.
@@ -234,7 +240,7 @@ export default function App() {
     const modeName = tr(doc.modes.find((m) => m.id === mode)?.name, lang)
     const title = [tr(doc.title, lang) || t('untitled'), modeName].filter(Boolean).join(' – ')
     const legend = legendKinds.map((k) => ({ label: t(`kind_${k}`), color: cssColor(`--${k}`), dashed: k === 'circulation' }))
-    await exportPng(doc.nodes, title, legend, `${fileName}${modeName ? `-${modeName}` : ''}.png`)
+    await exportPng(withAutoRoutes(doc), title, legend, `${fileName}${modeName ? `-${modeName}` : ''}.png`).finally(() => setExporting(false))
   }
 
   const share = async () => {
@@ -271,6 +277,8 @@ export default function App() {
   }
 
   const steps = doc.walkthrough
+  // A phone shows a turned copy, from top to bottom. The document stays wide, so editing and sharing do not change.
+  const isTall = tallScreen && !editing && !exporting && !(compare && sideBySide)
   const focus = useMemo(
     () =>
       step !== null && steps[step]?.focus.length
@@ -291,16 +299,19 @@ export default function App() {
     setMode(i === null ? null : (steps[i].mode ?? null))
     setPanelOpen(true)
     const ids = i === null ? [] : [...stepFocus(doc, steps[i].focus)].filter((id) => doc.nodes.some((n) => n.id === id))
+    if (i === null && isTall) return
     setTimeout(() => rf.current?.fitView({ nodes: ids.length ? ids.map((id) => ({ id })) : undefined, padding: '12%', maxZoom: 1.5, duration: 300 }))
   }
   const panelSummary =
     (step !== null && `${t('step')} ${step + 1} ${t('of')} ${steps.length}`) ||
-    tr(describe(doc, sel)?.title, lang) || tr(doc.modes.find((m) => m.id === mode)?.name, lang) || t(editing ? 'showPanel' : 'hint')
+    tr(describe(doc, sel)?.title, lang) || tr(doc.modes.find((m) => m.id === mode)?.name, lang) || tr(entry?.title, lang) || t(editing ? 'showPanel' : 'hint')
 
   // Pipes marked auto get their bends here, on each change. So they follow parts while someone drags them.
-  const routed = useMemo(() => withAutoRoutes(doc).edges, [doc])
+  const view = useMemo(() => (isTall ? tall(doc) : withAutoRoutes(doc)), [doc, isTall])
+  const routed = view.edges
+  const limits = useMemo(() => (isTall ? tallLimits(view) : undefined), [view, isTall])
   // Frames sit behind all other symbols.
-  const nodes = useMemo(() => doc.nodes.map((n) => (n.data.symbol === 'frame' ? { ...n, zIndex: -1 } : n)), [doc.nodes])
+  const nodes = useMemo(() => view.nodes.map((n) => (n.data.symbol === 'frame' ? { ...n, zIndex: -1 } : n)), [view.nodes])
   // Contents of each frame being dragged, taken when the drag starts, so a frame does not pick up what it passes over.
   const frameDrags = useRef(new Map<string, Members>())
   const onNodesChange: OnNodesChange<FsNode> = (changes) =>
@@ -454,7 +465,7 @@ export default function App() {
             </nav>
           )}
           <div className="body" hidden={Boolean(start)}>
-            <main className="canvas">
+            <main className={`canvas${isTall ? ' is-tall' : ''}`}>
               {compare && sideBySide ? (
                 <div className="side-by-side">
                   {compare.entries.map((e, i) => {
@@ -491,8 +502,12 @@ export default function App() {
                 </div>
               ) : (
               <ReactFlow
+                // The ports move to other sides, so React Flow starts again.
+                key={isTall ? 'tall' : 'wide'}
                 nodes={nodes}
                 edges={routed}
+                translateExtent={limits}
+                panOnScroll={isTall}
                 nodeTypes={nodeTypes}
                 edgeTypes={edgeTypes}
                 onInit={(i) => (rf.current = i)}
@@ -520,12 +535,12 @@ export default function App() {
                 snapToGrid={editing}
                 snapGrid={[5, 5]}
                 minZoom={0.2}
-                fitView
+                fitView={!isTall}
                 fitViewOptions={{ padding: '4%' }}
               >
-                <AutoFit of={editing || step !== null ? null : doc} />
+                {isTall ? <TallFit of={view} sel={sel} active={step === null} /> : <AutoFit of={editing || step !== null ? null : doc} />}
                 <Background />
-                <Controls showInteractive={false} />
+                {!isTall && <Controls showInteractive={false} />}
                 {/* Inside the viewport, so image export copies the arrowheads too. */}
                 <ViewportPortal>
                   <ArrowDefs />

@@ -279,11 +279,11 @@ button.link, .tools button.link { border: 0; background: transparent; color: var
 /* Explore */
 .body[hidden] { display: none; }
 .places { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; padding: 8px 12px; border-bottom: 1px solid var(--line); background: var(--surface); }
-.places button { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0; padding: 6px 4px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); text-align: center; cursor: pointer; }
+.places button { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0; padding: 6px 2px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); text-align: center; cursor: pointer; }
 .places button[aria-expanded='true'] { border-color: var(--accent); }
 .places .fp { width: 48px; height: 26px; }
 .places span { display: flex; flex-direction: column; min-width: 0; width: 100%; }
-.places small { font-size: 11px; color: var(--muted); }
+.places small { font-size: 11px; letter-spacing: -0.02em; color: var(--muted); }
 .places b { font-size: 12px; font-weight: 500; line-height: 1.2; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; hyphens: auto; }
 .scrim { position: fixed; }
 .swaps section { display: flex; flex-direction: column; gap: 8px; }
@@ -307,3 +307,6 @@ button.link, .tools button.link { border: 0; background: transparent; color: var
 }
 /* Fingers zoom with a pinch. */
 @media (pointer: coarse) { .react-flow__controls-zoomin, .react-flow__controls-zoomout { display: none; } }
+
+/* Tall diagrams on a phone: the label of a frame runs along its left side. */
+.is-tall .sym-frame .label { position: absolute; left: 3px; top: 10px; writing-mode: vertical-rl; transform: rotate(180deg); }
