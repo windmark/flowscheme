@@ -672,8 +672,8 @@
     },
     {
       "text": {
-        "en": "If the radiator valves close, the overflow valve opens and keeps the water moving. It adds hardly any water volume.",
-        "de": "Wenn die Heizkörperventile schließen, öffnet das Überströmventil und hält das Wasser in Bewegung. Zusätzliches Wasservolumen bringt es kaum."
+        "en": "If the radiator valves close, the overflow valve opens and keeps the water moving. It adds hardly any water volume. Some makers fit a small extra volume in the return for this.",
+        "de": "Wenn die Heizkörperventile schließen, öffnet das Überströmventil und hält das Wasser in Bewegung. Zusätzliches Wasservolumen bringt es kaum. Manche Hersteller setzen dafür ein kleines Zusatzvolumen in den Rücklauf."
       },
       "focus": [
         "bypass"

@@ -213,7 +213,7 @@
     {
       "id": "radiators",
       "position": {
-        "x": 770,
+        "x": 810,
         "y": 112
       },
       "data": {
@@ -524,8 +524,21 @@
         "markers": [
           {
             "id": "m4",
-            "t": 0.5,
+            "t": 0.25,
             "label": "4",
+            "name": {
+              "en": "Check valve",
+              "de": "Rückschlagventil"
+            },
+            "explanation": {
+              "en": "The check valve lets water flow in one direction only. It stops water flowing backwards through an idle branch.",
+              "de": "Das Rückschlagventil lässt Wasser nur in eine Richtung fließen. Es verhindert, dass Wasser rückwärts durch einen stillstehenden Zweig fließt."
+            }
+          },
+          {
+            "id": "m5",
+            "t": 0.75,
+            "label": "5",
             "name": {
               "en": "Thermostatic valves",
               "de": "Thermostatventile"
@@ -553,7 +566,7 @@
         ],
         "points": [
           [
-            840.0,
+            880.0,
             212.0
           ]
         ],
@@ -597,9 +610,9 @@
         "points": [],
         "markers": [
           {
-            "id": "m5",
+            "id": "m6",
             "t": 0.5,
-            "label": "5",
+            "label": "6",
             "name": {
               "en": "Safety group",
               "de": "Sicherheitsgruppe"

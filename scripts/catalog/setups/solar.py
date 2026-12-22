@@ -23,8 +23,8 @@ def pump(d, id, x, y, label_en, label_de, en, de):
 def gas_front(d, tank_en, tank_de, active=('heat', 'dhw')):
     """Gas boiler, boiler pump and diverter valve along y = 140."""
     gas_boiler(d)
-    pump(d, 'pb', 230, 124, 'Pump', 'Pumpe', 'The boiler pump moves the heating water. In wall-hung boilers it is built in.',
-         'Die Kesselpumpe bewegt das Heizwasser. In Wandkesseln ist sie eingebaut.')
+    pump(d, 'pb', 230, 124, 'Pump', 'Pumpe', 'The boiler pump keeps the heating water moving. In wall-hung boilers it is built in, usually on the return side.',
+         'Die Kesselpumpe hält das Heizwasser in Bewegung. In Wandkesseln ist sie eingebaut, meist im Rücklauf.')
     part(d, 'vw1', 'vw1', 'valve_3way', 320, 124,
          expl=T(f'The 3-way valve sends the heating water either to the radiators or to {tank_en}.',
                 f'Das 3-Wege-Ventil schickt das Heizwasser entweder zu den Heizkörpern oder {tank_de}.'))
@@ -33,7 +33,7 @@ def gas_front(d, tank_en, tank_de, active=('heat', 'dhw')):
     d.pipe('prim2', 'pb', 'out', 'vw1', 'ab', 'flow', active)
 
 
-def solar_loop(d, tank, hot_port, hot_pts, cold_port, cold_pts, cx, cy, px, py, out_pts, vx, vy):
+def solar_loop(d, tank, hot_port, hot_pts, cold_port, cold_pts, cx, cy, px, py, vx, vy):
     """Collectors, solar flow into the tank coil, and the return through the solar pump with its vessel."""
     d.node('collector', 'solar_collector', cx, cy, label=T('Solar collectors', 'Solarkollektoren'), detail=T('On the roof', 'Auf dem Dach'),
            expl=T('The collectors catch the sun and warm the solar fluid. A sensor here tells the controller when to start.',
@@ -41,23 +41,23 @@ def solar_loop(d, tank, hot_port, hot_pts, cold_port, cold_pts, cx, cy, px, py, 
     pump(d, 'ps', px, py, 'Solar pump', 'Solarpumpe',
          'The solar pump runs only when the collectors are warmer than the bottom of the tank.',
          'Die Solarpumpe läuft nur, wenn die Kollektoren wärmer sind als der Speicher unten.')
-    d.node('jsol', 'junction', vx - 6, cold_pts[1][1] - 6)
+    d.node('jsol', 'junction', vx - 6, py + 10)
     d.node('svessel', 'expansion_vessel', vx - 60, vy, label=T('Solar expansion vessel', 'Solar-Ausdehnungsgefäß'),
            expl=T('It takes up fluid that expands or boils out of the collectors in strong sun. A catch container collects blown-off fluid.',
                   'Es nimmt Flüssigkeit auf, die sich bei starker Sonne ausdehnt oder verdampft. Ein Auffangbehälter sammelt abgeblasene Flüssigkeit.'))
     d.pipe('sflow', 'collector', 'out', tank, hot_port, 'other', ['solar'],
            T('Warm solar fluid flows down to the coil. It is a frost-proof mix and never touches the heating water.',
              'Warme Solarflüssigkeit fließt hinunter zur Wendel. Sie ist frostsicher und berührt nie das Heizwasser.'), points=hot_pts)
-    d.pipe('sret1', tank, cold_port, 'jsol', 'r', 'other', ['solar'],
-           T('Cooled solar fluid leaves the coil.', 'Abgekühlte Solarflüssigkeit verlässt die Wendel.'), points=cold_pts[:2])
-    d.pipe('sret2', 'jsol', 'l', 'ps', 'in', 'other', ['solar'], points=cold_pts[2:],
-           markers=[tmark(d, 'Solar safety valve', 'Solar-Sicherheitsventil',
-                          'It opens if the pressure in the solar circuit gets too high. No shut-off sits between it and the collectors.',
-                          'Es öffnet, wenn der Druck im Solarkreis zu hoch wird. Zwischen ihm und den Kollektoren sitzt keine Absperrung.')])
-    d.pipe('sret3', 'ps', 'out', 'collector', 'in', 'other', ['solar'], points=out_pts,
+    d.pipe('sret1', tank, cold_port, 'ps', 'in', 'other', ['solar'],
+           T('Cooled solar fluid leaves the coil and flows to the pump.', 'Abgekühlte Solarflüssigkeit verlässt die Wendel und fließt zur Pumpe.'), points=cold_pts)
+    d.pipe('sret2', 'ps', 'out', 'jsol', 'l', 'other', ['solar'],
            markers=[tmark(d, 'Flow limiter and check valve', 'Durchflussbegrenzer und Schwerkraftbremse',
                           'The limiter sets the flow. The check valve stops the warm tank from heating the cold roof at night.',
-                          'Der Begrenzer stellt den Durchfluss ein. Die Schwerkraftbremse verhindert, dass der warme Speicher nachts das Dach heizt.', 0.7)])
+                          'Der Begrenzer stellt den Durchfluss ein. Die Schwerkraftbremse verhindert, dass der warme Speicher nachts das Dach heizt.')])
+    d.pipe('sret3', 'jsol', 't', 'collector', 'in', 'other', ['solar'], points=[(vx, cy + 42)],
+           markers=[tmark(d, 'Solar safety valve', 'Solar-Sicherheitsventil',
+                          'It opens if the solar pressure gets too high. It sits between check valve and collectors. No shut-off blocks it.',
+                          'Es öffnet, wenn der Druck im Solarkreis zu hoch wird. Es sitzt zwischen Rückschlagventil und Kollektoren. Keine Absperrung trennt es davon.', 0.6)])
     d.pipe('sexp', 'svessel', 'p', 'jsol', 'b', 'other', [])
 
 
@@ -98,7 +98,7 @@ def b_gas_solar(e):
            points=[(340, 456), (340, 400), (70, 400)])
     every = tap_side(d, 540, 398, 670, 670, 502)
     solar_loop(d, 'tank', 'solar_in', [(300, 438), (300, 491)], 'solar_out',
-               [(345, 519), (345, 555), (165, 555), (165, 520)], 0, 420, 180, 504, [(265, 520), (265, 462)], 290, 585)
+               [(345, 519), (345, 555), (155, 555), (155, 520)], 0, 420, 170, 504, 280, 585)
     d.pipe('hot', 'tank', 'hot', 'tmv', 'hot', 'dhw', every, T('Hot tap water leaves the top of the tank.', 'Warmes Trinkwasser verlässt den Speicher oben.'))
     d.node('jc', 'junction', 569, 520)
     d.pipe('cold', 'main', 'l', 'jc', 'r', 'cold', every, T('Cold water from the mains.', 'Kaltwasser aus dem Netz.'))
@@ -159,7 +159,7 @@ def b_gas_combisolar(e):
            points=[(310, 428.4)])
     every = tap_side(d, 720, 366, 840, 830, 566)
     solar_loop(d, 'combi', 'l3', [(420, 438), (420, 471.6)], 'l4',
-               [(450, 518.4), (450, 560), (170, 560), (170, 520)], 0, 420, 185, 504, [(270, 520), (270, 462)], 340, 590)
+               [(450, 518.4), (450, 560), (155, 560), (155, 520)], 0, 420, 170, 504, 290, 590)
     d.pipe('hot', 'combi', 'r1', 'tmv', 'hot', 'dhw', every, T('Tap water leaves the coil hot at the top.', 'Das Trinkwasser verlässt die Wendel oben warm.'))
     d.node('jc', 'junction', 749, 584)
     d.pipe('cold', 'main', 'l', 'jc', 'r', 'cold', every, T('Cold water from the mains.', 'Kaltwasser aus dem Netz.'))
@@ -231,7 +231,7 @@ def b_pellet_solar(e):
     d.pipe('bypass', 'jby', 't', 'mixer', 'cold', 'return', ['heat'], T('Return water for the mixing valve.', 'Rücklaufwasser für den Mischer.'))
     every = tap_side(d, 560, 40, 690, 690, 340)
     solar_loop(d, 'combi', 'l4', [(300, 348), (300, 276.8)], 'b1',
-               [(382, 455), (340, 455), (170, 455), (170, 420)], 0, 330, 185, 404, [(270, 420), (270, 372)], 320, 485)
+               [(382, 455), (155, 455), (155, 420)], 0, 330, 170, 404, 285, 485)
     d.pipe('hot', 'combi', 'r1', 'tmv', 'hot', 'dhw', every, T('Tap water leaves the coil hot at the top.', 'Das Trinkwasser verlässt die Wendel oben warm.'),
            points=[(500, 140), (500, 56)])
     d.node('jc', 'junction', 534, 358)
@@ -297,9 +297,14 @@ def b_stove_gas(e):
     d.pipe('exp', 'vessel', 'p', 'jv', 'b', 'other', [])
     d.pipe('bflow', 'boiler', 'r', 'buffer', 'l2', 'flow', ['boiler-on'], T('Warm water from the boiler enters the upper part only.', 'Warmes Wasser vom Kessel fließt nur in den oberen Teil.'),
            points=[(340, 370), (340, 186.8)], markers=[mk(d, 'safety_heat', 0.2)])
-    d.pipe('bret', 'buffer', 'l3', 'boiler', 'b', 'return', ['boiler-on'],
+    d.node('jv2', 'junction', 194, 424)
+    part(d, 'vessel', 'vessel2', 'expansion_vessel', 140, 460, expl=T('The boiler has its own expansion vessel. Wall-hung boilers often have it built in.',
+                                                                    'Der Kessel hat ein eigenes Ausdehnungsgefäß. Bei Wandgeräten ist es oft eingebaut.'))
+    d.pipe('exp2', 'vessel2', 'p', 'jv2', 'b', 'other', [])
+    d.pipe('bret2', 'jv2', 'l', 'boiler', 'b', 'return', ['boiler-on'], points=[(70, 430)])
+    d.pipe('bret', 'buffer', 'l3', 'jv2', 'r', 'return', ['boiler-on'],
            T('The water leaves at middle height. The lower part stays free for the stove.', 'Das Wasser verlässt den Puffer in mittlerer Höhe. Unten bleibt Platz für den Ofen.'),
-           points=[(370, 230), (370, 430), (70, 430)])
+           points=[(370, 230), (370, 430)])
     d.node('jh', 'junction', 574, 134)
     part(d, 'mixer', 'mixer', 'mixing_valve', 620, 124,
          expl=T('After a fire the buffer can be very warm. The mixing valve blends in return water for the radiators.',

@@ -66,8 +66,8 @@
           "de": "Pumpe"
         },
         "explanation": {
-          "en": "The boiler pump moves the heating water out of the boiler. In wall-hung boilers it is built in.",
-          "de": "Die Kesselpumpe fördert das Heizwasser aus dem Kessel. In Wandkesseln ist sie eingebaut."
+          "en": "The boiler pump keeps the heating water moving. In wall-hung boilers it is built in, usually on the return side.",
+          "de": "Die Kesselpumpe hält das Heizwasser in Bewegung. In Wandkesseln ist sie eingebaut, meist im Rücklauf."
         }
       }
     },

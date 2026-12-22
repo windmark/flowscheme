@@ -308,7 +308,7 @@
     {
       "id": "ps",
       "position": {
-        "x": 185,
+        "x": 170,
         "y": 404
       },
       "data": {
@@ -326,8 +326,8 @@
     {
       "id": "jsol",
       "position": {
-        "x": 314,
-        "y": 449
+        "x": 279,
+        "y": 414
       },
       "data": {
         "symbol": "junction"
@@ -336,7 +336,7 @@
     {
       "id": "svessel",
       "position": {
-        "x": 260,
+        "x": 225,
         "y": 485
       },
       "data": {
@@ -733,8 +733,8 @@
       "id": "sret1",
       "source": "combi",
       "sourceHandle": "b1",
-      "target": "jsol",
-      "targetHandle": "r",
+      "target": "ps",
+      "targetHandle": "in",
       "data": {
         "kind": "other",
         "modes": [
@@ -746,50 +746,45 @@
             455
           ],
           [
-            340,
+            155,
             455
+          ],
+          [
+            155,
+            420
           ]
         ],
         "markers": [],
         "explanation": {
-          "en": "Cooled solar fluid leaves the coil.",
-          "de": "Abgekühlte Solarflüssigkeit verlässt die Wendel."
+          "en": "Cooled solar fluid leaves the coil and flows to the pump.",
+          "de": "Abgekühlte Solarflüssigkeit verlässt die Wendel und fließt zur Pumpe."
         }
       }
     },
     {
       "id": "sret2",
-      "source": "jsol",
-      "sourceHandle": "l",
-      "target": "ps",
-      "targetHandle": "in",
+      "source": "ps",
+      "sourceHandle": "out",
+      "target": "jsol",
+      "targetHandle": "l",
       "data": {
         "kind": "other",
         "modes": [
           "solar"
         ],
-        "points": [
-          [
-            170,
-            455
-          ],
-          [
-            170,
-            420
-          ]
-        ],
+        "points": [],
         "markers": [
           {
             "id": "m5",
             "t": 0.5,
             "label": "5",
             "name": {
-              "en": "Solar safety valve",
-              "de": "Solar-Sicherheitsventil"
+              "en": "Flow limiter and check valve",
+              "de": "Durchflussbegrenzer und Schwerkraftbremse"
             },
             "explanation": {
-              "en": "It opens if the pressure in the solar circuit gets too high. No shut-off sits between it and the collectors.",
-              "de": "Es öffnet, wenn der Druck im Solarkreis zu hoch wird. Zwischen ihm und den Kollektoren sitzt keine Absperrung."
+              "en": "The limiter sets the flow. The check valve stops the warm tank from heating the cold roof at night.",
+              "de": "Der Begrenzer stellt den Durchfluss ein. Die Schwerkraftbremse verhindert, dass der warme Speicher nachts das Dach heizt."
             }
           }
         ]
@@ -797,8 +792,8 @@
     },
     {
       "id": "sret3",
-      "source": "ps",
-      "sourceHandle": "out",
+      "source": "jsol",
+      "sourceHandle": "t",
       "target": "collector",
       "targetHandle": "in",
       "data": {
@@ -808,26 +803,22 @@
         ],
         "points": [
           [
-            270,
-            420
-          ],
-          [
-            270,
+            285,
             372
           ]
         ],
         "markers": [
           {
             "id": "m6",
-            "t": 0.7,
+            "t": 0.6,
             "label": "6",
             "name": {
-              "en": "Flow limiter and check valve",
-              "de": "Durchflussbegrenzer und Schwerkraftbremse"
+              "en": "Solar safety valve",
+              "de": "Solar-Sicherheitsventil"
             },
             "explanation": {
-              "en": "The limiter sets the flow. The check valve stops the warm tank from heating the cold roof at night.",
-              "de": "Der Begrenzer stellt den Durchfluss ein. Die Schwerkraftbremse verhindert, dass der warme Speicher nachts das Dach heizt."
+              "en": "It opens if the solar pressure gets too high. It sits between check valve and collectors. No shut-off blocks it.",
+              "de": "Es öffnet, wenn der Druck im Solarkreis zu hoch wird. Es sitzt zwischen Rückschlagventil und Kollektoren. Keine Absperrung trennt es davon."
             }
           }
         ]

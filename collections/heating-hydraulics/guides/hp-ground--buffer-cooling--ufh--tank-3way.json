@@ -1,5 +1,5 @@
 {
-  "status": "draft",
+  "status": "checked",
   "prevalence": "occasional",
   "upside": {
     "en": "Cooling with very little power.",
@@ -27,14 +27,10 @@
   ],
   "sources": [
     {
-      "title": "Kühlen mit Wärmepumpen",
-      "ref": "Viessmann, figure 5",
-      "url": "https://community.viessmann.de/viessmann/attachments/viessmann/customers-heatpump-hybrid/13864/2/Viessmann%20K%C3%BChlen%20mit%20W%C3%A4rmepumpen.pdf"
-    },
-    {
-      "title": "Auszug Planungsanleitung NC",
-      "ref": "Viessmann planning extract",
-      "url": "https://community.viessmann.de/viessmann/attachments/viessmann/customers-heatpump-hybrid/28345/1/Auszug_Planungsanleitung_Nc300cd60.pdf"
+      "title": "BWP Leitfaden Hydraulik (July 2016)",
+      "ref": "Schema 8, p. 20-21",
+      "url": "https://www.waermepumpe.de/uploads/media/BWP_LF_Hydraulik_final_web.pdf",
+      "drawing": true
     }
   ]
 }

@@ -23,6 +23,18 @@
   ],
   "sources": [
     {
+      "title": "Hargassner scheme booklet, pellet boilers",
+      "ref": "PCL-5a, p. 11, and PCL-5d, p. 14",
+      "url": "https://www.hargassner.com/wp-content/uploads/2022/08/hys-cl-25-60-de.pdf",
+      "drawing": true
+    },
+    {
+      "title": "Buderus Logasys SL205",
+      "ref": "6720857230, p. 1",
+      "url": "https://documents.unidomo.de/de/buderus/6720857230.pdf",
+      "drawing": true
+    },
+    {
       "title": "Pellets und Solar",
       "ref": "BauNetz Wissen",
       "url": "https://www.baunetzwissen.de/heizung/fachwissen/waermepumpen-und-solarenergie/pellets-solar-heizung-962265"
@@ -31,11 +43,6 @@
       "title": "Planungsmappe Speicher",
       "ref": "ÖkoFEN",
       "url": "https://www.oekofen.com/assets/download/Deutsch/Pufferspeicher/Planungsunterlagen/Planungsmappe_Speicher_de_aktuell.pdf"
-    },
-    {
-      "title": "Pellet/log scheme with buffer and solar",
-      "ref": "ZVSHK Hydraulikschaltbilder sample",
-      "url": "https://zvshk.de/fileadmin/migratedNewsAssets/Files/Leseprobe_Hydraulikschaltbilder.pdf"
     }
   ]
 }

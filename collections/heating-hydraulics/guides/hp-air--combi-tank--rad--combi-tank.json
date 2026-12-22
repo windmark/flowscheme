@@ -1,5 +1,5 @@
 {
-  "status": "draft",
+  "status": "checked",
   "prevalence": "occasional",
   "upside": {
     "en": "It saves floor space and needs one tank only.",
@@ -31,6 +31,12 @@
   ],
   "sources": [
     {
+      "title": "BWP Leitfaden Trinkwassererwärmung",
+      "ref": "Abb. 1.14, p. 15",
+      "url": "https://www.waermepumpe.de/uploads/tx_bcpageflip/BWP_LF_TWW_2019_02.pdf",
+      "drawing": true
+    },
+    {
       "title": "Warmwasser mit Wärmepumpen – gute Planung für hygienisch gute Anlagen",
       "ref": "EnergieSchweiz / OST, 2022, section 3.5",
       "url": "https://pubdb.bfe.admin.ch/de/publication/download/11170"
@@ -44,11 +50,6 @@
       "title": "Factsheet Trinkwarmwasserkonzepte",
       "ref": "Umweltbundesamt, sections 3.2.2 and 3.3",
       "url": "https://www.umweltbundesamt.de/sites/default/files/medien/11850/publikationen/factsheet_trinkwarmwasserkonzepte.pdf"
-    },
-    {
-      "title": "BWP Leitfaden Hydraulik (July 2016)",
-      "ref": "schemes 1-7",
-      "url": "https://www.diekaelte.de/sites/default/files/ulmer/file_725238.pdf"
     }
   ]
 }

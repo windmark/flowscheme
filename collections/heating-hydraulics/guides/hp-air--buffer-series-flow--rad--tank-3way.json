@@ -1,5 +1,5 @@
 {
-  "status": "draft",
+  "status": "checked",
   "prevalence": "occasional",
   "upside": {
     "en": "Stored warm water secures defrost and softens the temperature drop.",
@@ -30,6 +30,12 @@
     }
   ],
   "sources": [
+    {
+      "title": "BWP Leitfaden Hydraulik (July 2016)",
+      "ref": "Schema 2, p. 8-9",
+      "url": "https://www.waermepumpe.de/uploads/media/BWP_LF_Hydraulik_final_web.pdf",
+      "drawing": true
+    },
     {
       "title": "Dimplex Projektierungshandbuch: Pufferspeicher",
       "url": "https://dimplex.atlassian.net/wiki/spaces/PRO/pages/3226501123/Pufferspeicher"

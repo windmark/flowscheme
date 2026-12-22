@@ -1,5 +1,5 @@
 {
-  "status": "draft",
+  "status": "checked",
   "prevalence": "common",
   "upside": {
     "en": "Much hot water from a small tank.",
@@ -22,6 +22,12 @@
     }
   ],
   "sources": [
+    {
+      "title": "Buderus Planungsunterlage Logamax plus GB192i",
+      "ref": "6720862178, Bild 9, p. 16",
+      "url": "https://www.heima24.de/shop/images/products/media/pu-buderus-GB192i-GB192iT-GBH192i.pdf",
+      "drawing": true
+    },
     {
       "title": "Vitodens 222-F/333-F hydraulic plan",
       "ref": "Viessmann 4802673_2104_03",

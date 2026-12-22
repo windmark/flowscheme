@@ -1,5 +1,5 @@
 {
-  "status": "draft",
+  "status": "checked",
   "prevalence": "occasional",
   "upside": {
     "en": "Sun also helps to heat the rooms in spring and autumn.",
@@ -22,6 +22,12 @@
     }
   ],
   "sources": [
+    {
+      "title": "Buderus Logasys SL205",
+      "ref": "6720857230, p. 1",
+      "url": "https://documents.unidomo.de/de/buderus/6720857230.pdf",
+      "drawing": true
+    },
     {
       "title": "Vitodens with multivalent buffer and solar support",
       "ref": "Viessmann 4802729_2004_02",

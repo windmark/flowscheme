@@ -301,7 +301,7 @@
         "markers": [
           {
             "id": "m1",
-            "t": 0.5,
+            "t": 0.25,
             "label": "1",
             "name": {
               "en": "Safety valve and air vent",
@@ -310,6 +310,19 @@
             "explanation": {
               "en": "The safety valve releases water above about 3 bar. Nothing may shut it off from the heat source. A gauge shows the pressure, and a vent lets trapped air out.",
               "de": "Das Sicherheitsventil lässt ab etwa 3 bar Wasser ab. Es darf vom Wärmeerzeuger nicht absperrbar sein. Ein Manometer zeigt den Druck, ein Entlüfter lässt eingeschlossene Luft heraus."
+            }
+          },
+          {
+            "id": "m2",
+            "t": 0.75,
+            "label": "2",
+            "name": {
+              "en": "Thermal discharge safety (log boilers)",
+              "de": "Thermische Ablaufsicherung (Scheitholzkessel)"
+            },
+            "explanation": {
+              "en": "Log boilers need it. If the boiler overheats, cold mains water cools it. Pellet boilers often do without.",
+              "de": "Scheitholzkessel brauchen sie. Überhitzt der Kessel, kühlt ihn kaltes Leitungswasser. Pelletkessel kommen oft ohne aus."
             }
           }
         ]
@@ -383,9 +396,9 @@
         ],
         "markers": [
           {
-            "id": "m2",
+            "id": "m3",
             "t": 0.1,
-            "label": "2",
+            "label": "3",
             "name": {
               "en": "Return temperature raise",
               "de": "Rücklaufanhebung"
@@ -396,9 +409,9 @@
             }
           },
           {
-            "id": "m3",
+            "id": "m4",
             "t": 0.7,
-            "label": "3",
+            "label": "4",
             "name": {
               "en": "Filter and magnet",
               "de": "Filter mit Magnet"
@@ -504,9 +517,9 @@
         "points": [],
         "markers": [
           {
-            "id": "m4",
+            "id": "m5",
             "t": 0.5,
-            "label": "4",
+            "label": "5",
             "name": {
               "en": "Thermostatic valves",
               "de": "Thermostatventile"
@@ -628,9 +641,9 @@
         "points": [],
         "markers": [
           {
-            "id": "m6",
+            "id": "m7",
             "t": 0.5,
-            "label": "6",
+            "label": "7",
             "name": {
               "en": "Safety group",
               "de": "Sicherheitsgruppe"
@@ -670,9 +683,9 @@
         ],
         "markers": [
           {
-            "id": "m5",
+            "id": "m6",
             "t": 0.3,
-            "label": "5",
+            "label": "6",
             "name": {
               "en": "Check valve",
               "de": "Rückschlagventil"

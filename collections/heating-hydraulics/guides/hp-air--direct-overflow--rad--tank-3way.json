@@ -1,5 +1,5 @@
 {
-  "status": "draft",
+  "status": "checked",
   "prevalence": "common",
   "upside": {
     "en": "A cheap safeguard for the minimum flow, without a buffer.",
@@ -31,14 +31,10 @@
   ],
   "sources": [
     {
-      "title": "Vaillant aroTHERM plus system installation manual",
-      "ref": "schemes 0020283760 and 0020199448",
-      "url": "https://kontakt.vaillant.de/downloads-1/anleitungen-1/arotherm-plus-3/0020292278-01-2547045.pdf"
-    },
-    {
-      "title": "BWP Leitfaden Hydraulik (July 2016)",
-      "ref": "Schema 1, p. 6-7",
-      "url": "https://www.waermepumpe.de/uploads/media/BWP_LF_Hydraulik_final_web.pdf"
+      "title": "Vaillant UK: aroTHERM plus system schematics",
+      "ref": "30260-1011, p. 75-77",
+      "url": "https://professional.vaillant.co.uk/downloads/aproducts/renewables-1/arotherm-plus/arotherm-plus-1/quick-guides/all-schematics-wiring-notes-1799366-2626556.pdf",
+      "drawing": true
     },
     {
       "title": "wp-check360: Einkreis-Hydraulik",

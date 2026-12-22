@@ -1,5 +1,5 @@
 {
-  "status": "draft",
+  "status": "checked",
   "prevalence": "occasional",
   "upside": {
     "en": "It separates the pump flows and needs little space.",
@@ -32,8 +32,9 @@
   "sources": [
     {
       "title": "Wolf Planungsunterlage BWL-1",
-      "ref": "p. 16, 25-27",
-      "url": "https://www.heizungsdiscount24.de/pdf/Wolf-BWL-1-12-A-9145391_40_Planungsunterlage-Wolf-BWL-A.pdf"
+      "ref": "p. 16, 25-27 and configuration 13, p. 142",
+      "url": "https://www.heizungsdiscount24.de/pdf/Wolf-BWL-1-12-A-9145391_40_Planungsunterlage-Wolf-BWL-A.pdf",
+      "drawing": true
     },
     {
       "title": "HaustechnikDialog SHKwissen: Wärmepumpen-Puffer",

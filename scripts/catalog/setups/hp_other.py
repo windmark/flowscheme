@@ -99,102 +99,6 @@ def b_ground(e):
     return d
 
 
-@entry('hp-ground--direct-cooling--ufh--tank-3way', T('Passive cooling through the floor', 'Passive Kühlung über den Boden'),
-       T('Ground source heat pump with passive cooling', 'Sole-Wärmepumpe mit passiver Kühlung'),
-       T('In summer the cool ground cools the floor through a small heat exchanger. The compressor stays off.',
-         'Im Sommer kühlt das kühle Erdreich den Boden über einen kleinen Wärmetauscher. Der Verdichter bleibt aus.'),
-       'hp-ground', 'direct-cooling', ['ufh'], 'tank-3way',
-       ['brine', 'geothermal', 'Erdwärme', 'Sole', 'passive cooling', 'natural cooling', 'passive Kühlung', 'Natural Cooling', 'no-buffer'])
-def b_ground_cool(e):
-    d = new(e)
-    d.mode('heat', *HP_MODES['heat'])
-    d.mode('dhw', *HP_MODES['dhw'])
-    d.mode('cool', T('Passive cooling', 'Passive Kühlung'),
-           T('The ground cools the floor and the compressor stays off. Hot water stays possible, then the compressor runs.',
-             'Das Erdreich kühlt den Boden, der Verdichter bleibt aus. Warmwasser bleibt möglich, dann läuft der Verdichter.'))
-    gm, hc, am = ('heat', 'dhw'), ('heat', 'cool'), ('heat', 'dhw', 'cool')
-    box(d, 'ground', 0, 110, 140, 60, T('Ground loop', 'Erdsonde / Kollektor'), T('Borehole or collector', 'Bohrung oder Fläche'),
-        T('Pipes in the ground carry a frost-proof brine. The ground gives heat in winter and takes heat in summer.',
-          'Rohre im Erdreich führen frostfeste Sole. Das Erdreich gibt im Winter Wärme und nimmt sie im Sommer auf.'))
-    d.node('indoor', 'frame', 365, 80, label=T('Indoor unit', 'Inneneinheit'), w=355, h=120)
-    d.node('pb', 'pump', 170, 124, label=T('Brine pump', 'Solepumpe'),
-           expl=T('The brine pump moves the brine through the ground loop, also for cooling.',
-                  'Die Solepumpe bewegt die Sole durch den Erdkreis, auch beim Kühlen.'))
-    d.node('vbrine', 'valve_3way', 260, 124, label=T('Brine valve', 'Soleventil'),
-           expl=T('This 3-way valve sends the brine to the heat pump or to the cooling exchanger.',
-                  'Dieses 3-Wege-Ventil schickt die Sole zur Wärmepumpe oder zum Kühlwärmetauscher.'))
-    box(d, 'hp', 380, 100, 140, 80, T('Heat pump', 'Wärmepumpe'), T('Compressor inside', 'Verdichter innen'),
-        T('The heat pump lifts heat from the brine to heating temperature. It does not run for passive cooling.',
-          'Die Wärmepumpe hebt Wärme aus der Sole auf Heiztemperatur. Für die passive Kühlung läuft sie nicht.'))
-    d.node('jb', 'junction', 64, 49)
-    d.pipe('brine1', 'ground', 'r', 'pb', 'in', 'other', am, T('Brine comes up from the ground.', 'Sole kommt aus dem Erdreich.'),
-           markers=[d.marker(T('Brine safety group', 'Sole-Sicherheitsgruppe'),
-                             T('Expansion vessel, safety valve, pressure gauge and strainer protect the brine circuit.',
-                               'Ausdehnungsgefäß, Sicherheitsventil, Manometer und Schmutzfänger schützen den Solekreis.'), 0.5)])
-    d.pipe('brine2', 'pb', 'out', 'vbrine', 'ab', 'other', am)
-    d.pipe('brine3', 'vbrine', 'a', 'hp', 'l', 'other', gm, T('Brine to the heat pump.', 'Sole zur Wärmepumpe.'))
-    d.pipe('brine4', 'hp', 't', 'jb', 'r', 'other', gm, T('Cooled brine leaves the heat pump.', 'Abgekühlte Sole verlässt die Wärmepumpe.'),
-           points=[(450, 55)])
-    d.pipe('brine5', 'jb', 'b', 'ground', 't', 'other', am, T('The brine goes back into the ground.', 'Die Sole fließt zurück ins Erdreich.'))
-    d.node('hx', 'heat_exchanger', 220, 360, label=T('Cooling exchanger', 'Kühlwärmetauscher'),
-           expl=T('Cool brine takes heat from the floor water here. Brine and heating water never mix.',
-                  'Kühle Sole nimmt hier Wärme aus dem Bodenwasser auf. Sole und Heizwasser mischen sich nie.'))
-    d.pipe('coolbrine', 'vbrine', 'b', 'hx', 'a1', 'other', ['cool'], T('For cooling the brine goes to the exchanger.', 'Zum Kühlen fließt die Sole zum Wärmetauscher.'),
-           points=[(295, 220), (195, 220), (195, 380)])
-    d.pipe('coolbrineret', 'hx', 'a2', 'jb', 'l', 'other', ['cool'], T('The slightly warmer brine goes back to the ground.', 'Die etwas wärmere Sole fließt zurück ins Erdreich.'),
-           points=[(-30, 420), (-30, 55)])
-    part(d, 'pc0', 'pc0', 'pump', 540, 124, expl=T('PC0 moves heating water through the heat pump. Enough floor loops must stay open for its minimum flow.',
-                                                    'PC0 bewegt das Heizwasser durch die Wärmepumpe. Genug Bodenkreise müssen für den Mindestvolumenstrom offen bleiben.'))
-    part(d, 'vw1', 'vw1', 'valve_3way', 630, 124)
-    d.pipe('prim', 'hp', 'r', 'pc0', 'in', 'flow', gm, markers=[mk(d, 'safety_heat')])
-    d.pipe('prim2', 'pc0', 'out', 'vw1', 'ab', 'flow', gm)
-    d.node('vcool', 'valve_3way', 735, 124, label=T('VW cool', 'VW Kühlen'),
-           expl=T('This 3-way valve connects the floor to the heat pump or to the cooling circuit.',
-                  'Dieses 3-Wege-Ventil verbindet den Boden mit der Wärmepumpe oder dem Kühlkreis.'))
-    em = emitter(d, 'ufh', 870, 112)
-    d.pipe('hflow', 'vw1', 'a', 'vcool', 'ab', 'flow', ['heat'])
-    d.pipe('floorflow', 'vcool', 'a', em, 'in', 'flow', hc,
-           T('Warm water in winter, cool water in summer.', 'Im Winter warmes Wasser, im Sommer kühles Wasser.'),
-           markers=[d.marker(T('Humidity switch and flow sensor', 'Feuchteschalter und Vorlauffühler'),
-                             T('They stop cooling before water condenses on pipes or floor. A room sensor helps with control.',
-                               'Sie stoppen die Kühlung, bevor sich Wasser an Rohren oder Boden niederschlägt. Ein Raumfühler hilft beim Regeln.'), 0.25), mk(d, 'limiter_direct', 0.8)])
-    d.node('jsp', 'junction', 934, 294)
-    back = ret_backbone(d, gen=('hp', 'b'), modes_all=gm, jret_x=444, jv_x=834)
-    d.pipe('floorret', em, 'out', 'jsp', 't', 'return', hc,
-           T('Water from the floor loops. Actuators must stay open for cooling.', 'Wasser aus den Bodenkreisen. Die Stellantriebe müssen beim Kühlen offen bleiben.'))
-    d.pipe('hret', 'jsp', 'l', *back, 'return', ['heat'])
-    d.node('jby', 'junction', 509, 454)
-    d.pipe('coolret', 'jsp', 'b', 'jby', 'r', 'return', ['cool'], T('For cooling the floor water takes this way.', 'Zum Kühlen nimmt das Bodenwasser diesen Weg.'),
-           points=[(940, 460)])
-    d.pipe('coolhx', 'jby', 'l', 'hx', 'b2', 'return', ['cool'], T('Floor water flows into the cooling exchanger.', 'Das Bodenwasser fließt in den Kühlwärmetauscher.'),
-           points=[(360, 460), (360, 420)])
-    part(d, 'mixer', 'mixer', 'mixing_valve', 480, 364, label=T('Cooling mixer', 'Kühlmischer'),
-         expl=T('The mixer blends cooled water with floor return water. So the floor never gets too cold.',
-                'Der Mischer mischt gekühltes Wasser mit Rücklaufwasser. So wird der Boden nie zu kalt.'))
-    d.node('pcool', 'pump', 590, 364, label=T('Cool pump', 'Kühlpumpe'),
-           expl=T('This pump moves the floor water during cooling. It draws from the mixer.',
-                  'Diese Pumpe bewegt beim Kühlen das Bodenwasser. Sie saugt aus dem Mischer.'))
-    d.pipe('coolcold', 'hx', 'b1', 'mixer', 'hot', 'flow', ['cool'], T('Cooled water leaves the exchanger.', 'Gekühltes Wasser verlässt den Wärmetauscher.'),
-           markers=[d.marker(T('Frost thermostat', 'Frostschutzthermostat'),
-                             T('Stops cooling if the water at the exchanger gets close to freezing.',
-                               'Stoppt die Kühlung, wenn das Wasser am Wärmetauscher dem Gefrierpunkt nahe kommt.'), 0.3)])
-    d.pipe('coolby', 'jby', 't', 'mixer', 'cold', 'return', ['cool'], T('Bypass with warmer return water.', 'Bypass mit wärmerem Rücklaufwasser.'))
-    d.pipe('coolmix', 'mixer', 'mix', 'pcool', 'in', 'flow', ['cool'])
-    d.pipe('coolflow', 'pcool', 'out', 'vcool', 'b', 'flow', ['cool'], T('Cool water to the floor.', 'Kühles Wasser zum Boden.'), points=[(770, 380)])
-    dhw_tank(d, x=730, y=500, charge_from=('vw1', 'b'), charge_pts=[(665, 544)], ret_to=('jret', 'b'), ret_pts=[(450, 568)])
-    d.step(T('In winter the brine takes heat from the ground. The heat pump lifts it to heating temperature.',
-             'Im Winter nimmt die Sole Wärme aus dem Erdreich auf. Die Wärmepumpe hebt sie auf Heiztemperatur.'), ['ground', 'pb', 'vbrine', 'hp'], 'heat')
-    d.step(T('PC0 pumps warm water through both valves into the floor.', 'PC0 pumpt warmes Wasser durch beide Ventile in den Boden.'), ['pc0', 'vw1', 'vcool', em], 'heat')
-    d.step(T('For hot water VW1 switches to the tank coil.', 'Für Warmwasser schaltet VW1 auf die Speicherwendel um.'), ['vw1', 'tank'], 'dhw')
-    d.step(T('In summer the brine flows through the cooling exchanger. The compressor stays off.',
-             'Im Sommer fließt die Sole durch den Kühlwärmetauscher. Der Verdichter bleibt aus.'), ['vbrine', 'coolbrine', 'hx', 'coolbrineret'], 'cool')
-    d.step(T('A small pump moves floor water through the other side. The floor passes room heat to the ground.',
-             'Eine kleine Pumpe bewegt Bodenwasser durch die andere Seite. Der Boden gibt Raumwärme ans Erdreich ab.'), ['pcool', 'mixer', 'vcool', em, 'hx'], 'cool')
-    d.step(T('A humidity switch stops cooling before condensation forms.', 'Ein Feuchteschalter stoppt die Kühlung, bevor Kondenswasser entsteht.'),
-           ['floorflow', em], 'cool')
-    return d
-
-
 @entry('hp-exhaust--direct--ufh--tank-3way', T('Exhaust air, built-in tank', 'Abluft, Speicher eingebaut'),
        T('Exhaust air heat pump with built-in hot water tank', 'Abluftwärmepumpe mit eingebautem Warmwasserspeicher'),
        T('One indoor cabinet ventilates the house and takes heat from the used air. Tank and switching valve are built in.',
@@ -243,4 +147,91 @@ def b_exhaust(e):
     d.step(T('For hot water the built-in valve switches to the built-in tank.', 'Für Warmwasser schaltet das eingebaute Ventil auf den eingebauten Speicher.'),
            ['vw1', 'tank'], 'dhw')
     d.step(T('The electric heater helps when the air holds too little heat.', 'Der Heizstab hilft, wenn die Luft zu wenig Wärme liefert.'), ['heater'], 'heat')
+    return d
+
+
+@entry('hp-ground--buffer-cooling--ufh--tank-3way', T('Buffer and passive cooling', 'Puffer und passive Kühlung'),
+       T('Ground source heat pump with buffer and passive cooling', 'Sole-Wärmepumpe mit Puffer und passiver Kühlung'),
+       T('In summer the cool ground cools the floor through a small heat exchanger. The compressor is only needed for hot water.',
+         'Im Sommer kühlt das kühle Erdreich den Boden über einen kleinen Wärmetauscher. Der Verdichter läuft nur für Warmwasser.'),
+       'hp-ground', 'buffer-cooling', ['ufh'], 'tank-3way',
+       ['brine', 'geothermal', 'Erdwärme', 'Sole', 'passive cooling', 'natural cooling', 'passive Kühlung', 'natürliche Kühlung', 'parallel buffer', 'Parallelpuffer'])
+def b_ground_cool(e):
+    d = new(e)
+    d.mode('heat', *HP_MODES['heat'])
+    d.mode('dhw', T('Hot water', 'Warmwasser'), T('The heat pump heats the hot-water tank. The floor keeps running from the buffer.',
+                                                   'Die Wärmepumpe lädt den Warmwasserspeicher. Der Boden läuft weiter über den Puffer.'))
+    d.mode('cool', T('Passive cooling', 'Passive Kühlung'),
+           T('The ground cools the floor and the compressor is off. The heat pump can still make hot water, because the brine has two paths.',
+             'Das Erdreich kühlt den Boden, der Verdichter ist aus. Die Wärmepumpe kann trotzdem Warmwasser bereiten, weil die Sole zwei Wege hat.'))
+    gm, hc = ('heat', 'dhw'), ('heat', 'dhw', 'cool')
+    box(d, 'ground', 0, 110, 140, 60, T('Ground loop', 'Erdsonde / Kollektor'), T('Borehole or collector', 'Bohrung oder Fläche'),
+        T('Pipes in the ground carry a frost-proof brine. The ground gives heat in winter and takes heat in summer.',
+          'Rohre im Erdreich führen frostfeste Sole. Das Erdreich gibt im Winter Wärme und nimmt sie im Sommer auf.'))
+    d.node('jbs', 'junction', 184, 134)
+    d.node('pb', 'pump', 230, 124, label=T('Brine pump', 'Solepumpe'),
+           expl=T('The brine pump feeds the heat pump. It rests during cooling.', 'Die Solepumpe versorgt die Wärmepumpe. Beim Kühlen steht sie.'))
+    box(d, 'hp', 350, 100, 140, 80, T('Heat pump', 'Wärmepumpe'), T('Compressor inside', 'Verdichter innen'),
+        T('The heat pump lifts heat from the brine to heating temperature. It does not run for passive cooling.',
+          'Die Wärmepumpe hebt Wärme aus der Sole auf Heiztemperatur. Für die passive Kühlung läuft sie nicht.'))
+    d.node('jb', 'junction', 64, 49)
+    d.pipe('brine1', 'ground', 'r', 'jbs', 'l', 'other', hc, T('Brine comes up from the ground.', 'Sole kommt aus dem Erdreich.'),
+           markers=[d.marker(T('Brine safety group', 'Sole-Sicherheitsgruppe'),
+                             T('Expansion vessel, safety valve, pressure gauge and strainer protect the brine circuit.',
+                               'Ausdehnungsgefäß, Sicherheitsventil, Manometer und Schmutzfänger schützen den Solekreis.'), 0.5)])
+    d.pipe('brine2', 'jbs', 'r', 'pb', 'in', 'other', gm)
+    d.pipe('brine3', 'pb', 'out', 'hp', 'l', 'other', gm, T('Brine to the heat pump.', 'Sole zur Wärmepumpe.'), markers=[mk(d, 'check')])
+    d.pipe('brine4', 'hp', 't', 'jb', 'r', 'other', gm, T('Cooled brine leaves the heat pump.', 'Abgekühlte Sole verlässt die Wärmepumpe.'), points=[(420, 55)])
+    d.pipe('brine5', 'jb', 'b', 'ground', 't', 'other', hc, T('The brine goes back into the ground.', 'Die Sole fließt zurück ins Erdreich.'))
+    d.node('pcool', 'pump', 220, 380, label=T('Cooling pump', 'Kühlpumpe'),
+           expl=T('This pump sends the brine to the cooling exchanger. It runs only for cooling.', 'Diese Pumpe schickt die Sole zum Kühlwärmetauscher. Sie läuft nur beim Kühlen.'))
+    d.node('hx', 'heat_exchanger', 340, 376, label=T('Cooling exchanger', 'Kühlwärmetauscher'),
+           expl=T('Cool brine takes heat from the floor water here. Brine and heating water never mix.',
+                  'Kühle Sole nimmt hier Wärme aus dem Bodenwasser auf. Sole und Heizwasser mischen sich nie.'))
+    d.pipe('coolbrine', 'jbs', 'b', 'pcool', 'in', 'other', ['cool'], T('For cooling the brine takes its own path past the heat pump.', 'Zum Kühlen nimmt die Sole einen eigenen Weg an der Wärmepumpe vorbei.'),
+           points=[(190, 396)])
+    d.pipe('coolbrine2', 'pcool', 'out', 'hx', 'a1', 'other', ['cool'])
+    d.pipe('coolbrineret', 'hx', 'a2', 'jb', 'l', 'other', ['cool'], T('The slightly warmer brine goes back to the ground.', 'Die etwas wärmere Sole fließt zurück ins Erdreich.'),
+           points=[(320, 436), (320, 470), (-30, 470), (-30, 55)], markers=[mk(d, 'check', 0.35)])
+    part(d, 'pc0', 'pc0', 'pump', 520, 124, expl=T('PC0 moves heating water through the heat pump into the buffer or the tank coil.',
+                                                    'PC0 bewegt das Heizwasser durch die Wärmepumpe in den Puffer oder in die Speicherwendel.'))
+    part(d, 'vw1', 'vw1', 'valve_3way', 610, 124)
+    d.pipe('prim', 'hp', 'r', 'pc0', 'in', 'flow', gm, markers=[mk(d, 'safety_heat')])
+    d.pipe('prim2', 'pc0', 'out', 'vw1', 'ab', 'flow', gm)
+    part(d, 'buffer_parallel', 'buffer', 'buffer_tank', 730, 116)
+    d.pipe('charge1', 'vw1', 'a', 'buffer', 'l1', 'flow', ['heat'])
+    back = ret_backbone(d, gen=('hp', 'b'), modes_all=gm, jret_x=484, jv_x=564)
+    d.pipe('charge2', 'buffer', 'l2', *back, 'return', ['heat'])
+    d.node('vcool', 'valve_3way', 850, 124, label=T('VW cool', 'VW Kühlen'),
+           expl=T('This 3-way valve feeds the floor from the buffer in winter and from the cooling exchanger in summer.',
+                  'Dieses 3-Wege-Ventil versorgt den Boden im Winter aus dem Puffer und im Sommer aus dem Kühlwärmetauscher.'))
+    part(d, 'mixer', 'mixer', 'mixing_valve', 960, 124, expl=T('The mixing valve blends in return water. It keeps the floor from getting too warm or too cold.',
+                                                               'Der Mischer mischt Rücklaufwasser bei. So wird der Boden weder zu warm noch zu kalt.'))
+    part(d, 'pc1', 'pc1', 'pump', 1070, 124, expl=T('PC1 pumps the water through the floor, in winter and in summer.', 'PC1 pumpt das Wasser durch den Boden, im Winter und im Sommer.'))
+    em = emitter(d, 'ufh', 1240, 112)
+    d.pipe('sec1', 'buffer', 'r1', 'vcool', 'ab', 'flow', gm)
+    d.pipe('sec2', 'vcool', 'a', 'mixer', 'hot', 'flow', hc)
+    d.pipe('sec3', 'mixer', 'mix', 'pc1', 'in', 'flow', hc)
+    d.pipe('floorflow', 'pc1', 'out', em, 'in', 'flow', hc, T('Warm water in winter, cool water in summer.', 'Im Winter warmes Wasser, im Sommer kühles Wasser.'),
+           markers=[d.marker(T('Humidity sensor', 'Feuchtefühler'),
+                             T('It stops the cooling before water condenses on pipes or floor.', 'Er stoppt die Kühlung, bevor sich Wasser an Rohren oder Boden niederschlägt.'), 0.3),
+                    mk(d, 'limiter', 0.7)])
+    d.node('jby', 'junction', 989, 206)
+    d.node('jsp', 'junction', 914, 206)
+    d.pipe('floorret', em, 'out', 'jby', 'r', 'return', hc, T('Water from the floor loops. The room valves must stay open for cooling.', 'Wasser aus den Bodenkreisen. Die Raumventile müssen beim Kühlen offen bleiben.'))
+    d.pipe('bypass', 'jby', 't', 'mixer', 'cold', 'return', hc, T('Return water for the mixing valve.', 'Rücklaufwasser für den Mischer.'))
+    d.pipe('secret', 'jby', 'l', 'jsp', 'r', 'return', hc)
+    d.pipe('secret2', 'jsp', 'l', 'buffer', 'r2', 'return', gm)
+    d.pipe('coolret', 'jsp', 'b', 'hx', 'b2', 'return', ['cool'], T('For cooling the floor water flows to the cooling exchanger.', 'Zum Kühlen fließt das Bodenwasser zum Kühlwärmetauscher.'), points=[(920, 436)])
+    d.pipe('coolflow', 'hx', 'b1', 'vcool', 'b', 'flow', ['cool'], T('Cooled water to the floor.', 'Gekühltes Wasser zum Boden.'), points=[(885, 396)])
+    dhw_tank(d, x=680, y=500, charge_from=('vw1', 'b'), charge_pts=[(645, 544)], ret_to=('jret', 'b'), ret_pts=[(490, 568)])
+    d.step(T('In winter the brine takes heat from the ground. The heat pump lifts it to heating temperature.',
+             'Im Winter nimmt die Sole Wärme aus dem Erdreich auf. Die Wärmepumpe hebt sie auf Heiztemperatur.'), ['ground', 'jbs', 'pb', 'hp'], 'heat')
+    d.step(T('PC0 loads the buffer. PC1 takes the warm water into the floor.', 'PC0 lädt den Puffer. PC1 holt das warme Wasser in den Boden.'), ['pc0', 'buffer', 'vcool', 'mixer', 'pc1', em], 'heat')
+    d.step(T('For hot water VW1 switches to the tank coil.', 'Für Warmwasser schaltet VW1 auf die Speicherwendel um.'), ['vw1', 'tank'], 'dhw')
+    d.step(T('In summer the cooling pump sends the brine through the cooling exchanger. The compressor stays off.',
+             'Im Sommer schickt die Kühlpumpe die Sole durch den Kühlwärmetauscher. Der Verdichter bleibt aus.'), ['ground', 'jbs', 'pcool', 'hx', 'coolbrineret'], 'cool')
+    d.step(T('The valve VW cool switches over. PC1 moves cool water through the floor, which passes room heat to the ground.',
+             'Das Ventil VW Kühlen schaltet um. PC1 bewegt kühles Wasser durch den Boden, der die Raumwärme ans Erdreich abgibt.'), ['vcool', 'mixer', 'pc1', em, 'hx'], 'cool')
+    d.step(T('A humidity sensor stops cooling before condensation forms.', 'Ein Feuchtefühler stoppt die Kühlung, bevor Kondenswasser entsteht.'), ['floorflow', em], 'cool')
     return d

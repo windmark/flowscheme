@@ -66,8 +66,8 @@
           "de": "Pumpe"
         },
         "explanation": {
-          "en": "The boiler pump moves the heating water out of the boiler. In wall-hung boilers it is built in.",
-          "de": "Die Kesselpumpe fördert das Heizwasser aus dem Kessel. In Wandkesseln ist sie eingebaut."
+          "en": "The boiler pump keeps the heating water moving. In wall-hung boilers it is built in, usually on the return side.",
+          "de": "Die Kesselpumpe hält das Heizwasser in Bewegung. In Wandkesseln ist sie eingebaut, meist im Rücklauf."
         }
       }
     },
@@ -180,7 +180,7 @@
     {
       "id": "radiators",
       "position": {
-        "x": 720,
+        "x": 760,
         "y": 112
       },
       "data": {
@@ -254,7 +254,7 @@
     {
       "id": "ufh",
       "position": {
-        "x": 795,
+        "x": 835,
         "y": -48
       },
       "data": {
@@ -535,8 +535,21 @@
         "markers": [
           {
             "id": "m3",
-            "t": 0.5,
+            "t": 0.25,
             "label": "3",
+            "name": {
+              "en": "Check valve",
+              "de": "Rückschlagventil"
+            },
+            "explanation": {
+              "en": "The check valve lets water flow in one direction only. It stops water flowing backwards through an idle branch.",
+              "de": "Das Rückschlagventil lässt Wasser nur in eine Richtung fließen. Es verhindert, dass Wasser rückwärts durch einen stillstehenden Zweig fließt."
+            }
+          },
+          {
+            "id": "m4",
+            "t": 0.75,
+            "label": "4",
             "name": {
               "en": "Thermostatic valves",
               "de": "Thermostatventile"
@@ -562,7 +575,7 @@
         ],
         "points": [
           [
-            790.0,
+            830.0,
             300.0
           ]
         ],
@@ -646,9 +659,22 @@
         "points": [],
         "markers": [
           {
-            "id": "m4",
-            "t": 0.5,
-            "label": "4",
+            "id": "m5",
+            "t": 0.25,
+            "label": "5",
+            "name": {
+              "en": "Check valve",
+              "de": "Rückschlagventil"
+            },
+            "explanation": {
+              "en": "The check valve lets water flow in one direction only. It stops water flowing backwards through an idle branch.",
+              "de": "Das Rückschlagventil lässt Wasser nur in eine Richtung fließen. Es verhindert, dass Wasser rückwärts durch einen stillstehenden Zweig fließt."
+            }
+          },
+          {
+            "id": "m6",
+            "t": 0.75,
+            "label": "6",
             "name": {
               "en": "Floor temperature limiter",
               "de": "Temperaturwächter Fußboden"
@@ -674,7 +700,7 @@
         ],
         "points": [
           [
-            865.0,
+            905.0,
             40.0
           ]
         ],
@@ -755,9 +781,9 @@
         "points": [],
         "markers": [
           {
-            "id": "m5",
+            "id": "m7",
             "t": 0.5,
-            "label": "5",
+            "label": "7",
             "name": {
               "en": "Safety group",
               "de": "Sicherheitsgruppe"

@@ -4,9 +4,15 @@ This collection holds heating setups that installers really build in German one 
 
 ## Rules for a setup
 
-1. Add a setup only if a published document shows that the industry builds it. A manufacturer scheme or an association guide is best.
+1. Add a setup only if a published drawing shows this piping. A manufacturer scheme or an association guide is best. An article without a drawing is not enough.
 2. Never invent a source. If no source exists, do not add the setup.
-3. Mark every new or changed guide as `draft`. Only a person with the right knowledge sets `verified`.
+3. Set the right status. Only a person with the right knowledge sets `verified`.
+
+| Status | Meaning |
+|---|---|
+| `draft` | No opened drawing shows the complete piping. |
+| `checked` | The diagram matches a drawing that someone opened. That source has `"drawing": true`. |
+| `verified` | A person with the right knowledge checked it. |
 
 ## Files
 

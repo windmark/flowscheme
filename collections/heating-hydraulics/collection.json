@@ -26,16 +26,16 @@
       "values": {
         "direct": { "en": "No buffer", "de": "Ohne Puffer", "icon": "direct" },
         "direct-overflow": { "en": "No buffer, overflow valve", "de": "Ohne Puffer, Überströmventil", "icon": "overflow" },
-        "direct-cooling": { "en": "No buffer, passive cooling", "de": "Ohne Puffer, passive Kühlung", "icon": "cooling" },
         "heat-exchanger": { "en": "Glycol circuit with heat exchanger", "de": "Glykolkreis mit Wärmetauscher", "icon": "exchanger" },
         "buffer-series-return": { "en": "Series buffer in the return", "de": "Reihenpuffer im Rücklauf", "icon": "series-return" },
         "buffer-series-flow": { "en": "Series buffer in the flow", "de": "Reihenpuffer im Vorlauf", "icon": "series-flow" },
         "buffer-2pipe": { "en": "2-pipe buffer", "de": "2-Rohr-Puffer", "icon": "two-pipe" },
         "buffer-parallel": { "en": "Parallel buffer", "de": "Parallelpuffer", "icon": "parallel" },
+        "buffer-cooling": { "en": "Parallel buffer, passive cooling", "de": "Parallelpuffer, passive Kühlung", "icon": "cooling" },
         "separator": { "en": "Hydraulic separator", "de": "Hydraulische Weiche", "icon": "separator" },
         "mixer": { "en": "Mixing valve, no buffer", "de": "Mischer, ohne Puffer", "icon": "mixer" },
         "combi-tank": { "en": "Combi tank", "de": "Kombispeicher", "icon": "combi" },
-        "boiler-series": { "en": "Boiler in series", "de": "Kessel in Reihe", "icon": "boiler-series" },
+        "two-sources": { "en": "Both on the same pipes", "de": "Beide an denselben Rohren", "icon": "two-sources" },
         "indirect": { "en": "Substation", "de": "Übergabestation", "icon": "exchanger" }
       },
       "slot": "middle"
@@ -60,9 +60,7 @@
         "combi-tank": { "en": "In the combi tank", "de": "Im Kombispeicher", "icon": "in-tank" },
         "combi-tank-solar": { "en": "In the combi tank, with solar", "de": "Im Kombispeicher, mit Solar", "icon": "in-tank-solar" },
         "instant": { "en": "Instant hot water", "de": "Durchlauferhitzung", "icon": "instant" },
-        "fresh-water-station": { "en": "Fresh-water station", "de": "Frischwasserstation", "icon": "from-tank" },
-        "dhw-heat-pump": { "en": "Hot-water heat pump", "de": "Warmwasser-Wärmepumpe", "icon": "own-heat-pump" },
-        "electric": { "en": "Electric water heaters", "de": "Elektrische Durchlauferhitzer", "icon": "electric" }
+        "fresh-water-station": { "en": "Fresh-water station", "de": "Frischwasserstation", "icon": "from-tank" }
       },
       "slot": "bottom"
     }

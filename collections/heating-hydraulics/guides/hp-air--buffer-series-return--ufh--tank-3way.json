@@ -1,5 +1,5 @@
 {
-  "status": "draft",
+  "status": "checked",
   "prevalence": "occasional",
   "upside": {
     "en": "Extra water for defrost and fewer starts, with one pump.",
@@ -31,14 +31,21 @@
   ],
   "sources": [
     {
-      "title": "DUH Factsheet 7: heat pumps with buffer, solar, heat recovery",
-      "ref": "Abb. 3",
-      "url": "https://www.duh.de/fileadmin/user_upload/download/Projektinformation/Energieeffizienz/W%C3%A4rmepumpen/Factsheet_7_Ratgeber_f%C3%BCr_W%C3%A4rmepumpen_Kopplung_mit_Pufferspeicher_Solarthermie_W%C3%A4rmer%C3%BCckgewinnung.pdf"
+      "title": "Vaillant aroTHERM plus system installation manual",
+      "ref": "scheme 0020283760, p. 6",
+      "url": "https://kontakt.vaillant.de/downloads-1/anleitungen-1/arotherm-plus-3/0020292278-01-2547045.pdf",
+      "drawing": true
     },
     {
       "title": "BWP Leitfaden Hydraulik (July 2016)",
       "ref": "Schema 2, p. 8-9",
-      "url": "https://www.waermepumpe.de/uploads/media/BWP_LF_Hydraulik_final_web.pdf"
+      "url": "https://www.waermepumpe.de/uploads/media/BWP_LF_Hydraulik_final_web.pdf",
+      "drawing": true
+    },
+    {
+      "title": "DUH Factsheet 7: heat pumps with buffer, solar, heat recovery",
+      "ref": "Abb. 3",
+      "url": "https://www.duh.de/fileadmin/user_upload/download/Projektinformation/Energieeffizienz/W%C3%A4rmepumpen/Factsheet_7_Ratgeber_f%C3%BCr_W%C3%A4rmepumpen_Kopplung_mit_Pufferspeicher_Solarthermie_W%C3%A4rmer%C3%BCckgewinnung.pdf"
     },
     {
       "title": "Wolf planning information, monoblock heat pump FHA",

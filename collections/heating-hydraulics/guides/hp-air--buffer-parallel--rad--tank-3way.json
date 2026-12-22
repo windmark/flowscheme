@@ -1,5 +1,5 @@
 {
-  "status": "draft",
+  "status": "checked",
   "prevalence": "common",
   "upside": {
     "en": "Heat pump and radiators each get their own reliable flow.",
@@ -33,7 +33,8 @@
     {
       "title": "BWP Leitfaden Hydraulik (July 2016)",
       "ref": "Schema 3, p. 10-11",
-      "url": "https://www.diekaelte.de/sites/default/files/ulmer/file_725238.pdf"
+      "url": "https://www.waermepumpe.de/uploads/media/BWP_LF_Hydraulik_final_web.pdf",
+      "drawing": true
     },
     {
       "title": "Viessmann Anlagenschema Vitocal 200-S/200-A",
