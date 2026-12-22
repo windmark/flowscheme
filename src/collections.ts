@@ -6,6 +6,8 @@ const TextSchema = z.object({ en: z.string().optional(), de: z.string().optional
 const Meta = z.object({
   title: TextSchema,
   description: TextSchema.default({}),
+  /** Id of the entry that Explore shows first. */
+  start: z.string().optional(),
   facets: z
     .array(
       z.object({
@@ -13,6 +15,8 @@ const Meta = z.object({
         label: TextSchema,
         /** Place of this facet in the small picture of an entry. */
         slot: z.enum(['left', 'middle', 'right', 'bottom']).optional(),
+        /** Ids of the parts that belong to this place. A tap on one offers to change the place. */
+        parts: z.array(z.string()).default([]),
         values: z.record(z.string(), TextSchema.extend({ icon: z.string().optional() })),
       }),
     )
@@ -88,7 +92,7 @@ export function loadDiagram(c: Collection, e: Entry): Promise<Diagram> {
   return p
 }
 
-const values = (e: Entry, key: string) => {
+export const values = (e: Entry, key: string) => {
   const v = e[key]
   return Array.isArray(v) ? v.map(String) : v === undefined ? [] : [String(v)]
 }
