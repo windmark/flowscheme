@@ -188,6 +188,34 @@
       }
     },
     {
+      "id": "jv2",
+      "position": {
+        "x": 194,
+        "y": 424
+      },
+      "data": {
+        "symbol": "junction"
+      }
+    },
+    {
+      "id": "vessel2",
+      "position": {
+        "x": 140,
+        "y": 460
+      },
+      "data": {
+        "symbol": "expansion_vessel",
+        "label": {
+          "en": "Expansion vessel",
+          "de": "Ausdehnungsgefäß"
+        },
+        "explanation": {
+          "en": "The boiler has its own expansion vessel. Wall-hung boilers often have it built in.",
+          "de": "Der Kessel hat ein eigenes Ausdehnungsgefäß. Bei Wandgeräten ist es oft eingebaut."
+        }
+      }
+    },
+    {
       "id": "jh",
       "position": {
         "x": 574,
@@ -556,11 +584,44 @@
       }
     },
     {
+      "id": "exp2",
+      "source": "vessel2",
+      "sourceHandle": "p",
+      "target": "jv2",
+      "targetHandle": "b",
+      "data": {
+        "kind": "other",
+        "modes": [],
+        "points": [],
+        "markers": []
+      }
+    },
+    {
+      "id": "bret2",
+      "source": "jv2",
+      "sourceHandle": "l",
+      "target": "boiler",
+      "targetHandle": "b",
+      "data": {
+        "kind": "return",
+        "modes": [
+          "boiler-on"
+        ],
+        "points": [
+          [
+            70,
+            430
+          ]
+        ],
+        "markers": []
+      }
+    },
+    {
       "id": "bret",
       "source": "buffer",
       "sourceHandle": "l3",
-      "target": "boiler",
-      "targetHandle": "b",
+      "target": "jv2",
+      "targetHandle": "r",
       "data": {
         "kind": "return",
         "modes": [
@@ -573,10 +634,6 @@
           ],
           [
             370,
-            430
-          ],
-          [
-            70,
             430
           ]
         ],

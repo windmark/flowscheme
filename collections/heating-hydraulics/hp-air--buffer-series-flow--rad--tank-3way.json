@@ -379,7 +379,36 @@
       "source": "vw1",
       "sourceHandle": "a",
       "target": "buffer",
-      "targetHandle": "l1",
+      "targetHandle": "l2",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "heat",
+          "defrost"
+        ],
+        "points": [
+          [
+            520,
+            140.0
+          ],
+          [
+            520,
+            212.0
+          ]
+        ],
+        "markers": [],
+        "explanation": {
+          "en": "Warm heating water enters the buffer low on the side.",
+          "de": "Warmes Heizwasser tritt unten seitlich in den Puffer ein."
+        }
+      }
+    },
+    {
+      "id": "hflow2",
+      "source": "buffer",
+      "sourceHandle": "r1",
+      "target": "jf",
+      "targetHandle": "l",
       "data": {
         "kind": "flow",
         "modes": [
@@ -389,37 +418,8 @@
         "points": [],
         "markers": [],
         "explanation": {
-          "en": "Warm heating water enters the buffer at the top.",
-          "de": "Warmes Heizwasser tritt oben in den Puffer ein."
-        }
-      }
-    },
-    {
-      "id": "hflow2",
-      "source": "buffer",
-      "sourceHandle": "r2",
-      "target": "jf",
-      "targetHandle": "l",
-      "data": {
-        "kind": "flow",
-        "modes": [
-          "heat",
-          "defrost"
-        ],
-        "points": [
-          [
-            640,
-            212.0
-          ],
-          [
-            640,
-            140.0
-          ]
-        ],
-        "markers": [],
-        "explanation": {
-          "en": "The water leaves the buffer at the bottom.",
-          "de": "Das Wasser verlässt den Puffer unten."
+          "en": "The water leaves the buffer at the top, where it is warmest.",
+          "de": "Das Wasser verlässt den Puffer oben, wo es am wärmsten ist."
         }
       }
     },

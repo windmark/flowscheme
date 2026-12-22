@@ -1,5 +1,5 @@
 {
-  "status": "draft",
+  "status": "checked",
   "prevalence": "common",
   "upside": {
     "en": "Heating and tank each have their own pump, sized separately.",
@@ -30,6 +30,12 @@
     }
   ],
   "sources": [
+    {
+      "title": "Viessmann Anlagenschema",
+      "ref": "4605370_1704_07, p. 2",
+      "url": "https://www.loebbeshop.de/media/Uploaded/static/pdf/viessmann/schemen/4605370_1704_07.pdf",
+      "drawing": true
+    },
     {
       "title": "Viessmann scheme: gas wall boiler up to 35 kW",
       "ref": "4802080_01_1804",

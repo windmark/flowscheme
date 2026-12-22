@@ -1,0 +1,36 @@
+{
+  "status": "checked",
+  "prevalence": "occasional",
+  "upside": {
+    "en": "The boiler only adds the heat that is missing. The heat pump runs undisturbed.",
+    "de": "Der Kessel liefert nur die fehlende Wärme. Die Wärmepumpe läuft ungestört."
+  },
+  "downside": {
+    "en": "Many parts: two heat generators, a buffer, an extra valve and several pumps.",
+    "de": "Viele Teile: zwei Wärmeerzeuger, ein Puffer, ein zusätzliches Ventil und mehrere Pumpen."
+  },
+  "fitsWhen": [
+    {
+      "en": "A working gas or oil boiler stays and a heat pump is added.",
+      "de": "Ein funktionierender Gas- oder Ölkessel bleibt und eine Wärmepumpe kommt dazu."
+    },
+    {
+      "en": "Some radiators need high temperatures on very cold days.",
+      "de": "Einige Heizkörper brauchen an sehr kalten Tagen hohe Temperaturen."
+    }
+  ],
+  "avoidWhen": [
+    {
+      "en": "The heat pump alone can heat the house.",
+      "de": "Die Wärmepumpe kann das Haus allein heizen."
+    }
+  ],
+  "sources": [
+    {
+      "title": "BWP Leitfaden Hydraulik (July 2016)",
+      "ref": "Schema 5, p. 14-15",
+      "url": "https://www.waermepumpe.de/uploads/media/BWP_LF_Hydraulik_final_web.pdf",
+      "drawing": true
+    }
+  ]
+}

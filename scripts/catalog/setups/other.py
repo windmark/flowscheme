@@ -25,7 +25,10 @@ def b_biomass(e):
          expl=T('German law asks for at least 55 litres per kW for log boilers and often 20 for pellet boilers. Pellet boilers that burn clean at their lowest output are exempt. The buffer gives the stored heat to the house over hours.',
                 'Vorgeschrieben sind mindestens 55 Liter pro kW für Scheitholzkessel und oft 20 für Pelletkessel. Pelletkessel, die auch bei kleinster Leistung sauber brennen, sind ausgenommen. Der Puffer gibt die gespeicherte Wärme über Stunden an das Haus ab.'))
     d.node('jrr', 'junction', 264, 206)
-    d.pipe('bflow', 'boiler', 'r', 'pk', 'in', 'flow', bm, markers=[mk(d, 'safety_heat', 0.5)])
+    d.pipe('bflow', 'boiler', 'r', 'pk', 'in', 'flow', bm, markers=[mk(d, 'safety_heat', 0.25),
+           d.marker(T('Thermal discharge safety (log boilers)', 'Thermische Ablaufsicherung (Scheitholzkessel)'),
+                    T('Log boilers need it. If the boiler overheats, cold mains water cools it. Pellet boilers often do without.',
+                      'Scheitholzkessel brauchen sie. Überhitzt der Kessel, kühlt ihn kaltes Leitungswasser. Pelletkessel kommen oft ohne aus.'), 0.75)])
     d.pipe('bflow2', 'pk', 'out', 'jf', 'l', 'flow', bm)
     d.pipe('bflow3', 'jf', 'r', 'buffer', 'l1', 'flow', bm)
     d.pipe('bret', 'buffer', 'l2', 'jrr', 'r', 'return', bm)
@@ -91,16 +94,17 @@ def b_district(e):
     d.pipe('nflow', 'network', 'r', 'hx', 'l', 'flow', dm, T('Network supply.', 'Netzvorlauf.'),
            markers=[d.marker(T('Shut-off and strainer', 'Absperrung und Schmutzfänger'),
                              T('Shut-off valves and a strainer at the house entry. They belong to the utility.',
-                               'Absperrarmaturen und Schmutzfänger am Hauseintritt. Sie gehören dem Versorger.'), 0.2),
-                    d.marker(T('Differential pressure controller', 'Differenzdruckregler'),
-                             T('Keeps the pressure difference across the station constant, whatever the network pressure does.',
-                               'Hält den Differenzdruck über der Station konstant, egal wie sich der Netzdruck ändert.'), 0.5),
-                    d.marker(T('Control valve and heat meter', 'Regelventil und Wärmezähler'),
-                             T('The motorised control valve sets how much network water flows, based on the outdoor temperature. A safety temperature limiter closes it if the house water gets too hot. The heat meter measures the heat for the bill.',
-                               'Das motorische Regelventil bestimmt je nach Außentemperatur, wie viel Netzwasser fließt. Ein Sicherheitstemperaturbegrenzer schließt es, wenn das Hauswasser zu heiß wird. Der Wärmezähler misst die Wärme für die Abrechnung.'), 0.8)])
+                               'Absperrarmaturen und Schmutzfänger am Hauseintritt. Sie gehören dem Versorger.'), 0.2)])
     d.pipe('nret', 'hx', 't', 'network', 't', 'return', dm,
            T('Cooled network water goes back. Utilities want a low return temperature.', 'Abgekühltes Netzwasser geht zurück. Versorger wollen eine niedrige Rücklauftemperatur.'),
-           points=[(290, 90), (70, 90)])
+           points=[(290, 90), (70, 90)],
+           markers=[
+                    d.marker(T('Differential pressure controller', 'Differenzdruckregler'),
+                             T('Keeps the pressure difference across the station constant, whatever the network pressure does.',
+                               'Hält den Differenzdruck über der Station konstant, egal wie sich der Netzdruck ändert.'), 0.4),
+                    d.marker(T('Control valve and heat meter', 'Regelventil und Wärmezähler'),
+                             T('The motorised control valve sets how much network water flows, based on the outdoor temperature. A safety temperature limiter closes it if the house water gets too hot. The heat meter measures the heat for the bill.',
+                               'Das motorische Regelventil bestimmt je nach Außentemperatur, wie viel Netzwasser fließt. Ein Sicherheitstemperaturbegrenzer schließt es, wenn das Hauswasser zu heiß wird. Der Wärmezähler misst die Wärme für die Abrechnung.'), 0.7)])
     d.node('js', 'junction', 384, 134)
     d.node('pch', 'pump', 430, 124, label=T('Heating pump', 'Heizkreispumpe'),
            expl=T('The heating pump moves the heating water to the radiators.', 'Die Heizkreispumpe fördert das Heizwasser zu den Heizkörpern.'))
@@ -149,31 +153,36 @@ def b_district_instant(e):
     d.pipe('nflow', 'network', 'r', 'jp', 'l', 'flow', both, T('Network supply.', 'Netzvorlauf.'),
            markers=[d.marker(T('Shut-off and strainer', 'Absperrung und Schmutzfänger'),
                              T('Shut-off valves and a strainer at the house entry. They belong to the utility.',
-                               'Absperrarmaturen und Schmutzfänger am Hauseintritt. Sie gehören dem Versorger.'), 0.25),
-                    d.marker(T('Differential pressure controller', 'Differenzdruckregler'),
-                             T('Keeps the pressure difference across the station constant, whatever the network pressure does.',
-                               'Hält den Differenzdruck über der Station konstant, egal wie sich der Netzdruck ändert.'), 0.7)])
-    d.pipe('nheat', 'jp', 'r', 'hx', 'a1', 'flow', ['heat'],
+                               'Absperrarmaturen und Schmutzfänger am Hauseintritt. Sie gehören dem Versorger.'), 0.25)])
+    d.pipe('nheat', 'jp', 'r', 'hx', 'a1', 'flow', ['heat'])
+    d.node('jpd', 'junction', 224, 334)
+    d.node('jpb', 'junction', 224, 414)
+    d.pipe('ndhw0', 'jp', 'b', 'jpd', 't', 'flow', ['dhw'])
+    d.pipe('ndhw', 'jpd', 'r', 'hxdhw', 'a1', 'flow', ['dhw'],
+           T('Network water for the hot-water exchanger.', 'Netzwasser für den Warmwasser-Wärmetauscher.'),
+           points=[(270, 340), (270, 380)])
+    d.pipe('nheatret', 'hx', 'a2', 'jpr', 'r', 'return', ['heat'], points=[(290, 180), (290, 300)],
            markers=[d.marker(T('Heating control valve', 'Regelventil Heizung'),
                              T('A motor valve sets how much network water flows, based on the outdoor temperature. It closes if house water gets too hot.',
                                'Ein Motorventil bestimmt je nach Außentemperatur den Netzwasserstrom. Es schließt, wenn das Hauswasser zu heiß wird.'), 0.5)])
-    d.pipe('ndhw', 'jp', 'b', 'hxdhw', 'a1', 'flow', ['dhw'],
-           T('Network water for the hot-water exchanger.', 'Netzwasser für den Warmwasser-Wärmetauscher.'),
+    d.pipe('ndhwret', 'hxdhw', 'a2', 'jpb', 'r', 'return', ['dhw'],
            markers=[d.marker(T('Hot-water regulator', 'Warmwasserregler'),
                              T('Opens when a tap opens. It holds the tap water temperature steady.',
-                               'Öffnet, wenn ein Hahn geöffnet wird. Er hält die Zapftemperatur konstant.'), 0.4),
-                    d.marker(T('Standby bypass thermostat', 'Warmhaltethermostat'),
+                               'Öffnet, wenn ein Hahn geöffnet wird. Er hält die Zapftemperatur konstant.'), 0.4)])
+    d.pipe('ndhwret2', 'jpb', 'l', 'jpr', 'b', 'return', ['dhw'], points=[(180, 420)])
+    d.pipe('standby', 'jpd', 'b', 'jpb', 't', 'flow', [], T('A thin bypass keeps the station warm between uses.', 'Ein dünner Bypass hält die Station zwischen den Zapfungen warm.'),
+           markers=[d.marker(T('Standby bypass thermostat', 'Warmhaltethermostat'),
                              T('Lets a little network water through in summer. This keeps the station warm, so warm water arrives faster.',
-                               'Lässt im Sommer etwas Netzwasser durch. So bleibt die Station warm und warmes Wasser kommt schneller.'), 0.7)],
-           points=[(230, 380)])
-    d.pipe('nheatret', 'hx', 'a2', 'jpr', 'r', 'return', ['heat'], points=[(290, 180), (290, 300)])
-    d.pipe('ndhwret', 'hxdhw', 'a2', 'jpr', 'b', 'return', ['dhw'], points=[(180, 420)])
+                               'Lässt im Sommer etwas Netzwasser durch. So bleibt die Station warm und warmes Wasser kommt schneller.'), 0.5)])
     d.pipe('nret', 'jpr', 'l', 'network', 'b', 'return', both,
            T('Cooled network water goes back. Utilities want a low return temperature.', 'Abgekühltes Netzwasser geht zurück. Versorger wollen eine niedrige Rücklauftemperatur.'),
            points=[(70, 300)],
            markers=[d.marker(T('Heat meter', 'Wärmezähler'),
                              T('Measures the heat taken from the network, for the bill. It sits on the network side.',
-                               'Misst für die Abrechnung die entnommene Wärme. Er sitzt auf der Netzseite.'), 0.5)])
+                               'Misst für die Abrechnung die entnommene Wärme. Er sitzt auf der Netzseite.'), 0.3),
+                    d.marker(T('Differential pressure controller', 'Differenzdruckregler'),
+                             T('Keeps the pressure difference across the station constant, whatever the network pressure does.',
+                               'Hält den Differenzdruck über der Station konstant, egal wie sich der Netzdruck ändert.'), 0.75)])
     d.node('pb', 'pump', 480, 124, label=T('Pump', 'Pumpe'), expl=T('The heating pump moves the house heating water.', 'Die Heizungspumpe fördert das Heizungswasser im Haus.'))
     em = emitter(d, 'rad', 620, 112)
     d.pipe('prim', 'hx', 'b1', 'pb', 'in', 'flow', ['heat'], T('Warm heating water from the exchanger.', 'Warmes Heizwasser aus dem Wärmetauscher.'),

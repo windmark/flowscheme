@@ -88,8 +88,8 @@
           "de": "Pumpe"
         },
         "explanation": {
-          "en": "The boiler pump moves the heating water. In wall-hung boilers it is built in.",
-          "de": "Die Kesselpumpe bewegt das Heizwasser. In Wandkesseln ist sie eingebaut."
+          "en": "The boiler pump keeps the heating water moving. In wall-hung boilers it is built in, usually on the return side.",
+          "de": "Die Kesselpumpe hält das Heizwasser in Bewegung. In Wandkesseln ist sie eingebaut, meist im Rücklauf."
         }
       }
     },
@@ -308,7 +308,7 @@
     {
       "id": "ps",
       "position": {
-        "x": 185,
+        "x": 170,
         "y": 504
       },
       "data": {
@@ -326,8 +326,8 @@
     {
       "id": "jsol",
       "position": {
-        "x": 334,
-        "y": 554
+        "x": 284,
+        "y": 514
       },
       "data": {
         "symbol": "junction"
@@ -336,7 +336,7 @@
     {
       "id": "svessel",
       "position": {
-        "x": 280,
+        "x": 230,
         "y": 590
       },
       "data": {
@@ -745,8 +745,8 @@
       "id": "sret1",
       "source": "combi",
       "sourceHandle": "l4",
-      "target": "jsol",
-      "targetHandle": "r",
+      "target": "ps",
+      "targetHandle": "in",
       "data": {
         "kind": "other",
         "modes": [
@@ -760,48 +760,47 @@
           [
             450,
             560
+          ],
+          [
+            155,
+            560
+          ],
+          [
+            155,
+            520
           ]
         ],
         "markers": [],
         "explanation": {
-          "en": "Cooled solar fluid leaves the coil.",
-          "de": "Abgekühlte Solarflüssigkeit verlässt die Wendel."
+          "en": "Cooled solar fluid leaves the coil and flows to the pump.",
+          "de": "Abgekühlte Solarflüssigkeit verlässt die Wendel und fließt zur Pumpe."
         }
       }
     },
     {
       "id": "sret2",
-      "source": "jsol",
-      "sourceHandle": "l",
-      "target": "ps",
-      "targetHandle": "in",
+      "source": "ps",
+      "sourceHandle": "out",
+      "target": "jsol",
+      "targetHandle": "l",
       "data": {
         "kind": "other",
         "modes": [
           "solar"
         ],
-        "points": [
-          [
-            170,
-            560
-          ],
-          [
-            170,
-            520
-          ]
-        ],
+        "points": [],
         "markers": [
           {
             "id": "m4",
             "t": 0.5,
             "label": "4",
             "name": {
-              "en": "Solar safety valve",
-              "de": "Solar-Sicherheitsventil"
+              "en": "Flow limiter and check valve",
+              "de": "Durchflussbegrenzer und Schwerkraftbremse"
             },
             "explanation": {
-              "en": "It opens if the pressure in the solar circuit gets too high. No shut-off sits between it and the collectors.",
-              "de": "Es öffnet, wenn der Druck im Solarkreis zu hoch wird. Zwischen ihm und den Kollektoren sitzt keine Absperrung."
+              "en": "The limiter sets the flow. The check valve stops the warm tank from heating the cold roof at night.",
+              "de": "Der Begrenzer stellt den Durchfluss ein. Die Schwerkraftbremse verhindert, dass der warme Speicher nachts das Dach heizt."
             }
           }
         ]
@@ -809,8 +808,8 @@
     },
     {
       "id": "sret3",
-      "source": "ps",
-      "sourceHandle": "out",
+      "source": "jsol",
+      "sourceHandle": "t",
       "target": "collector",
       "targetHandle": "in",
       "data": {
@@ -820,26 +819,22 @@
         ],
         "points": [
           [
-            270,
-            520
-          ],
-          [
-            270,
+            290,
             462
           ]
         ],
         "markers": [
           {
             "id": "m5",
-            "t": 0.7,
+            "t": 0.6,
             "label": "5",
             "name": {
-              "en": "Flow limiter and check valve",
-              "de": "Durchflussbegrenzer und Schwerkraftbremse"
+              "en": "Solar safety valve",
+              "de": "Solar-Sicherheitsventil"
             },
             "explanation": {
-              "en": "The limiter sets the flow. The check valve stops the warm tank from heating the cold roof at night.",
-              "de": "Der Begrenzer stellt den Durchfluss ein. Die Schwerkraftbremse verhindert, dass der warme Speicher nachts das Dach heizt."
+              "en": "It opens if the solar pressure gets too high. It sits between check valve and collectors. No shut-off blocks it.",
+              "de": "Es öffnet, wenn der Druck im Solarkreis zu hoch wird. Es sitzt zwischen Rückschlagventil und Kollektoren. Keine Absperrung trennt es davon."
             }
           }
         ]

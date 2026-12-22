@@ -1,5 +1,5 @@
 {
-  "status": "draft",
+  "status": "checked",
   "prevalence": "rare",
   "upside": {
     "en": "No boiler, chimney or fuel store in the house.",
@@ -31,12 +31,14 @@
   ],
   "sources": [
     {
-      "title": "Danfoss VXe Solo HWS substation instructions",
-      "url": "https://assets.danfoss.com/documents/367218/AM440968191606de-000201.pdf"
+      "title": "Mainova TAB Heizwasser",
+      "ref": "Annex HW 3-2, p. 1",
+      "url": "https://mainova.de/resource/blob/30354/faac38510f4fe3a57dde20b21ceea8ac/versorgungsbedingungen-tabhw-anhang-hw3-2-data.pdf",
+      "drawing": true
     },
     {
-      "title": "Mainova TAB Heizwasser, annex HW3-2",
-      "url": "https://mainova.de/resource/blob/30354/faac38510f4fe3a57dde20b21ceea8ac/versorgungsbedingungen-tabhw-anhang-hw3-2-data.pdf"
+      "title": "Danfoss VXe Solo HWS substation instructions",
+      "url": "https://assets.danfoss.com/documents/367218/AM440968191606de-000201.pdf"
     },
     {
       "title": "enercity Handbuch Fernwärme-Kompaktstation",

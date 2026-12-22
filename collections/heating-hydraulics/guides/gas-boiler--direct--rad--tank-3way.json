@@ -1,5 +1,5 @@
 {
-  "status": "draft",
+  "status": "checked",
   "prevalence": "common",
   "upside": {
     "en": "Simple and proven, with a tank for comfortable hot water.",
@@ -30,6 +30,12 @@
     }
   ],
   "sources": [
+    {
+      "title": "Wolf Hydraulikschema CGB-2",
+      "ref": "47-52-014-001",
+      "url": "https://konfig.wolf.eu/hydraulik/resources/pdf/47-52-014-001.pdf",
+      "drawing": true
+    },
     {
       "title": "Viessmann scheme: gas wall boiler up to 35 kW",
       "ref": "4802080_01_1804",

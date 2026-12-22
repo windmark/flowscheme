@@ -1,8 +1,8 @@
 {
   "version": 1,
   "title": {
-    "en": "Hybrid: gas boiler in series after the heat pump",
-    "de": "Hybrid: Gaskessel in Reihe nach der Wärmepumpe"
+    "en": "Heat pump direct to radiators, floor heating with own mixer",
+    "de": "Wärmepumpe direkt auf Heizkörper, Fußbodenheizung mit eigenem Mischer"
   },
   "modes": [
     {
@@ -14,17 +14,6 @@
       "description": {
         "en": "The heat pump heats the rooms.",
         "de": "Die Wärmepumpe heizt die Räume."
-      }
-    },
-    {
-      "id": "gas",
-      "name": {
-        "en": "Boiler support",
-        "de": "Kesselunterstützung"
-      },
-      "description": {
-        "en": "On very cold days the gas boiler adds heat or takes over.",
-        "de": "An sehr kalten Tagen liefert der Gaskessel zusätzlich Wärme oder übernimmt ganz."
       }
     },
     {
@@ -82,8 +71,8 @@
       "data": {
         "symbol": "frame",
         "label": {
-          "en": "Indoor",
-          "de": "Innen"
+          "en": "Indoor unit",
+          "de": "Inneneinheit"
         }
       },
       "width": 310,
@@ -108,28 +97,22 @@
       }
     },
     {
-      "id": "boiler",
+      "id": "heater",
       "position": {
         "x": 320,
-        "y": 116
+        "y": 124
       },
       "data": {
-        "symbol": "box",
+        "symbol": "heater",
         "label": {
-          "en": "Gas boiler",
-          "de": "Gaskessel"
-        },
-        "detail": {
-          "en": "In series",
-          "de": "In Reihe"
+          "en": "Backup heater",
+          "de": "Heizstab"
         },
         "explanation": {
-          "en": "The boiler sits in the flow after the heat pump. When the heat pump cannot reach the needed temperature, the boiler heats the rest. Otherwise water just passes through, which costs some pump pressure.",
-          "de": "Der Kessel sitzt im Vorlauf nach der Wärmepumpe. Erreicht die Wärmepumpe die nötige Temperatur nicht, heizt der Kessel nach. Sonst fließt das Wasser nur hindurch, was etwas Pumpendruck kostet."
+          "en": "An electric heater in the flow pipe. It helps on very cold days and for hot-water disinfection. Its heat costs three to four times as much as heat pump heat.",
+          "de": "Ein Elektro-Heizstab im Vorlauf. Er hilft an sehr kalten Tagen und bei der thermischen Desinfektion. Seine Wärme kostet drei- bis viermal so viel wie Wärmepumpenwärme."
         }
-      },
-      "width": 90,
-      "height": 48
+      }
     },
     {
       "id": "vw1",
@@ -150,9 +133,29 @@
       }
     },
     {
+      "id": "jf",
+      "position": {
+        "x": 534,
+        "y": 134
+      },
+      "data": {
+        "symbol": "junction"
+      }
+    },
+    {
+      "id": "jh",
+      "position": {
+        "x": 594,
+        "y": 134
+      },
+      "data": {
+        "symbol": "junction"
+      }
+    },
+    {
       "id": "radiators",
       "position": {
-        "x": 620,
+        "x": 790,
         "y": 112
       },
       "data": {
@@ -165,6 +168,90 @@
           "en": "The radiators give heat to the rooms. Larger radiators need a lower flow temperature for the same heat. That saves energy with every heat source.",
           "de": "Die Heizkörper geben Wärme an die Räume ab. Größere Heizkörper brauchen für dieselbe Wärme eine niedrigere Vorlauftemperatur. Das spart Energie bei jedem Wärmeerzeuger."
         }
+      }
+    },
+    {
+      "id": "mixer",
+      "position": {
+        "x": 641,
+        "y": -36
+      },
+      "data": {
+        "symbol": "mixing_valve",
+        "label": {
+          "en": "Mixing valve",
+          "de": "Mischer"
+        },
+        "explanation": {
+          "en": "It sits at the floor manifold. It blends in return water, so the floor gets cooler water than the radiators.",
+          "de": "Er sitzt am Fußbodenverteiler. Er mischt Rücklaufwasser bei, damit der Boden kühleres Wasser bekommt als die Heizkörper."
+        }
+      }
+    },
+    {
+      "id": "jby",
+      "position": {
+        "x": 670,
+        "y": 34
+      },
+      "data": {
+        "symbol": "junction"
+      }
+    },
+    {
+      "id": "pc2",
+      "position": {
+        "x": 745,
+        "y": -36
+      },
+      "data": {
+        "symbol": "pump",
+        "label": {
+          "en": "PC2",
+          "de": "PC2"
+        },
+        "explanation": {
+          "en": "PC2 sits at the manifold and pumps the mixed water through the floor.",
+          "de": "PC2 sitzt am Verteiler und pumpt das gemischte Wasser durch den Boden."
+        }
+      }
+    },
+    {
+      "id": "ufh",
+      "position": {
+        "x": 880,
+        "y": -48
+      },
+      "data": {
+        "symbol": "floor_heating",
+        "label": {
+          "en": "Floor heating",
+          "de": "Fußbodenheizung"
+        },
+        "explanation": {
+          "en": "Pipes in the screed heat the floor. The large surface works with low flow temperatures, often 30 to 35 °C.",
+          "de": "Rohre im Estrich erwärmen den Boden. Die große Fläche arbeitet mit niedrigen Vorlauftemperaturen, oft 30 bis 35 °C."
+        }
+      }
+    },
+    {
+      "id": "jbr",
+      "position": {
+        "x": 534,
+        "y": 294
+      },
+      "data": {
+        "symbol": "junction"
+      }
+    },
+    {
+      "id": "jr",
+      "position": {
+        "x": 624,
+        "y": 294
+      },
+      "data": {
+        "symbol": "junction"
       }
     },
     {
@@ -277,7 +364,6 @@
         "kind": "flow",
         "modes": [
           "heat",
-          "gas",
           "dhw",
           "defrost"
         ],
@@ -309,20 +395,23 @@
               "de": "Das Sicherheitsventil lässt ab etwa 3 bar Wasser ab. Es darf vom Wärmeerzeuger nicht absperrbar sein. Ein Manometer zeigt den Druck, ein Entlüfter lässt eingeschlossene Luft heraus."
             }
           }
-        ]
+        ],
+        "explanation": {
+          "en": "Water from the outdoor unit.",
+          "de": "Wasser von der Außeneinheit."
+        }
       }
     },
     {
       "id": "prim2",
       "source": "pc0",
       "sourceHandle": "out",
-      "target": "boiler",
-      "targetHandle": "l",
+      "target": "heater",
+      "targetHandle": "in",
       "data": {
         "kind": "flow",
         "modes": [
           "heat",
-          "gas",
           "dhw",
           "defrost"
         ],
@@ -332,15 +421,14 @@
     },
     {
       "id": "prim3",
-      "source": "boiler",
-      "sourceHandle": "r",
+      "source": "heater",
+      "sourceHandle": "out",
       "target": "vw1",
       "targetHandle": "ab",
       "data": {
         "kind": "flow",
         "modes": [
           "heat",
-          "gas",
           "dhw",
           "defrost"
         ],
@@ -352,13 +440,44 @@
       "id": "hflow",
       "source": "vw1",
       "sourceHandle": "a",
+      "target": "jf",
+      "targetHandle": "l",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "heat",
+          "defrost"
+        ],
+        "points": [],
+        "markers": []
+      }
+    },
+    {
+      "id": "hflow2",
+      "source": "jf",
+      "sourceHandle": "r",
+      "target": "jh",
+      "targetHandle": "l",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "heat",
+          "defrost"
+        ],
+        "points": [],
+        "markers": []
+      }
+    },
+    {
+      "id": "hflow3",
+      "source": "jh",
+      "sourceHandle": "r",
       "target": "radiators",
       "targetHandle": "in",
       "data": {
         "kind": "flow",
         "modes": [
           "heat",
-          "gas",
           "defrost"
         ],
         "points": [],
@@ -376,7 +495,144 @@
               "de": "Thermostatventile an jedem Heizkörper. Bei einer Wärmepumpe bleiben sie am besten weit offen. Die Vorlauftemperatur regelt die Heizkurve."
             }
           }
+        ],
+        "explanation": {
+          "en": "Water straight to the radiators. A zone valve can shut this branch.",
+          "de": "Wasser direkt zu den Heizkörpern. Ein Zonenventil kann diesen Zweig schließen."
+        }
+      }
+    },
+    {
+      "id": "mix1",
+      "source": "jh",
+      "sourceHandle": "t",
+      "target": "mixer",
+      "targetHandle": "hot",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "heat",
+          "defrost"
+        ],
+        "points": [
+          [
+            600.0,
+            -20.0
+          ]
+        ],
+        "markers": [],
+        "explanation": {
+          "en": "The same warm water goes to the floor manifold.",
+          "de": "Dasselbe warme Wasser fließt zum Fußbodenverteiler."
+        }
+      }
+    },
+    {
+      "id": "mix2",
+      "source": "mixer",
+      "sourceHandle": "mix",
+      "target": "pc2",
+      "targetHandle": "in",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "heat",
+          "defrost"
+        ],
+        "points": [],
+        "markers": []
+      }
+    },
+    {
+      "id": "mix3",
+      "source": "pc2",
+      "sourceHandle": "out",
+      "target": "ufh",
+      "targetHandle": "in",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "heat",
+          "defrost"
+        ],
+        "points": [],
+        "markers": [
+          {
+            "id": "m4",
+            "t": 0.5,
+            "label": "4",
+            "name": {
+              "en": "Floor temperature limiter",
+              "de": "Temperaturwächter Fußboden"
+            },
+            "explanation": {
+              "en": "Switches off the pump of this circuit if the flow water gets too hot for the screed.",
+              "de": "Schaltet die Pumpe dieses Kreises ab, wenn das Vorlaufwasser für den Estrich zu heiß wird."
+            }
+          }
         ]
+      }
+    },
+    {
+      "id": "mixret",
+      "source": "ufh",
+      "sourceHandle": "out",
+      "target": "jby",
+      "targetHandle": "r",
+      "data": {
+        "kind": "return",
+        "modes": [
+          "heat",
+          "defrost"
+        ],
+        "points": [
+          [
+            950.0,
+            40.0
+          ]
+        ],
+        "markers": []
+      }
+    },
+    {
+      "id": "mixby",
+      "source": "jby",
+      "sourceHandle": "t",
+      "target": "mixer",
+      "targetHandle": "cold",
+      "data": {
+        "kind": "return",
+        "modes": [
+          "heat",
+          "defrost"
+        ],
+        "points": [],
+        "markers": [],
+        "explanation": {
+          "en": "Part of the cool return water goes back to the mixing valve.",
+          "de": "Ein Teil des kühlen Rücklaufwassers geht zurück zum Mischer."
+        }
+      }
+    },
+    {
+      "id": "mixret2",
+      "source": "jby",
+      "sourceHandle": "l",
+      "target": "jr",
+      "targetHandle": "t",
+      "data": {
+        "kind": "return",
+        "modes": [
+          "heat",
+          "defrost"
+        ],
+        "points": [
+          [
+            630.0,
+            40.0
+          ]
+        ],
+        "markers": []
       }
     },
     {
@@ -389,7 +645,6 @@
         "kind": "return",
         "modes": [
           "heat",
-          "gas",
           "dhw",
           "defrost"
         ],
@@ -401,9 +656,9 @@
         ],
         "markers": [
           {
-            "id": "m4",
+            "id": "m5",
             "t": 0.5,
-            "label": "4",
+            "label": "5",
             "name": {
               "en": "Filter and magnet",
               "de": "Filter mit Magnet"
@@ -430,7 +685,6 @@
         "kind": "return",
         "modes": [
           "heat",
-          "gas",
           "defrost"
         ],
         "points": [],
@@ -454,25 +708,83 @@
       "id": "hret",
       "source": "radiators",
       "sourceHandle": "out",
+      "target": "jr",
+      "targetHandle": "r",
+      "data": {
+        "kind": "return",
+        "modes": [
+          "heat",
+          "defrost"
+        ],
+        "points": [
+          [
+            860.0,
+            300.0
+          ]
+        ],
+        "markers": []
+      }
+    },
+    {
+      "id": "hret2",
+      "source": "jr",
+      "sourceHandle": "l",
+      "target": "jbr",
+      "targetHandle": "r",
+      "data": {
+        "kind": "return",
+        "modes": [
+          "heat",
+          "defrost"
+        ],
+        "points": [],
+        "markers": []
+      }
+    },
+    {
+      "id": "hret3",
+      "source": "jbr",
+      "sourceHandle": "l",
       "target": "jv",
       "targetHandle": "r",
       "data": {
         "kind": "return",
         "modes": [
           "heat",
-          "gas",
           "defrost"
         ],
-        "points": [
-          [
-            690.0,
-            300.0
-          ]
+        "points": [],
+        "markers": []
+      }
+    },
+    {
+      "id": "bypass",
+      "source": "jf",
+      "sourceHandle": "b",
+      "target": "jbr",
+      "targetHandle": "t",
+      "data": {
+        "kind": "flow",
+        "modes": [],
+        "points": [],
+        "markers": [
+          {
+            "id": "m6",
+            "t": 0.5,
+            "label": "6",
+            "name": {
+              "en": "Overflow valve",
+              "de": "Überströmventil"
+            },
+            "explanation": {
+              "en": "A spring-loaded valve between flow and return. It opens when too many room valves close, so water keeps moving through the heat pump. In normal operation it should stay closed.",
+              "de": "Ein federbelastetes Ventil zwischen Vor- und Rücklauf. Es öffnet, wenn zu viele Raumventile schließen, damit weiter Wasser durch die Wärmepumpe fließt. Im Normalbetrieb soll es geschlossen bleiben."
+            }
+          }
         ],
-        "markers": [],
         "explanation": {
-          "en": "Enough radiators must stay open for the minimum flow, or the system needs an overflow valve.",
-          "de": "Genug Heizkörper müssen für den Mindestvolumenstrom offen bleiben, sonst braucht die Anlage ein Überströmventil."
+          "en": "This bypass only carries water when the room valves close and the pressure rises.",
+          "de": "Dieser Bypass führt nur Wasser, wenn die Raumventile schließen und der Druck steigt."
         }
       }
     },
@@ -486,7 +798,6 @@
         "kind": "dhw",
         "modes": [
           "heat",
-          "gas",
           "dhw",
           "defrost"
         ],
@@ -508,16 +819,15 @@
         "kind": "cold",
         "modes": [
           "heat",
-          "gas",
           "dhw",
           "defrost"
         ],
         "points": [],
         "markers": [
           {
-            "id": "m5",
+            "id": "m7",
             "t": 0.5,
-            "label": "5",
+            "label": "7",
             "name": {
               "en": "Safety group",
               "de": "Sicherheitsgruppe"
@@ -594,8 +904,8 @@
   "walkthrough": [
     {
       "text": {
-        "en": "The heat pump heats the water. PC0 moves all water in one loop.",
-        "de": "Die Wärmepumpe erwärmt das Wasser. PC0 bewegt das ganze Wasser in einem Kreis."
+        "en": "The outdoor unit takes heat from the air. PC0 pumps the water through it.",
+        "de": "Die Außeneinheit nimmt Wärme aus der Luft auf. PC0 pumpt das Wasser hindurch."
       },
       "focus": [
         "outdoor",
@@ -605,35 +915,61 @@
     },
     {
       "text": {
-        "en": "The radiators give the heat to the rooms.",
-        "de": "Die Heizkörper geben die Wärme an die Räume ab."
+        "en": "One part of the water flows straight to the radiators.",
+        "de": "Ein Teil des Wassers fließt direkt zu den Heizkörpern."
       },
       "focus": [
+        "jh",
         "radiators"
       ],
       "mode": "heat"
     },
     {
       "text": {
-        "en": "On cold days the heat pump preheats and the boiler adds the last degrees.",
-        "de": "An kalten Tagen heizt die Wärmepumpe vor und der Kessel heizt die letzten Grad nach."
+        "en": "The other part goes to the floor manifold. Its mixing valve and pump make cooler water for the floor.",
+        "de": "Der andere Teil fließt zum Fußbodenverteiler. Mischer und Pumpe machen dort kühleres Wasser für den Boden."
       },
       "focus": [
-        "pc0",
-        "boiler"
+        "jh",
+        "mixer",
+        "jby",
+        "pc2",
+        "ufh"
       ],
-      "mode": "gas"
+      "mode": "heat"
     },
     {
       "text": {
-        "en": "For hot water VW1 switches to the tank.",
-        "de": "Für Warmwasser schaltet VW1 auf den Speicher um."
+        "en": "The radiators and the floor give the heat to the rooms.",
+        "de": "Heizkörper und Fußboden geben die Wärme an die Räume ab."
+      },
+      "focus": [
+        "radiators",
+        "ufh"
+      ],
+      "mode": "heat"
+    },
+    {
+      "text": {
+        "en": "For hot water the valve VW1 switches over. All heat goes into the tank coil for this time.",
+        "de": "Für Warmwasser schaltet das Ventil VW1 um. Die ganze Wärme geht dann in die Wendel des Speichers."
       },
       "focus": [
         "vw1",
         "tank"
       ],
       "mode": "dhw"
+    },
+    {
+      "text": {
+        "en": "In defrost the heat pump takes heat back from the water to melt ice on the outdoor unit. The water keeps flowing the same way.",
+        "de": "Beim Abtauen holt sich die Wärmepumpe Wärme aus dem Wasser zurück, um das Eis an der Außeneinheit zu schmelzen. Das Wasser fließt dabei in dieselbe Richtung."
+      },
+      "focus": [
+        "outdoor",
+        "pc0"
+      ],
+      "mode": "defrost"
     }
   ]
 }

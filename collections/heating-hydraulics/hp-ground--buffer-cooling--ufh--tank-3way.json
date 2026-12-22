@@ -1,8 +1,8 @@
 {
   "version": 1,
   "title": {
-    "en": "Ground source heat pump with passive cooling",
-    "de": "Sole-Wärmepumpe mit passiver Kühlung"
+    "en": "Ground source heat pump with buffer and passive cooling",
+    "de": "Sole-Wärmepumpe mit Puffer und passiver Kühlung"
   },
   "modes": [
     {
@@ -23,8 +23,8 @@
         "de": "Warmwasser"
       },
       "description": {
-        "en": "The heat pump heats the hot-water tank. Heating pauses for this time.",
-        "de": "Die Wärmepumpe lädt den Warmwasserspeicher. Die Heizung pausiert so lange."
+        "en": "The heat pump heats the hot-water tank. The floor keeps running from the buffer.",
+        "de": "Die Wärmepumpe lädt den Warmwasserspeicher. Der Boden läuft weiter über den Puffer."
       }
     },
     {
@@ -34,8 +34,8 @@
         "de": "Passive Kühlung"
       },
       "description": {
-        "en": "The ground cools the floor and the compressor stays off. Hot water stays possible, then the compressor runs.",
-        "de": "Das Erdreich kühlt den Boden, der Verdichter bleibt aus. Warmwasser bleibt möglich, dann läuft der Verdichter."
+        "en": "The ground cools the floor and the compressor is off. The heat pump can still make hot water, because the brine has two paths.",
+        "de": "Das Erdreich kühlt den Boden, der Verdichter ist aus. Die Wärmepumpe kann trotzdem Warmwasser bereiten, weil die Sole zwei Wege hat."
       }
     }
   ],
@@ -65,25 +65,19 @@
       "height": 60
     },
     {
-      "id": "indoor",
+      "id": "jbs",
       "position": {
-        "x": 365,
-        "y": 80
+        "x": 184,
+        "y": 134
       },
       "data": {
-        "symbol": "frame",
-        "label": {
-          "en": "Indoor unit",
-          "de": "Inneneinheit"
-        }
-      },
-      "width": 355,
-      "height": 120
+        "symbol": "junction"
+      }
     },
     {
       "id": "pb",
       "position": {
-        "x": 170,
+        "x": 230,
         "y": 124
       },
       "data": {
@@ -93,33 +87,15 @@
           "de": "Solepumpe"
         },
         "explanation": {
-          "en": "The brine pump moves the brine through the ground loop, also for cooling.",
-          "de": "Die Solepumpe bewegt die Sole durch den Erdkreis, auch beim Kühlen."
-        }
-      }
-    },
-    {
-      "id": "vbrine",
-      "position": {
-        "x": 260,
-        "y": 124
-      },
-      "data": {
-        "symbol": "valve_3way",
-        "label": {
-          "en": "Brine valve",
-          "de": "Soleventil"
-        },
-        "explanation": {
-          "en": "This 3-way valve sends the brine to the heat pump or to the cooling exchanger.",
-          "de": "Dieses 3-Wege-Ventil schickt die Sole zur Wärmepumpe oder zum Kühlwärmetauscher."
+          "en": "The brine pump feeds the heat pump. It rests during cooling.",
+          "de": "Die Solepumpe versorgt die Wärmepumpe. Beim Kühlen steht sie."
         }
       }
     },
     {
       "id": "hp",
       "position": {
-        "x": 380,
+        "x": 350,
         "y": 100
       },
       "data": {
@@ -151,10 +127,28 @@
       }
     },
     {
-      "id": "hx",
+      "id": "pcool",
       "position": {
         "x": 220,
-        "y": 360
+        "y": 380
+      },
+      "data": {
+        "symbol": "pump",
+        "label": {
+          "en": "Cooling pump",
+          "de": "Kühlpumpe"
+        },
+        "explanation": {
+          "en": "This pump sends the brine to the cooling exchanger. It runs only for cooling.",
+          "de": "Diese Pumpe schickt die Sole zum Kühlwärmetauscher. Sie läuft nur beim Kühlen."
+        }
+      }
+    },
+    {
+      "id": "hx",
+      "position": {
+        "x": 340,
+        "y": 376
       },
       "data": {
         "symbol": "heat_exchanger",
@@ -171,7 +165,7 @@
     {
       "id": "pc0",
       "position": {
-        "x": 540,
+        "x": 520,
         "y": 124
       },
       "data": {
@@ -181,15 +175,15 @@
           "de": "PC0"
         },
         "explanation": {
-          "en": "PC0 moves heating water through the heat pump. Enough floor loops must stay open for its minimum flow.",
-          "de": "PC0 bewegt das Heizwasser durch die Wärmepumpe. Genug Bodenkreise müssen für den Mindestvolumenstrom offen bleiben."
+          "en": "PC0 moves heating water through the heat pump into the buffer or the tank coil.",
+          "de": "PC0 bewegt das Heizwasser durch die Wärmepumpe in den Puffer oder in die Speicherwendel."
         }
       }
     },
     {
       "id": "vw1",
       "position": {
-        "x": 630,
+        "x": 610,
         "y": 124
       },
       "data": {
@@ -205,55 +199,31 @@
       }
     },
     {
-      "id": "vcool",
+      "id": "buffer",
       "position": {
-        "x": 735,
-        "y": 124
+        "x": 730,
+        "y": 116
       },
       "data": {
-        "symbol": "valve_3way",
+        "symbol": "buffer_tank",
         "label": {
-          "en": "VW cool",
-          "de": "VW Kühlen"
+          "en": "Buffer",
+          "de": "Puffer"
+        },
+        "detail": {
+          "en": "Parallel",
+          "de": "Parallel"
         },
         "explanation": {
-          "en": "This 3-way valve connects the floor to the heat pump or to the cooling circuit.",
-          "de": "Dieses 3-Wege-Ventil verbindet den Boden mit der Wärmepumpe oder dem Kühlkreis."
+          "en": "The heat pump loop and the heating loop meet in the buffer. Each loop has its own pump. When the two pumps move different amounts of water, hot and cool water mix in the buffer.",
+          "de": "Der Wärmepumpenkreis und der Heizkreis treffen sich im Puffer. Jeder Kreis hat eine eigene Pumpe. Wenn die beiden Pumpen unterschiedlich viel Wasser bewegen, mischen sich warmes und kühles Wasser im Puffer."
         }
-      }
-    },
-    {
-      "id": "ufh",
-      "position": {
-        "x": 870,
-        "y": 112
-      },
-      "data": {
-        "symbol": "floor_heating",
-        "label": {
-          "en": "Floor heating",
-          "de": "Fußbodenheizung"
-        },
-        "explanation": {
-          "en": "Pipes in the screed heat the floor. The large surface works with low flow temperatures, often 30 to 35 °C.",
-          "de": "Rohre im Estrich erwärmen den Boden. Die große Fläche arbeitet mit niedrigen Vorlauftemperaturen, oft 30 bis 35 °C."
-        }
-      }
-    },
-    {
-      "id": "jsp",
-      "position": {
-        "x": 934,
-        "y": 294
-      },
-      "data": {
-        "symbol": "junction"
       }
     },
     {
       "id": "jret",
       "position": {
-        "x": 444,
+        "x": 484,
         "y": 294
       },
       "data": {
@@ -263,7 +233,7 @@
     {
       "id": "jv",
       "position": {
-        "x": 834,
+        "x": 564,
         "y": 294
       },
       "data": {
@@ -273,7 +243,7 @@
     {
       "id": "vessel",
       "position": {
-        "x": 780,
+        "x": 510,
         "y": 330
       },
       "data": {
@@ -289,55 +259,101 @@
       }
     },
     {
+      "id": "vcool",
+      "position": {
+        "x": 850,
+        "y": 124
+      },
+      "data": {
+        "symbol": "valve_3way",
+        "label": {
+          "en": "VW cool",
+          "de": "VW Kühlen"
+        },
+        "explanation": {
+          "en": "This 3-way valve feeds the floor from the buffer in winter and from the cooling exchanger in summer.",
+          "de": "Dieses 3-Wege-Ventil versorgt den Boden im Winter aus dem Puffer und im Sommer aus dem Kühlwärmetauscher."
+        }
+      }
+    },
+    {
+      "id": "mixer",
+      "position": {
+        "x": 960,
+        "y": 124
+      },
+      "data": {
+        "symbol": "mixing_valve",
+        "label": {
+          "en": "Mixing valve",
+          "de": "Mischer"
+        },
+        "explanation": {
+          "en": "The mixing valve blends in return water. It keeps the floor from getting too warm or too cold.",
+          "de": "Der Mischer mischt Rücklaufwasser bei. So wird der Boden weder zu warm noch zu kalt."
+        }
+      }
+    },
+    {
+      "id": "pc1",
+      "position": {
+        "x": 1070,
+        "y": 124
+      },
+      "data": {
+        "symbol": "pump",
+        "label": {
+          "en": "PC1",
+          "de": "PC1"
+        },
+        "explanation": {
+          "en": "PC1 pumps the water through the floor, in winter and in summer.",
+          "de": "PC1 pumpt das Wasser durch den Boden, im Winter und im Sommer."
+        }
+      }
+    },
+    {
+      "id": "ufh",
+      "position": {
+        "x": 1240,
+        "y": 112
+      },
+      "data": {
+        "symbol": "floor_heating",
+        "label": {
+          "en": "Floor heating",
+          "de": "Fußbodenheizung"
+        },
+        "explanation": {
+          "en": "Pipes in the screed heat the floor. The large surface works with low flow temperatures, often 30 to 35 °C.",
+          "de": "Rohre im Estrich erwärmen den Boden. Die große Fläche arbeitet mit niedrigen Vorlauftemperaturen, oft 30 bis 35 °C."
+        }
+      }
+    },
+    {
       "id": "jby",
       "position": {
-        "x": 509,
-        "y": 454
+        "x": 989,
+        "y": 206
       },
       "data": {
         "symbol": "junction"
       }
     },
     {
-      "id": "mixer",
+      "id": "jsp",
       "position": {
-        "x": 480,
-        "y": 364
+        "x": 914,
+        "y": 206
       },
       "data": {
-        "symbol": "mixing_valve",
-        "label": {
-          "en": "Cooling mixer",
-          "de": "Kühlmischer"
-        },
-        "explanation": {
-          "en": "The mixer blends cooled water with floor return water. So the floor never gets too cold.",
-          "de": "Der Mischer mischt gekühltes Wasser mit Rücklaufwasser. So wird der Boden nie zu kalt."
-        }
-      }
-    },
-    {
-      "id": "pcool",
-      "position": {
-        "x": 590,
-        "y": 364
-      },
-      "data": {
-        "symbol": "pump",
-        "label": {
-          "en": "Cool pump",
-          "de": "Kühlpumpe"
-        },
-        "explanation": {
-          "en": "This pump moves the floor water during cooling. It draws from the mixer.",
-          "de": "Diese Pumpe bewegt beim Kühlen das Bodenwasser. Sie saugt aus dem Mischer."
-        }
+        "symbol": "junction"
       }
     },
     {
       "id": "tank",
       "position": {
-        "x": 730,
+        "x": 680,
         "y": 500
       },
       "data": {
@@ -359,7 +375,7 @@
     {
       "id": "taps",
       "position": {
-        "x": 970,
+        "x": 920,
         "y": 492
       },
       "data": {
@@ -377,7 +393,7 @@
     {
       "id": "main",
       "position": {
-        "x": 970,
+        "x": 920,
         "y": 548
       },
       "data": {
@@ -400,8 +416,8 @@
       "id": "brine1",
       "source": "ground",
       "sourceHandle": "r",
-      "target": "pb",
-      "targetHandle": "in",
+      "target": "jbs",
+      "targetHandle": "l",
       "data": {
         "kind": "other",
         "modes": [
@@ -433,16 +449,15 @@
     },
     {
       "id": "brine2",
-      "source": "pb",
-      "sourceHandle": "out",
-      "target": "vbrine",
-      "targetHandle": "ab",
+      "source": "jbs",
+      "sourceHandle": "r",
+      "target": "pb",
+      "targetHandle": "in",
       "data": {
         "kind": "other",
         "modes": [
           "heat",
-          "dhw",
-          "cool"
+          "dhw"
         ],
         "points": [],
         "markers": []
@@ -450,8 +465,8 @@
     },
     {
       "id": "brine3",
-      "source": "vbrine",
-      "sourceHandle": "a",
+      "source": "pb",
+      "sourceHandle": "out",
       "target": "hp",
       "targetHandle": "l",
       "data": {
@@ -461,7 +476,21 @@
           "dhw"
         ],
         "points": [],
-        "markers": [],
+        "markers": [
+          {
+            "id": "m2",
+            "t": 0.5,
+            "label": "2",
+            "name": {
+              "en": "Check valve",
+              "de": "Rückschlagventil"
+            },
+            "explanation": {
+              "en": "The check valve lets water flow in one direction only. It stops water flowing backwards through an idle branch.",
+              "de": "Das Rückschlagventil lässt Wasser nur in eine Richtung fließen. Es verhindert, dass Wasser rückwärts durch einen stillstehenden Zweig fließt."
+            }
+          }
+        ],
         "explanation": {
           "en": "Brine to the heat pump.",
           "de": "Sole zur Wärmepumpe."
@@ -482,7 +511,7 @@
         ],
         "points": [
           [
-            450,
+            420,
             55
           ]
         ],
@@ -516,10 +545,10 @@
     },
     {
       "id": "coolbrine",
-      "source": "vbrine",
+      "source": "jbs",
       "sourceHandle": "b",
-      "target": "hx",
-      "targetHandle": "a1",
+      "target": "pcool",
+      "targetHandle": "in",
       "data": {
         "kind": "other",
         "modes": [
@@ -527,23 +556,30 @@
         ],
         "points": [
           [
-            295,
-            220
-          ],
-          [
-            195,
-            220
-          ],
-          [
-            195,
-            380
+            190,
+            396
           ]
         ],
         "markers": [],
         "explanation": {
-          "en": "For cooling the brine goes to the exchanger.",
-          "de": "Zum Kühlen fließt die Sole zum Wärmetauscher."
+          "en": "For cooling the brine takes its own path past the heat pump.",
+          "de": "Zum Kühlen nimmt die Sole einen eigenen Weg an der Wärmepumpe vorbei."
         }
+      }
+    },
+    {
+      "id": "coolbrine2",
+      "source": "pcool",
+      "sourceHandle": "out",
+      "target": "hx",
+      "targetHandle": "a1",
+      "data": {
+        "kind": "other",
+        "modes": [
+          "cool"
+        ],
+        "points": [],
+        "markers": []
       }
     },
     {
@@ -559,15 +595,37 @@
         ],
         "points": [
           [
+            320,
+            436
+          ],
+          [
+            320,
+            470
+          ],
+          [
             -30,
-            420
+            470
           ],
           [
             -30,
             55
           ]
         ],
-        "markers": [],
+        "markers": [
+          {
+            "id": "m3",
+            "t": 0.35,
+            "label": "3",
+            "name": {
+              "en": "Check valve",
+              "de": "Rückschlagventil"
+            },
+            "explanation": {
+              "en": "The check valve lets water flow in one direction only. It stops water flowing backwards through an idle branch.",
+              "de": "Das Rückschlagventil lässt Wasser nur in eine Richtung fließen. Es verhindert, dass Wasser rückwärts durch einen stillstehenden Zweig fließt."
+            }
+          }
+        ],
         "explanation": {
           "en": "The slightly warmer brine goes back to the ground.",
           "de": "Die etwas wärmere Sole fließt zurück ins Erdreich."
@@ -589,9 +647,9 @@
         "points": [],
         "markers": [
           {
-            "id": "m2",
+            "id": "m4",
             "t": 0.5,
-            "label": "2",
+            "label": "4",
             "name": {
               "en": "Safety valve and air vent",
               "de": "Sicherheitsventil und Entlüfter"
@@ -621,11 +679,11 @@
       }
     },
     {
-      "id": "hflow",
+      "id": "charge1",
       "source": "vw1",
       "sourceHandle": "a",
-      "target": "vcool",
-      "targetHandle": "ab",
+      "target": "buffer",
+      "targetHandle": "l1",
       "data": {
         "kind": "flow",
         "modes": [
@@ -633,53 +691,6 @@
         ],
         "points": [],
         "markers": []
-      }
-    },
-    {
-      "id": "floorflow",
-      "source": "vcool",
-      "sourceHandle": "a",
-      "target": "ufh",
-      "targetHandle": "in",
-      "data": {
-        "kind": "flow",
-        "modes": [
-          "heat",
-          "cool"
-        ],
-        "points": [],
-        "markers": [
-          {
-            "id": "m3",
-            "t": 0.25,
-            "label": "3",
-            "name": {
-              "en": "Humidity switch and flow sensor",
-              "de": "Feuchteschalter und Vorlauffühler"
-            },
-            "explanation": {
-              "en": "They stop cooling before water condenses on pipes or floor. A room sensor helps with control.",
-              "de": "Sie stoppen die Kühlung, bevor sich Wasser an Rohren oder Boden niederschlägt. Ein Raumfühler hilft beim Regeln."
-            }
-          },
-          {
-            "id": "m4",
-            "t": 0.8,
-            "label": "4",
-            "name": {
-              "en": "Floor temperature limiter",
-              "de": "Temperaturwächter Fußboden"
-            },
-            "explanation": {
-              "en": "Stops the heat source, any electric heater and the pump if the water gets too hot for the floor.",
-              "de": "Stoppt Wärmeerzeuger, Pumpe und einen vorhandenen Heizstab, wenn das Wasser für den Boden zu heiß wird."
-            }
-          }
-        ],
-        "explanation": {
-          "en": "Warm water in winter, cool water in summer.",
-          "de": "Im Winter warmes Wasser, im Sommer kühles Wasser."
-        }
       }
     },
     {
@@ -694,7 +705,16 @@
           "heat",
           "dhw"
         ],
-        "points": [],
+        "points": [
+          [
+            490.0,
+            240
+          ],
+          [
+            420.0,
+            240
+          ]
+        ],
         "markers": [
           {
             "id": "m5",
@@ -745,29 +765,9 @@
       }
     },
     {
-      "id": "floorret",
-      "source": "ufh",
-      "sourceHandle": "out",
-      "target": "jsp",
-      "targetHandle": "t",
-      "data": {
-        "kind": "return",
-        "modes": [
-          "heat",
-          "cool"
-        ],
-        "points": [],
-        "markers": [],
-        "explanation": {
-          "en": "Water from the floor loops. Actuators must stay open for cooling.",
-          "de": "Wasser aus den Bodenkreisen. Die Stellantriebe müssen beim Kühlen offen bleiben."
-        }
-      }
-    },
-    {
-      "id": "hret",
-      "source": "jsp",
-      "sourceHandle": "l",
+      "id": "charge2",
+      "source": "buffer",
+      "sourceHandle": "l2",
       "target": "jv",
       "targetHandle": "r",
       "data": {
@@ -775,71 +775,80 @@
         "modes": [
           "heat"
         ],
+        "points": [
+          [
+            650,
+            212.0
+          ],
+          [
+            650,
+            300.0
+          ]
+        ],
+        "markers": []
+      }
+    },
+    {
+      "id": "sec1",
+      "source": "buffer",
+      "sourceHandle": "r1",
+      "target": "vcool",
+      "targetHandle": "ab",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "heat",
+          "dhw"
+        ],
         "points": [],
         "markers": []
       }
     },
     {
-      "id": "coolret",
-      "source": "jsp",
-      "sourceHandle": "b",
-      "target": "jby",
-      "targetHandle": "r",
-      "data": {
-        "kind": "return",
-        "modes": [
-          "cool"
-        ],
-        "points": [
-          [
-            940,
-            460
-          ]
-        ],
-        "markers": [],
-        "explanation": {
-          "en": "For cooling the floor water takes this way.",
-          "de": "Zum Kühlen nimmt das Bodenwasser diesen Weg."
-        }
-      }
-    },
-    {
-      "id": "coolhx",
-      "source": "jby",
-      "sourceHandle": "l",
-      "target": "hx",
-      "targetHandle": "b2",
-      "data": {
-        "kind": "return",
-        "modes": [
-          "cool"
-        ],
-        "points": [
-          [
-            360,
-            460
-          ],
-          [
-            360,
-            420
-          ]
-        ],
-        "markers": [],
-        "explanation": {
-          "en": "Floor water flows into the cooling exchanger.",
-          "de": "Das Bodenwasser fließt in den Kühlwärmetauscher."
-        }
-      }
-    },
-    {
-      "id": "coolcold",
-      "source": "hx",
-      "sourceHandle": "b1",
+      "id": "sec2",
+      "source": "vcool",
+      "sourceHandle": "a",
       "target": "mixer",
       "targetHandle": "hot",
       "data": {
         "kind": "flow",
         "modes": [
+          "heat",
+          "dhw",
+          "cool"
+        ],
+        "points": [],
+        "markers": []
+      }
+    },
+    {
+      "id": "sec3",
+      "source": "mixer",
+      "sourceHandle": "mix",
+      "target": "pc1",
+      "targetHandle": "in",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "heat",
+          "dhw",
+          "cool"
+        ],
+        "points": [],
+        "markers": []
+      }
+    },
+    {
+      "id": "floorflow",
+      "source": "pc1",
+      "sourceHandle": "out",
+      "target": "ufh",
+      "targetHandle": "in",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "heat",
+          "dhw",
           "cool"
         ],
         "points": [],
@@ -849,23 +858,62 @@
             "t": 0.3,
             "label": "6",
             "name": {
-              "en": "Frost thermostat",
-              "de": "Frostschutzthermostat"
+              "en": "Humidity sensor",
+              "de": "Feuchtefühler"
             },
             "explanation": {
-              "en": "Stops cooling if the water at the exchanger gets close to freezing.",
-              "de": "Stoppt die Kühlung, wenn das Wasser am Wärmetauscher dem Gefrierpunkt nahe kommt."
+              "en": "It stops the cooling before water condenses on pipes or floor.",
+              "de": "Er stoppt die Kühlung, bevor sich Wasser an Rohren oder Boden niederschlägt."
+            }
+          },
+          {
+            "id": "m7",
+            "t": 0.7,
+            "label": "7",
+            "name": {
+              "en": "Floor temperature limiter",
+              "de": "Temperaturwächter Fußboden"
+            },
+            "explanation": {
+              "en": "Switches off the pump of this circuit if the flow water gets too hot for the screed.",
+              "de": "Schaltet die Pumpe dieses Kreises ab, wenn das Vorlaufwasser für den Estrich zu heiß wird."
             }
           }
         ],
         "explanation": {
-          "en": "Cooled water leaves the exchanger.",
-          "de": "Gekühltes Wasser verlässt den Wärmetauscher."
+          "en": "Warm water in winter, cool water in summer.",
+          "de": "Im Winter warmes Wasser, im Sommer kühles Wasser."
         }
       }
     },
     {
-      "id": "coolby",
+      "id": "floorret",
+      "source": "ufh",
+      "sourceHandle": "out",
+      "target": "jby",
+      "targetHandle": "r",
+      "data": {
+        "kind": "return",
+        "modes": [
+          "heat",
+          "dhw",
+          "cool"
+        ],
+        "points": [
+          [
+            1310.0,
+            212.0
+          ]
+        ],
+        "markers": [],
+        "explanation": {
+          "en": "Water from the floor loops. The room valves must stay open for cooling.",
+          "de": "Wasser aus den Bodenkreisen. Die Raumventile müssen beim Kühlen offen bleiben."
+        }
+      }
+    },
+    {
+      "id": "bypass",
       "source": "jby",
       "sourceHandle": "t",
       "target": "mixer",
@@ -873,25 +921,29 @@
       "data": {
         "kind": "return",
         "modes": [
+          "heat",
+          "dhw",
           "cool"
         ],
         "points": [],
         "markers": [],
         "explanation": {
-          "en": "Bypass with warmer return water.",
-          "de": "Bypass mit wärmerem Rücklaufwasser."
+          "en": "Return water for the mixing valve.",
+          "de": "Rücklaufwasser für den Mischer."
         }
       }
     },
     {
-      "id": "coolmix",
-      "source": "mixer",
-      "sourceHandle": "mix",
-      "target": "pcool",
-      "targetHandle": "in",
+      "id": "secret",
+      "source": "jby",
+      "sourceHandle": "l",
+      "target": "jsp",
+      "targetHandle": "r",
       "data": {
-        "kind": "flow",
+        "kind": "return",
         "modes": [
+          "heat",
+          "dhw",
           "cool"
         ],
         "points": [],
@@ -899,9 +951,49 @@
       }
     },
     {
+      "id": "secret2",
+      "source": "jsp",
+      "sourceHandle": "l",
+      "target": "buffer",
+      "targetHandle": "r2",
+      "data": {
+        "kind": "return",
+        "modes": [
+          "heat",
+          "dhw"
+        ],
+        "points": [],
+        "markers": []
+      }
+    },
+    {
+      "id": "coolret",
+      "source": "jsp",
+      "sourceHandle": "b",
+      "target": "hx",
+      "targetHandle": "b2",
+      "data": {
+        "kind": "return",
+        "modes": [
+          "cool"
+        ],
+        "points": [
+          [
+            920,
+            436
+          ]
+        ],
+        "markers": [],
+        "explanation": {
+          "en": "For cooling the floor water flows to the cooling exchanger.",
+          "de": "Zum Kühlen fließt das Bodenwasser zum Kühlwärmetauscher."
+        }
+      }
+    },
+    {
       "id": "coolflow",
-      "source": "pcool",
-      "sourceHandle": "out",
+      "source": "hx",
+      "sourceHandle": "b1",
       "target": "vcool",
       "targetHandle": "b",
       "data": {
@@ -911,14 +1003,14 @@
         ],
         "points": [
           [
-            770,
-            380
+            885,
+            396
           ]
         ],
         "markers": [],
         "explanation": {
-          "en": "Cool water to the floor.",
-          "de": "Kühles Wasser zum Boden."
+          "en": "Cooled water to the floor.",
+          "de": "Gekühltes Wasser zum Boden."
         }
       }
     },
@@ -959,9 +1051,9 @@
         "points": [],
         "markers": [
           {
-            "id": "m7",
+            "id": "m8",
             "t": 0.5,
-            "label": "7",
+            "label": "8",
             "name": {
               "en": "Safety group",
               "de": "Sicherheitsgruppe"
@@ -991,7 +1083,7 @@
         ],
         "points": [
           [
-            665,
+            645,
             544
           ]
         ],
@@ -1015,7 +1107,7 @@
         ],
         "points": [
           [
-            450,
+            490,
             568
           ]
         ],
@@ -1035,21 +1127,23 @@
       },
       "focus": [
         "ground",
+        "jbs",
         "pb",
-        "vbrine",
         "hp"
       ],
       "mode": "heat"
     },
     {
       "text": {
-        "en": "PC0 pumps warm water through both valves into the floor.",
-        "de": "PC0 pumpt warmes Wasser durch beide Ventile in den Boden."
+        "en": "PC0 loads the buffer. PC1 takes the warm water into the floor.",
+        "de": "PC0 lädt den Puffer. PC1 holt das warme Wasser in den Boden."
       },
       "focus": [
         "pc0",
-        "vw1",
+        "buffer",
         "vcool",
+        "mixer",
+        "pc1",
         "ufh"
       ],
       "mode": "heat"
@@ -1067,12 +1161,13 @@
     },
     {
       "text": {
-        "en": "In summer the brine flows through the cooling exchanger. The compressor stays off.",
-        "de": "Im Sommer fließt die Sole durch den Kühlwärmetauscher. Der Verdichter bleibt aus."
+        "en": "In summer the cooling pump sends the brine through the cooling exchanger. The compressor stays off.",
+        "de": "Im Sommer schickt die Kühlpumpe die Sole durch den Kühlwärmetauscher. Der Verdichter bleibt aus."
       },
       "focus": [
-        "vbrine",
-        "coolbrine",
+        "ground",
+        "jbs",
+        "pcool",
         "hx",
         "coolbrineret"
       ],
@@ -1080,13 +1175,13 @@
     },
     {
       "text": {
-        "en": "A small pump moves floor water through the other side. The floor passes room heat to the ground.",
-        "de": "Eine kleine Pumpe bewegt Bodenwasser durch die andere Seite. Der Boden gibt Raumwärme ans Erdreich ab."
+        "en": "The valve VW cool switches over. PC1 moves cool water through the floor, which passes room heat to the ground.",
+        "de": "Das Ventil VW Kühlen schaltet um. PC1 bewegt kühles Wasser durch den Boden, der die Raumwärme ans Erdreich abgibt."
       },
       "focus": [
-        "pcool",
-        "mixer",
         "vcool",
+        "mixer",
+        "pc1",
         "ufh",
         "hx"
       ],
@@ -1094,8 +1189,8 @@
     },
     {
       "text": {
-        "en": "A humidity switch stops cooling before condensation forms.",
-        "de": "Ein Feuchteschalter stoppt die Kühlung, bevor Kondenswasser entsteht."
+        "en": "A humidity sensor stops cooling before condensation forms.",
+        "de": "Ein Feuchtefühler stoppt die Kühlung, bevor Kondenswasser entsteht."
       },
       "focus": [
         "floorflow",

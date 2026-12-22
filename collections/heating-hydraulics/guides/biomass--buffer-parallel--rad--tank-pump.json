@@ -1,5 +1,5 @@
 {
-  "status": "draft",
+  "status": "checked",
   "prevalence": "occasional",
   "upside": {
     "en": "The boiler burns cleanly in long cycles while the buffer serves the house.",
@@ -31,14 +31,15 @@
   ],
   "sources": [
     {
+      "title": "Hargassner scheme booklet, pellet boilers",
+      "ref": "PCL-5c, p. 13",
+      "url": "https://www.hargassner.com/wp-content/uploads/2022/08/hys-cl-25-60-de.pdf",
+      "drawing": true
+    },
+    {
       "title": "1. BImSchV § 5",
       "ref": "§ 5 Abs. 4",
       "url": "https://www.gesetze-im-internet.de/bimschv_1_2010/__5.html"
-    },
-    {
-      "title": "Windhager scheme DuoWIN2 DELUXE Hybrid",
-      "ref": "HY-6-ANL453",
-      "url": "https://www.windhager.com/fileadmin/PDF_Documents/Schemata/DuoWIN2_DELUXE_HY-6-ANL453-D-6-H2S0-0250.pdf"
     },
     {
       "title": "BDEW: Beheizungsstruktur 2025",

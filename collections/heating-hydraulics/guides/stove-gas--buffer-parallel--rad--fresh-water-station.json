@@ -1,5 +1,5 @@
 {
-  "status": "draft",
+  "status": "checked",
   "prevalence": "occasional",
   "upside": {
     "en": "Wood replaces part of the gas.",
@@ -27,14 +27,10 @@
   ],
   "sources": [
     {
-      "title": "Wasserführende Öfen mit Puffer und konventionellem Wärmeerzeuger",
-      "ref": "SBZ Monteur 2012, file 361768",
-      "url": "https://www.sbz-monteur.de/sites/default/files/sbzm_pdf/file_361768.pdf"
-    },
-    {
-      "title": "Heat from solid fuel with buffer",
-      "ref": "IKZ 2009",
-      "url": "https://www.ikz.de/uploads/media/IKZH_200908_2058_026-030.pdf"
+      "title": "SBZ Monteur 2012/06: Bivalente Heizung",
+      "ref": "p. 32, left drawing",
+      "url": "https://www.sbz-monteur.de/sites/default/files/sbzm_pdf/file_361768.pdf",
+      "drawing": true
     },
     {
       "title": "Vitoligno with buffer and second generator",

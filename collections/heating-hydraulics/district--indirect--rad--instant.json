@@ -118,6 +118,26 @@
       }
     },
     {
+      "id": "jpd",
+      "position": {
+        "x": 224,
+        "y": 334
+      },
+      "data": {
+        "symbol": "junction"
+      }
+    },
+    {
+      "id": "jpb",
+      "position": {
+        "x": 224,
+        "y": 414
+      },
+      "data": {
+        "symbol": "junction"
+      }
+    },
+    {
       "id": "pb",
       "position": {
         "x": 480,
@@ -247,19 +267,6 @@
               "en": "Shut-off valves and a strainer at the house entry. They belong to the utility.",
               "de": "Absperrarmaturen und Schmutzfänger am Hauseintritt. Sie gehören dem Versorger."
             }
-          },
-          {
-            "id": "m2",
-            "t": 0.7,
-            "label": "2",
-            "name": {
-              "en": "Differential pressure controller",
-              "de": "Differenzdruckregler"
-            },
-            "explanation": {
-              "en": "Keeps the pressure difference across the station constant, whatever the network pressure does.",
-              "de": "Hält den Differenzdruck über der Station konstant, egal wie sich der Netzdruck ändert."
-            }
           }
         ],
         "explanation": {
@@ -280,27 +287,28 @@
           "heat"
         ],
         "points": [],
-        "markers": [
-          {
-            "id": "m3",
-            "t": 0.5,
-            "label": "3",
-            "name": {
-              "en": "Heating control valve",
-              "de": "Regelventil Heizung"
-            },
-            "explanation": {
-              "en": "A motor valve sets how much network water flows, based on the outdoor temperature. It closes if house water gets too hot.",
-              "de": "Ein Motorventil bestimmt je nach Außentemperatur den Netzwasserstrom. Es schließt, wenn das Hauswasser zu heiß wird."
-            }
-          }
-        ]
+        "markers": []
+      }
+    },
+    {
+      "id": "ndhw0",
+      "source": "jp",
+      "sourceHandle": "b",
+      "target": "jpd",
+      "targetHandle": "t",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "dhw"
+        ],
+        "points": [],
+        "markers": []
       }
     },
     {
       "id": "ndhw",
-      "source": "jp",
-      "sourceHandle": "b",
+      "source": "jpd",
+      "sourceHandle": "r",
       "target": "hxdhw",
       "targetHandle": "a1",
       "data": {
@@ -310,38 +318,15 @@
         ],
         "points": [
           [
-            230,
+            270,
+            340
+          ],
+          [
+            270,
             380
           ]
         ],
-        "markers": [
-          {
-            "id": "m4",
-            "t": 0.4,
-            "label": "4",
-            "name": {
-              "en": "Hot-water regulator",
-              "de": "Warmwasserregler"
-            },
-            "explanation": {
-              "en": "Opens when a tap opens. It holds the tap water temperature steady.",
-              "de": "Öffnet, wenn ein Hahn geöffnet wird. Er hält die Zapftemperatur konstant."
-            }
-          },
-          {
-            "id": "m5",
-            "t": 0.7,
-            "label": "5",
-            "name": {
-              "en": "Standby bypass thermostat",
-              "de": "Warmhaltethermostat"
-            },
-            "explanation": {
-              "en": "Lets a little network water through in summer. This keeps the station warm, so warm water arrives faster.",
-              "de": "Lässt im Sommer etwas Netzwasser durch. So bleibt die Station warm und warmes Wasser kommt schneller."
-            }
-          }
-        ],
+        "markers": [],
         "explanation": {
           "en": "Network water for the hot-water exchanger.",
           "de": "Netzwasser für den Warmwasser-Wärmetauscher."
@@ -369,13 +354,56 @@
             300
           ]
         ],
-        "markers": []
+        "markers": [
+          {
+            "id": "m2",
+            "t": 0.5,
+            "label": "2",
+            "name": {
+              "en": "Heating control valve",
+              "de": "Regelventil Heizung"
+            },
+            "explanation": {
+              "en": "A motor valve sets how much network water flows, based on the outdoor temperature. It closes if house water gets too hot.",
+              "de": "Ein Motorventil bestimmt je nach Außentemperatur den Netzwasserstrom. Es schließt, wenn das Hauswasser zu heiß wird."
+            }
+          }
+        ]
       }
     },
     {
       "id": "ndhwret",
       "source": "hxdhw",
       "sourceHandle": "a2",
+      "target": "jpb",
+      "targetHandle": "r",
+      "data": {
+        "kind": "return",
+        "modes": [
+          "dhw"
+        ],
+        "points": [],
+        "markers": [
+          {
+            "id": "m3",
+            "t": 0.4,
+            "label": "3",
+            "name": {
+              "en": "Hot-water regulator",
+              "de": "Warmwasserregler"
+            },
+            "explanation": {
+              "en": "Opens when a tap opens. It holds the tap water temperature steady.",
+              "de": "Öffnet, wenn ein Hahn geöffnet wird. Er hält die Zapftemperatur konstant."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "ndhwret2",
+      "source": "jpb",
+      "sourceHandle": "l",
       "target": "jpr",
       "targetHandle": "b",
       "data": {
@@ -390,6 +418,37 @@
           ]
         ],
         "markers": []
+      }
+    },
+    {
+      "id": "standby",
+      "source": "jpd",
+      "sourceHandle": "b",
+      "target": "jpb",
+      "targetHandle": "t",
+      "data": {
+        "kind": "flow",
+        "modes": [],
+        "points": [],
+        "markers": [
+          {
+            "id": "m4",
+            "t": 0.5,
+            "label": "4",
+            "name": {
+              "en": "Standby bypass thermostat",
+              "de": "Warmhaltethermostat"
+            },
+            "explanation": {
+              "en": "Lets a little network water through in summer. This keeps the station warm, so warm water arrives faster.",
+              "de": "Lässt im Sommer etwas Netzwasser durch. So bleibt die Station warm und warmes Wasser kommt schneller."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "A thin bypass keeps the station warm between uses.",
+          "de": "Ein dünner Bypass hält die Station zwischen den Zapfungen warm."
+        }
       }
     },
     {
@@ -412,9 +471,9 @@
         ],
         "markers": [
           {
-            "id": "m6",
-            "t": 0.5,
-            "label": "6",
+            "id": "m5",
+            "t": 0.3,
+            "label": "5",
             "name": {
               "en": "Heat meter",
               "de": "Wärmezähler"
@@ -422,6 +481,19 @@
             "explanation": {
               "en": "Measures the heat taken from the network, for the bill. It sits on the network side.",
               "de": "Misst für die Abrechnung die entnommene Wärme. Er sitzt auf der Netzseite."
+            }
+          },
+          {
+            "id": "m6",
+            "t": 0.75,
+            "label": "6",
+            "name": {
+              "en": "Differential pressure controller",
+              "de": "Differenzdruckregler"
+            },
+            "explanation": {
+              "en": "Keeps the pressure difference across the station constant, whatever the network pressure does.",
+              "de": "Hält den Differenzdruck über der Station konstant, egal wie sich der Netzdruck ändert."
             }
           }
         ],

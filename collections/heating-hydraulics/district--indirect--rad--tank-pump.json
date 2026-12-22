@@ -267,32 +267,6 @@
               "en": "Shut-off valves and a strainer at the house entry. They belong to the utility.",
               "de": "Absperrarmaturen und Schmutzfänger am Hauseintritt. Sie gehören dem Versorger."
             }
-          },
-          {
-            "id": "m2",
-            "t": 0.5,
-            "label": "2",
-            "name": {
-              "en": "Differential pressure controller",
-              "de": "Differenzdruckregler"
-            },
-            "explanation": {
-              "en": "Keeps the pressure difference across the station constant, whatever the network pressure does.",
-              "de": "Hält den Differenzdruck über der Station konstant, egal wie sich der Netzdruck ändert."
-            }
-          },
-          {
-            "id": "m3",
-            "t": 0.8,
-            "label": "3",
-            "name": {
-              "en": "Control valve and heat meter",
-              "de": "Regelventil und Wärmezähler"
-            },
-            "explanation": {
-              "en": "The motorised control valve sets how much network water flows, based on the outdoor temperature. A safety temperature limiter closes it if the house water gets too hot. The heat meter measures the heat for the bill.",
-              "de": "Das motorische Regelventil bestimmt je nach Außentemperatur, wie viel Netzwasser fließt. Ein Sicherheitstemperaturbegrenzer schließt es, wenn das Hauswasser zu heiß wird. Der Wärmezähler misst die Wärme für die Abrechnung."
-            }
           }
         ],
         "explanation": {
@@ -323,7 +297,34 @@
             90
           ]
         ],
-        "markers": [],
+        "markers": [
+          {
+            "id": "m2",
+            "t": 0.4,
+            "label": "2",
+            "name": {
+              "en": "Differential pressure controller",
+              "de": "Differenzdruckregler"
+            },
+            "explanation": {
+              "en": "Keeps the pressure difference across the station constant, whatever the network pressure does.",
+              "de": "Hält den Differenzdruck über der Station konstant, egal wie sich der Netzdruck ändert."
+            }
+          },
+          {
+            "id": "m3",
+            "t": 0.7,
+            "label": "3",
+            "name": {
+              "en": "Control valve and heat meter",
+              "de": "Regelventil und Wärmezähler"
+            },
+            "explanation": {
+              "en": "The motorised control valve sets how much network water flows, based on the outdoor temperature. A safety temperature limiter closes it if the house water gets too hot. The heat meter measures the heat for the bill.",
+              "de": "Das motorische Regelventil bestimmt je nach Außentemperatur, wie viel Netzwasser fließt. Ein Sicherheitstemperaturbegrenzer schließt es, wenn das Hauswasser zu heiß wird. Der Wärmezähler misst die Wärme für die Abrechnung."
+            }
+          }
+        ],
         "explanation": {
           "en": "Cooled network water goes back. Utilities want a low return temperature.",
           "de": "Abgekühltes Netzwasser geht zurück. Versorger wollen eine niedrige Rücklauftemperatur."

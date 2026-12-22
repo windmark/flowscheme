@@ -155,8 +155,8 @@
           "de": "PC1"
         },
         "explanation": {
-          "en": "PC1 pumps water to the radiators. It draws straight from the heat pump flow at the tee. The control stops it while the heat pump makes hot water.",
-          "de": "PC1 pumpt Wasser zu den Heizkörpern. Sie entnimmt direkt am T-Stück aus dem Wärmepumpen-Vorlauf. Die Regelung stoppt sie, solange die Wärmepumpe Warmwasser bereitet."
+          "en": "PC1 pumps water to the radiators. It draws straight from the heat pump flow at the tee. Depending on the control it rests while the heat pump makes hot water.",
+          "de": "PC1 pumpt Wasser zu den Heizkörpern. Sie entnimmt direkt am T-Stück aus dem Wärmepumpen-Vorlauf. Je nach Regelung ruht sie, solange die Wärmepumpe Warmwasser bereitet."
         }
       }
     },

@@ -1,5 +1,5 @@
 {
-  "status": "draft",
+  "status": "checked",
   "prevalence": "occasional",
   "upside": {
     "en": "Two temperature levels with independent, stable flow.",
@@ -30,6 +30,12 @@
     }
   ],
   "sources": [
+    {
+      "title": "Wolf Hydraulikschema CGB-2",
+      "ref": "47-52-014-034",
+      "url": "https://konfig.wolf.eu/hydraulik/resources/pdf/47-52-014-034.pdf",
+      "drawing": true
+    },
     {
       "title": "Viessmann scheme: Vitodens with separator, direct and mixed circuit, DHW tank",
       "ref": "4802645_2302_04",

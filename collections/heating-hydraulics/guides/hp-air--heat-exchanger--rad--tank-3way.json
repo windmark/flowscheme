@@ -1,5 +1,5 @@
 {
-  "status": "draft",
+  "status": "checked",
   "prevalence": "occasional",
   "upside": {
     "en": "Frost safe without draining water.",
@@ -23,14 +23,15 @@
   ],
   "sources": [
     {
+      "title": "Vaillant UK: aroTHERM plus system schematics",
+      "ref": "30130-1011, p. 27, and 30180-1011, p. 63",
+      "url": "https://professional.vaillant.co.uk/downloads/aproducts/renewables-1/arotherm-plus/arotherm-plus-1/quick-guides/all-schematics-wiring-notes-1799366-2626556.pdf",
+      "drawing": true
+    },
+    {
       "title": "Vaillant heat exchanger module VWZ MWT 150 installation manual",
       "ref": "Vaillant VWZ MWT 150",
       "url": "https://midsummerwholesale.co.uk/pdfs/vaillantheatexchangermodule.pdf"
-    },
-    {
-      "title": "aroTHERM plus system schematics and wiring notes",
-      "ref": "Vaillant UK 1799366",
-      "url": "https://professional.vaillant.co.uk/downloads/aproducts/renewables-1/arotherm-plus/arotherm-plus-1/quick-guides/all-schematics-wiring-notes-1799366-2626556.pdf"
     }
   ]
 }

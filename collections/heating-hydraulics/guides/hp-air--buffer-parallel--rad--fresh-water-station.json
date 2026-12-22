@@ -1,5 +1,5 @@
 {
-  "status": "draft",
+  "status": "checked",
   "prevalence": "occasional",
   "upside": {
     "en": "Drinking water is heated fresh and not stored warm.",
@@ -33,12 +33,8 @@
     {
       "title": "BWP Leitfaden Hydraulik (July 2016)",
       "ref": "Schema 7, p. 18-19",
-      "url": "https://www.diekaelte.de/sites/default/files/ulmer/file_725238.pdf"
-    },
-    {
-      "title": "Windhager Hydraulikschemen Evolution",
-      "ref": "S301, p. 20-21",
-      "url": "https://www.windhager.com/fileadmin/PDF_Documents/Landingpage_Waermepumpe/Hydraulikschemen_Evolution.pdf"
+      "url": "https://www.waermepumpe.de/uploads/media/BWP_LF_Hydraulik_final_web.pdf",
+      "drawing": true
     },
     {
       "title": "VdZ Fachinformation Wärmepumpen",

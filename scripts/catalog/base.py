@@ -66,9 +66,9 @@ def parallel(d, front, ufh_mixed=False, separator=False, buffer_x=560, heat_mode
         pc1_x = bx + 100
     part(d, 'pc1', 'pc1', 'pump', pc1_x, 124,
          **({'expl': T('PC1 pumps water from the separator to the radiators.', 'PC1 pumpt Wasser von der Weiche zu den Heizkörpern.')} if separator else {}))
-    em = emitter(d, 'rad', pc1_x + 110, 112)
+    em = emitter(d, 'rad', pc1_x + 150, 112)
     d.pipe('sec2', *(('jh', 'r') if ufh_mixed else (hub, 'r1')), 'pc1', 'in', 'flow', list(sec_modes))
-    d.pipe('sec3', 'pc1', 'out', em, 'in', 'flow', list(sec_modes), markers=[mk(d, trv, 0.5)])
+    d.pipe('sec3', 'pc1', 'out', em, 'in', 'flow', list(sec_modes), markers=[mk(d, 'check', 0.25), mk(d, trv, 0.75)])
     if ufh_mixed:
         d.node('jr', 'junction', bx + 140, 294)
         d.pipe('secret', em, 'out', 'jr', 'r', 'return', list(sec_modes))
@@ -78,11 +78,11 @@ def parallel(d, front, ufh_mixed=False, separator=False, buffer_x=560, heat_mode
         d.node('jby', 'junction', jx, 34)
         part(d, 'pc2', 'pc2', 'pump', jx + 75, -36,
              expl=T('PC2 pumps the mixed water through the floor heating.', 'PC2 pumpt das gemischte Wasser durch die Fußbodenheizung.'))
-        uf = emitter(d, 'ufh', jx + 185, -48)
+        uf = emitter(d, 'ufh', jx + 225, -48)
         d.pipe('mix1', 'jh', 't', 'mixer', 'hot', 'flow', list(sec_modes),
                T('Hot water for the floor heating circuit.', 'Heißes Wasser für den Fußbodenheizkreis.'))
         d.pipe('mix2', 'mixer', 'mix', 'pc2', 'in', 'flow', list(sec_modes))
-        d.pipe('mix3', 'pc2', 'out', uf, 'in', 'flow', list(sec_modes), markers=[mk(d, 'limiter', 0.5)])
+        d.pipe('mix3', 'pc2', 'out', uf, 'in', 'flow', list(sec_modes), markers=[mk(d, 'check', 0.25), mk(d, 'limiter', 0.75)])
         d.pipe('mixret', uf, 'out', 'jby', 'r', 'return', list(sec_modes))
         d.pipe('bypass', 'jby', 't', 'mixer', 'cold', 'return', list(sec_modes),
                T('Part of the cool return water goes back to the mixing valve.', 'Ein Teil des kühlen Rücklaufwassers geht zurück zum Mischer.'))

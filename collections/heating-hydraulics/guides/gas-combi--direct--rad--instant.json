@@ -1,5 +1,5 @@
 {
-  "status": "draft",
+  "status": "checked",
   "prevalence": "occasional",
   "upside": {
     "en": "Compact: one wall unit and no tank.",
@@ -30,6 +30,12 @@
     }
   ],
   "sources": [
+    {
+      "title": "Buderus Planungsunterlage Logamax plus GB172",
+      "ref": "6720648096, Bild 9, p. 12",
+      "url": "https://www.heizungsdiscount24.de/pdf/Buderus-GB172-Planungsunterlage.pdf",
+      "drawing": true
+    },
     {
       "title": "Vaillant ecoTEC plus VCW 26CS/32CS manual",
       "url": "https://www.vaillant.at/api/download/product/de/_ecotec-plus-vcw-26cs1%E2%80%915-und-vcw-32cs1-5_1343467.pdf"

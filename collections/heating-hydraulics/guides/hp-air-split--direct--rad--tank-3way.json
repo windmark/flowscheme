@@ -15,8 +15,8 @@
       "de": "Es soll keine Heizwasserleitung im Freien liegen."
     },
     {
-      "en": "Radiator flow is high enough and stays open.",
-      "de": "Der Durchfluss der Heizkörper ist hoch genug und bleibt offen."
+      "en": "The maker allows radiators without a buffer and enough radiators stay open.",
+      "de": "Der Hersteller erlaubt Heizkörper ohne Puffer und genug Heizkörper bleiben offen."
     }
   ],
   "avoidWhen": [
@@ -30,11 +30,6 @@
     }
   ],
   "sources": [
-    {
-      "title": "BWP Leitfaden Hydraulik (July 2016)",
-      "ref": "Schema 1, p. 6-7",
-      "url": "https://www.diekaelte.de/sites/default/files/ulmer/file_725238.pdf"
-    },
     {
       "title": "Daikin Altherma Installer reference guide EHVH/ERGA (split)",
       "ref": "sections 6.4.3, 7.8.3",

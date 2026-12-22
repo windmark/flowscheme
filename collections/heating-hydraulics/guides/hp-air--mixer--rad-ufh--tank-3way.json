@@ -1,0 +1,36 @@
+{
+  "status": "checked",
+  "prevalence": "common",
+  "upside": {
+    "en": "Each side gets its own temperature, without a buffer.",
+    "de": "Jede Seite bekommt ihre eigene Temperatur, ohne Puffer."
+  },
+  "downside": {
+    "en": "One pump feeds everything up to the manifold. Too few open valves make the flow too small.",
+    "de": "Eine Pumpe versorgt alles bis zum Verteiler. Bei zu wenig offenen Ventilen wird der Volumenstrom zu klein."
+  },
+  "fitsWhen": [
+    {
+      "en": "The house has radiators and some floor heating.",
+      "de": "Das Haus hat Heizkörper und etwas Fußbodenheizung."
+    },
+    {
+      "en": "The maker allows this without a buffer.",
+      "de": "Der Hersteller erlaubt das ohne Puffer."
+    }
+  ],
+  "avoidWhen": [
+    {
+      "en": "The heat pump needs more water volume for defrost than the pipes hold.",
+      "de": "Die Wärmepumpe braucht zum Abtauen mehr Wasser, als in den Leitungen ist."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Vaillant UK: aroTHERM plus system schematics",
+      "ref": "30271-1012, p. 84",
+      "url": "https://professional.vaillant.co.uk/downloads/aproducts/renewables-1/arotherm-plus/arotherm-plus-1/quick-guides/all-schematics-wiring-notes-1799366-2626556.pdf",
+      "drawing": true
+    }
+  ]
+}

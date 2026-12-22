@@ -1,0 +1,32 @@
+{
+  "status": "checked",
+  "prevalence": "rare",
+  "upside": {
+    "en": "Few changes to the existing system. No tank and no buffer.",
+    "de": "Wenig Umbau an der vorhandenen Anlage. Kein Speicher und kein Puffer."
+  },
+  "downside": {
+    "en": "The gas connection stays, also for hot water.",
+    "de": "Der Gasanschluss bleibt, auch für das Warmwasser."
+  },
+  "fitsWhen": [
+    {
+      "en": "The combi boiler still works and there is no room for a tank.",
+      "de": "Die Kombitherme funktioniert noch und für einen Speicher fehlt der Platz."
+    }
+  ],
+  "avoidWhen": [
+    {
+      "en": "You want to stop using gas.",
+      "de": "Sie wollen ganz weg vom Gas."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Techneco Elga hybrid heat pump, installer manual (Dutch, published by Remeha)",
+      "ref": "V16.4, scheme K1, p. 33",
+      "url": "https://documentation.remeha.nl/wp-content/uploads/sites/68/2025/12/Installateurshandleiding-Elga-Techneco-V16.4.pdf",
+      "drawing": true
+    }
+  ]
+}

@@ -50,7 +50,13 @@ export const UI = {
   occasional: { en: 'Less common', de: 'Seltener' },
   rare: { en: 'Rare', de: 'Selten' },
   draft: { en: 'Not verified', de: 'Nicht geprüft' },
+  checked: { en: 'Compared with drawings', de: 'Mit Zeichnungen verglichen' },
+  drawing: { en: 'with drawing', de: 'mit Zeichnung' },
   verified: { en: 'Verified', de: 'Geprüft' },
+  checkedNote: {
+    en: 'The piping matches a published drawing. No heating professional checked the setup yet.',
+    de: 'Die Verrohrung passt zu einer veröffentlichten Zeichnung. Noch hat keine Fachperson das Schema geprüft.',
+  },
   verifiedBy: { en: 'Verified by', de: 'Geprüft von' },
   draftNote: {
     en: 'This text comes from published documents. No heating professional checked it yet.',

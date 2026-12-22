@@ -1,5 +1,5 @@
 {
-  "status": "draft",
+  "status": "checked",
   "prevalence": "occasional",
   "upside": {
     "en": "The ground gives steady heat, so power use is low.",
@@ -32,8 +32,9 @@
   "sources": [
     {
       "title": "BWP Leitfaden Hydraulik (July 2016)",
-      "ref": "Schema 1, p. 6-7",
-      "url": "https://www.diekaelte.de/sites/default/files/ulmer/file_725238.pdf"
+      "ref": "Schema 1, p. 6-7 (heating side)",
+      "url": "https://www.waermepumpe.de/uploads/media/BWP_LF_Hydraulik_final_web.pdf",
+      "drawing": true
     },
     {
       "title": "VdZ Fachinformation Wärmepumpen",

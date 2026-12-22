@@ -1,5 +1,5 @@
 {
-  "status": "draft",
+  "status": "checked",
   "prevalence": "common",
   "upside": {
     "en": "Simple and proven. The mixer is easy to see on the pipes.",
@@ -27,6 +27,12 @@
   ],
   "sources": [
     {
+      "title": "Viessmann Anlagenschema, one mixed circuit",
+      "ref": "4605408, p. 2",
+      "url": "https://www.loebbeshop.de/media/52077/file/static/pdf/viessmann/schemen/4605408_1804_08.pdf",
+      "drawing": true
+    },
+    {
       "title": "Zensus 2022: heating energy in German dwellings",
       "ref": "Destatis press release 45",
       "url": "https://www.destatis.de/DE/Presse/Pressemitteilungen/Zensus2022-Pressemitteilungen/PM_zenus2022_45.html"
@@ -35,16 +41,6 @@
       "title": "3-Wege-Mischer",
       "ref": "haustechnikdialog SHKwissen 1454",
       "url": "https://www.haustechnikdialog.de/SHKwissen/1454/3-Wege-Mischer"
-    },
-    {
-      "title": "Vitodens/Vitopend, circuits with and without mixer",
-      "ref": "Viessmann 4802080_1806_01",
-      "url": "https://community.viessmann.de/viessmann/attachments/viessmann/customers-gas/114274/1/4802080_01_1804.pdf"
-    },
-    {
-      "title": "One unmixed circuit, bivalent tank",
-      "ref": "Viessmann 4605370_1704_07",
-      "url": "https://www.loebbeshop.de/media/Uploaded/static/pdf/viessmann/schemen/4605370_1704_07.pdf"
     }
   ]
 }

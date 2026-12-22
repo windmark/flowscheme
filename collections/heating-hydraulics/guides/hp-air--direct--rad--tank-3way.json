@@ -31,22 +31,22 @@
     {
       "en": "Radiators and floor heating need different temperatures.",
       "de": "Heizkörper und Fußbodenheizung brauchen verschiedene Temperaturen."
+    },
+    {
+      "en": "The maker asks for an overflow valve on a direct circuit.",
+      "de": "Der Hersteller verlangt ein Überströmventil beim direkten Heizkreis."
     }
   ],
   "sources": [
     {
-      "title": "BWP Leitfaden Hydraulik (July 2016)",
-      "ref": "Schema 1, p. 6-7",
-      "url": "https://www.waermepumpe.de/uploads/media/BWP_LF_Hydraulik_final_web.pdf"
+      "title": "Windhager AeroWIN Evolution Hydraulikschemen",
+      "ref": "S200, p. 6-7",
+      "url": "https://www.windhager.com/fileadmin/PDF_Documents/Landingpage_Waermepumpe/Hydraulikschemen_Evolution.pdf",
+      "drawing": true
     },
     {
       "title": "wp-check360: Einkreis-Hydraulik",
       "url": "https://wp-check360.de/wissen/n/hydraulik-einkreis"
-    },
-    {
-      "title": "Vaillant aroTHERM plus system installation manual",
-      "ref": "scheme 0020283760",
-      "url": "https://kontakt.vaillant.de/downloads-1/anleitungen-1/arotherm-plus-3/0020292278-01-2547045.pdf"
     }
   ]
 }

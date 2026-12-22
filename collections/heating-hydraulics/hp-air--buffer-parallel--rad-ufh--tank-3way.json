@@ -223,7 +223,7 @@
     {
       "id": "radiators",
       "position": {
-        "x": 830,
+        "x": 870,
         "y": 112
       },
       "data": {
@@ -297,7 +297,7 @@
     {
       "id": "ufh",
       "position": {
-        "x": 905,
+        "x": 945,
         "y": -48
       },
       "data": {
@@ -625,8 +625,21 @@
         "markers": [
           {
             "id": "m4",
-            "t": 0.5,
+            "t": 0.25,
             "label": "4",
+            "name": {
+              "en": "Check valve",
+              "de": "Rückschlagventil"
+            },
+            "explanation": {
+              "en": "The check valve lets water flow in one direction only. It stops water flowing backwards through an idle branch.",
+              "de": "Das Rückschlagventil lässt Wasser nur in eine Richtung fließen. Es verhindert, dass Wasser rückwärts durch einen stillstehenden Zweig fließt."
+            }
+          },
+          {
+            "id": "m5",
+            "t": 0.75,
+            "label": "5",
             "name": {
               "en": "Thermostatic valves",
               "de": "Thermostatventile"
@@ -654,7 +667,7 @@
         ],
         "points": [
           [
-            900.0,
+            940.0,
             300.0
           ]
         ],
@@ -746,9 +759,22 @@
         "points": [],
         "markers": [
           {
-            "id": "m5",
-            "t": 0.5,
-            "label": "5",
+            "id": "m6",
+            "t": 0.25,
+            "label": "6",
+            "name": {
+              "en": "Check valve",
+              "de": "Rückschlagventil"
+            },
+            "explanation": {
+              "en": "The check valve lets water flow in one direction only. It stops water flowing backwards through an idle branch.",
+              "de": "Das Rückschlagventil lässt Wasser nur in eine Richtung fließen. Es verhindert, dass Wasser rückwärts durch einen stillstehenden Zweig fließt."
+            }
+          },
+          {
+            "id": "m7",
+            "t": 0.75,
+            "label": "7",
             "name": {
               "en": "Floor temperature limiter",
               "de": "Temperaturwächter Fußboden"
@@ -776,7 +802,7 @@
         ],
         "points": [
           [
-            975.0,
+            1015.0,
             40.0
           ]
         ],
@@ -863,9 +889,9 @@
         "points": [],
         "markers": [
           {
-            "id": "m6",
+            "id": "m8",
             "t": 0.5,
-            "label": "6",
+            "label": "8",
             "name": {
               "en": "Safety group",
               "de": "Sicherheitsgruppe"

@@ -1,0 +1,703 @@
+{
+  "version": 1,
+  "title": {
+    "en": "Hybrid: heat pump added to a gas combi boiler",
+    "de": "Hybrid: Wärmepumpe als Ergänzung zur Gas-Kombitherme"
+  },
+  "modes": [
+    {
+      "id": "heat",
+      "name": {
+        "en": "Heating",
+        "de": "Heizen"
+      },
+      "description": {
+        "en": "The heat pump heats the rooms.",
+        "de": "Die Wärmepumpe heizt die Räume."
+      }
+    },
+    {
+      "id": "gas",
+      "name": {
+        "en": "Boiler support",
+        "de": "Kesselunterstützung"
+      },
+      "description": {
+        "en": "On very cold days the gas boiler adds heat or takes over.",
+        "de": "An sehr kalten Tagen liefert der Gaskessel zusätzlich Wärme oder übernimmt ganz."
+      }
+    },
+    {
+      "id": "dhw",
+      "name": {
+        "en": "Hot water",
+        "de": "Warmwasser"
+      },
+      "description": {
+        "en": "A tap is open. The combi boiler heats the drinking water. The heat pump can keep heating the rooms.",
+        "de": "Ein Hahn ist offen. Die Kombitherme erwärmt das Trinkwasser. Die Wärmepumpe kann die Räume weiter heizen."
+      }
+    },
+    {
+      "id": "defrost",
+      "name": {
+        "en": "Defrost",
+        "de": "Abtauen"
+      },
+      "description": {
+        "en": "Ice on the outdoor unit melts. The heat pump takes heat from the water for a few minutes.",
+        "de": "Das Eis an der Außeneinheit taut ab. Die Wärmepumpe nimmt dafür einige Minuten Wärme aus dem Wasser."
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "id": "outdoor",
+      "position": {
+        "x": 0,
+        "y": 122
+      },
+      "data": {
+        "symbol": "heat_pump",
+        "label": {
+          "en": "Outdoor unit",
+          "de": "Außeneinheit"
+        },
+        "detail": {
+          "en": "Split",
+          "de": "Split"
+        },
+        "explanation": {
+          "en": "The outdoor unit takes heat from the air. It sends hot refrigerant into the house, not water.",
+          "de": "Die Außeneinheit nimmt Wärme aus der Luft auf. Sie schickt heißes Kältemittel ins Haus, kein Wasser."
+        }
+      }
+    },
+    {
+      "id": "indoor",
+      "position": {
+        "x": 215,
+        "y": 70
+      },
+      "data": {
+        "symbol": "frame",
+        "label": {
+          "en": "Indoor module",
+          "de": "Innenmodul"
+        }
+      },
+      "width": 260,
+      "height": 125
+    },
+    {
+      "id": "cond",
+      "position": {
+        "x": 230,
+        "y": 110
+      },
+      "data": {
+        "symbol": "box",
+        "label": {
+          "en": "Condenser",
+          "de": "Verflüssiger"
+        },
+        "explanation": {
+          "en": "A plate heat exchanger. The refrigerant gives its heat to the heating water here.",
+          "de": "Ein Plattenwärmetauscher. Hier gibt das Kältemittel seine Wärme an das Heizwasser ab."
+        }
+      },
+      "width": 100,
+      "height": 60
+    },
+    {
+      "id": "pc0",
+      "position": {
+        "x": 380,
+        "y": 124
+      },
+      "data": {
+        "symbol": "pump",
+        "label": {
+          "en": "PC0",
+          "de": "PC0"
+        },
+        "explanation": {
+          "en": "PC0 moves heating water through the indoor module.",
+          "de": "PC0 bewegt das Heizwasser durch das Innenmodul."
+        }
+      }
+    },
+    {
+      "id": "jf",
+      "position": {
+        "x": 554,
+        "y": 134
+      },
+      "data": {
+        "symbol": "junction"
+      }
+    },
+    {
+      "id": "radiators",
+      "position": {
+        "x": 660,
+        "y": 112
+      },
+      "data": {
+        "symbol": "radiator",
+        "label": {
+          "en": "Radiators",
+          "de": "Heizkörper"
+        },
+        "explanation": {
+          "en": "The radiators give heat to the rooms. Larger radiators need a lower flow temperature for the same heat. That saves energy with every heat source.",
+          "de": "Die Heizkörper geben Wärme an die Räume ab. Größere Heizkörper brauchen für dieselbe Wärme eine niedrigere Vorlauftemperatur. Das spart Energie bei jedem Wärmeerzeuger."
+        }
+      }
+    },
+    {
+      "id": "jr",
+      "position": {
+        "x": 494,
+        "y": 294
+      },
+      "data": {
+        "symbol": "junction"
+      }
+    },
+    {
+      "id": "jv",
+      "position": {
+        "x": 374,
+        "y": 294
+      },
+      "data": {
+        "symbol": "junction"
+      }
+    },
+    {
+      "id": "vessel",
+      "position": {
+        "x": 320,
+        "y": 330
+      },
+      "data": {
+        "symbol": "expansion_vessel",
+        "label": {
+          "en": "Expansion vessel",
+          "de": "Ausdehnungsgefäß"
+        },
+        "explanation": {
+          "en": "Water expands when it warms up. The vessel takes up the extra volume and keeps the pressure stable.",
+          "de": "Wasser dehnt sich beim Erwärmen aus. Das Gefäß nimmt das zusätzliche Volumen auf und hält den Druck stabil."
+        }
+      }
+    },
+    {
+      "id": "boiler",
+      "position": {
+        "x": 340,
+        "y": 430
+      },
+      "data": {
+        "symbol": "box",
+        "label": {
+          "en": "Combi boiler",
+          "de": "Kombitherme"
+        },
+        "detail": {
+          "en": "Gas, existing",
+          "de": "Gas, vorhanden"
+        },
+        "explanation": {
+          "en": "The combi boiler helps on cold days and makes all the hot water. It has its own pump and diverter valve inside.",
+          "de": "Die Kombitherme hilft an kalten Tagen und macht das ganze Warmwasser. Pumpe und Umschaltventil sind eingebaut."
+        }
+      },
+      "width": 140,
+      "height": 70
+    },
+    {
+      "id": "main",
+      "position": {
+        "x": 130,
+        "y": 441
+      },
+      "data": {
+        "symbol": "box",
+        "label": {
+          "en": "Cold water main",
+          "de": "Kaltwasseranschluss"
+        },
+        "explanation": {
+          "en": "The mains water supply of the house.",
+          "de": "Der Trinkwasseranschluss des Hauses."
+        }
+      },
+      "width": 120,
+      "height": 48
+    },
+    {
+      "id": "taps",
+      "position": {
+        "x": 560,
+        "y": 540
+      },
+      "data": {
+        "symbol": "tap",
+        "label": {
+          "en": "Taps",
+          "de": "Zapfstellen"
+        },
+        "explanation": {
+          "en": "Kitchen, bathroom and shower.",
+          "de": "Küche, Bad und Dusche."
+        }
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "refgas",
+      "source": "outdoor",
+      "sourceHandle": "out",
+      "target": "cond",
+      "targetHandle": "t",
+      "data": {
+        "kind": "refrigerant",
+        "modes": [
+          "heat",
+          "gas",
+          "dhw",
+          "defrost"
+        ],
+        "points": [
+          [
+            155,
+            140
+          ],
+          [
+            155,
+            90
+          ],
+          [
+            280,
+            90
+          ]
+        ],
+        "markers": [],
+        "explanation": {
+          "en": "Refrigerant pipe into the house. In defrost the flow turns around.",
+          "de": "Kältemittelleitung ins Haus. Beim Abtauen kehrt sich die Richtung um."
+        }
+      }
+    },
+    {
+      "id": "liquid",
+      "source": "cond",
+      "sourceHandle": "l",
+      "target": "outdoor",
+      "targetHandle": "in",
+      "data": {
+        "kind": "refrigerant",
+        "modes": [
+          "heat",
+          "gas",
+          "dhw",
+          "defrost"
+        ],
+        "points": [
+          [
+            195,
+            140
+          ],
+          [
+            195,
+            164
+          ]
+        ],
+        "markers": [],
+        "explanation": {
+          "en": "Refrigerant pipe back to the outdoor unit. In defrost the flow turns around.",
+          "de": "Kältemittelleitung zurück zur Außeneinheit. Beim Abtauen kehrt sich die Richtung um."
+        }
+      }
+    },
+    {
+      "id": "prim",
+      "source": "cond",
+      "sourceHandle": "r",
+      "target": "pc0",
+      "targetHandle": "in",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "heat",
+          "gas",
+          "dhw",
+          "defrost"
+        ],
+        "points": [],
+        "markers": [],
+        "explanation": {
+          "en": "Warm heating water from the indoor module.",
+          "de": "Warmes Heizwasser aus dem Innenmodul."
+        }
+      }
+    },
+    {
+      "id": "prim2",
+      "source": "pc0",
+      "sourceHandle": "out",
+      "target": "jf",
+      "targetHandle": "l",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "heat",
+          "gas",
+          "dhw",
+          "defrost"
+        ],
+        "points": [],
+        "markers": [
+          {
+            "id": "m1",
+            "t": 0.5,
+            "label": "1",
+            "name": {
+              "en": "Check valve",
+              "de": "Rückschlagventil"
+            },
+            "explanation": {
+              "en": "The check valve lets water flow in one direction only. It stops water flowing backwards through an idle branch.",
+              "de": "Das Rückschlagventil lässt Wasser nur in eine Richtung fließen. Es verhindert, dass Wasser rückwärts durch einen stillstehenden Zweig fließt."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hflow",
+      "source": "jf",
+      "sourceHandle": "r",
+      "target": "radiators",
+      "targetHandle": "in",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "heat",
+          "gas",
+          "dhw",
+          "defrost"
+        ],
+        "points": [],
+        "markers": [
+          {
+            "id": "m2",
+            "t": 0.5,
+            "label": "2",
+            "name": {
+              "en": "Thermostatic valves",
+              "de": "Thermostatventile"
+            },
+            "explanation": {
+              "en": "Thermostatic valves on each radiator. With a heat pump, keep them mostly open and set the flow temperature with the heating curve.",
+              "de": "Thermostatventile an jedem Heizkörper. Bei einer Wärmepumpe bleiben sie am besten weit offen. Die Vorlauftemperatur regelt die Heizkurve."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Heat pump and boiler share this flow pipe.",
+          "de": "Wärmepumpe und Therme teilen sich diesen Vorlauf."
+        }
+      }
+    },
+    {
+      "id": "hret",
+      "source": "radiators",
+      "sourceHandle": "out",
+      "target": "jr",
+      "targetHandle": "r",
+      "data": {
+        "kind": "return",
+        "modes": [
+          "heat",
+          "gas",
+          "dhw",
+          "defrost"
+        ],
+        "points": [
+          [
+            730.0,
+            300.0
+          ]
+        ],
+        "markers": [],
+        "explanation": {
+          "en": "The shared return pipe.",
+          "de": "Der gemeinsame Rücklauf."
+        }
+      }
+    },
+    {
+      "id": "ret2",
+      "source": "jr",
+      "sourceHandle": "l",
+      "target": "jv",
+      "targetHandle": "r",
+      "data": {
+        "kind": "return",
+        "modes": [
+          "heat",
+          "gas",
+          "dhw",
+          "defrost"
+        ],
+        "points": [],
+        "markers": []
+      }
+    },
+    {
+      "id": "ret",
+      "source": "jv",
+      "sourceHandle": "l",
+      "target": "cond",
+      "targetHandle": "b",
+      "data": {
+        "kind": "return",
+        "modes": [
+          "heat",
+          "gas",
+          "dhw",
+          "defrost"
+        ],
+        "points": [
+          [
+            280.0,
+            300.0
+          ]
+        ],
+        "markers": [
+          {
+            "id": "m3",
+            "t": 0.75,
+            "label": "3",
+            "name": {
+              "en": "Filter and magnet",
+              "de": "Filter mit Magnet"
+            },
+            "explanation": {
+              "en": "A dirt filter with a magnet catches sludge and rust before they reach the heat source.",
+              "de": "Ein Schmutzfilter mit Magnet fängt Schlamm und Rost ab, bevor sie den Wärmeerzeuger erreichen."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Cool heating water back to the indoor module.",
+          "de": "Abgekühltes Heizwasser zurück zum Innenmodul."
+        }
+      }
+    },
+    {
+      "id": "exp",
+      "source": "vessel",
+      "sourceHandle": "p",
+      "target": "jv",
+      "targetHandle": "b",
+      "data": {
+        "kind": "other",
+        "modes": [],
+        "points": [],
+        "markers": []
+      }
+    },
+    {
+      "id": "bflow",
+      "source": "boiler",
+      "sourceHandle": "r",
+      "target": "jf",
+      "targetHandle": "b",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "gas"
+        ],
+        "points": [
+          [
+            560,
+            465
+          ]
+        ],
+        "markers": [
+          {
+            "id": "m4",
+            "t": 0.1,
+            "label": "4",
+            "name": {
+              "en": "Safety valve and air vent",
+              "de": "Sicherheitsventil und Entlüfter"
+            },
+            "explanation": {
+              "en": "The safety valve releases water above about 3 bar. Nothing may shut it off from the heat source. A gauge shows the pressure, and a vent lets trapped air out.",
+              "de": "Das Sicherheitsventil lässt ab etwa 3 bar Wasser ab. Es darf vom Wärmeerzeuger nicht absperrbar sein. Ein Manometer zeigt den Druck, ein Entlüfter lässt eingeschlossene Luft heraus."
+            }
+          },
+          {
+            "id": "m5",
+            "t": 0.5,
+            "label": "5",
+            "name": {
+              "en": "Check valve",
+              "de": "Rückschlagventil"
+            },
+            "explanation": {
+              "en": "It stops heat pump water from flowing backwards through the boiler. Where it belongs depends on the diverter valve in the boiler.",
+              "de": "Es verhindert, dass Wasser der Wärmepumpe rückwärts durch die Therme fließt. Der richtige Platz hängt vom Umschaltventil der Therme ab."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Hot water from the boiler joins the flow pipe.",
+          "de": "Heißes Wasser der Therme fließt in den gemeinsamen Vorlauf."
+        }
+      }
+    },
+    {
+      "id": "bret",
+      "source": "jr",
+      "sourceHandle": "b",
+      "target": "boiler",
+      "targetHandle": "t",
+      "data": {
+        "kind": "return",
+        "modes": [
+          "gas"
+        ],
+        "points": [
+          [
+            500,
+            405
+          ],
+          [
+            410,
+            405
+          ]
+        ],
+        "markers": []
+      }
+    },
+    {
+      "id": "cold",
+      "source": "main",
+      "sourceHandle": "r",
+      "target": "boiler",
+      "targetHandle": "l",
+      "data": {
+        "kind": "cold",
+        "modes": [
+          "heat",
+          "gas",
+          "dhw",
+          "defrost"
+        ],
+        "points": [],
+        "markers": [],
+        "explanation": {
+          "en": "Cold drinking water into the boiler.",
+          "de": "Kaltes Trinkwasser in die Therme."
+        }
+      }
+    },
+    {
+      "id": "hot",
+      "source": "boiler",
+      "sourceHandle": "b",
+      "target": "taps",
+      "targetHandle": "in",
+      "data": {
+        "kind": "dhw",
+        "modes": [
+          "heat",
+          "gas",
+          "dhw",
+          "defrost"
+        ],
+        "points": [
+          [
+            410.0,
+            560.0
+          ]
+        ],
+        "markers": [],
+        "explanation": {
+          "en": "Hot drinking water straight to the taps.",
+          "de": "Warmes Trinkwasser direkt zu den Zapfstellen."
+        }
+      }
+    }
+  ],
+  "walkthrough": [
+    {
+      "text": {
+        "en": "The heat pump warms the heating water in the indoor module.",
+        "de": "Die Wärmepumpe erwärmt das Heizwasser im Innenmodul."
+      },
+      "focus": [
+        "outdoor",
+        "cond",
+        "pc0"
+      ],
+      "mode": "heat"
+    },
+    {
+      "text": {
+        "en": "On most days it heats the radiators alone. A check valve keeps the water out of the boiler.",
+        "de": "An den meisten Tagen heizt sie die Heizkörper allein. Ein Rückschlagventil hält das Wasser aus der Therme."
+      },
+      "focus": [
+        "jf",
+        "radiators",
+        "jr"
+      ],
+      "mode": "heat"
+    },
+    {
+      "text": {
+        "en": "On cold days the boiler starts too. Both push warm water into the same flow pipe.",
+        "de": "An kalten Tagen startet auch die Therme. Beide drücken warmes Wasser in denselben Vorlauf."
+      },
+      "focus": [
+        "boiler",
+        "bflow",
+        "jf",
+        "radiators"
+      ],
+      "mode": "gas"
+    },
+    {
+      "text": {
+        "en": "When a tap opens, the boiler heats the drinking water as before.",
+        "de": "Öffnet ein Hahn, erwärmt die Therme das Trinkwasser wie bisher."
+      },
+      "focus": [
+        "main",
+        "boiler",
+        "taps"
+      ],
+      "mode": "dhw"
+    },
+    {
+      "text": {
+        "en": "In defrost the heat pump takes heat back from the heating water.",
+        "de": "Beim Abtauen holt sich die Wärmepumpe Wärme aus dem Heizwasser zurück."
+      },
+      "focus": [
+        "outdoor",
+        "cond",
+        "pc0"
+      ],
+      "mode": "defrost"
+    }
+  ]
+}

@@ -44,8 +44,8 @@ def gas_system_front(d):
     """Boiler, boiler pump and diverter valve along y = 140. Returns ('vw1', 'a')."""
     gas_boiler(d)
     d.node('pb', 'pump', 230, 124, label=T('Pump', 'Pumpe'),
-           expl=T('The boiler pump moves the heating water out of the boiler. In wall-hung boilers it is built in.',
-                  'Die Kesselpumpe fördert das Heizwasser aus dem Kessel. In Wandkesseln ist sie eingebaut.'))
+           expl=T('The boiler pump keeps the heating water moving. In wall-hung boilers it is built in, usually on the return side.',
+                  'Die Kesselpumpe hält das Heizwasser in Bewegung. In Wandkesseln ist sie eingebaut, meist im Rücklauf.'))
     part(d, 'vw1', 'vw1', 'valve_3way', 320, 124)
     d.pipe('prim', 'boiler', 'r', 'pb', 'in', 'flow', ['heat', 'dhw'], T('Hot heating water from the boiler.', 'Heißes Heizwasser vom Kessel.'),
            markers=[mk(d, 'safety_heat')])
@@ -201,19 +201,19 @@ def b_gas_mixed(e):
     d.node('jby', 'junction', 510, 34)
     part(d, 'pc2', 'pc2', 'pump', 585, -36,
          expl=T('PC2 pumps the mixed water through the floor heating.', 'PC2 pumpt das gemischte Wasser durch die Fußbodenheizung.'))
-    uf = emitter(d, 'ufh', 695, -48)
+    uf = emitter(d, 'ufh', 760, -48)
     d.node('jr', 'junction', 474, 294)
     d.pipe('sec1', *front, 'jh', 'l', 'flow', ['heat'])
     d.pipe('sec2', 'jh', 'r', em, 'in', 'flow', ['heat'], T('Boiler water straight to the radiators.', 'Kesselwasser direkt zu den Heizkörpern.'),
-           markers=[mk(d, 'trv_gen', 0.6)])
+           markers=[mk(d, 'check', 0.3), mk(d, 'trv_gen', 0.7)])
     d.pipe('mix1', 'jh', 't', 'mixer', 'hot', 'flow', ['heat'],
            T('Boiler water for the floor heating circuit.', 'Kesselwasser für den Fußbodenheizkreis.'))
     d.pipe('mix2', 'mixer', 'mix', 'pc2', 'in', 'flow', ['heat'])
     d.pipe('mix3', 'pc2', 'out', uf, 'in', 'flow', ['heat'], T('Mixed, cooler water into the floor.', 'Gemischtes, kühleres Wasser in den Boden.'),
-           markers=[d.marker(T('Floor flow sensor', 'Vorlauffühler Fußboden'),
+           markers=[mk(d, 'check', 0.18), d.marker(T('Floor flow sensor', 'Vorlauffühler Fußboden'),
                              T('Measures the mixed water. The control moves the mixing valve until the temperature fits.',
-                               'Misst das gemischte Wasser. Die Regelung verstellt den Mischer, bis die Temperatur passt.'), 0.25),
-                    mk(d, 'limiter', 0.65)])
+                               'Misst das gemischte Wasser. Die Regelung verstellt den Mischer, bis die Temperatur passt.'), 0.5),
+                    mk(d, 'limiter', 0.82)])
     d.pipe('mixret', uf, 'out', 'jby', 'r', 'return', ['heat'])
     d.pipe('bypass', 'jby', 't', 'mixer', 'cold', 'return', ['heat'],
            T('Part of the cool return water goes back to the mixing valve.', 'Ein Teil des kühlen Rücklaufwassers geht zurück zum Mischer.'))

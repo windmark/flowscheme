@@ -47,3 +47,7 @@ test('no two heating setups have the same picture', () => {
   const pictures = heating.entries.map((e) => JSON.stringify(facetIcons(heating, e)))
   expect(pictures.filter((p, i) => pictures.indexOf(p) !== i)).toEqual([])
 })
+
+test('a checked guide names a source with a drawing', () => {
+  for (const e of heating.entries) if (e.guide?.status === 'checked') expect(e.guide.sources.some((s) => s.drawing), e.id).toBe(true)
+})

@@ -1,5 +1,5 @@
 {
-  "status": "draft",
+  "status": "checked",
   "prevalence": "occasional",
   "upside": {
     "en": "Small station and no stored hot water.",
@@ -23,9 +23,10 @@
   ],
   "sources": [
     {
-      "title": "Akva Lux II VXe datasheet",
-      "ref": "Danfoss AQ433846281227de",
-      "url": "https://assets.danfoss.com/documents/201943/AQ433846281227de-000101.pdf"
+      "title": "Danfoss Akva Lux II VXe manual",
+      "ref": "AQ433846281227de, p. 11",
+      "url": "https://assets.danfoss.com/documents/201943/AQ433846281227de-000101.pdf",
+      "drawing": true
     },
     {
       "title": "Design guide for substations",

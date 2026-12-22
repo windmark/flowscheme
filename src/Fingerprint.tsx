@@ -29,7 +29,7 @@ const Ink = ({ d }: { d: string }) => <path className="fp-ink" d={d} />
 /** What sits between the heat source and the rooms. The flow line is at y = 20 and the return line at y = 36, from x = 36 to x = 92. */
 const MIDDLE: Record<string, ReactNode> = {
   direct: <>{F('M36 20H92')}{R('M36 36H92')}</>,
-  cooling: <>{F('M36 20H92')}{R('M36 36H92')}<circle className="fp-sep" cx={64} cy={28} r={11} /><Ink d="M64 21v14 M58 24.500l12 7 M58 31.500l12-7" /></>,
+  cooling: <>{F('M36 20H92')}{R('M36 36H92')}<Tank x={44} y={11} w={14} h={34} /><circle className="fp-sep" cx={76} cy={28} r={10} /><Ink d="M76 21.500v13 M70.500 25l11 6 M70.500 31l11-6" /></>,
   overflow: <>{F('M36 20H92M64 20V24')}{R('M36 36H92M64 36V32')}<Ink d="M60 24h8l-8 8h8Z" /></>,
   'series-return': <>{F('M36 20H92')}{R('M36 36H92')}<Tank x={54} y={29} w={20} h={14} /></>,
   'series-flow': <>{F('M36 20H92')}{R('M36 36H92')}<Tank x={54} y={12} w={20} h={16} /></>,
@@ -37,7 +37,7 @@ const MIDDLE: Record<string, ReactNode> = {
   parallel: <>{F('M36 20H92')}{R('M36 36H92')}<Tank x={56} y={11} w={16} h={34} /></>,
   separator: <>{F('M36 20H92')}{R('M36 36H92')}<rect className="fp-sep" x={61} y={11} width={6} height={34} rx="3" /></>,
   exchanger: <>{F('M36 20H92')}{R('M36 36H92')}<rect className="fp-sep" x={54} y={12} width={20} height={32} /><Ink d="M54 44L74 12" /></>,
-  'boiler-series': <>{F('M36 20H92')}{R('M36 36H92')}<circle className="fp-sep" cx={64} cy={20} r={10} /><Glyph name="flame" x={64} y={19.5} size={14} /></>,
+  'two-sources': <>{F('M36 20H92M64 45V20')}{R('M36 36H92M72 45V36')}<circle className="fp-sep" cx={64} cy={46} r={10} /><Glyph name="flame" x={64} y={45.5} size={14} /></>,
   mixer: <>{F('M36 20H92M64 26V36')}{R('M36 36H92')}<Ink d="M57 15v10l14-10v10Z M60 27h8l-4-7Z" /></>,
   combi: <>{F('M36 20H92')}{R('M36 36H92')}<Tank x={52} y={11} w={24} h={34} /><Ink d="M52 22h24" /></>,
 }
@@ -47,9 +47,7 @@ const BOTTOM: Record<string, ReactNode> = {
   tank: <>{F('M42 20V60H52')}<rect className="fp-hot" x={52} y={52} width={26} height={22} rx="4" /><Ink d={`M78 66h22v5`} /></>,
   'tank-pump': <>{F('M42 20V60H52')}<rect className="fp-hot" x={52} y={52} width={26} height={22} rx="4" /><circle className="fp-sep" cx={42} cy={49} r={6} /><Ink d="M39.500 51.500l2.500-5l2.500 5Z M78 66h22v5" /></>,
   'solar-tank': <>{F('M42 20V58H52')}<rect className="fp-hot" x={52} y={52} width={26} height={22} rx="4" /><Ink d="M78 66h22v5" /><Glyph name="sun" x={36} y={71} size={15} />{F('M45 70H52')}</>,
-  'own-heat-pump': <><rect className="fp-hot" x={52} y={52} width={26} height={22} rx="4" /><Glyph name="air" x={65} y={63} size={15} /><Ink d="M78 66h22v5" /></>,
   instant: <>{F('M42 20V66H56')}<Ink d="M56 66l4-6l5 12l5-12l4 6h26v5" /></>,
-  electric: <><Ink d="M67 53l-6 11h8l-5 10 M78 66h22v5" /><rect className="fp-hot-line" x={54} y={50} width={24} height={26} rx="4" /></>,
   'from-tank': <>{F('M64 45V54')}<Ink d="M54 54h20v18h-20Z M54 72l20-18 M74 66h26v5" /></>,
   charging: <>{F('M42 20V60H50')}<rect className="fp-hot" x={62} y={52} width={20} height={22} rx="4" /><Ink d="M50 56h8v14h-8Z M50 70l8-14 M82 66h18v5" /></>,
   'in-tank': <Ink d="M64 45V66H100v5" />,

@@ -1,5 +1,5 @@
 {
-  "status": "draft",
+  "status": "checked",
   "prevalence": "common",
   "upside": {
     "en": "Very efficient and simple: the floor itself stores the heat.",
@@ -33,7 +33,20 @@
     {
       "title": "BWP Leitfaden Hydraulik (July 2016)",
       "ref": "Schema 1, p. 6-7",
-      "url": "https://www.waermepumpe.de/uploads/media/BWP_LF_Hydraulik_final_web.pdf"
+      "url": "https://www.waermepumpe.de/uploads/media/BWP_LF_Hydraulik_final_web.pdf",
+      "drawing": true
+    },
+    {
+      "title": "Windhager AeroWIN Evolution Hydraulikschemen",
+      "ref": "S200, p. 6-7",
+      "url": "https://www.windhager.com/fileadmin/PDF_Documents/Landingpage_Waermepumpe/Hydraulikschemen_Evolution.pdf",
+      "drawing": true
+    },
+    {
+      "title": "Buderus Anlagenbeispiel WLW186i AR T180",
+      "ref": "6 721 847 239, p. 1",
+      "url": "https://haustechnikmarkt24.de/media/pdf/buderus-7738602341-anlagenbeispiel-logaplus-m-wlw186i-4-ar-t180-wlw186i-12-t180-wlw-4-mb-ar-haustechnikmarkt24.pdf",
+      "drawing": true
     },
     {
       "title": "Wolf planning information, monoblock heat pump FHA",

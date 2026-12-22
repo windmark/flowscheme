@@ -1,5 +1,5 @@
 {
-  "status": "draft",
+  "status": "checked",
   "prevalence": "occasional",
   "upside": {
     "en": "Most heat goes straight to the radiators, so the buffer mixes little.",
@@ -30,6 +30,12 @@
     }
   ],
   "sources": [
+    {
+      "title": "NIBE system solutions SMO 40",
+      "ref": "Buffer vessel for flow equalisation (UKV)",
+      "url": "https://installer.nibe.eu/webdav/files/GB/Technical/Docking%20Diagrams/Air%20Source/SMO%2040.html",
+      "drawing": true
+    },
     {
       "title": "Siegenthaler: Combining heat pumps with buffer tanks",
       "ref": "PM Magazine",

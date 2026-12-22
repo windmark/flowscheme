@@ -806,7 +806,7 @@
       "source": "fws",
       "sourceHandle": "a2",
       "target": "buffer",
-      "targetHandle": "b2",
+      "targetHandle": "r2",
       "data": {
         "kind": "return",
         "modes": [
@@ -821,17 +821,13 @@
           ],
           [
             828,
-            320
-          ],
-          [
-            738,
-            320
+            172.4
           ]
         ],
         "markers": [],
         "explanation": {
-          "en": "Cooled heating water goes to the bottom of the buffer. A cold return keeps the layers in the buffer.",
-          "de": "Abgekühltes Heizwasser geht unten in den Puffer. Ein kalter Rücklauf erhält die Schichtung im Puffer."
+          "en": "Cooled heating water goes back to the bottom of the hot-water zone, about halfway up the buffer.",
+          "de": "Abgekühltes Heizwasser fließt unten in die Warmwasserzone zurück, etwa auf halber Höhe des Puffers."
         }
       }
     },

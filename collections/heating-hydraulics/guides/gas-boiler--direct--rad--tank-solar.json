@@ -1,5 +1,5 @@
 {
-  "status": "draft",
+  "status": "checked",
   "prevalence": "common",
   "upside": {
     "en": "Sun covers a large part of hot water, mostly in summer.",
@@ -22,6 +22,12 @@
     }
   ],
   "sources": [
+    {
+      "title": "Buderus Logasys SL120-1",
+      "ref": "6720814290, p. 1",
+      "url": "https://www.meinhausshop.de/media/pdf/meinhausshop-6720814290.pdf",
+      "drawing": true
+    },
     {
       "title": "Vitodens with bivalent tank, direct and mixed circuit",
       "ref": "Viessmann 4802633_2302_04",
