@@ -8,6 +8,7 @@ import { focusOf, stepFocus } from './diagram/focus'
 import { frameMembers, moveMembers, type Members } from './diagram/frames'
 import { withAutoRoutes } from './diagram/avoid'
 import { tall } from './diagram/tall'
+import { ThemeSwitch } from './Theme'
 import { EditZoom, TallFit, tallLimits, useSmallScreen, useTallScreen } from './TallView'
 import { fromFragment, LinkError, toFragment } from './diagram/share'
 import { exportPng, cssColor } from './exportImage'
@@ -549,6 +550,7 @@ export default function App() {
                 <button onClick={exportImage}>{t('exportImage')}</button>
                 <button onClick={exportFile}>{t('exportJson')}</button>
                 <button onClick={share}>{t('shareLink')}</button>
+                <ThemeSwitch />
               </div>
             </details>
             <input
