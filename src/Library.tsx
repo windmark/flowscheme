@@ -5,7 +5,7 @@ import { THUMB_H, THUMB_W, thumbPaths } from './diagram/thumb'
 import { EntryInfo } from './EntryInfo'
 import { Fingerprint } from './Fingerprint'
 import { useTr } from './i18n'
-import { LETTERS, MAX_COMPARE } from './Compare'
+import { MAX_COMPARE } from './Compare'
 
 const KINDS = ['flow', 'return', 'dhw', 'cold', 'circulation', 'refrigerant', 'other'] as const
 
@@ -57,18 +57,20 @@ type Props = {
   onOpen: (c: Collection, list: Entry[], i: number) => void
   onClose: () => void
   onCompare: (c: Collection, entries: Entry[]) => void
+  /** Opens the library in this collection, with these entries picked for a comparison. */
+  pick?: { c: Collection; entries: Entry[] }
 }
 
 /** The library: all collections, the diagram saved on this device, and each collection with search and filters. */
-export function Library({ mine, onOpenMine, onOpen, onClose, onCompare }: Props) {
+export function Library({ mine, onOpenMine, onOpen, onClose, onCompare, pick }: Props) {
   const t = useTr()
-  const [openId, setOpenId] = useState<string | null>(null)
+  const [openId, setOpenId] = useState<string | null>(pick?.c.id ?? null)
   const [query, setQuery] = useState('')
   const [filters, setFilters] = useState<Filters>({})
   const [sheet, setSheet] = useState(false)
   const [picked, setPicked] = useState<string | null>(null)
-  // Diagrams picked for a comparison, in the order of their letters.
-  const [compare, setCompare] = useState<Entry[]>([])
+  // Diagrams picked for a comparison, in the order of the tabs.
+  const [compare, setCompare] = useState<Entry[]>(pick?.entries ?? [])
   const c = COLLECTIONS.find((x) => x.id === openId)
 
   const openCollection = (id: string | null) => {
@@ -149,8 +151,10 @@ export function Library({ mine, onOpenMine, onOpen, onClose, onCompare }: Props)
   const sel = list.find((e) => e.id === picked) ?? list[0]
   const setFilter = (key: string, v: string | undefined) => setFilters((fs) => ({ ...fs, [key]: v }))
   const clear = () => (setFilters({}), setQuery(''))
+  // Someone who came to compare picks with a tap on the whole row.
   // On a wide screen a tap shows the preview beside the list. On a phone it opens the diagram.
-  const tap = (e: Entry, i: number) => (matchMedia('(min-width: 900px)').matches ? setPicked(e.id) : onOpen(c, list, i))
+  const tap = (e: Entry, i: number) =>
+    pick && compare.length ? toggleCompare(e) : matchMedia('(min-width: 900px)').matches ? setPicked(e.id) : onOpen(c, list, i)
 
   return (
     <div className="library">
@@ -224,7 +228,7 @@ export function Library({ mine, onOpenMine, onOpen, onClose, onCompare }: Props)
                         disabled={k < 0 && compare.length >= MAX_COMPARE}
                         onClick={() => toggleCompare(e)}
                       >
-                        {k >= 0 ? LETTERS[k] : '+'}
+                        {k >= 0 ? '✓' : '+'}
                       </button>
                     </div>
                   )
@@ -268,13 +272,9 @@ export function Library({ mine, onOpenMine, onOpen, onClose, onCompare }: Props)
       </div>
       {compare.length > 0 && (
         <div className="tray" role="region" aria-label={t('compare')}>
-          {Array.from({ length: MAX_COMPARE }, (_, i) => (
-            <span key={i} className={`slot${compare[i] ? ' on' : ''}`} title={compare[i] && t(compare[i].title)}>
-              {LETTERS[i]}
-            </span>
-          ))}
           <span className="tray-text">
-            {compare.length} {t('of')} {MAX_COMPARE} · {t(compare.length < 2 ? 'pickOneMore' : 'readyToCompare')}
+            <b>{compare.map((e) => t(e.name ?? e.title)).join(' · ')}</b>
+            {t(compare.length < 2 ? 'pickOneMore' : compare.length < MAX_COMPARE ? 'orOneMore' : 'compareFull')}
           </span>
           <button className="link" onClick={() => setCompare([])}>
             {t('clearAll')}

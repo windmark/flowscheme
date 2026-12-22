@@ -229,9 +229,8 @@ button.link, .tools button.link { border: 0; background: transparent; color: var
   display: flex; align-items: center; gap: 8px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
   background: var(--ink); color: var(--bg);
 }
-.tray .slot { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 8px; border: 1.5px dashed currentColor; font-size: 13px; font-weight: 600; opacity: 0.5; }
-.tray .slot.on { background: var(--accent); border: 0; color: #fff; opacity: 1; }
-.tray-text { flex: 1; font-size: 13px; }
+.tray-text { flex: 1; min-width: 0; font-size: 13px; }
+.tray-text b { display: block; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tray button.link { color: inherit; opacity: 0.8; }
 .tray button.on { min-height: 40px; padding: 0 16px; border: 0; border-radius: 10px; background: var(--bg); color: var(--ink); font-size: 15px; font-weight: 600; cursor: pointer; }
 .tray button.on:disabled { opacity: 0.4; }
@@ -298,7 +297,7 @@ button.link, .tools button.link { border: 0; background: transparent; color: var
 @media (min-width: 900px) {
   /* The choices open below their place. */
   .scrim:has(.swaps) { justify-content: flex-start; }
-  .swaps { margin: 116px 0 0 calc(12px + (100% - 18px) / 4 * var(--place)); border-radius: 18px; }
+  .swaps { margin: 116px 0 0 min(calc(12px + (100% - 18px) / 4 * var(--place)), calc(100% - 464px)); border-radius: 18px; }
   .panel .legend { display: none; }
 }
 @media (max-width: 899px) {
@@ -335,3 +334,10 @@ button.link, .tools button.link { border: 0; background: transparent; color: var
   .places button { padding: 5px 2px; }
   .modes { padding: 6px 12px; }
 }
+
+/* Choices in the swap sheet */
+.swaps h3 { margin: 4px 0 0; font-size: 15px; font-weight: 600; }
+.filter-sheet .swap.more { border-style: dashed; }
+.also { font-size: 13px; line-height: 1.35; color: var(--muted); }
+.also b { font-weight: 500; color: var(--ink); }
+.modes .letter { margin-right: 4px; }
