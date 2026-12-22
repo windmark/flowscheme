@@ -1,16 +1,17 @@
-import { SYMBOLS } from '../symbols'
+import { shapeOf, SYMBOLS } from '../symbols'
 import type { Pt } from './geometry'
 import { portAt, route, type PortAt } from './route'
 import type { Diagram } from './schema'
 
-/** Free space around each part that pipes keep. */
-const MARGIN = 12
-/** Straight run out of a port before the first bend. Longer than MARGIN, so it ends outside the free space. */
-const STUB = 20
+/** `margin`: free space around each part that pipes keep. `stub`: straight run out of a port before the first bend. It is longer than `margin`, so it ends outside the free space. `shared`: extra cost of each step on a line that another pipe uses. */
+export type Space = { margin: number; stub: number; shared: number }
+const SPACE: Space = { margin: 12, stub: 20, shared: 0 }
 /** Cost of one bend, in units of pipe length. */
 const BEND = 60
 /** Extra cost per unit of length on a line that an earlier pipe already uses. */
 const CROWD = 0.6
+/** Extra cost of a run through a junction of other pipes. It would look like a connection. */
+const FOREIGN = 400
 /** Distance between pipes that run side by side. */
 const GAP = 8
 
@@ -21,25 +22,23 @@ const SIDE_DIR = { right: 0, bottom: 1, left: 2, top: 3 } as const
 const inside = ([x, y]: Pt, r: Rect) => x > r[0] && x < r[2] && y > r[1] && y < r[3]
 const uniq = (vs: number[]) => [...new Set(vs.map((v) => Math.round(v)))].sort((a, b) => a - b)
 
-/** Parts that pipes go around: all except frames and junctions, with MARGIN around them. */
-function obstacles(d: Diagram): Rect[] {
+/** Parts that pipes go around: all except frames and junctions, with a margin around them. */
+function obstacles(d: Diagram, margin: number): Rect[] {
   return d.nodes.flatMap((n) => {
-    const def = SYMBOLS[n.data.symbol]
-    if (n.data.symbol === 'frame' || def.dot) return []
-    const w = (def.resizable && n.width) || def.w
-    const h = (def.resizable && n.height) || def.h
+    const { w, h, dot } = shapeOf(n)
+    if (n.data.symbol === 'frame' || dot) return []
     const { x, y } = n.position
-    return [[x - MARGIN, y - MARGIN, x + w + MARGIN, y + h + MARGIN] as Rect]
+    return [[x - margin, y - margin, x + w + margin, y + h + margin] as Rect]
   })
 }
 
 /** A port of a junction: pipes may leave it in any direction. */
 type End = PortAt & { any?: boolean }
 
-const stubEnd = (p: End): Pt => {
+const stubEnd = (p: End, stub: number): Pt => {
   if (p.any) return p.pt
   const [dx, dy] = DIRS[SIDE_DIR[p.side]]
-  return [p.pt[0] + dx * STUB, p.pt[1] + dy * STUB]
+  return [p.pt[0] + dx * stub, p.pt[1] + dy * stub]
 }
 
 /** Binary heap of [cost, state] pairs. */
@@ -119,8 +118,8 @@ class Grid {
     return x2 < 0 || y2 < 0 || x2 >= this.xs.length || y2 >= ny ? -1 : x2 * ny + y2
   }
 
-  /** Cheapest path from a to b. It leaves a in direction da and enters b in direction db. -1 allows any direction. */
-  path(a: Pt, da: number, b: Pt, db: number): Pt[] | undefined {
+  /** Cheapest path from a to b. It leaves a in direction da and enters b in direction db. -1 allows any direction. `dots` are junctions of other pipes. */
+  path(a: Pt, da: number, b: Pt, db: number, dots: Pt[] = [], shared = 0): Pt[] | undefined {
     const [ia, ib] = [this.index(a), this.index(b)]
     if (ia < 0 || ib < 0) return
     const [bx, by] = b
@@ -151,9 +150,11 @@ class Grid {
         if (!this.free[j] && j !== ib) continue
         const [p, q] = [this.pt(i), this.pt(j)]
         const len = Math.abs(p[0] - q[0]) + Math.abs(p[1] - q[1])
-        const crowd = (this.used.get(Math.min(i, j) * 2 + (nd & 1)) ?? 0) * CROWD * len
+        const others = this.used.get(Math.min(i, j) * 2 + (nd & 1)) ?? 0
+        const crowd = others * CROWD * len + (others ? shared : 0)
+        const hit = dots.some(([x, y]) => Math.max(p[0], q[0]) > x - 8 && Math.min(p[0], q[0]) < x + 8 && Math.max(p[1], q[1]) > y - 8 && Math.min(p[1], q[1]) < y + 8)
         const turn = (nd !== dir ? BEND : 0) + (j === ib && db >= 0 && nd !== db ? BEND : 0)
-        const nc = c + len + crowd + turn
+        const nc = c + len + crowd + turn + (hit ? FOREIGN : 0)
         const ns = j * 4 + nd
         if (nc < (cost.get(ns) ?? Infinity)) {
           cost.set(ns, nc)
@@ -186,38 +187,58 @@ function simplify(pts: Pt[]) {
   return out
 }
 
-/** Move apart the middle segments of different pipes that lie on the same line. Each list holds all points of one pipe. */
+/** Move apart the middle segments of different pipes that lie on the same line or almost on it. Each list holds all points of one pipe. */
 export function nudge(paths: Pt[][]): Pt[][] {
   const out = paths.map((p) => p.map((q) => [...q] as Pt))
   for (const axis of [1, 0]) {
-    // Segments between two bends that run along the axis: [pipe, index of first point, line, from, to].
+    // Segments that run along the axis. The first and the last one of a pipe belong to a port, so they cannot move.
+    const o = 1 - axis
     const segs = out.flatMap((p, pi) =>
-      p.slice(2, -1).flatMap((q, k) => {
-        const a = p[k + 1]
+      p.slice(1).flatMap((q, k) => {
+        const a = p[k]
         if (a[axis] !== q[axis]) return []
-        const o = 1 - axis
-        return [{ pi, k: k + 1, line: a[axis], lo: Math.min(a[o], q[o]), hi: Math.max(a[o], q[o]) }]
+        return [{ pi, k, fixed: k === 0 || k === p.length - 2, line: a[axis], lo: Math.min(a[o], q[o]), hi: Math.max(a[o], q[o]) }]
       }),
     )
-    const done = new Set<(typeof segs)[number]>()
+    type Seg = (typeof segs)[number]
+    const meet = (a: Seg, b: Seg) => {
+      // A fixed segment may end where another pipe passes, for example at a junction.
+      const slack = a.fixed || b.fixed ? 4 : 0
+      return Math.abs(a.line - b.line) < GAP - 0.5 && a.pi !== b.pi && a.lo <= b.hi - slack && a.hi >= b.lo + slack
+    }
+    const done = new Set<Seg>()
     for (const s of segs) {
-      if (done.has(s)) continue
+      if (done.has(s) || s.fixed) continue
       const group = [s]
-      for (const t of segs)
-        if (!group.includes(t) && group.some((g) => g.line === t.line && t.pi !== g.pi && t.lo < g.hi && t.hi > g.lo)) group.push(t)
+      for (const g of group) for (const t of segs) if (!group.includes(t) && !(g.fixed && t.fixed) && meet(g, t)) group.push(t)
+      if (group.length < 2) continue
+      group.sort((a, b) => a.line - b.line)
+      const anchor = group.findIndex((g) => g.fixed)
+      const line = anchor < 0 ? group.reduce((sum, g) => sum + g.line, 0) / group.length : group[anchor].line
       group.forEach((g, n) => {
         done.add(g)
-        const off = (n - (group.length - 1) / 2) * GAP
-        out[g.pi][g.k][axis] = g.line + off
-        out[g.pi][g.k + 1][axis] = g.line + off
+        if (g.fixed) return
+        const at = line + (n - (anchor < 0 ? (group.length - 1) / 2 : anchor)) * GAP
+        out[g.pi][g.k][axis] = at
+        out[g.pi][g.k + 1][axis] = at
       })
     }
   }
   return out
 }
 
+type Step = { x0: number; x1: number; y0: number; y1: number }
+const steps = (p: Pt[]): Step[] =>
+  p.slice(1).map(([x, y], i) => ({ x0: Math.min(x, p[i][0]), x1: Math.max(x, p[i][0]), y0: Math.min(y, p[i][1]), y1: Math.max(y, p[i][1]) }))
+
+/** Length on which two steps lie on top of each other. */
+function onTop(a: Step, b: Step) {
+  const [w, h] = [Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0), Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0)]
+  return Math.min(w, h) > -3 && Math.max(w, h) > 4 && (a.x1 - a.x0 > 4) === (b.x1 - b.x0 > 4) ? Math.max(w, h) : 0
+}
+
 /** New bends for the given pipes, around all parts. A pipe without a free path gets simple bends. */
-export function routePipes(d: Diagram, ids: Iterable<string>): Map<string, Pt[]> {
+export function routePipes(d: Diagram, ids: Iterable<string>, { margin, stub, shared } = SPACE): Map<string, Pt[]> {
   const ends = new Map<string, [End, End]>()
   const end = (id: string | undefined, port: string | null | undefined): End | undefined => {
     const n = d.nodes.find((x) => x.id === id)
@@ -229,18 +250,36 @@ export function routePipes(d: Diagram, ids: Iterable<string>): Map<string, Pt[]>
     const [a, b] = [end(e?.source, e?.sourceHandle), end(e?.target, e?.targetHandle)]
     if (a && b) ends.set(id, [a, b])
   }
-  const grid = new Grid(obstacles(d), [...ends.values()].flatMap(([a, b]) => [stubEnd(a), stubEnd(b)]))
+  const grid = new Grid(obstacles(d, margin), [...ends.values()].flatMap(([a, b]) => [stubEnd(a, stub), stubEnd(b, stub)]))
+  const junctions = d.nodes.filter((n) => SYMBOLS[n.data.symbol].dot).map((n) => ({ id: n.id, pt: portAt(n, null)!.pt }))
   const full: Pt[][] = []
   const keys: string[] = []
   // Short pipes first: they have the fewest ways to go.
   const order = [...ends].sort(([, [a, b]], [, [c, e]]) => dist(a.pt, b.pt) - dist(c.pt, e.pt))
   for (const [id, [a, b]] of order) {
-    const mid = grid.path(stubEnd(a), a.any ? -1 : SIDE_DIR[a.side], stubEnd(b), b.any ? -1 : (SIDE_DIR[b.side] + 2) % 4)
+    const e = d.edges.find((x) => x.id === id)!
+    const dots = junctions.filter((j) => j.id !== e.source && j.id !== e.target).map((j) => j.pt)
+    const mid = grid.path(stubEnd(a, stub), a.any ? -1 : SIDE_DIR[a.side], stubEnd(b, stub), b.any ? -1 : (SIDE_DIR[b.side] + 2) % 4, dots, shared)
     if (mid) grid.use(mid)
     full.push(simplify([a.pt, ...(mid ?? route(a, b)), b.pt]))
     keys.push(id)
   }
-  const nudged = nudge(full)
+  // A moved pipe can land next to another one, so this runs a few times.
+  let nudged = full
+  for (let i = 0; i < 4; i++) nudged = nudge(nudged)
+  // Where a moved pipe hits a part or lies on another pipe, the path from before is better.
+  const parts = obstacles(d, -1)
+  const faults = (k: number, path: Pt[]) =>
+    steps(path).reduce(
+      (sum, a) =>
+        sum +
+        parts.filter((r) => a.x1 > r[0] && a.x0 < r[2] && a.y1 > r[1] && a.y0 < r[3]).length * 1000 +
+        nudged.reduce((n, other, i) => n + (i === k ? 0 : steps(other).reduce((m, b) => m + onTop(a, b), 0)), 0),
+      0,
+    )
+  full.forEach((path, k) => {
+    if (faults(k, path) < faults(k, nudged[k])) nudged[k] = path
+  })
   return new Map(keys.map((id, i) => [id, nudged[i].slice(1, -1)]))
 }
 
@@ -248,9 +287,9 @@ const dist = (a: Pt, b: Pt) => Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1])
 
 /** The diagram with bends for every pipe marked `route: "auto"`. */
 // shortcut: auto pipes ignore the author's bends, use them as waypoints when users want to steer a route.
-export function withAutoRoutes(d: Diagram): Diagram {
+export function withAutoRoutes(d: Diagram, space = SPACE): Diagram {
   const auto = d.edges.filter((e) => e.data.route === 'auto').map((e) => e.id)
   if (!auto.length) return d
-  const routes = routePipes(d, auto)
+  const routes = routePipes(d, auto, space)
   return { ...d, edges: d.edges.map((e) => (routes.has(e.id) ? { ...e, data: { ...e.data, points: routes.get(e.id)! } } : e)) }
 }
