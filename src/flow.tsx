@@ -15,7 +15,8 @@ import { createContext, useContext, type PointerEvent } from 'react'
 import { PIPE_KINDS, type Diagram, type DiagramEdge, type DiagramNode } from './diagram/schema'
 import { pointAt, toPath, type Pt } from './diagram/geometry'
 import { useTr } from './i18n'
-import { SYMBOLS } from './symbols'
+import { portAt } from './diagram/route'
+import { shapeOf, SYMBOLS } from './symbols'
 
 export type FsNode = Node<DiagramNode['data'], 'component'>
 export type FsEdge = Edge<DiagramEdge['data'], 'pipe'>
@@ -53,8 +54,7 @@ export function ComponentNode({ id, data, width, height, selected }: NodeProps<F
   const { editing, focus, badges } = useContext(ViewContext)
   const badge = badges?.[id]
   const def = SYMBOLS[data.symbol]
-  const w = (def.resizable && width) || def.w
-  const h = (def.resizable && height) || def.h
+  const { w, h, ports } = shapeOf({ width, height, data })
   const label = def.dot ? '' : t(data.label) || (editing ? t(def.name) : '')
   const detail = def.dot ? '' : t(data.detail)
   return (
@@ -63,7 +63,7 @@ export function ComponentNode({ id, data, width, height, selected }: NodeProps<F
       {label && <span className="label">{label}</span>}
       {detail && <span className="detail">{detail}</span>}
       {badge && <span className="badge">{badge}</span>}
-      {def.ports.map((port) => (
+      {ports.map((port) => (
         <Handle
           key={port.id}
           id={port.id}
@@ -82,17 +82,26 @@ export function ComponentNode({ id, data, width, height, selected }: NodeProps<F
   )
 }
 
-export function PipeEdge({ id, target, sourceX, sourceY, targetX, targetY, data }: EdgeProps<FsEdge>) {
+/** End of a pipe: the centre of a junction, or a little outside the port of a part. React Flow measures ports late when a part changes its shape. */
+function endOf(n: DiagramNode | undefined, port: string | null | undefined): Pt | undefined {
+  const p = n && portAt(n, port)
+  if (!p || SYMBOLS[n.data.symbol].dot) return p?.pt
+  const [x, y] = p.pt
+  return { left: [x - 4, y], right: [x + 4, y], top: [x, y - 4], bottom: [x, y + 4] }[p.side] as Pt
+}
+
+export function PipeEdge({ id, source, target, sourceHandleId, targetHandleId, sourceX, sourceY, targetX, targetY, data }: EdgeProps<FsEdge>) {
   const { sel, select, mode, editing, focus, update, badges } = useContext(ViewContext)
   const badge = badges?.[id]
   const selected = sel?.kind === 'edge' && sel.id === id
   const { screenToFlowPosition } = useReactFlow()
   // A pipe into a junction continues on the other side, so it gets no arrowhead.
-  const intoJunction = useInternalNode<FsNode>(target)?.data.symbol === 'junction'
+  const [from, to] = [useInternalNode<FsNode>(source), useInternalNode<FsNode>(target)]
+  const intoJunction = to?.data.symbol === 'junction'
   const kind = data?.kind ?? 'flow'
   const inMode = mode === null ? null : Boolean(data?.modes.includes(mode))
   const state = (focus && !focus.has(id)) || inMode === false ? ' dim' : inMode ? ' flowing' : ''
-  const pts: Pt[] = [[sourceX, sourceY], ...(data?.points ?? []), [targetX, targetY]]
+  const pts: Pt[] = [endOf(from, sourceHandleId) ?? [sourceX, sourceY], ...(data?.points ?? []), endOf(to, targetHandleId) ?? [targetX, targetY]]
   // A change to the bends of an auto pipe starts from the bends on screen, and makes the pipe a manual pipe.
   const setPoints = (f: (p: Pt[]) => Pt[]) =>
     update(updateEdge(id, (e) => ({ ...e, data: { ...e.data, route: undefined, points: f(e.data.route === 'auto' ? (data?.points ?? []) : e.data.points) } })))

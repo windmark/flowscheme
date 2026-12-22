@@ -44,6 +44,8 @@ Run lint, typecheck, test, catalog and build before you open a pull request. CI 
 | `src/diagram/frames.ts` | What a frame carries when it moves |
 | `src/diagram/route.ts` | Port positions and simple right-angle bends |
 | `src/diagram/avoid.ts` | Pipe routing around parts, for pipes with `route: "auto"` |
+| `src/diagram/tall.ts` | Turns a wide diagram into a tall one for phones. It changes the view only, never the document. |
+| `src/TallView.tsx` | Fits a tall diagram to the width of the screen, with vertical scrolling |
 | `src/diagram/share.ts` | Share links: the compressed diagram in the URL fragment |
 | `src/Library.tsx` | Library screens: collections, search, filters, previews, compare picks |
 | `src/Explore.tsx`, `src/explore.ts` | Explore: swap one place of a setup and see what changed |

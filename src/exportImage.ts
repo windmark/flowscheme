@@ -1,5 +1,7 @@
-import { getNodesBounds, getViewportForBounds, type Node } from '@xyflow/react'
+import { getViewportForBounds } from '@xyflow/react'
 import { toCanvas } from 'html-to-image'
+import type { Diagram } from './diagram/schema'
+import { boundsOf } from './diagram/tall'
 
 export type LegendItem = { label: string; color: string; dashed: boolean }
 
@@ -17,8 +19,8 @@ export function cssColor(name: string) {
 }
 
 /** Download the whole diagram as a PNG with its title on top and the legend below. */
-export async function exportPng(nodes: Node[], title: string, legend: LegendItem[], fileName: string) {
-  const b = getNodesBounds(nodes)
+export async function exportPng(doc: Diagram, title: string, legend: LegendItem[], fileName: string) {
+  const b = boundsOf(doc)
   const w = Math.ceil(Math.max(b.width + PAD * 2, 640))
   const h = Math.ceil(b.height + PAD * 2)
   const vp = getViewportForBounds(b, w, h, 1, 1, PAD / Math.min(w, h))

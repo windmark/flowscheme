@@ -1,23 +1,18 @@
-import { SYMBOLS } from '../symbols'
-import type { Diagram, DiagramNode } from './schema'
+import { shapeOf } from '../symbols'
+import type { Diagram } from './schema'
 
 /** What a frame carries: parts that lie fully inside it, and the indexes of pipe bends inside it. */
 export type Members = { nodes: Set<string>; points: Map<string, number[]> }
-
-const size = (n: DiagramNode) => {
-  const def = SYMBOLS[n.data.symbol]
-  return def.resizable ? { w: n.width ?? def.w, h: n.height ?? def.h } : { w: def.w, h: def.h }
-}
 
 /** Contents of a frame. Parts in `skip` move on their own and are left out. */
 export function frameMembers(doc: Diagram, frameId: string, skip = new Set<string>()): Members {
   const members: Members = { nodes: new Set(), points: new Map() }
   const f = doc.nodes.find((n) => n.id === frameId)
   if (!f) return members
-  const { w, h } = size(f)
+  const { w, h } = shapeOf(f)
   const inside = (x: number, y: number) => x >= f.position.x && x <= f.position.x + w && y >= f.position.y && y <= f.position.y + h
   for (const n of doc.nodes) {
-    const s = size(n)
+    const s = shapeOf(n)
     if (n.id !== frameId && !skip.has(n.id) && inside(n.position.x, n.position.y) && inside(n.position.x + s.w, n.position.y + s.h))
       members.nodes.add(n.id)
   }
