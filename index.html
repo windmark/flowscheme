@@ -7,7 +7,7 @@
     <title>flowscheme</title>
     <script>
       // Before the first paint, so the page does not flash. See src/Theme.tsx.
-      try { document.documentElement.style.colorScheme = localStorage.getItem('flowscheme.theme') ?? '' } catch {}
+      try { document.documentElement.dataset.theme = localStorage.getItem('flowscheme.theme') ?? '' } catch {}
     </script>
   </head>
   <body>

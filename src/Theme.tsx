@@ -9,14 +9,15 @@ const THEMES = [
 ] as const
 
 function apply(id: string) {
-  document.documentElement.style.colorScheme = id
+  document.documentElement.dataset.theme = id
   localStorage.setItem(KEY, id)
 }
 
-/** Light, dark, or the system setting. All colours use light-dark(), so the colour scheme of the page is the only switch. */
+/** Light, dark, or the system setting. All colours use light-dark(), so the colour scheme is the only switch.
+ * The build replaces light-dark() for older browsers and reads the scheme from the CSS rules only. Thus an attribute sets it, not an inline style. */
 export function ThemeSwitch() {
   const t = useTr()
-  const [theme, setTheme] = useState(document.documentElement.style.colorScheme)
+  const [theme, setTheme] = useState(document.documentElement.dataset.theme ?? '')
   return (
     // The menu stays open, so a person sees the result and can change it back.
     <span className="segmented" role="group" aria-label={t('theme')} onClick={(e) => e.stopPropagation()}>
