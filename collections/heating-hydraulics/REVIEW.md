@@ -11,7 +11,6 @@ These setups stay `draft`, because no single drawing shows them completely.
 | `hp-air--direct--rad--tank-3way` | The drawing shows one circuit without a mixer, but does not say radiators. The association guide shows this piping for floor heating only. |
 | `hp-air-split--direct--rad--tank-3way` | No drawing with refrigerant pipes and radiators could be opened. |
 | `hp-air--separator--rad-ufh--tank-3way` | The drawing shows a separating buffer tank, not a separator. |
-| `gas-boiler--combi-tank--rad--combi-tank-solar` | The drawings have a mixing valve in the heating circuit. The diagram has none. |
 | `biomass--combi-tank--rad--combi-tank-solar` | One drawing shows the pellet boiler with the tank, another shows the solar part. |
 
 ## Open questions

@@ -2032,8 +2032,8 @@
       "de": "Gaskessel mit solarer Heizungsunterstützung und Kombispeicher"
     },
     "summary": {
-      "en": "A large combi tank takes solar heat. A valve sends the heating return through the tank when the tank is warmer.",
-      "de": "Ein großer Kombispeicher nimmt Solarwärme auf. Ein Ventil leitet den Rücklauf durch den Speicher, wenn er wärmer ist."
+      "en": "A large combi tank takes solar heat. A valve sends the heating return through the tank when the tank is warmer. A mixing valve protects the radiators from too hot water.",
+      "de": "Ein großer Kombispeicher nimmt Solarwärme auf. Ein Ventil leitet den Rücklauf durch den Speicher, wenn er wärmer ist. Ein Mischer schützt die Heizkörper vor zu heißem Wasser."
     },
     "source": "gas-boiler",
     "hydraulics": "combi-tank",
@@ -2053,7 +2053,7 @@
     ],
     "file": "gas-boiler--combi-tank--rad--combi-tank-solar.json",
     "guide": {
-      "status": "draft",
+      "status": "checked",
       "prevalence": "occasional",
       "upside": {
         "en": "Sun also helps to heat the rooms in spring and autumn.",
