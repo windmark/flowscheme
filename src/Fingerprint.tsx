@@ -29,6 +29,7 @@ const Ink = ({ d }: { d: string }) => <path className="fp-ink" d={d} />
 /** What sits between the heat source and the rooms. The flow line is at y = 20 and the return line at y = 36, from x = 36 to x = 92. */
 const MIDDLE: Record<string, ReactNode> = {
   direct: <>{F('M36 20H92')}{R('M36 36H92')}</>,
+  cooling: <>{F('M36 20H92')}{R('M36 36H92')}<circle className="fp-sep" cx={64} cy={28} r={11} /><Ink d="M64 21v14 M58 24.500l12 7 M58 31.500l12-7" /></>,
   overflow: <>{F('M36 20H92M64 20V24')}{R('M36 36H92M64 36V32')}<Ink d="M60 24h8l-8 8h8Z" /></>,
   'series-return': <>{F('M36 20H92')}{R('M36 36H92')}<Tank x={54} y={29} w={20} h={14} /></>,
   'series-flow': <>{F('M36 20H92')}{R('M36 36H92')}<Tank x={54} y={12} w={20} h={16} /></>,

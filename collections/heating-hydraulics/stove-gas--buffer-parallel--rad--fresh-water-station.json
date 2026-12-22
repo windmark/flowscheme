@@ -1,0 +1,928 @@
+{
+  "version": 1,
+  "title": {
+    "en": "Water-jacket stove and gas boiler on one buffer",
+    "de": "Wasserführender Kaminofen und Gaskessel an einem Puffer"
+  },
+  "modes": [
+    {
+      "id": "stove-on",
+      "name": {
+        "en": "Stove fire",
+        "de": "Ofen brennt"
+      },
+      "description": {
+        "en": "The fire warms the stove water. The stove pump charges the buffer from the top.",
+        "de": "Das Feuer erwärmt das Ofenwasser. Die Ofenpumpe lädt den Puffer von oben."
+      }
+    },
+    {
+      "id": "boiler-on",
+      "name": {
+        "en": "Boiler reheating",
+        "de": "Kessel heizt nach"
+      },
+      "description": {
+        "en": "The fire is out and the top is too cool. The gas boiler reheats only the upper part.",
+        "de": "Das Feuer ist aus und oben ist es zu kühl. Der Gaskessel heizt nur den oberen Teil nach."
+      }
+    },
+    {
+      "id": "heat",
+      "name": {
+        "en": "Heating",
+        "de": "Heizen"
+      },
+      "description": {
+        "en": "The radiators take their heat from the buffer.",
+        "de": "Die Heizkörper holen ihre Wärme aus dem Puffer."
+      }
+    },
+    {
+      "id": "dhw",
+      "name": {
+        "en": "Hot water",
+        "de": "Warmwasser"
+      },
+      "description": {
+        "en": "A tap is open. The fresh-water station warms tap water with heat from the buffer.",
+        "de": "Ein Hahn ist offen. Die Frischwasserstation erwärmt Trinkwasser mit Wärme aus dem Puffer."
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "id": "stove",
+      "position": {
+        "x": 0,
+        "y": 110
+      },
+      "data": {
+        "symbol": "box",
+        "label": {
+          "en": "Water-jacket stove",
+          "de": "Wasserführender Ofen"
+        },
+        "detail": {
+          "en": "Wood",
+          "de": "Holz"
+        },
+        "explanation": {
+          "en": "A stove in the living room with water around the fire. It heats the room and the water. It needs its own flue.",
+          "de": "Ein Ofen im Wohnraum mit Wasser rund um das Feuer. Er heizt Raum und Wasser. Er braucht einen eigenen Schornsteinzug."
+        }
+      },
+      "width": 140,
+      "height": 60
+    },
+    {
+      "id": "boiler",
+      "position": {
+        "x": 0,
+        "y": 340
+      },
+      "data": {
+        "symbol": "box",
+        "label": {
+          "en": "Gas boiler",
+          "de": "Gaskessel"
+        },
+        "detail": {
+          "en": "Condensing",
+          "de": "Brennwert"
+        },
+        "explanation": {
+          "en": "The gas boiler steps in when the stove is off. It has its own pump and flue.",
+          "de": "Der Gaskessel springt ein, wenn der Ofen aus ist. Er hat eine eigene Pumpe und Abgasführung."
+        }
+      },
+      "width": 140,
+      "height": 60
+    },
+    {
+      "id": "pst",
+      "position": {
+        "x": 205,
+        "y": 124
+      },
+      "data": {
+        "symbol": "pump",
+        "label": {
+          "en": "Stove pump",
+          "de": "Ofenpumpe"
+        },
+        "explanation": {
+          "en": "It starts once the stove water is warm enough. A power cut stops it, so the safety parts matter.",
+          "de": "Sie startet, sobald das Ofenwasser warm genug ist. Bei Stromausfall steht sie, deshalb sind die Sicherheitsteile wichtig."
+        }
+      }
+    },
+    {
+      "id": "jf",
+      "position": {
+        "x": 294,
+        "y": 134
+      },
+      "data": {
+        "symbol": "junction"
+      }
+    },
+    {
+      "id": "jrr",
+      "position": {
+        "x": 294,
+        "y": 270.8
+      },
+      "data": {
+        "symbol": "junction"
+      }
+    },
+    {
+      "id": "jv",
+      "position": {
+        "x": 204,
+        "y": 270.8
+      },
+      "data": {
+        "symbol": "junction"
+      }
+    },
+    {
+      "id": "vessel",
+      "position": {
+        "x": 150,
+        "y": 295
+      },
+      "data": {
+        "symbol": "expansion_vessel",
+        "label": {
+          "en": "Expansion vessel",
+          "de": "Ausdehnungsgefäß"
+        },
+        "explanation": {
+          "en": "Water expands when it warms up. The vessel takes up the extra volume and keeps the pressure stable.",
+          "de": "Wasser dehnt sich beim Erwärmen aus. Das Gefäß nimmt das zusätzliche Volumen auf und hält den Druck stabil."
+        }
+      }
+    },
+    {
+      "id": "buffer",
+      "position": {
+        "x": 400,
+        "y": 118.4
+      },
+      "data": {
+        "symbol": "combi_tank",
+        "label": {
+          "en": "Buffer",
+          "de": "Pufferspeicher"
+        },
+        "detail": {
+          "en": "Heating water",
+          "de": "Heizwasser"
+        },
+        "explanation": {
+          "en": "It stores the heat of a whole fire. The top stays warmest, the bottom coolest. Sensors tell the boiler when to help.",
+          "de": "Er speichert die Wärme eines ganzen Feuers. Oben bleibt es am wärmsten, unten am kühlsten. Fühler sagen dem Kessel, wann er helfen soll."
+        }
+      }
+    },
+    {
+      "id": "jh",
+      "position": {
+        "x": 574,
+        "y": 134
+      },
+      "data": {
+        "symbol": "junction"
+      }
+    },
+    {
+      "id": "mixer",
+      "position": {
+        "x": 620,
+        "y": 124
+      },
+      "data": {
+        "symbol": "mixing_valve",
+        "label": {
+          "en": "Mixing valve",
+          "de": "Mischer"
+        },
+        "explanation": {
+          "en": "After a fire the buffer can be very warm. The mixing valve blends in return water for the radiators.",
+          "de": "Nach einem Feuer kann der Puffer sehr warm sein. Der Mischer mischt für die Heizkörper Rücklaufwasser bei."
+        }
+      }
+    },
+    {
+      "id": "pc1",
+      "position": {
+        "x": 720,
+        "y": 124
+      },
+      "data": {
+        "symbol": "pump",
+        "label": {
+          "en": "PC1",
+          "de": "PC1"
+        },
+        "explanation": {
+          "en": "PC1 pumps water from the buffer to the radiators.",
+          "de": "PC1 pumpt Wasser vom Puffer zu den Heizkörpern."
+        }
+      }
+    },
+    {
+      "id": "radiators",
+      "position": {
+        "x": 830,
+        "y": 112
+      },
+      "data": {
+        "symbol": "radiator",
+        "label": {
+          "en": "Radiators",
+          "de": "Heizkörper"
+        },
+        "explanation": {
+          "en": "The radiators give heat to the rooms. Larger radiators need a lower flow temperature for the same heat. That saves energy with every heat source.",
+          "de": "Die Heizkörper geben Wärme an die Räume ab. Größere Heizkörper brauchen für dieselbe Wärme eine niedrigere Vorlauftemperatur. Das spart Energie bei jedem Wärmeerzeuger."
+        }
+      }
+    },
+    {
+      "id": "jby",
+      "position": {
+        "x": 649,
+        "y": 224
+      },
+      "data": {
+        "symbol": "junction"
+      }
+    },
+    {
+      "id": "pfws",
+      "position": {
+        "x": 620,
+        "y": 344
+      },
+      "data": {
+        "symbol": "pump",
+        "label": {
+          "en": "Station pump",
+          "de": "Stationspumpe"
+        },
+        "explanation": {
+          "en": "It runs only while a tap is open. It brings warm buffer water to the plate exchanger.",
+          "de": "Sie läuft nur, solange ein Hahn offen ist. Sie bringt warmes Pufferwasser zum Plattenwärmetauscher."
+        }
+      }
+    },
+    {
+      "id": "fws",
+      "position": {
+        "x": 730,
+        "y": 340
+      },
+      "data": {
+        "symbol": "heat_exchanger",
+        "label": {
+          "en": "Fresh-water station",
+          "de": "Frischwasserstation"
+        },
+        "explanation": {
+          "en": "A plate exchanger warms tap water only while it flows. No hot tap water is stored.",
+          "de": "Ein Plattenwärmetauscher erwärmt Trinkwasser nur beim Zapfen. Es wird kein warmes Trinkwasser gespeichert."
+        }
+      }
+    },
+    {
+      "id": "taps",
+      "position": {
+        "x": 910,
+        "y": 340
+      },
+      "data": {
+        "symbol": "tap",
+        "label": {
+          "en": "Taps",
+          "de": "Zapfstellen"
+        },
+        "explanation": {
+          "en": "Kitchen, bathroom and shower.",
+          "de": "Küche, Bad und Dusche."
+        }
+      }
+    },
+    {
+      "id": "main",
+      "position": {
+        "x": 910,
+        "y": 420
+      },
+      "data": {
+        "symbol": "box",
+        "label": {
+          "en": "Cold water main",
+          "de": "Kaltwasseranschluss"
+        },
+        "explanation": {
+          "en": "The mains water supply of the house.",
+          "de": "Der Trinkwasseranschluss des Hauses."
+        }
+      },
+      "width": 120,
+      "height": 48
+    }
+  ],
+  "edges": [
+    {
+      "id": "stflow",
+      "source": "stove",
+      "sourceHandle": "r",
+      "target": "pst",
+      "targetHandle": "in",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "stove-on"
+        ],
+        "points": [],
+        "markers": [
+          {
+            "id": "m1",
+            "t": 0.25,
+            "label": "1",
+            "name": {
+              "en": "Safety valve and air vent",
+              "de": "Sicherheitsventil und Entlüfter"
+            },
+            "explanation": {
+              "en": "The safety valve releases water above about 3 bar. Nothing may shut it off from the heat source. A gauge shows the pressure, and a vent lets trapped air out.",
+              "de": "Das Sicherheitsventil lässt ab etwa 3 bar Wasser ab. Es darf vom Wärmeerzeuger nicht absperrbar sein. Ein Manometer zeigt den Druck, ein Entlüfter lässt eingeschlossene Luft heraus."
+            }
+          },
+          {
+            "id": "m2",
+            "t": 0.75,
+            "label": "2",
+            "name": {
+              "en": "Thermal discharge safety",
+              "de": "Thermische Ablaufsicherung"
+            },
+            "explanation": {
+              "en": "If the stove overheats, cold mains water cools it and runs to the drain. Its cold water supply must never be shut off.",
+              "de": "Überhitzt der Ofen, kühlt ihn kaltes Leitungswasser und läuft in den Abfluss. Sein Kaltwasserzulauf darf nie abgesperrt sein."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "stflow2",
+      "source": "pst",
+      "sourceHandle": "out",
+      "target": "jf",
+      "targetHandle": "l",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "stove-on"
+        ],
+        "points": [],
+        "markers": []
+      }
+    },
+    {
+      "id": "stflow3",
+      "source": "jf",
+      "sourceHandle": "r",
+      "target": "buffer",
+      "targetHandle": "l1",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "stove-on"
+        ],
+        "points": [],
+        "markers": [],
+        "explanation": {
+          "en": "Warm water from the stove enters the top of the buffer.",
+          "de": "Warmes Wasser vom Ofen fließt oben in den Puffer."
+        }
+      }
+    },
+    {
+      "id": "stret",
+      "source": "buffer",
+      "sourceHandle": "l4",
+      "target": "jrr",
+      "targetHandle": "r",
+      "data": {
+        "kind": "return",
+        "modes": [
+          "stove-on"
+        ],
+        "points": [],
+        "markers": [],
+        "explanation": {
+          "en": "Cool water leaves the bottom of the buffer.",
+          "de": "Kühles Wasser verlässt den Puffer unten."
+        }
+      }
+    },
+    {
+      "id": "stret1",
+      "source": "jrr",
+      "sourceHandle": "l",
+      "target": "jv",
+      "targetHandle": "r",
+      "data": {
+        "kind": "return",
+        "modes": [
+          "stove-on"
+        ],
+        "points": [],
+        "markers": [
+          {
+            "id": "m3",
+            "t": 0.15,
+            "label": "3",
+            "name": {
+              "en": "Return temperature raise",
+              "de": "Rücklaufanhebung"
+            },
+            "explanation": {
+              "en": "A thermostatic 3-way valve where the bypass joins. It keeps the stove return warm against tar and condensation.",
+              "de": "Ein thermostatisches 3-Wege-Ventil an der Einmündung des Bypasses. Es hält den Ofenrücklauf warm gegen Teer und Kondensat."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "stret2",
+      "source": "jv",
+      "sourceHandle": "l",
+      "target": "stove",
+      "targetHandle": "b",
+      "data": {
+        "kind": "return",
+        "modes": [
+          "stove-on"
+        ],
+        "points": [
+          [
+            70.0,
+            276.8
+          ]
+        ],
+        "markers": []
+      }
+    },
+    {
+      "id": "raise",
+      "source": "jf",
+      "sourceHandle": "b",
+      "target": "jrr",
+      "targetHandle": "t",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "stove-on"
+        ],
+        "points": [],
+        "markers": [],
+        "explanation": {
+          "en": "While the buffer return is cold, warm stove water mixes into it here.",
+          "de": "Solange der Rücklauf kalt ist, mischt sich hier warmes Ofenwasser bei."
+        }
+      }
+    },
+    {
+      "id": "exp",
+      "source": "vessel",
+      "sourceHandle": "p",
+      "target": "jv",
+      "targetHandle": "b",
+      "data": {
+        "kind": "other",
+        "modes": [],
+        "points": [],
+        "markers": []
+      }
+    },
+    {
+      "id": "bflow",
+      "source": "boiler",
+      "sourceHandle": "r",
+      "target": "buffer",
+      "targetHandle": "l2",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "boiler-on"
+        ],
+        "points": [
+          [
+            340,
+            370
+          ],
+          [
+            340,
+            186.8
+          ]
+        ],
+        "markers": [
+          {
+            "id": "m4",
+            "t": 0.2,
+            "label": "4",
+            "name": {
+              "en": "Safety valve and air vent",
+              "de": "Sicherheitsventil und Entlüfter"
+            },
+            "explanation": {
+              "en": "The safety valve releases water above about 3 bar. Nothing may shut it off from the heat source. A gauge shows the pressure, and a vent lets trapped air out.",
+              "de": "Das Sicherheitsventil lässt ab etwa 3 bar Wasser ab. Es darf vom Wärmeerzeuger nicht absperrbar sein. Ein Manometer zeigt den Druck, ein Entlüfter lässt eingeschlossene Luft heraus."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Warm water from the boiler enters the upper part only.",
+          "de": "Warmes Wasser vom Kessel fließt nur in den oberen Teil."
+        }
+      }
+    },
+    {
+      "id": "bret",
+      "source": "buffer",
+      "sourceHandle": "l3",
+      "target": "boiler",
+      "targetHandle": "b",
+      "data": {
+        "kind": "return",
+        "modes": [
+          "boiler-on"
+        ],
+        "points": [
+          [
+            370,
+            230
+          ],
+          [
+            370,
+            430
+          ],
+          [
+            70,
+            430
+          ]
+        ],
+        "markers": [],
+        "explanation": {
+          "en": "The water leaves at middle height. The lower part stays free for the stove.",
+          "de": "Das Wasser verlässt den Puffer in mittlerer Höhe. Unten bleibt Platz für den Ofen."
+        }
+      }
+    },
+    {
+      "id": "sec1",
+      "source": "buffer",
+      "sourceHandle": "r1",
+      "target": "jh",
+      "targetHandle": "l",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "heat",
+          "dhw"
+        ],
+        "points": [],
+        "markers": [],
+        "explanation": {
+          "en": "Warm water from the top of the buffer.",
+          "de": "Warmes Wasser oben aus dem Puffer."
+        }
+      }
+    },
+    {
+      "id": "sec2",
+      "source": "jh",
+      "sourceHandle": "r",
+      "target": "mixer",
+      "targetHandle": "hot",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "heat"
+        ],
+        "points": [],
+        "markers": []
+      }
+    },
+    {
+      "id": "sec3",
+      "source": "mixer",
+      "sourceHandle": "mix",
+      "target": "pc1",
+      "targetHandle": "in",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "heat"
+        ],
+        "points": [],
+        "markers": []
+      }
+    },
+    {
+      "id": "sec4",
+      "source": "pc1",
+      "sourceHandle": "out",
+      "target": "radiators",
+      "targetHandle": "in",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "heat"
+        ],
+        "points": [],
+        "markers": [
+          {
+            "id": "m5",
+            "t": 0.5,
+            "label": "5",
+            "name": {
+              "en": "Thermostatic valves",
+              "de": "Thermostatventile"
+            },
+            "explanation": {
+              "en": "Thermostatic valves on each radiator limit the room temperature.",
+              "de": "Thermostatventile an jedem Heizkörper begrenzen die Raumtemperatur."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "secret",
+      "source": "radiators",
+      "sourceHandle": "out",
+      "target": "jby",
+      "targetHandle": "r",
+      "data": {
+        "kind": "return",
+        "modes": [
+          "heat"
+        ],
+        "points": [
+          [
+            900,
+            230
+          ]
+        ],
+        "markers": []
+      }
+    },
+    {
+      "id": "secret2",
+      "source": "jby",
+      "sourceHandle": "l",
+      "target": "buffer",
+      "targetHandle": "r3",
+      "data": {
+        "kind": "return",
+        "modes": [
+          "heat"
+        ],
+        "points": [],
+        "markers": [],
+        "explanation": {
+          "en": "Cooled water goes back into the lower part of the buffer.",
+          "de": "Abgekühltes Wasser fließt in den unteren Teil des Puffers zurück."
+        }
+      }
+    },
+    {
+      "id": "bypass",
+      "source": "jby",
+      "sourceHandle": "t",
+      "target": "mixer",
+      "targetHandle": "cold",
+      "data": {
+        "kind": "return",
+        "modes": [
+          "heat"
+        ],
+        "points": [],
+        "markers": [],
+        "explanation": {
+          "en": "Return water for the mixing valve.",
+          "de": "Rücklaufwasser für den Mischer."
+        }
+      }
+    },
+    {
+      "id": "fflow",
+      "source": "jh",
+      "sourceHandle": "b",
+      "target": "pfws",
+      "targetHandle": "in",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "dhw"
+        ],
+        "points": [
+          [
+            580.0,
+            360.0
+          ]
+        ],
+        "markers": []
+      }
+    },
+    {
+      "id": "fflow2",
+      "source": "pfws",
+      "sourceHandle": "out",
+      "target": "fws",
+      "targetHandle": "a1",
+      "data": {
+        "kind": "flow",
+        "modes": [
+          "dhw"
+        ],
+        "points": [],
+        "markers": []
+      }
+    },
+    {
+      "id": "fret",
+      "source": "fws",
+      "sourceHandle": "a2",
+      "target": "buffer",
+      "targetHandle": "r4",
+      "data": {
+        "kind": "return",
+        "modes": [
+          "dhw"
+        ],
+        "points": [
+          [
+            560,
+            400
+          ],
+          [
+            560,
+            276.8
+          ]
+        ],
+        "markers": [],
+        "explanation": {
+          "en": "Cooled water goes back to the bottom of the buffer.",
+          "de": "Abgekühltes Wasser fließt unten in den Puffer zurück."
+        }
+      }
+    },
+    {
+      "id": "hot",
+      "source": "fws",
+      "sourceHandle": "b1",
+      "target": "taps",
+      "targetHandle": "in",
+      "data": {
+        "kind": "dhw",
+        "modes": [
+          "stove-on",
+          "boiler-on",
+          "heat",
+          "dhw"
+        ],
+        "points": [],
+        "markers": [],
+        "explanation": {
+          "en": "Freshly heated tap water.",
+          "de": "Frisch erwärmtes Trinkwasser."
+        }
+      }
+    },
+    {
+      "id": "cold",
+      "source": "main",
+      "sourceHandle": "l",
+      "target": "fws",
+      "targetHandle": "b2",
+      "data": {
+        "kind": "cold",
+        "modes": [
+          "stove-on",
+          "boiler-on",
+          "heat",
+          "dhw"
+        ],
+        "points": [
+          [
+            880,
+            444
+          ],
+          [
+            880,
+            400
+          ]
+        ],
+        "markers": [
+          {
+            "id": "m6",
+            "t": 0.7,
+            "label": "6",
+            "name": {
+              "en": "Flow sensor",
+              "de": "Durchflusssensor"
+            },
+            "explanation": {
+              "en": "It notices an open tap and starts the station pump.",
+              "de": "Er erkennt einen offenen Hahn und startet die Stationspumpe."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Cold water from the mains into the station.",
+          "de": "Kaltwasser aus dem Netz in die Station."
+        }
+      }
+    }
+  ],
+  "walkthrough": [
+    {
+      "text": {
+        "en": "The fire warms the stove water. The stove pump charges the buffer from the top.",
+        "de": "Das Feuer erwärmt das Ofenwasser. Die Ofenpumpe lädt den Puffer von oben."
+      },
+      "focus": [
+        "stove",
+        "pst",
+        "jf",
+        "buffer"
+      ],
+      "mode": "stove-on"
+    },
+    {
+      "text": {
+        "en": "While the return is cold, the bypass warms it. This protects the stove.",
+        "de": "Ist der Rücklauf kalt, wärmt ihn der Bypass an. Das schützt den Ofen."
+      },
+      "focus": [
+        "jf",
+        "raise",
+        "jrr",
+        "stove"
+      ],
+      "mode": "stove-on"
+    },
+    {
+      "text": {
+        "en": "With no fire, the gas boiler reheats only the upper part.",
+        "de": "Ohne Feuer heizt der Gaskessel nur den oberen Teil nach."
+      },
+      "focus": [
+        "boiler",
+        "bflow",
+        "buffer",
+        "bret"
+      ],
+      "mode": "boiler-on"
+    },
+    {
+      "text": {
+        "en": "PC1 takes water from the buffer to the radiators. The mixing valve sets the temperature.",
+        "de": "PC1 holt Wasser aus dem Puffer zu den Heizkörpern. Der Mischer regelt die Temperatur."
+      },
+      "focus": [
+        "buffer",
+        "jh",
+        "mixer",
+        "pc1",
+        "radiators",
+        "jby"
+      ],
+      "mode": "heat"
+    },
+    {
+      "text": {
+        "en": "When a tap opens, the station warms tap water with buffer water.",
+        "de": "Öffnet ein Hahn, erwärmt die Station das Trinkwasser mit Pufferwasser."
+      },
+      "focus": [
+        "jh",
+        "pfws",
+        "fws",
+        "taps",
+        "main"
+      ],
+      "mode": "dhw"
+    }
+  ]
+}

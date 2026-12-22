@@ -9,6 +9,7 @@
         "hp-air": { "en": "Air heat pump", "de": "Luftwärmepumpe", "icon": "air" },
         "hp-air-split": { "en": "Split heat pump", "de": "Split-Wärmepumpe", "icon": "split" },
         "hp-ground": { "en": "Ground source heat pump", "de": "Erdwärmepumpe", "icon": "ground" },
+        "hp-exhaust": { "en": "Exhaust air heat pump", "de": "Abluftwärmepumpe", "icon": "exhaust" },
         "hybrid": { "en": "Hybrid", "de": "Hybrid", "icon": "hybrid" },
         "gas-boiler": { "en": "Gas boiler", "de": "Gaskessel", "icon": "flame" },
         "gas-combi": { "en": "Gas combi boiler", "de": "Gas-Kombitherme", "icon": "flame" },
@@ -25,6 +26,8 @@
       "values": {
         "direct": { "en": "No buffer", "de": "Ohne Puffer", "icon": "direct" },
         "direct-overflow": { "en": "No buffer, overflow valve", "de": "Ohne Puffer, Überströmventil", "icon": "overflow" },
+        "direct-cooling": { "en": "No buffer, passive cooling", "de": "Ohne Puffer, passive Kühlung", "icon": "cooling" },
+        "heat-exchanger": { "en": "Glycol circuit with heat exchanger", "de": "Glykolkreis mit Wärmetauscher", "icon": "exchanger" },
         "buffer-series-return": { "en": "Series buffer in the return", "de": "Reihenpuffer im Rücklauf", "icon": "series-return" },
         "buffer-series-flow": { "en": "Series buffer in the flow", "de": "Reihenpuffer im Vorlauf", "icon": "series-flow" },
         "buffer-2pipe": { "en": "2-pipe buffer", "de": "2-Rohr-Puffer", "icon": "two-pipe" },
@@ -58,7 +61,8 @@
         "combi-tank-solar": { "en": "In the combi tank, with solar", "de": "Im Kombispeicher, mit Solar", "icon": "in-tank-solar" },
         "instant": { "en": "Instant hot water", "de": "Durchlauferhitzung", "icon": "instant" },
         "fresh-water-station": { "en": "Fresh-water station", "de": "Frischwasserstation", "icon": "from-tank" },
-        "dhw-heat-pump": { "en": "Hot-water heat pump", "de": "Warmwasser-Wärmepumpe", "icon": "own-heat-pump" }
+        "dhw-heat-pump": { "en": "Hot-water heat pump", "de": "Warmwasser-Wärmepumpe", "icon": "own-heat-pump" },
+        "electric": { "en": "Electric water heaters", "de": "Elektrische Durchlauferhitzer", "icon": "electric" }
       },
       "slot": "bottom"
     }

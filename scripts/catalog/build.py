@@ -7,7 +7,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.dont_write_bytecode = True
 from base import CATALOG
-import setups.gas, setups.hp_air, setups.hp_other, setups.hybrid, setups.other  # noqa: E401, F401
+import setups.gas, setups.hp_air, setups.hp_other, setups.hybrid, setups.other, setups.solar  # noqa: E401, F401
 
 DEFAULT = HERE.parent.parent / 'collections/heating-hydraulics'
 
