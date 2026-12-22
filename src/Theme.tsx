@@ -1,12 +1,8 @@
 import { useState } from 'react'
 import { useTr } from './i18n'
+import { Choice } from './Menu'
 
 const KEY = 'flowscheme.theme' // index.html reads it too
-const THEMES = [
-  { id: '', name: 'themeAuto' },
-  { id: 'light', name: 'themeLight' },
-  { id: 'dark', name: 'themeDark' },
-] as const
 
 function apply(id: string) {
   document.documentElement.dataset.theme = id
@@ -18,14 +14,6 @@ function apply(id: string) {
 export function ThemeSwitch() {
   const t = useTr()
   const [theme, setTheme] = useState(document.documentElement.dataset.theme ?? '')
-  return (
-    // The menu stays open, so a person sees the result and can change it back.
-    <span className="segmented" role="group" aria-label={t('theme')} onClick={(e) => e.stopPropagation()}>
-      {THEMES.map(({ id, name }) => (
-        <button key={id} className={theme === id ? 'on' : ''} aria-pressed={theme === id} onClick={() => (apply(id), setTheme(id))}>
-          {t(name)}
-        </button>
-      ))}
-    </span>
-  )
+  const options: [string, string][] = [['', t('themeAuto')], ['light', t('themeLight')], ['dark', t('themeDark')]]
+  return <Choice label={t('theme')} value={theme} options={options} onPick={(id) => (apply(id), setTheme(id))} />
 }

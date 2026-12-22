@@ -8,6 +8,7 @@ import { focusOf, stepFocus } from './diagram/focus'
 import { frameMembers, moveMembers, type Members } from './diagram/frames'
 import { withAutoRoutes } from './diagram/avoid'
 import { tall } from './diagram/tall'
+import { Choice, Menu, MenuItem } from './Menu'
 import { ThemeSwitch } from './Theme'
 import { EditZoom, TallFit, tallLimits, useSmallScreen, useTallScreen } from './TallView'
 import { fromFragment, LinkError, toFragment } from './diagram/share'
@@ -526,33 +527,34 @@ export default function App() {
               </button>
             )}
             {!smallScreen && <button onClick={() => setLang(lang === 'de' ? 'en' : 'de')}>{lang === 'de' ? 'EN' : 'DE'}</button>}
-            <details className="menu">
-              <summary aria-label="Menu">⋯</summary>
-              <div onClick={(e) => (e.currentTarget.parentElement as HTMLDetailsElement).removeAttribute('open')}>
-                {smallScreen && <button onClick={() => setLang(lang === 'de' ? 'en' : 'de')}>{lang === 'de' ? 'English' : 'Deutsch'}</button>}
+            <Menu>
+              <div className="menu-tiles">
                 {(browse || compare) && (
-                  <button
+                  <MenuItem
+                    icon="compare"
+                    label={t('compare')}
                     onClick={() => {
                       const n = (pick?.n ?? 0) + 1
                       setPick(compare ? { c: compare.c, entries: compare.entries, n } : { c: browse!.c, entries: [entry!], n })
                       setLibrary('open')
                     }}
-                  >
-                    {t('compareWith')}
-                  </button>
+                  />
                 )}
-                {compare && smallScreen && <button onClick={() => setSideBySide(!sideBySide)}>{t(sideBySide ? 'oneByOne' : 'sideBySide')}</button>}
-                {browse && <button onClick={editCopy}>{t('editCopy')}</button>}
-                {(browse || shared || compare) && <button onClick={openMine}>{t('myDiagram')}</button>}
-                <button onClick={() => replace(EMPTY)}>{t('newDiagram')}</button>
-                <button onClick={() => replace(EXAMPLE)}>{t('loadExample')}</button>
-                <button onClick={() => fileInput.current?.click()}>{t('importJson')}</button>
-                <button onClick={exportImage}>{t('exportImage')}</button>
-                <button onClick={exportFile}>{t('exportJson')}</button>
-                <button onClick={share}>{t('shareLink')}</button>
-                <ThemeSwitch />
+                {compare && smallScreen && <MenuItem icon="layout" label={t(sideBySide ? 'oneByOne' : 'sideBySide')} onClick={() => setSideBySide(!sideBySide)} />}
+                {browse && smallScreen && <MenuItem icon="edit" label={t('editCopyShort')} onClick={editCopy} />}
+                <MenuItem icon="share" label={t('share')} onClick={share} />
+                <MenuItem icon="image" label={t('image')} onClick={exportImage} />
+                <MenuItem icon="save" label={t('file')} onClick={exportFile} />
               </div>
-            </details>
+              <h2>{t('myDiagram')}</h2>
+              {(browse || shared || compare) && <MenuItem icon="open" label={t('open')} onClick={openMine} />}
+              <MenuItem icon="add" label={t('newDiagram')} onClick={() => replace(EMPTY)} />
+              <MenuItem icon="example" label={t('loadExample')} onClick={() => replace(EXAMPLE)} />
+              <MenuItem icon="load" label={t('importFile')} onClick={() => fileInput.current?.click()} />
+              <h2>{t('settings')}</h2>
+              {smallScreen && <Choice label={t('language')} value={lang} options={[['en', 'English'], ['de', 'Deutsch']]} onPick={(l) => setLang(l as Lang)} />}
+              <ThemeSwitch />
+            </Menu>
             <input
               ref={fileInput}
               type="file"
