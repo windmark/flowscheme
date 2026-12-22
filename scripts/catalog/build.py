@@ -20,7 +20,11 @@ def main(out):
     index = []
     for e in CATALOG:
         e['build'](e).write(out)
-        index.append({k: v for k, v in e.items() if k != 'build'} | {'file': f"{e['id']}.json"})
+        row = {k: v for k, v in e.items() if k != 'build'} | {'file': f"{e['id']}.json"}
+        guide = DEFAULT / 'guides' / f"{e['id']}.json"
+        if guide.exists():
+            row['guide'] = json.loads(guide.read_text())
+        index.append(row)
     (out / 'index.json').write_text(json.dumps(index, ensure_ascii=False, indent=2) + '\n')
     print(len(index), 'diagrams')
 

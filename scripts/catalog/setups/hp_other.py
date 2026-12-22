@@ -5,7 +5,7 @@ from lib import T
 from parts import mk, part
 
 
-@entry('hp-air-split--direct--rad--tank-3way',
+@entry('hp-air-split--direct--rad--tank-3way', T('No buffer', 'Ohne Puffer'),
        T('Split heat pump with hydrobox, radiators', 'Split-Wärmepumpe mit Hydrobox, Heizkörper'),
        T('Refrigerant pipes run from the outdoor unit into the house. The water is heated in a heat exchanger in the indoor unit, so no water pipes freeze outside.',
          'Kältemittelleitungen führen von der Außeneinheit ins Haus. Das Wasser wird im Wärmetauscher der Inneneinheit erwärmt, draußen kann kein Wasser einfrieren.'),
@@ -52,7 +52,7 @@ def b_split(e):
     return d
 
 
-@entry('hp-ground--direct--ufh--tank-3way',
+@entry('hp-ground--direct--ufh--tank-3way', T('No buffer, floor heating', 'Ohne Puffer, Fußbodenheizung'),
        T('Ground source heat pump, floor heating', 'Sole-Wärmepumpe (Erdwärme), Fußbodenheizung'),
        T('A brine loop in the ground delivers heat at a steady temperature all year. The heat pump stands inside and needs no defrost.',
          'Ein Solekreis im Erdreich liefert das ganze Jahr Wärme mit gleichmäßiger Temperatur. Die Wärmepumpe steht im Haus und muss nicht abtauen.'),

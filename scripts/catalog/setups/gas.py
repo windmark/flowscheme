@@ -5,7 +5,7 @@ from lib import T
 from parts import mk, part
 
 
-@entry('gas-combi--direct--rad--instant',
+@entry('gas-combi--direct--rad--instant', T('Combi boiler, no tank', 'Kombitherme, ohne Speicher'),
        T('Gas combi boiler, radiators, instant hot water', 'Gas-Kombitherme, Heizkörper, Warmwasser im Durchlauf'),
        T('One wall-hung unit heats the radiators and the hot water on demand. No hot-water tank.',
          'Ein Wandgerät heizt die Heizkörper und bereitet Warmwasser bei Bedarf. Kein Warmwasserspeicher.'),
@@ -52,7 +52,7 @@ def gas_system_front(d):
     return ('vw1', 'a')
 
 
-@entry('gas-boiler--direct--rad--tank-3way',
+@entry('gas-boiler--direct--rad--tank-3way', T('Diverter valve and tank', 'Umschaltventil und Speicher'),
        T('Gas boiler with diverter valve and hot-water tank', 'Gas-Brennwertkessel mit Umschaltventil und Warmwasserspeicher'),
        T('A system boiler heats the radiators directly. A 3-way valve switches to the coil of a hot-water tank.',
          'Ein Gaskessel heizt die Heizkörper direkt. Ein 3-Wege-Ventil schaltet auf die Wendel eines Warmwasserspeichers um.'),
@@ -74,7 +74,7 @@ def b_gas_3way(e):
     return d
 
 
-@entry('gas-boiler--direct--rad--tank-pump',
+@entry('gas-boiler--direct--rad--tank-pump', T('Two pumps and tank', 'Zwei Pumpen und Speicher'),
        T('Gas boiler with heating pump and tank charging pump', 'Gaskessel mit Heizkreispumpe und Speicherladepumpe'),
        T('Two pumps instead of a 3-way valve: one for the radiators and one that loads the hot-water tank. Common with floor-standing boilers.',
          'Zwei Pumpen statt 3-Wege-Ventil: eine für die Heizkörper und eine, die den Warmwasserspeicher lädt. Häufig bei Standkesseln.'),
@@ -107,7 +107,7 @@ def b_gas_pump(e):
     return d
 
 
-@entry('gas-boiler--separator--rad-ufh--tank-3way',
+@entry('gas-boiler--separator--rad-ufh--tank-3way', T('Separator, 2 circuits', 'Hydraulische Weiche, 2 Heizkreise'),
        T('Gas boiler with separator, radiators and mixed floor heating', 'Gaskessel mit Weiche, Heizkörper und gemischte Fußbodenheizung'),
        T('A hydraulic separator decouples the boiler from two heating circuits. The floor heating gets a lower temperature through a mixing valve. A diverter valve loads the hot-water tank.',
          'Eine hydraulische Weiche entkoppelt den Kessel von zwei Heizkreisen. Die Fußbodenheizung bekommt über einen Mischer eine niedrigere Temperatur. Ein Umschaltventil lädt den Warmwasserspeicher.'),

@@ -13,6 +13,7 @@ import { History, snapshot } from './history'
 import { initialLang, LangContext, tr, UI, type Lang } from './i18n'
 import { describe, Panel } from './Panel'
 import { loadDiagram, type Collection, type Entry } from './collections'
+import { EntryInfo } from './EntryInfo'
 import { Library } from './Library'
 import { mergeLayouts, type Merged } from './diagram/merge'
 import { badgesOf, CompareInfo, layoutIds, LETTERS } from './Compare'
@@ -514,6 +515,7 @@ export default function App() {
                   }
                   tour={step === null ? undefined : { step, goTo }}
                 >
+                  {browse && !sel && step === null && <EntryInfo e={browse.list[browse.i]} />}
                   {compare && <CompareInfo merged={compare.merged} entries={compare.entries} select={select} />}
                 </Panel>
               )}

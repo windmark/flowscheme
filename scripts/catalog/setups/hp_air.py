@@ -26,7 +26,7 @@ def direct(d, kind, cool=False):
     return em
 
 
-@entry('hp-air--direct--rad--tank-3way',
+@entry('hp-air--direct--rad--tank-3way', T('No buffer', 'Ohne Puffer'),
        T('Heat pump direct to radiators, hot-water tank', 'Wärmepumpe direkt auf Heizkörper, Warmwasserspeicher'),
        T('No buffer. The heat pump flow goes straight through the radiators. A 3-way valve switches to the hot-water tank.',
          'Kein Puffer. Das Wasser der Wärmepumpe fließt direkt durch die Heizkörper. Ein 3-Wege-Ventil schaltet auf den Warmwasserspeicher um.'),
@@ -40,7 +40,7 @@ def b_direct_rad(e):
     return d
 
 
-@entry('hp-air--direct--ufh--tank-3way',
+@entry('hp-air--direct--ufh--tank-3way', T('No buffer, floor heating', 'Ohne Puffer, Fußbodenheizung'),
        T('Heat pump direct to floor heating, hot-water tank', 'Wärmepumpe direkt auf Fußbodenheizung, Warmwasserspeicher'),
        T('No buffer. The floor heating has a large water volume and works as the buffer. Cooling through the floor is possible.',
          'Kein Puffer. Die Fußbodenheizung hat viel Wasserinhalt und wirkt selbst als Puffer. Kühlen über den Boden ist möglich.'),
@@ -57,7 +57,7 @@ def b_direct_ufh(e):
     return d
 
 
-@entry('hp-air--direct-overflow--rad--tank-3way',
+@entry('hp-air--direct-overflow--rad--tank-3way', T('No buffer, with overflow valve', 'Ohne Puffer, mit Überströmventil'),
        T('Heat pump direct with overflow valve', 'Wärmepumpe direkt mit Überströmventil'),
        T('No buffer. An overflow valve between flow and return keeps a minimum flow through the heat pump when radiator valves close.',
          'Kein Puffer. Ein Überströmventil zwischen Vor- und Rücklauf sichert den Mindestvolumenstrom der Wärmepumpe, wenn Heizkörperventile schließen.'),
@@ -108,7 +108,7 @@ def series_return(d, kind):
     return d
 
 
-@entry('hp-air--buffer-series-return--rad--tank-3way',
+@entry('hp-air--buffer-series-return--rad--tank-3way', T('Series buffer in the return', 'Reihenpuffer im Rücklauf'),
        T('Heat pump with series buffer in the return, radiators', 'Wärmepumpe mit Reihenpuffer im Rücklauf, Heizkörper'),
        T('One pump, no second circuit. The buffer in the return adds water volume for defrost and fewer starts. Popular in forums for radiator systems.',
          'Eine Pumpe, kein zweiter Kreis. Der Puffer im Rücklauf bringt Wasservolumen für das Abtauen und weniger Starts. In Foren beliebt für Heizkörperanlagen.'),
@@ -117,7 +117,7 @@ def b_series_ret_rad(e):
     return series_return(new(e), 'rad')
 
 
-@entry('hp-air--buffer-series-return--ufh--tank-3way',
+@entry('hp-air--buffer-series-return--ufh--tank-3way', T('Series buffer in the return, floor heating', 'Reihenpuffer im Rücklauf, Fußbodenheizung'),
        T('Heat pump with series buffer in the return, floor heating', 'Wärmepumpe mit Reihenpuffer im Rücklauf, Fußbodenheizung'),
        T('One pump, no second circuit. Used when the floor heating has room thermostats that can close many loops.',
          'Eine Pumpe, kein zweiter Kreis. Für Fußbodenheizungen mit Raumthermostaten, die viele Kreise schließen können.'),
@@ -126,7 +126,7 @@ def b_series_ret_ufh(e):
     return series_return(new(e), 'ufh')
 
 
-@entry('hp-air--buffer-series-flow--rad--tank-3way',
+@entry('hp-air--buffer-series-flow--rad--tank-3way', T('Series buffer in the flow', 'Reihenpuffer im Vorlauf'),
        T('Heat pump with series buffer in the flow, radiators', 'Wärmepumpe mit Reihenpuffer im Vorlauf, Heizkörper'),
        T('One pump, no second circuit. The warm buffer in the flow softens the temperature drop during defrost.',
          'Eine Pumpe, kein zweiter Kreis. Der warme Puffer im Vorlauf mildert beim Abtauen den Temperaturabfall.'),
@@ -150,7 +150,7 @@ def b_series_flow(e):
     return d
 
 
-@entry('hp-air--buffer-2pipe--rad--tank-3way',
+@entry('hp-air--buffer-2pipe--rad--tank-3way', T('2-pipe buffer, second pump', '2-Rohr-Puffer, zweite Pumpe'),
        T('Heat pump with 2-pipe buffer (buffer in bypass)', 'Wärmepumpe mit Parallelpuffer im Bypass (2-Rohr-Anschluss)'),
        T('The heating draws straight from the heat pump flow. The buffer hangs between two tees and only takes or gives the difference between the two pumps.',
          'Die Heizung entnimmt direkt aus dem Wärmepumpen-Vorlauf. Der Puffer hängt zwischen zwei T-Stücken und nimmt oder gibt nur die Differenz der beiden Pumpen.'),
@@ -187,7 +187,7 @@ def b_2pipe(e):
     return d
 
 
-@entry('hp-air--buffer-parallel--rad--tank-3way',
+@entry('hp-air--buffer-parallel--rad--tank-3way', T('Parallel buffer, second pump', 'Parallelpuffer, zweite Pumpe'),
        T('Heat pump with parallel buffer, radiators', 'Wärmepumpe mit Parallelpuffer (Trennpuffer), Heizkörper'),
        T('A 4-pipe buffer separates the heat pump loop and the heating loop. Each has its own pump. Robust, but mixing in the buffer can force the heat pump to run hotter.',
          'Ein 4-Rohr-Puffer trennt Wärmepumpenkreis und Heizkreis. Jeder hat eine eigene Pumpe. Robust, aber Mischung im Puffer kann die Wärmepumpe zu höheren Vorlauftemperaturen zwingen.'),
@@ -210,7 +210,7 @@ def b_parallel_rad(e):
     return d
 
 
-@entry('hp-air--buffer-parallel--rad-ufh--tank-3way',
+@entry('hp-air--buffer-parallel--rad-ufh--tank-3way', T('Parallel buffer, 2 circuits', 'Parallelpuffer, 2 Heizkreise'),
        T('Heat pump with parallel buffer, radiators and mixed floor heating', 'Wärmepumpe mit Parallelpuffer, Heizkörper und gemischte Fußbodenheizung'),
        T('Two heating circuits at different temperatures: radiators direct with PC1, floor heating through a mixing valve with PC2.',
          'Zwei Heizkreise mit unterschiedlicher Temperatur: Heizkörper direkt mit PC1, Fußbodenheizung über einen Mischer mit PC2.'),
@@ -236,7 +236,7 @@ def b_parallel_mixed(e):
     return d
 
 
-@entry('hp-air--separator--rad-ufh--tank-3way',
+@entry('hp-air--separator--rad-ufh--tank-3way', T('Separator, 2 circuits', 'Hydraulische Weiche, 2 Heizkreise'),
        T('Heat pump with hydraulic separator, two circuits', 'Wärmepumpe mit hydraulischer Weiche, zwei Heizkreise'),
        T('A low-loss header decouples the heat pump from two heating circuits. It adds no useful water volume for defrost.',
          'Eine hydraulische Weiche entkoppelt die Wärmepumpe von zwei Heizkreisen. Sie bringt kein nutzbares Wasservolumen für das Abtauen.'),
@@ -257,7 +257,7 @@ def b_separator(e):
     return d
 
 
-@entry('hp-air--buffer-parallel--rad--fresh-water-station',
+@entry('hp-air--buffer-parallel--rad--fresh-water-station', T('Buffer with fresh-water station', 'Puffer mit Frischwasserstation'),
        T('Heat pump with buffer and fresh-water station', 'Wärmepumpe mit Puffer und Frischwasserstation'),
        T('No hot-water tank. Drinking water is heated on demand in a plate heat exchanger, with heat from the top of the buffer.',
          'Kein Warmwasserspeicher. Trinkwasser wird bei Bedarf in einem Plattenwärmetauscher erwärmt, mit Wärme aus dem oberen Teil des Puffers.'),
@@ -310,7 +310,7 @@ def b_fws(e):
     return d
 
 
-@entry('hp-air--direct--rad--dhw-heat-pump',
+@entry('hp-air--direct--rad--dhw-heat-pump', T('Heating only, own hot-water heat pump', 'Nur Heizung, eigene Warmwasser-Wärmepumpe'),
        T('Heat pump for heating only, separate hot-water heat pump', 'Wärmepumpe nur für Heizung, separate Warmwasser-Wärmepumpe'),
        T('The main heat pump only heats the rooms. A small heat pump on the hot-water tank heats the water with air from the room it stands in.',
          'Die große Wärmepumpe heizt nur die Räume. Eine kleine Wärmepumpe auf dem Speicher erwärmt das Wasser mit Luft aus dem Aufstellraum.'),

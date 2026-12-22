@@ -8,7 +8,7 @@ from parts import mk, part
 HYB = ('heat', 'gas', 'dhw', 'defrost')
 
 
-@entry('hybrid--separator--rad--tank-3way',
+@entry('hybrid--separator--rad--tank-3way', T('Both on a separator', 'Beide an einer Weiche'),
        T('Hybrid: heat pump and gas boiler on a separator', 'Hybrid: Wärmepumpe und Gaskessel an einer hydraulischen Weiche'),
        T('Heat pump and gas boiler both feed a hydraulic separator. The boiler helps on cold days or takes over when the heat pump is not efficient.',
          'Wärmepumpe und Gaskessel speisen beide eine hydraulische Weiche. Der Kessel hilft an kalten Tagen oder übernimmt, wenn die Wärmepumpe nicht effizient ist.'),
@@ -42,7 +42,7 @@ def b_hybrid_sep(e):
     return d
 
 
-@entry('hybrid--boiler-series--rad--tank-3way',
+@entry('hybrid--boiler-series--rad--tank-3way', T('Boiler in series after the heat pump', 'Kessel in Reihe nach der Wärmepumpe'),
        T('Hybrid: gas boiler in series after the heat pump', 'Hybrid: Gaskessel in Reihe nach der Wärmepumpe'),
        T('The heat pump preheats the water, the boiler adds the rest. Simple piping with one pump, but the boiler gets a warm return and condenses less.',
          'Die Wärmepumpe heizt vor, der Kessel heizt nach. Einfache Verrohrung mit einer Pumpe, aber der Kessel bekommt einen warmen Rücklauf und kondensiert weniger.'),

@@ -6,11 +6,45 @@ const TextSchema = z.object({ en: z.string().optional(), de: z.string().optional
 const Meta = z.object({
   title: TextSchema,
   description: TextSchema.default({}),
-  facets: z.array(z.object({ key: z.string(), label: TextSchema, values: z.record(z.string(), TextSchema) })).default([]),
+  facets: z
+    .array(
+      z.object({
+        key: z.string(),
+        label: TextSchema,
+        /** Place of this facet in the small picture of an entry. */
+        slot: z.enum(['left', 'middle', 'right', 'bottom']).optional(),
+        values: z.record(z.string(), TextSchema.extend({ icon: z.string().optional() })),
+      }),
+    )
+    .default([]),
+})
+
+const Source = z.object({ title: z.string(), ref: z.string().default(''), url: z.url({ protocol: /^https?$/ }) })
+
+/** What a person should know before they choose this entry, and how far somebody checked it. */
+const Guide = z.object({
+  status: z.enum(['draft', 'verified']),
+  verifiedBy: z.string().optional(),
+  verifiedOn: z.iso.date().optional(),
+  prevalence: z.enum(['common', 'occasional', 'rare']),
+  upside: TextSchema,
+  downside: TextSchema,
+  fitsWhen: z.array(TextSchema),
+  avoidWhen: z.array(TextSchema),
+  sources: z.array(Source),
 })
 
 const Entry = z
-  .object({ id: z.string(), file: z.string(), title: TextSchema, summary: TextSchema.default({}), tags: z.array(z.string()).default([]) })
+  .object({
+    id: z.string(),
+    file: z.string(),
+    title: TextSchema,
+    /** Short title for lists that already show the first facet as a heading. */
+    name: TextSchema.optional(),
+    summary: TextSchema.default({}),
+    tags: z.array(z.string()).default([]),
+    guide: Guide.optional(),
+  })
   .catchall(z.unknown())
 
 export type Facet = z.infer<typeof Meta>['facets'][number]
@@ -55,13 +89,34 @@ const values = (e: Entry, key: string) => {
 /** Labels of an entry's value for a facet, in both languages. */
 export const facetLabels = (f: Facet, e: Entry): Text[] => values(e, f.key).map((v) => f.values[v] ?? { en: v })
 
+/** Icon names of an entry for each place of its small picture. */
+export function facetIcons(c: Collection, e: Entry): Partial<Record<NonNullable<Facet['slot']>, string[]>> {
+  return Object.fromEntries(
+    c.facets.flatMap((f) => {
+      const icons = f.slot ? values(e, f.key).flatMap((v) => f.values[v]?.icon ?? []) : []
+      return icons.length ? [[f.slot, icons]] : []
+    }),
+  )
+}
+
+/** The list in sections, one for each value of the first facet, in the order of the collection. */
+export function groupEntries(c: Collection, list: Entry[]): { label?: Text; entries: Entry[] }[] {
+  const [first] = c.facets
+  if (!first) return [{ entries: list }]
+  const keys = [...new Set([...Object.keys(first.values), ...list.map((e) => values(e, first.key)[0])])]
+  return keys.flatMap((k) => {
+    const entries = list.filter((e) => values(e, first.key)[0] === k)
+    return entries.length ? [{ label: first.values[k] ?? { en: k }, entries }] : []
+  })
+}
+
 /** Entries that match every selected facet value and every word of the query. Search covers both languages. */
 export function filterEntries(c: Collection, query: string, filters: Filters): Entry[] {
   const words = query.toLowerCase().split(/\s+/).filter(Boolean)
   return c.entries.filter((e) => {
     if (c.facets.some((f) => filters[f.key] && !values(e, f.key).includes(filters[f.key]!))) return false
     const labels = c.facets.flatMap((f) => facetLabels(f, e)).flatMap((t) => [t.en, t.de])
-    const hay = [e.title.en, e.title.de, e.summary.en, e.summary.de, ...e.tags, ...labels].join(' ').toLowerCase()
+    const hay = [e.title.en, e.title.de, e.name?.en, e.name?.de, e.summary.en, e.summary.de, ...e.tags, ...labels].join(' ').toLowerCase()
     return words.every((w) => hay.includes(w))
   })
 }

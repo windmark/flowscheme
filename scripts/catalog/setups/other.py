@@ -5,7 +5,7 @@ from lib import T
 from parts import M, mk, part
 
 
-@entry('biomass--buffer-parallel--rad--tank-pump',
+@entry('biomass--buffer-parallel--rad--tank-pump', T('Boiler with large buffer', 'Kessel mit großem Puffer'),
        T('Pellet or log boiler with buffer', 'Pellet- oder Scheitholzkessel mit Pufferspeicher'),
        T('The boiler burns in long cycles and loads a large buffer. A return temperature valve protects the boiler from condensation and tar.',
          'Der Kessel brennt in langen Zyklen und lädt einen großen Puffer. Eine Rücklaufanhebung schützt den Kessel vor Kondensat und Teer.'),
@@ -71,7 +71,7 @@ def b_biomass(e):
     return d
 
 
-@entry('district--indirect--rad--tank-3way',
+@entry('district--indirect--rad--tank-3way', T('Station with hot-water tank', 'Station mit Warmwasserspeicher'),
        T('District heating substation, radiators', 'Fernwärme-Übergabestation, Heizkörper'),
        T('A plate heat exchanger separates the district heating network from the house. The house side works like a boiler system. Many stations heat the hot water with a second exchanger instead.',
          'Ein Plattenwärmetauscher trennt das Fernwärmenetz vom Haus. Die Hausseite funktioniert wie eine Kesselanlage. Viele Stationen bereiten das Warmwasser stattdessen über einen zweiten Wärmetauscher.'),

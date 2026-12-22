@@ -8,9 +8,10 @@ HPM = ('heat', 'dhw', 'defrost')
 HEATING = ('heat', 'defrost')
 
 
-def entry(id, title, summary, source, hydraulics, emitters, dhw, tags=()):
+def entry(id, name, title, summary, source, hydraulics, emitters, dhw, tags=()):
+    """Register a setup. `name` is the short title for lists. It must be unique for each source."""
     def wrap(fn):
-        CATALOG.append(dict(id=id, title=title, summary=summary, source=source, hydraulics=hydraulics,
+        CATALOG.append(dict(id=id, name=name, title=title, summary=summary, source=source, hydraulics=hydraulics,
                             emitters=emitters, dhw=dhw, tags=list(tags), build=fn))
         return fn
     return wrap

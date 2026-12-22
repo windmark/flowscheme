@@ -67,7 +67,7 @@ A step highlights the ids in `focus`. It also highlights each pipe between two l
 | `heat_exchanger` | `a1`, `a2` (one side), `b1`, `b2` (other side) |
 | `separator` | `l1`, `l2`, `r1`, `r2` |
 | `dhw_tank_2coil` | `coil_in`, `coil_out` (upper coil), `solar_in`, `solar_out` (lower coil), `hot`, `circ`, `cold` |
-| `combi_tank` | `l1` to `l4` (left, top to bottom), `r1`, `r2`, `hot`, `cold`, `solar_in`, `solar_out` |
+| `combi_tank` | `l1` to `l4` (left, top to bottom), `r1` to `r4` (right, top to bottom), `b1`, `b2` (bottom) |
 | `solar_collector` | `out`, `in` |
 | `buffer_tank` | `l1`, `l2`, `r1`, `r2`, `b` |
 | `dhw_tank` | `coil_in`, `coil_out`, `hot`, `circ`, `cold` |

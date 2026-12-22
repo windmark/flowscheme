@@ -1,6 +1,10 @@
 [
   {
     "id": "hp-air--direct--rad--tank-3way",
+    "name": {
+      "en": "No buffer",
+      "de": "Ohne Puffer"
+    },
     "title": {
       "en": "Heat pump direct to radiators, hot-water tank",
       "de": "Wärmepumpe direkt auf Heizkörper, Warmwasserspeicher"
@@ -25,6 +29,10 @@
   },
   {
     "id": "hp-air--direct--ufh--tank-3way",
+    "name": {
+      "en": "No buffer, floor heating",
+      "de": "Ohne Puffer, Fußbodenheizung"
+    },
     "title": {
       "en": "Heat pump direct to floor heating, hot-water tank",
       "de": "Wärmepumpe direkt auf Fußbodenheizung, Warmwasserspeicher"
@@ -51,6 +59,10 @@
   },
   {
     "id": "hp-air--direct-overflow--rad--tank-3way",
+    "name": {
+      "en": "No buffer, with overflow valve",
+      "de": "Ohne Puffer, mit Überströmventil"
+    },
     "title": {
       "en": "Heat pump direct with overflow valve",
       "de": "Wärmepumpe direkt mit Überströmventil"
@@ -76,6 +88,10 @@
   },
   {
     "id": "hp-air--buffer-series-return--rad--tank-3way",
+    "name": {
+      "en": "Series buffer in the return",
+      "de": "Reihenpuffer im Rücklauf"
+    },
     "title": {
       "en": "Heat pump with series buffer in the return, radiators",
       "de": "Wärmepumpe mit Reihenpuffer im Rücklauf, Heizkörper"
@@ -100,6 +116,10 @@
   },
   {
     "id": "hp-air--buffer-series-return--ufh--tank-3way",
+    "name": {
+      "en": "Series buffer in the return, floor heating",
+      "de": "Reihenpuffer im Rücklauf, Fußbodenheizung"
+    },
     "title": {
       "en": "Heat pump with series buffer in the return, floor heating",
       "de": "Wärmepumpe mit Reihenpuffer im Rücklauf, Fußbodenheizung"
@@ -125,6 +145,10 @@
   },
   {
     "id": "hp-air--buffer-series-flow--rad--tank-3way",
+    "name": {
+      "en": "Series buffer in the flow",
+      "de": "Reihenpuffer im Vorlauf"
+    },
     "title": {
       "en": "Heat pump with series buffer in the flow, radiators",
       "de": "Wärmepumpe mit Reihenpuffer im Vorlauf, Heizkörper"
@@ -148,6 +172,10 @@
   },
   {
     "id": "hp-air--buffer-2pipe--rad--tank-3way",
+    "name": {
+      "en": "2-pipe buffer, second pump",
+      "de": "2-Rohr-Puffer, zweite Pumpe"
+    },
     "title": {
       "en": "Heat pump with 2-pipe buffer (buffer in bypass)",
       "de": "Wärmepumpe mit Parallelpuffer im Bypass (2-Rohr-Anschluss)"
@@ -174,6 +202,10 @@
   },
   {
     "id": "hp-air--buffer-parallel--rad--tank-3way",
+    "name": {
+      "en": "Parallel buffer, second pump",
+      "de": "Parallelpuffer, zweite Pumpe"
+    },
     "title": {
       "en": "Heat pump with parallel buffer, radiators",
       "de": "Wärmepumpe mit Parallelpuffer (Trennpuffer), Heizkörper"
@@ -199,6 +231,10 @@
   },
   {
     "id": "hp-air--buffer-parallel--rad-ufh--tank-3way",
+    "name": {
+      "en": "Parallel buffer, 2 circuits",
+      "de": "Parallelpuffer, 2 Heizkreise"
+    },
     "title": {
       "en": "Heat pump with parallel buffer, radiators and mixed floor heating",
       "de": "Wärmepumpe mit Parallelpuffer, Heizkörper und gemischte Fußbodenheizung"
@@ -225,6 +261,10 @@
   },
   {
     "id": "hp-air--separator--rad-ufh--tank-3way",
+    "name": {
+      "en": "Separator, 2 circuits",
+      "de": "Hydraulische Weiche, 2 Heizkreise"
+    },
     "title": {
       "en": "Heat pump with hydraulic separator, two circuits",
       "de": "Wärmepumpe mit hydraulischer Weiche, zwei Heizkreise"
@@ -250,6 +290,10 @@
   },
   {
     "id": "hp-air--buffer-parallel--rad--fresh-water-station",
+    "name": {
+      "en": "Buffer with fresh-water station",
+      "de": "Puffer mit Frischwasserstation"
+    },
     "title": {
       "en": "Heat pump with buffer and fresh-water station",
       "de": "Wärmepumpe mit Puffer und Frischwasserstation"
@@ -276,6 +320,10 @@
   },
   {
     "id": "hp-air--direct--rad--dhw-heat-pump",
+    "name": {
+      "en": "Heating only, own hot-water heat pump",
+      "de": "Nur Heizung, eigene Warmwasser-Wärmepumpe"
+    },
     "title": {
       "en": "Heat pump for heating only, separate hot-water heat pump",
       "de": "Wärmepumpe nur für Heizung, separate Warmwasser-Wärmepumpe"
@@ -301,6 +349,10 @@
   },
   {
     "id": "hp-air-split--direct--rad--tank-3way",
+    "name": {
+      "en": "No buffer",
+      "de": "Ohne Puffer"
+    },
     "title": {
       "en": "Split heat pump with hydrobox, radiators",
       "de": "Split-Wärmepumpe mit Hydrobox, Heizkörper"
@@ -325,6 +377,10 @@
   },
   {
     "id": "hp-ground--direct--ufh--tank-3way",
+    "name": {
+      "en": "No buffer, floor heating",
+      "de": "Ohne Puffer, Fußbodenheizung"
+    },
     "title": {
       "en": "Ground source heat pump, floor heating",
       "de": "Sole-Wärmepumpe (Erdwärme), Fußbodenheizung"
@@ -350,6 +406,10 @@
   },
   {
     "id": "hybrid--separator--rad--tank-3way",
+    "name": {
+      "en": "Both on a separator",
+      "de": "Beide an einer Weiche"
+    },
     "title": {
       "en": "Hybrid: heat pump and gas boiler on a separator",
       "de": "Hybrid: Wärmepumpe und Gaskessel an einer hydraulischen Weiche"
@@ -374,6 +434,10 @@
   },
   {
     "id": "hybrid--boiler-series--rad--tank-3way",
+    "name": {
+      "en": "Boiler in series after the heat pump",
+      "de": "Kessel in Reihe nach der Wärmepumpe"
+    },
     "title": {
       "en": "Hybrid: gas boiler in series after the heat pump",
       "de": "Hybrid: Gaskessel in Reihe nach der Wärmepumpe"
@@ -398,6 +462,10 @@
   },
   {
     "id": "gas-combi--direct--rad--instant",
+    "name": {
+      "en": "Combi boiler, no tank",
+      "de": "Kombitherme, ohne Speicher"
+    },
     "title": {
       "en": "Gas combi boiler, radiators, instant hot water",
       "de": "Gas-Kombitherme, Heizkörper, Warmwasser im Durchlauf"
@@ -424,6 +492,10 @@
   },
   {
     "id": "gas-boiler--direct--rad--tank-3way",
+    "name": {
+      "en": "Diverter valve and tank",
+      "de": "Umschaltventil und Speicher"
+    },
     "title": {
       "en": "Gas boiler with diverter valve and hot-water tank",
       "de": "Gas-Brennwertkessel mit Umschaltventil und Warmwasserspeicher"
@@ -449,6 +521,10 @@
   },
   {
     "id": "gas-boiler--direct--rad--tank-pump",
+    "name": {
+      "en": "Two pumps and tank",
+      "de": "Zwei Pumpen und Speicher"
+    },
     "title": {
       "en": "Gas boiler with heating pump and tank charging pump",
       "de": "Gaskessel mit Heizkreispumpe und Speicherladepumpe"
@@ -474,6 +550,10 @@
   },
   {
     "id": "gas-boiler--separator--rad-ufh--tank-3way",
+    "name": {
+      "en": "Separator, 2 circuits",
+      "de": "Hydraulische Weiche, 2 Heizkreise"
+    },
     "title": {
       "en": "Gas boiler with separator, radiators and mixed floor heating",
       "de": "Gaskessel mit Weiche, Heizkörper und gemischte Fußbodenheizung"
@@ -500,6 +580,10 @@
   },
   {
     "id": "biomass--buffer-parallel--rad--tank-pump",
+    "name": {
+      "en": "Boiler with large buffer",
+      "de": "Kessel mit großem Puffer"
+    },
     "title": {
       "en": "Pellet or log boiler with buffer",
       "de": "Pellet- oder Scheitholzkessel mit Pufferspeicher"
@@ -525,6 +609,10 @@
   },
   {
     "id": "district--indirect--rad--tank-3way",
+    "name": {
+      "en": "Station with hot-water tank",
+      "de": "Station mit Warmwasserspeicher"
+    },
     "title": {
       "en": "District heating substation, radiators",
       "de": "Fernwärme-Übergabestation, Heizkörper"
