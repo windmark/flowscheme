@@ -292,27 +292,9 @@ button.link, .tools button.link { border: 0; background: transparent; color: var
 
 /* Explore */
 .body[hidden] { display: none; }
-.places { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; padding: 8px 12px; border-bottom: 1px solid var(--line); background: var(--surface); }
-.places button { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0; padding: 6px 2px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); text-align: center; cursor: pointer; }
-.places button[aria-expanded='true'] { border-color: var(--accent); }
-.places .fp { width: 48px; height: 26px; }
-.places span { display: flex; flex-direction: column; min-width: 0; width: 100%; }
-.places small { font-size: 11px; letter-spacing: -0.02em; color: var(--muted); }
-.places b { font-size: 12px; font-weight: 500; line-height: 1.2; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; hyphens: auto; }
 .scrim { position: fixed; }
-.swaps section { display: flex; flex-direction: column; gap: 8px; }
-.filter-sheet .swap { display: flex; align-items: center; gap: 12px; padding: 8px 12px; border-radius: 14px; text-align: left; white-space: normal; }
-.filter-sheet .swap.current { border-color: var(--accent); }
-.swap .fp { width: 64px; height: 44px; }
 .change { display: flex; flex-direction: column; gap: 6px; }
-.change .chips { align-items: center; }
 @media (min-width: 900px) {
-  .places button { flex-direction: row; justify-content: flex-start; gap: 10px; padding: 6px 12px; text-align: left; }
-}
-@media (min-width: 900px) {
-  /* The choices open below their place. */
-  .scrim:has(.swaps) { justify-content: flex-start; }
-  .swaps { margin: 116px 0 0 min(calc(12px + (100% - 18px) / 4 * var(--place)), calc(100% - 464px)); border-radius: 18px; }
   .panel .legend { display: none; }
 }
 @media (max-width: 899px) {
@@ -335,26 +317,15 @@ button.link, .tools button.link { border: 0; background: transparent; color: var
 .phone-card p { margin: 0; line-height: 1.4; }
 .phone-card .row { margin: 8px 0 0; }
 .phone-card .hint { font-size: 12px; }
-.phone-card:has(.card-action) h2 { padding-right: 70px; }
-.panel button.card-action { position: absolute; top: 4px; right: 44px; min-height: 40px; padding: 0 6px; border: 0; background: transparent; color: var(--accent-text); font-weight: 500; }
 .phone-card .change { gap: 0; line-height: 1.5; }
-.phone-card .change .row { gap: 18px; margin: 0 0 -8px; }
-.phone-card .change button { min-height: 40px; padding: 0; border: 0; background: transparent; color: var(--accent-text); font-weight: 500; }
-.phone-card .change .chips button { min-height: 0; font-size: 14px; color: inherit; font-weight: 400; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
 .panel button.card-close { position: absolute; top: 4px; right: 4px; width: 40px; min-height: 40px; padding: 0; border: 0; background: transparent; color: var(--muted); font-size: 22px; line-height: 1; }
 .about { gap: 10px; max-height: 85%; }
 .about .legend { display: flex; }
 @media (max-width: 899px) {
-  .places small { display: none; }
-  .places button { padding: 5px 2px; }
   .modes { padding: 6px 12px; }
 }
 
 /* Choices in the swap sheet */
-.swaps h3 { margin: 4px 0 0; font-size: 15px; font-weight: 600; }
-.filter-sheet .swap.more { border-style: dashed; }
-.also { font-size: 13px; line-height: 1.35; color: var(--muted); }
-.also b { font-weight: 500; color: var(--ink); }
 
 /* Tabs of a comparison: all names stay in view. */
 @media (max-width: 899px) {
@@ -365,17 +336,10 @@ button.link, .tools button.link { border: 0; background: transparent; color: var
 .panel button.card-more { display: block; min-height: 40px; margin-bottom: -8px; padding: 0; border: 0; background: transparent; color: var(--accent-text); font-weight: 500; }
 
 /* Phones: one slim header, one flat row, and the modes in a button near the thumb */
-.places .short { display: none; }
 @media (max-width: 899px) {
   .bar { gap: 2px; padding: 4px 8px; min-height: 48px; box-sizing: border-box; }
   .bar h1 { padding-left: 4px; }
   .bar button.icon, .menu summary { width: 40px; min-height: 40px; box-sizing: border-box; padding: 0; border-color: transparent; background: transparent; }
-  .places { display: flex; gap: 6px; padding: 4px 10px; }
-  /* A long name takes room from the short ones. */
-  .places button { flex: 1 1 auto; gap: 1px; height: 44px; padding: 3px 4px; box-sizing: border-box; }
-  .places .fp { height: 22px; }
-  .places .full { display: none; }
-  .places .short { display: block; font-size: 11px; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .modes.setups { padding: 4px 10px; }
 }
 .mode-button { position: absolute; right: 10px; z-index: 9; }
@@ -384,3 +348,36 @@ button.link, .tools button.link { border: 0; background: transparent; color: var
 .mode-button div { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
 .mode-button button { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 22px; background: var(--surface); box-shadow: 0 2px 10px rgb(0 0 0 / 0.25); font-size: 14px; cursor: pointer; }
 .mode-button button.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+/* The setup in four questions: a sheet on a phone, a part of the panel on a wide screen */
+.system-line { display: flex; align-items: center; gap: 10px; padding: 5px 8px 5px 14px; border-bottom: 1px solid var(--line); background: var(--surface); }
+.system-line > span { flex: 1; min-width: 0; font-size: 13px; line-height: 1.3; color: var(--muted); }
+.system-line button { display: flex; align-items: center; gap: 7px; min-height: 38px; padding: 0 14px; border: 0; border-radius: 19px; background: var(--ink); color: var(--bg); font-size: 14px; font-weight: 500; cursor: pointer; }
+.builder { font-size: 14px; }
+.builder-top { position: sticky; top: 0; z-index: 1; background: var(--surface); }
+.builder-head { display: flex; align-items: center; gap: 8px; min-height: 40px; }
+.panel .builder-head h2 { flex: 1; margin: 0; font-size: 16px; }
+.builder-change { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; padding-bottom: 6px; font-size: 13px; line-height: 1.5; }
+.builder-change b { font-weight: 600; }
+.panel .builder-change button { min-height: 0; padding: 0; border: 0; background: transparent; color: var(--accent-text); }
+.panel .builder-change .part { color: inherit; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+.question { border-top: 1px solid var(--line); scroll-margin-top: 46px; }
+.panel .question button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 5px 4px; border: 0; border-radius: 0; background: transparent; text-align: left; }
+.question .fp { width: 44px; height: 30px; }
+.option-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; line-height: 1.3; }
+.option-text small { font-size: 12px; color: var(--muted); }
+.chevron { color: var(--muted); }
+[aria-expanded='true'] > .chevron { transform: rotate(180deg); }
+.options { display: flex; flex-direction: column; gap: 6px; padding: 2px 0 12px; }
+.options h4 { margin: 8px 0 0; font-size: 12px; font-weight: 500; color: var(--muted); }
+.panel .question .option { padding: 7px 10px; border: 1px solid var(--line); border-radius: 12px; }
+.panel .question .option.on { color: inherit; border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.option-text .also { color: var(--accent-text); }
+@media (min-width: 900px) { .panel > .builder { margin-bottom: 20px; padding-bottom: 6px; border-bottom: 1px solid var(--line); } }
+.builder-sheet { max-height: 50%; padding: 0 14px 4px; overflow-y: auto; overscroll-behavior: contain; }
+.builder-sheet .builder-top { margin: 0 -14px; padding: 6px 8px 0 14px; }
+.builder:has(.builder-change) .question { scroll-margin-top: 72px; }
+@media (min-width: 900px) {
+  .builder-top { top: -14px; margin-top: -14px; padding-top: 14px; }
+  .builder:has(.builder-change) .question { scroll-margin-top: 100px; }
+}

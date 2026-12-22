@@ -6,6 +6,7 @@
     {
       "key": "source",
       "label": { "en": "Heat source", "de": "Wärmeerzeuger" },
+      "question": { "en": "What makes the heat?", "de": "Was erzeugt die Wärme?" },
       "values": {
         "hp-air": { "en": "Air heat pump", "de": "Luftwärmepumpe", "icon": "air", "short": { "en": "Air heat pump", "de": "Luft-WP" } },
         "hp-air-split": { "en": "Split heat pump", "de": "Split-Wärmepumpe", "icon": "split", "short": { "en": "Split unit", "de": "Split-Gerät" } },
@@ -25,6 +26,7 @@
     {
       "key": "hydraulics",
       "label": { "en": "Hydraulics", "de": "Hydraulik" },
+      "question": { "en": "What sits between heat source and rooms?", "de": "Was sitzt zwischen Erzeuger und Räumen?" },
       "values": {
         "direct": { "en": "No buffer", "de": "Ohne Puffer", "icon": "direct" },
         "direct-overflow": { "en": "No buffer, overflow valve", "de": "Ohne Puffer, Überströmventil", "icon": "overflow", "short": { "en": "Overflow valve", "de": "Überströmventil" } },
@@ -46,6 +48,7 @@
     {
       "key": "emitters",
       "label": { "en": "Heat emitters", "de": "Heizflächen" },
+      "question": { "en": "What heats the rooms?", "de": "Was heizt die Räume?" },
       "values": {
         "rad": { "en": "Radiators", "de": "Heizkörper", "icon": "radiator" },
         "ufh": { "en": "Floor heating", "de": "Fußbodenheizung", "icon": "floor", "short": { "en": "Floor", "de": "Fußboden" } }
@@ -56,6 +59,7 @@
     {
       "key": "dhw",
       "label": { "en": "Hot water", "de": "Warmwasser" },
+      "question": { "en": "Where does hot water come from?", "de": "Woher kommt das Warmwasser?" },
       "values": {
         "tank-3way": { "en": "Tank, 3-way valve", "de": "Speicher, 3-Wege-Ventil", "icon": "tank", "short": { "en": "Tank", "de": "Speicher" } },
         "tank-pump": { "en": "Tank, charging pump", "de": "Speicher, Ladepumpe", "icon": "tank-pump", "short": { "en": "Tank, pump", "de": "Speicher, Pumpe" } },

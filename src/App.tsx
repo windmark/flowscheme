@@ -19,7 +19,7 @@ import { initialLang, LangContext, tr, UI, type Lang } from './i18n'
 import { Card, describe, Detail, Panel } from './Panel'
 import { COLLECTIONS, compareNames, loadDiagram, type Collection, type Entry, type Facet } from './collections'
 import { EntryInfo } from './EntryInfo'
-import { ChangeInfo, Places, SwapSheet, type Before } from './Explore'
+import { Builder, SystemLine, type Question, type Trial } from './Explore'
 import { Library } from './Library'
 import { newParts } from './explore'
 import { inOwnPlaces, isClose, layoutDoc, mergeLayouts, spotlight, type Merged } from './diagram/merge'
@@ -108,9 +108,11 @@ export default function App() {
   // True while the app shows a diagram from a share link. Such a diagram is not saved.
   const [shared, setShared] = useState(false)
   // The collection list a diagram was opened from, and its place in that list. Such a diagram is not saved either.
-  const [browse, setBrowse] = useState<{ c: Collection; list: Entry[]; i: number; before?: Before } | null>(null)
+  const [browse, setBrowse] = useState<{ c: Collection; list: Entry[]; i: number; trial?: Trial } | null>(null)
   // The place whose choices are on screen.
-  const [swapping, setSwapping] = useState<Facet>()
+  const [question, setQuestion] = useState<Question>()
+  // On a phone, the questions about the setup open in a sheet. A wide screen shows them in the panel.
+  const [building, setBuilding] = useState(false)
   // True until the first page is loaded.
   const [start, setStart] = useState(true)
   // The layouts under comparison and their merged diagram. Such a diagram is not saved either.
@@ -175,10 +177,14 @@ export default function App() {
   const shown = useRef('')
   // Counts the pages opened, so a slow load never replaces a newer page.
   const turn = useRef(0)
-  /** Load what a URL names. `before` and `keepMode` belong to a swap. */
-  const open = async (route: Route, state: PageState = null, { before, keepMode }: { before?: Before; keepMode?: boolean } = {}): Promise<void> => {
+  /** Load what a URL names. `trial` belongs to a swap: it keeps the questions and the operating mode, so the two diagrams stay easy to compare. */
+  const open = async (route: Route, state: PageState = null, swap?: { trial?: Trial }): Promise<void> => {
     const now = ++turn.current
-    setSwapping(undefined)
+    if (!swap) {
+      setQuestion(undefined)
+      setBuilding(false)
+      setBrowse((b) => b && { ...b, trial: undefined })
+    }
     setAbout(false)
     if (route.page === 'home') {
       const next = homeRoute()
@@ -193,7 +199,7 @@ export default function App() {
     }
     setLibrary((l) => (l === 'closed' ? l : 'hidden'))
     const url = toUrl(route)
-    if (shown.current === url && !before) return
+    if (shown.current === url) return
     if (route.page === 'mine') {
       leaveShared()
       show(loadSaved())
@@ -203,10 +209,10 @@ export default function App() {
       if (now !== turn.current) return
       const list = state?.list?.flatMap((id) => c.entries.find((x) => x.id === id) ?? []) ?? []
       leaveShared()
-      setBrowse({ c, list: list.includes(e) ? list : [e], i: Math.max(0, list.indexOf(e)), before })
+      setBrowse({ c, list: list.includes(e) ? list : [e], i: Math.max(0, list.indexOf(e)), trial: swap?.trial })
       show(d)
-      if (keepMode) setMode(d.modes.some((m) => m.id === mode) ? mode : null)
-      setCardOff(!before)
+      if (swap) setMode(d.modes.some((m) => m.id === mode) ? mode : null)
+      setCardOff(true)
     } else {
       const { c, entries, k } = route
       const merged = mergeLayouts(await Promise.all(entries.map((e) => loadDiagram(c, e))))
@@ -220,11 +226,15 @@ export default function App() {
     }
     shown.current = url
   }
+  // True while Undo goes back to the page where the trial started.
+  const undoing = useRef(false)
   /** Load what the address bar shows, at the start and after Back and Forward. */
   const openAddress = useEffectEvent(async () => {
     try {
       const d = await fromFragment(location.hash)
-      if (!d) return await open(fromUrl(location), window.history.state as PageState)
+      const swap = undoing.current ? {} : undefined
+      undoing.current = false
+      if (!d) return await open(fromUrl(location), window.history.state as PageState, swap)
       leaveShared()
       setLibrary((l) => (l === 'closed' ? l : 'hidden'))
       setShared(true)
@@ -244,14 +254,30 @@ export default function App() {
     return () => removeEventListener('popstate', load)
   }, [])
   /** Go to a page inside the app. Each page is one step for the Back button. */
-  const go = (route: Route, state: PageState = null, more?: { before?: Before; keepMode?: boolean }) => {
+  const go = (route: Route, state: PageState = null) => {
     const url = toUrl(route)
     if (url !== location.pathname + location.search || location.hash) window.history.pushState(state, '', url)
-    return open(route, state, more)
+    return open(route, state)
   }
   const openEntry = (c: Collection, list: Entry[], i: number) => go({ page: 'setup', c, e: list[i] }, { list: list.map((e) => e.id) })
-  // A swap keeps the operating mode, so the two diagrams stay easy to compare.
-  const swapTo = (c: Collection, e: Entry, before?: Before) => go({ page: 'setup', c, e }, null, { before, keepMode: true })
+  /** Show another setup of a trial. The whole trial is one step for the Back button. */
+  const tryOut = (to: Entry, trail: Entry[]) => {
+    const { c, list, i, trial } = browse!
+    const start = trial?.start ?? { entry: list[i], doc }
+    if (to === start.entry) {
+      undoing.current = true
+      return window.history.back()
+    }
+    const route: Route = { page: 'setup', c, e: to }
+    if (trial) window.history.replaceState(null, '', toUrl(route))
+    else window.history.pushState(null, '', toUrl(route))
+    void open(route, null, { trial: { start, trail } })
+  }
+  const endTrial = () => {
+    setBuilding(false)
+    setQuestion(undefined)
+    setBrowse((b) => b && { ...b, trial: undefined })
+  }
   const openCompare = (c: Collection, entries: Entry[]) => go({ page: 'compare', c, entries, k: 0 })
   const openMine = () => go({ page: 'mine' })
   const openLibrary = (c = shelf) => go({ page: 'library', c })
@@ -376,11 +402,11 @@ export default function App() {
     [doc, sel, mode, step, steps, spot],
   )
   const ghosts = useMemo(() => (spot ? new Set(spot.missing) : undefined), [spot])
-  // Parts that the last swap added stand out until something else is selected. In a comparison, the parts that differ stand out.
+  // Parts that a trial added stand out until something else is selected. In a comparison, the parts that differ stand out.
   const fresh = useMemo(() => {
     if (spot) return new Set([...spot.own, ...spot.altered])
-    return browse?.before && !sel && !cardOff && step === null && mode === null ? new Set(newParts(browse.before.doc, doc).map((n) => n.id)) : undefined
-  }, [spot, browse, sel, cardOff, step, mode, doc])
+    return browse?.trial && !sel && step === null && mode === null ? new Set(newParts(browse.trial.start.doc, doc).map((n) => n.id)) : undefined
+  }, [spot, browse, sel, step, mode, doc])
   const openLayout = (k: number, x: Selection = null) => {
     setLayout(k)
     // Another tab is not another page.
@@ -407,19 +433,19 @@ export default function App() {
   // Escape closes what is on top.
   const escape = useEffectEvent((e: KeyboardEvent) => {
     if (e.key !== 'Escape' || e.defaultPrevented) return
-    if (swapping) setSwapping(undefined)
-    else if (about) setAbout(false)
+    if (about) setAbout(false)
     else if (library === 'open') closeLibrary()
     else if (modeList) setModeList(false)
     else if (step !== null) goTo(null)
     else if (sel) select(null)
+    else if (building || browse?.trial) endTrial()
     else setCardOff(true)
   })
   useEffect(() => {
     addEventListener('keydown', escape)
     return () => removeEventListener('keydown', escape)
   }, [])
-  const watch = step !== null ? (steps[step]?.focus ?? []) : sel ? ['edgeId' in sel ? sel.edgeId : sel.id] : []
+  const watch = step !== null ? (steps[step]?.focus ?? []) : sel ? ['edgeId' in sel ? sel.edgeId : sel.id] : building && fresh ? [...fresh] : []
   const names = compare ? compareNames(compare.c, compare.entries) : []
   const panelSummary =
     (step !== null && `${t('step')} ${step + 1} ${t('of')} ${steps.length}`) ||
@@ -468,7 +494,7 @@ export default function App() {
     setModeList(false)
   }
   // On a phone the modes sit in one button near the thumb. It stands above the card, so a person can switch modes without closing it.
-  const modeButton = small && step === null && !sel && (doc.modes.length > 0 || steps.length > 0) && (
+  const modeButton = small && step === null && !sel && !building && (doc.modes.length > 0 || steps.length > 0) && (
     <div className="mode-button" style={{ bottom: `calc(${Math.max(cover, 10)}px + env(safe-area-inset-bottom))` }}>
       {modeList ? (
         <div role="group" aria-label={t('modes')}>
@@ -519,17 +545,7 @@ export default function App() {
       )
     ) : shared ? (
       t('sharedView')
-    ) : browse ? (
-      browse.before && !sel && step === null ? (
-        <ChangeInfo
-          before={browse.before}
-          doc={doc}
-          select={select}
-          onUndo={() => swapTo(browse.c, browse.before!.entry)}
-          onCompare={() => openCompare(browse.c, [browse.before!.entry, entry!])}
-        />
-      ) : undefined
-    ) : oldExample ? (
+    ) : browse ? undefined : oldExample ? (
       <>
         {t('newExample')}
         <span className="row">
@@ -560,15 +576,39 @@ export default function App() {
       />
     )
   )
+  /** Go from a part to the question about its place. */
+  const askAbout = (f: Facet) => {
+    select(null)
+    setQuestion({ f, from: entry! })
+    setBuilding(true)
+  }
+  const changeName = place && (lang === 'de' ? `${tr(place.label, lang)} ändern` : `Change ${tr(place.label, lang).toLowerCase()}`)
   const change = place && (
     <p className="row">
-      <button onClick={() => setSwapping(place)}>
-        {t('change')}: {tr(place.label, lang)}
-      </button>
+      <button onClick={() => askAbout(place)}>{changeName}</button>
     </p>
   )
+  const builder = browse && entry && (
+    <Builder
+      c={browse.c}
+      e={entry}
+      doc={doc}
+      trial={browse.trial}
+      question={question}
+      ask={setQuestion}
+      onPick={(e) => tryOut(e, [...(browse.trial?.trail ?? []), entry])}
+      onUndo={() => tryOut(browse.trial!.trail.at(-1)!, browse.trial!.trail.slice(0, -1))}
+      onDone={small || browse.trial ? endTrial : undefined}
+      onCompare={() => openCompare(browse.c, [browse.trial!.start.entry, entry])}
+      select={select}
+    />
+  )
   const hasDetail = step !== null || sel !== null || activeMode !== undefined
-  const card = small && !cardOff && !about && (hasDetail || notice) && (
+  const card = small && building && !hasDetail && !about ? (
+    <Card className="builder-sheet" onHeight={setCover}>
+      {builder}
+    </Card>
+  ) : small && !cardOff && !about && (hasDetail || notice) && (
     <Card
       onClose={() => {
         if (step !== null) goTo(null)
@@ -584,8 +624,8 @@ export default function App() {
         </button>
       )}
       {place && (
-        <button className="link card-action" onClick={() => setSwapping(place)}>
-          {t('change')}
+        <button className="link card-more" onClick={() => askAbout(place)}>
+          {changeName}
         </button>
       )}
     </Card>
@@ -671,7 +711,7 @@ export default function App() {
               </button>
             </nav>
           )}
-          {browse && entry && <Places c={browse.c} e={entry} open={swapping} onOpen={setSwapping} />}
+          {smallScreen && browse && entry && <SystemLine c={browse.c} e={entry} open={building} onChange={() => (building ? endTrial() : (select(null), setMode(null), setBuilding(true)))} />}
           {compare && !smallScreen && (
             <nav className="tools browse">
               <button className="link" onClick={() => openLibrary(compare.c)}>
@@ -844,9 +884,10 @@ export default function App() {
                   mode={activeMode}
                   notice={notice}
                   curated={Boolean(browse || compare)}
-                  hint={compare ? undefined : browse ? 'exploreHint' : 'hint'}
+                  hint={compare ? undefined : 'hint'}
                   tour={step === null ? undefined : { step, goTo }}
                 >
+                  {!sel && step === null && builder}
                   {!sel && step === null && !compare && guide}
                   {change}
                   {compare && guide}
@@ -878,9 +919,6 @@ export default function App() {
               <p className="disclaimer">{t(browse || compare ? 'advice' : 'disclaimer')}</p>
             </div>
           </div>
-        )}
-        {swapping && browse && entry && (
-          <SwapSheet c={browse.c} e={entry} f={swapping} onPick={(e) => swapTo(browse.c, e, { entry, doc })} onClose={() => setSwapping(undefined)} />
         )}
         {library !== 'closed' && (
           <div className="library-layer" hidden={library === 'hidden'}>
