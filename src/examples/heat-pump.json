@@ -523,7 +523,9 @@
       "data": {
         "kind": "flow",
         "modes": [
-          "heat"
+          "heat",
+          "dhw",
+          "defrost"
         ],
         "explanation": {
           "en": "PC1 takes hot water from the top of the buffer.",
@@ -540,7 +542,9 @@
       "data": {
         "kind": "flow",
         "modes": [
-          "heat"
+          "heat",
+          "dhw",
+          "defrost"
         ],
         "explanation": {
           "en": "The heating flow goes to the radiators. It keeps running while the heat pump makes hot water, because the buffer still holds heat.",
@@ -557,7 +561,9 @@
       "data": {
         "kind": "return",
         "modes": [
-          "heat"
+          "heat",
+          "dhw",
+          "defrost"
         ],
         "explanation": {
           "en": "The heating return goes back into the bottom of the buffer.",
@@ -619,7 +625,11 @@
       "targetHandle": "in",
       "data": {
         "kind": "dhw",
-        "modes": [],
+        "modes": [
+          "heat",
+          "dhw",
+          "defrost"
+        ],
         "explanation": {
           "en": "Hot drinking water goes to the taps. It flows only when someone opens a tap.",
           "de": "Warmes Trinkwasser fließt zu den Zapfstellen. Es fließt nur, wenn jemand einen Hahn öffnet."
@@ -634,7 +644,11 @@
       "targetHandle": "cold",
       "data": {
         "kind": "cold",
-        "modes": [],
+        "modes": [
+          "heat",
+          "dhw",
+          "defrost"
+        ],
         "explanation": {
           "en": "Cold drinking water fills the tank from the bottom.",
           "de": "Kaltes Trinkwasser füllt den Speicher von unten."
