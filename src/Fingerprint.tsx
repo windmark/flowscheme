@@ -38,7 +38,7 @@ const MIDDLE: Record<string, ReactNode> = {
   separator: <>{F('M36 20H92')}{R('M36 36H92')}<rect className="fp-sep" x={61} y={11} width={6} height={34} rx="3" /></>,
   exchanger: <>{F('M36 20H92')}{R('M36 36H92')}<rect className="fp-sep" x={54} y={12} width={20} height={32} /><Ink d="M54 44L74 12" /></>,
   'two-sources': <>{F('M36 20H92M64 45V20')}{R('M36 36H92M72 45V36')}<circle className="fp-sep" cx={64} cy={46} r={10} /><Glyph name="flame" x={64} y={45.5} size={14} /></>,
-  mixer: <>{F('M36 20H92M64 26V36')}{R('M36 36H92')}<Ink d="M57 15v10l14-10v10Z M60 27h8l-4-7Z" /></>,
+  mixer: <>{F('M36 20H92')}{R('M36 36H92M64 26V36')}<Ink d="M57 15v10l14-10v10Z M60 27h8l-4-7Z" /></>,
   combi: <>{F('M36 20H92')}{R('M36 36H92')}<Tank x={52} y={11} w={24} h={34} /><Ink d="M52 22h24" /></>,
 }
 
@@ -46,6 +46,7 @@ const MIDDLE: Record<string, ReactNode> = {
 const BOTTOM: Record<string, ReactNode> = {
   tank: <>{F('M42 20V60H52')}<rect className="fp-hot" x={52} y={52} width={26} height={22} rx="4" /><Ink d={`M78 66h22v5`} /></>,
   'tank-pump': <>{F('M42 20V60H52')}<rect className="fp-hot" x={52} y={52} width={26} height={22} rx="4" /><circle className="fp-sep" cx={42} cy={49} r={6} /><Ink d="M39.500 51.500l2.500-5l2.500 5Z M78 66h22v5" /></>,
+  'tank-pump-after': <>{F('M88 20V58H78')}<rect className="fp-hot" x={52} y={52} width={26} height={22} rx="4" /><circle className="fp-sep" cx={88} cy={48} r={6} /><Ink d="M85.500 45.500l2.500 5l2.500-5Z M78 69h22v5" /></>,
   'solar-tank': <>{F('M42 20V58H52')}<rect className="fp-hot" x={52} y={52} width={26} height={22} rx="4" /><Ink d="M78 66h22v5" /><Glyph name="sun" x={36} y={71} size={15} />{F('M45 70H52')}</>,
   instant: <>{F('M42 20V66H56')}<Ink d="M56 66l4-6l5 12l5-12l4 6h26v5" /></>,
   'from-tank': <>{F('M64 45V54')}<Ink d="M54 54h20v18h-20Z M54 72l20-18 M74 66h26v5" /></>,
@@ -53,6 +54,10 @@ const BOTTOM: Record<string, ReactNode> = {
   'in-tank': <Ink d="M64 45V66H100v5" />,
   'in-tank-solar': <><Ink d="M69 45V66H100v5" /><Glyph name="sun" x={40} y={64} size={17} />{F('M49 64H59V45')}</>,
 }
+
+/** What feeds the hot water depends on the middle: a buffer or a house station comes before the tank, and an added heat pump leaves hot water to the boiler. */
+const bottomIcon = (middle: string, bottom: string) =>
+  bottom === 'tank-pump' && ['parallel', 'exchanger'].includes(middle) ? 'tank-pump-after' : bottom === 'instant' && middle === 'two-sources' ? 'in-tank' : bottom
 
 /** Where each place sits in the picture, as a viewBox. */
 const CROP = { left: '0 8 40 40', middle: '34 5 60 46', right: '90 2 38 52', bottom: '26 45 80 38' }
@@ -64,7 +69,7 @@ export function Fingerprint({ c, e, className = '', only }: { c: Collection; e: 
   const show = (place: keyof typeof CROP) => !only || only === place
   return (
     <svg className={`fp ${className}`} viewBox={only ? CROP[only] : '0 0 128 82'} aria-hidden="true">
-      {show('bottom') && <g transform="translate(0 3)">{BOTTOM[bottom?.[0] ?? '']}</g>}
+      {show('bottom') && <g transform="translate(0 3)">{BOTTOM[bottomIcon(middle?.[0] ?? '', bottom?.[0] ?? '')]}</g>}
       {show('middle') && MIDDLE[middle?.[0] ?? '']}
       {show('left') && left?.[0] && <Glyph name={left[0]} x={20} y={28} size={34} />}
       {show('right') && right?.map((g, i) => <Glyph key={g} name={g} x={109} y={right.length > 1 ? 15 + i * 25 : 28} size={right.length > 1 ? 24 : 34} />)}
