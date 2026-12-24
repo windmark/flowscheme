@@ -1,6 +1,6 @@
 # flowscheme
 
-> **Disclaimer:** This project is vibe coded and just for fun. I do have long experience in software engineering.
+> **Disclaimer:** This project is vibe coded and just for fun.
 
 flowscheme is a web tool to draw interactive system diagrams and share them with a link. Each part and pipe in a diagram has its own explanation. Operating modes show which pipes carry flow at a given time.
 
